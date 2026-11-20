@@ -114,6 +114,32 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label-2: #0369A1;
+        --diagram-slate-label: #000000;
+        --diagram-sky-label-3: #475569;
+        --diagram-amber-label-2: #A04B0D;
+        --diagram-rose-label: #BE123C;
+        --diagram-emerald-label-2: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label-2: #7DD3FC;
+          --diagram-slate-label: #334155;
+          --diagram-sky-label-3: #A8B6C8;
+          --diagram-amber-label-2: #FBBF24;
+          --diagram-rose-label: #FB7185;
+          --diagram-emerald-label-2: #10B981;
+        }
+      }
     </style>
 
     <linearGradient id="prodBgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -121,10 +147,10 @@
       <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
     </linearGradient>
 
-    <marker id="arrow-prod" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-prod" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
     </marker>
-    <marker id="arrow-prod-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-prod-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-cyan, #0284C7)" />
     </marker>
   </defs>
@@ -135,7 +161,7 @@
   <!-- Header -->
   <g transform="translate(36, 24)">
     <rect x="0" y="0" width="168" height="22" rx="11" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
-    <text x="84" y="15" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle" letter-spacing="0.06em">PILLAR 06: PRODUCTION</text>
+    <text x="84" y="15" class="font-sans" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="0.06em" style="fill: var(--diagram-emerald-label)">PILLAR 06: PRODUCTION</text>
 
     <text x="0" y="44" class="font-sans" font-size="19" font-weight="700" fill="var(--diagram-title, #0F172A)">Production Engineering: Latency, Caching, Routing &amp; Guardrails</text>
     <text x="0" y="60" class="font-sans" font-size="12" fill="var(--diagram-text-muted, #475569)">Architecting high-throughput serving: SSE token streaming, dual caching, tiered model routing, and safety filters.</text>
@@ -146,14 +172,14 @@
     <rect x="0" y="0" width="270" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
     <path d="M 0 10 Q 0 0 10 0 L 260 0 Q 270 0 270 10 L 270 30 L 0 30 Z" fill="var(--diagram-accent-surface, #F4F1FF)" />
     <line x1="0" y1="30" x2="270" y2="30" stroke="var(--diagram-accent-border, #DDD6FE)" stroke-width="1" />
-    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">01. Latency &amp; SSE Streaming</text>
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">01. Latency &amp; SSE Streaming</text>
 
     <!-- Metrics Bars -->
     <g transform="translate(16, 44)">
       <!-- Latency Metric -->
       <g transform="translate(0, 0)">
         <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">TTFT (Time to First Token)</text>
-        <text x="238" y="12" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="end">180ms</text>
+        <text x="238" y="12" class="font-mono" font-size="10" font-weight="700" text-anchor="end" style="fill: var(--diagram-emerald-label)">180ms</text>
         <rect x="0" y="18" width="238" height="8" rx="4" fill="var(--diagram-bar-bg, #E2E8F0)" />
         <rect x="0" y="18" width="70" height="8" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
       </g>
@@ -161,7 +187,7 @@
       <!-- Cache Hits Metric -->
       <g transform="translate(0, 36)">
         <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Cache Hit Ratio</text>
-        <text x="238" y="12" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="end">68%</text>
+        <text x="238" y="12" class="font-mono" font-size="10" font-weight="700" text-anchor="end" style="fill: var(--diagram-sky-label)">68%</text>
         <rect x="0" y="18" width="238" height="8" rx="4" fill="var(--diagram-bar-bg, #E2E8F0)" />
         <rect x="0" y="18" width="162" height="8" rx="4" fill="var(--diagram-cyan, #0284C7)" />
       </g>
@@ -169,7 +195,7 @@
       <!-- Cost Reduction Metric -->
       <g transform="translate(0, 72)">
         <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Cost Reduction via Routing</text>
-        <text x="238" y="12" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-highlight, #D97706)" text-anchor="end">74%</text>
+        <text x="238" y="12" class="font-mono" font-size="10" font-weight="700" text-anchor="end" style="fill: var(--diagram-amber-label)">74%</text>
         <rect x="0" y="18" width="238" height="8" rx="4" fill="var(--diagram-bar-bg, #E2E8F0)" />
         <rect x="0" y="18" width="176" height="8" rx="4" fill="var(--diagram-highlight, #D97706)" />
       </g>
@@ -181,14 +207,14 @@
           <rect x="0" y="0" width="42" height="26" rx="4" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
           <text x="21" y="17" class="font-mono" font-size="10" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle">&quot;The&quot;</text>
 
-          <rect x="48" y="0" width="46" height="26" rx="4" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
-          <text x="71" y="17" class="font-mono" font-size="10" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle">&quot; best&quot;</text>
+          <rect x="48" y="0" width="60" height="26" rx="4" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+          <text x="78" y="17" class="font-mono" font-size="10" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle">&quot; best&quot;</text>
 
-          <rect x="100" y="0" width="62" height="26" rx="4" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
-          <text x="131" y="17" class="font-mono" font-size="10" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle">&quot; practice&quot;</text>
+          <rect x="114" y="0" width="88" height="26" rx="4" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1" />
+          <text x="158" y="17" class="font-mono" font-size="10" fill="var(--diagram-code-text, #D9FBEF)" text-anchor="middle">&quot; practice&quot;</text>
 
-          <rect x="168" y="0" width="40" height="26" rx="4" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" class="token-pulse" />
-          <text x="188" y="17" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)" text-anchor="middle">...</text>
+          <rect x="208" y="0" width="40" height="26" rx="4" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" class="token-pulse" />
+          <text x="228" y="17" class="font-mono" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">...</text>
         </g>
         <text x="0" y="62" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Streams chunks over HTTP chunked transfer</text>
       </g>
@@ -204,24 +230,30 @@
     <rect x="0" y="0" width="310" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
     <path d="M 0 10 Q 0 0 10 0 L 300 0 Q 310 0 310 10 L 310 30 L 0 30 Z" fill="var(--diagram-cyan-bg, #E0F2FE)" />
     <line x1="0" y1="30" x2="310" y2="30" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1" />
-    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-cyan, #0284C7)">02. Caching &amp; Smart Model Routing</text>
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" style="fill: var(--diagram-sky-label-2)">02. Caching &amp; Smart Model Routing</text>
 
     <!-- Dual Caching Layer -->
     <g transform="translate(14, 44)">
       <!-- Cache Tier 1 -->
       <g transform="translate(0, 0)">
         <rect x="0" y="0" width="282" height="42" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
-        <rect x="10" y="10" width="94" height="22" rx="4" fill="var(--diagram-cyan, #0284C7)" />
-        <text x="57" y="24" class="font-sans" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">SEMANTIC CACHE</text>
-        <text x="112" y="25" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">Vector sim &#8805; 0.96 (Redis HNSW)</text>
+        <rect x="10" y="10" width="110" height="22" rx="4" fill="var(--diagram-cyan, #0284C7)" />
+        <text x="65" y="24" class="font-sans" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label); fill-opacity: 1">SEMANTIC CACHE</text>
+        <text x="132" y="19" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">
+          <tspan x="132" dy="0">Vector sim ≥ 0.96</tspan>
+          <tspan x="132" dy="13">(Redis HNSW)</tspan>
+        </text>
       </g>
 
       <!-- Cache Tier 2 -->
       <g transform="translate(0, 48)">
         <rect x="0" y="0" width="282" height="42" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
-        <rect x="10" y="10" width="94" height="22" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
-        <text x="57" y="24" class="font-sans" font-size="9" font-weight="700" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">PROMPT CACHING</text>
-        <text x="112" y="25" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">KV prefix reuse (Up to 80% cheaper)</text>
+        <rect x="10" y="10" width="110" height="22" rx="4" fill="var(--diagram-accent, #6D4AFF)" />
+        <text x="65" y="24" class="font-sans" font-size="9" font-weight="700" text-anchor="middle" style="fill: #0F172A">PROMPT CACHING</text>
+        <text x="132" y="19" class="font-sans" font-size="9.5" fill="var(--diagram-text, #1E293B)">
+          <tspan x="132" dy="0">KV prefix reuse</tspan>
+          <tspan x="132" dy="13">(up to 80% cheaper)</tspan>
+        </text>
       </g>
 
       <!-- Model Router Triage -->
@@ -231,8 +263,8 @@
         <!-- Route A: Fast / Small Model -->
         <g transform="translate(0, 20)">
           <rect x="0" y="0" width="282" height="40" rx="6" fill="var(--diagram-accent-surface, #F4F1FF)" stroke="var(--diagram-accent, #6D4AFF)" stroke-width="1.5" />
-          <text x="12" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-accent, #6D4AFF)">Fast Path &#8594; Small Model (8B / Flash)</text>
-          <text x="12" y="32" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted, #475569)">Simple tasks, classification ($0.05 / 1M tokens, 120ms)</text>
+          <text x="12" y="18" class="font-sans" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">Fast Path &#8594; Small Model (8B / Flash)</text>
+          <text x="12" y="32" class="font-sans" font-size="8.5" style="fill: var(--diagram-sky-label-3)">Simple tasks, classification ($0.05 / 1M tokens, 120ms)</text>
         </g>
 
         <!-- Route B: Reasoning / Large Model -->
@@ -254,13 +286,13 @@
     <rect x="0" y="0" width="236" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
     <path d="M 0 10 Q 0 0 10 0 L 226 0 Q 236 0 236 10 L 236 30 L 0 30 Z" fill="var(--diagram-highlight-bg, #FEF3C7)" />
     <line x1="0" y1="30" x2="236" y2="30" stroke="var(--diagram-highlight, #D97706)" stroke-width="1" />
-    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-highlight, #D97706)">03. Safety Guardrails</text>
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" style="fill: var(--diagram-amber-label-2)">03. Safety Guardrails</text>
 
     <g transform="translate(14, 44)">
       <!-- Input Guardrails -->
       <g transform="translate(0, 0)">
         <rect x="0" y="0" width="208" height="68" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
-        <text x="10" y="16" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-rose, #E11D48)">Input Perimeter Guard</text>
+        <text x="10" y="16" class="font-sans" font-size="10" font-weight="700" style="fill: var(--diagram-rose-label)">Input Perimeter Guard</text>
         <text x="10" y="32" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• Prompt injection classifier</text>
         <text x="10" y="46" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• PII redaction / anonymization</text>
         <text x="10" y="60" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• Token length quota check</text>
@@ -269,13 +301,13 @@
       <!-- Middle Shield Indicator -->
       <g transform="translate(54, 76)">
         <polygon points="50,0 100,14 100,34 50,50 0,34 0,14" fill="var(--diagram-success, #059669)" />
-        <text x="50" y="28" class="font-sans" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">SAFE</text>
+        <text x="50" y="28" class="font-sans" font-size="11" font-weight="700" text-anchor="middle" style="fill: #0F172A">SAFE</text>
       </g>
 
       <!-- Output Guardrails -->
       <g transform="translate(0, 134)">
         <rect x="0" y="0" width="208" height="74" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-pill-border, #CBD5E1)" stroke-width="1" />
-        <text x="10" y="16" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-success, #059669)">Output Perimeter Guard</text>
+        <text x="10" y="16" class="font-sans" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label-2)">Output Perimeter Guard</text>
         <text x="10" y="32" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• Pydantic schema validation</text>
         <text x="10" y="46" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• Hallucination factual check</text>
         <text x="10" y="60" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">• Toxic content filter</text>

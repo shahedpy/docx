@@ -103,6 +103,16 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-teal-label-on-light: #0F766E;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-teal-label-on-light: #115E59;
+        }
+      }
     </style>
     <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="var(--diagram-shadow-color, #007C83)" flood-opacity="var(--diagram-shadow-opacity, .10)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
@@ -138,7 +148,7 @@
   <path d="M681 273l49-23 49 23v58l-49 23-49-23Z" fill="var(--diagram-surface, #FFFFFF)" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" filter="url(#shadow)"/>
   <path d="M681 273l49 24 49-24M730 297v57" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>
   <rect x="699" y="295" width="27" height="20" rx="4" fill="var(--diagram-code-text, #D9FBEF)"/>
-  <text x="712.5" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="middle"><tspan x="712.5" dy="0">v1</tspan></text>
+  <text x="712.5" y="310" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="#0F766E" text-anchor="middle"><tspan x="712.5" dy="0" style="fill: var(--diagram-teal-label-on-light)">v1</tspan></text>
 
   <!-- Live service and its monitoring display -->
   <rect x="938" y="263" width="88" height="95" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="#0F766E" stroke-width="2.5" filter="url(#shadow)"/>
@@ -169,7 +179,7 @@
 
   <!-- Production signals from Monitor return to the next Plan -->
   <path d="M1005 535V562Q1005 574 993 574H192Q180 574 180 562V535" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0.9" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="0.55s" /><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M1005 535V562Q1005 574 993 574H192Q180 574 180 562V535" /></circle>
   <text x="592" y="615" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="825" data-safe-height="26"><tspan x="592" dy="0">Production feedback guides the next change</tspan></text>
   <path d="M60 645H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1"/>

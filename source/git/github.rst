@@ -2,11 +2,341 @@
 GitHub
 ======
 
-GitHub hosts Git repositories and supports development collaboration through
-SSH authentication, pull requests, issue linking, and the GitHub CLI (``gh``).
-This page covers SSH key verification, collaboration workflows on GitHub,
-and command-line management for authentication, repository inspection, pull
-requests, and Codespaces.
+GitHub is a cloud-based developer platform built around Git, providing hosted
+repository storage, team collaboration tools, automated continuous integration,
+and code review workflows. While Git manages version history and snapshots locally
+on your machine, GitHub acts as the centralized collaboration hub where teams
+coordinate changes, track issues, review code, and publish releases.
+
+Overview and Core Concepts
+--------------------------
+
+To collaborate effectively on GitHub, developers interact with several core
+primitives:
+
+.. list-table:: GitHub Core Concepts and Terminology
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Term
+     - Definition
+     - Role in Workflow
+   * - **Repository (Repo)**
+     - A project storage container tracking files, directories, and full commit
+       history.
+     - Acts as the single source of truth for project source code and metadata.
+   * - **Commit**
+     - An immutable cryptographic snapshot of files at a specific point in time.
+     - Forms the building blocks of project revision history.
+   * - **Branch**
+     - An isolated line of development diverging from the canonical codebase.
+     - Allows developers to build features or fix bugs without destabilizing
+       the ``main`` branch.
+   * - **Clone**
+     - A complete local copy of a remote repository including all historical
+       commits.
+     - Created once on your machine with ``git clone`` to begin local work.
+   * - **Fork**
+     - A personal server-side duplicate of another user's or organization's
+       repository on GitHub.
+     - Enables open-source contributions without needing direct push privileges
+       on the upstream project.
+   * - **Push**
+     - The operation of uploading local commits from your workstation to GitHub.
+     - Publishes your changes for teammates to inspect, pull, or review in a PR.
+   * - **Pull**
+     - The operation of downloading remote commits and integrating them into your
+       checked-out branch.
+     - Keeps your local workspace synchronized with work completed by teammates.
+
+Primary Uses of GitHub
+~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Centralized and Distributed Backup**: Guarantees project source code is securely
+   stored in the cloud with complete historical provenance.
+2. **Asynchronous Team Collaboration**: Enables developers worldwide to review code,
+   discuss architecture, and propose changes concurrently.
+3. **Issue and Milestone Tracking**: Organizes bugs, user stories, and release
+   sprints with integrated boards and status labels.
+4. **Automated CI/CD Workflows**: Executes tests, linters, security audits, and
+   deployment pipelines automatically on every commit through GitHub Actions.
+
+.. _github-repository-management:
+
+Repository Management, Settings, and README Architecture
+--------------------------------------------------------
+
+Every repository on GitHub combines administrative control settings with user-facing
+documentation. Maintaining security, permission boundaries, and structured
+onboarding documentation ensures projects remain maintainable over time.
+
+.. figure:: assets/github-repository-management-and-readme.svg
+   :alt: Two-panel layout comparing GitHub repository Web UI management controls (General settings, Collaborators, Branch Protection, Webhooks, and Danger Zone) on the left with a structured production README.md file anatomy (Badges, Overview, Features, Quickstart, Usage, and License) on the right.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Administrative repository controls (Web UI) alongside the structural anatomy of a production README.
+
+Repository Settings in the Web UI
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Repository administrators configure governance policies through the repository's
+**Settings** tab:
+
+.. list-table:: Critical Repository Settings (Web UI)
+   :header-rows: 1
+   :widths: 22 48 30
+
+   * - Setting
+     - Purpose and Governance Rule
+     - Web UI Navigation
+   * - **General & Metadata**
+     - Define the repository name, descriptive summary, primary website URL,
+       and search topics/tags to maximize discoverability.
+     - **Settings → General**
+   * - **Visibility**
+     - Configure whether the repository is **Public** (visible to the world; required
+       for free open-source workflows) or **Private** (restricted to designated
+       collaborators).
+     - **Settings → General → Danger Zone**
+   * - **Collaborator RBAC**
+     - Grant individual developers or organization teams access with granular
+       permission levels: Read, Triage, Write, Maintain, or Admin.
+     - **Settings → Collaborators**
+   * - **Branch Protection**
+     - Guard critical branches (such as ``main``) against direct pushes, force-pushes,
+       and unreviewed code changes.
+     - **Settings → Branches**
+   * - **Webhooks**
+     - Configure HTTP POST payloads dispatched to external services (such as
+       CI/CD servers, Discord, or Slack) when repository events occur.
+     - **Settings → Webhooks**
+   * - **GitHub Pages**
+     - Configure static web hosting served directly from an active branch
+       (e.g., ``gh-pages`` or ``docs/``).
+     - **Settings → Pages**
+   * - **Danger Zone**
+     - Perform sensitive lifecycle actions: change repository visibility, transfer
+       ownership, archive the repository as read-only, or permanently delete it.
+     - **Settings → General → Danger Zone**
+
+Repository Remote CLI Commands
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Developers interact with remote repository bindings from their terminal using
+these core commands:
+
+.. list-table:: Remote Repository CLI Management
+   :header-rows: 1
+   :widths: 30 40 30
+
+   * - Command
+     - Purpose
+     - Example
+   * - ``git init``
+     - Initialize a brand new local repository.
+     - ``git init``
+   * - ``git clone <url>``
+     - Download an existing repository and all branches.
+     - ``git clone https://github.com/user/repo.git``
+   * - ``git remote -v``
+     - List all configured remote URLs and fetch/push aliases.
+     - ``git remote -v``
+   * - ``git remote add <name> <url>``
+     - Bind a remote endpoint to a shorthand alias (conventionally ``origin``).
+     - ``git remote add origin https://github.com/user/repo.git``
+   * - ``git remote set-url <name> <new>``
+     - Update an existing remote URL (e.g. migrating from HTTPS to SSH).
+     - ``git remote set-url origin git@github.com:user/repo.git``
+   * - ``git remote remove <name>``
+     - Disconnect a remote endpoint alias.
+     - ``git remote remove origin``
+
+.. _github-readme-structure:
+
+Production README.md Anatomy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``README.md`` file serves as the front door and canonical specification of
+your repository. A professional README should follow this structured blueprint:
+
+1. **Header & Status Badges**: The project title, a single-sentence value
+   proposition, and Shields.io status chips (build status, test coverage, package
+   version, license).
+2. **Overview**: A concise two-paragraph explanation of the problem the software
+   solves, who it is designed for, and how it differs from alternatives.
+3. **Key Features**: A bulleted breakdown of core technical capabilities and
+   differentiators.
+4. **Architecture & Tech Stack**: A summary of underlying languages, frameworks,
+   runtimes, databases, and dependencies.
+5. **Prerequisites & Installation**: Step-by-step instructions to clone the
+   repository, install system dependencies, and configure environment variables.
+6. **Usage & Code Examples**: Concrete execution commands, CLI flags, or API code
+   snippets that allow developers to verify the application within minutes.
+7. **Testing & Quality Assurance**: Commands to execute unit, integration, and
+   linting test suites locally.
+8. **Contributing Guidelines**: Links to ``CONTRIBUTING.md``, code review rules,
+   and developer branch policies.
+9. **License**: Explicit declaration of the open-source license governing reuse.
+
+Reference README.md Template
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: markdown
+
+   # Service Gateway API
+
+   [![Build Status](https://img.shields.io/github/actions/workflow/status/acme/gateway/ci.yml?branch=main)](https://github.com/acme/gateway/actions)
+   [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+   [![Version](https://img.shields.io/badge/version-1.2.0-green.svg)](https://github.com/acme/gateway/releases)
+
+   A resilient, high-throughput reverse proxy and API routing gateway built with Go.
+
+   ## Key Features
+
+   - **Dynamic Route Discovery**: Configurable path routing with sub-millisecond latencies.
+   - **Rate Limiting & Token Bucket**: In-memory token bucket rate limiting per API key.
+   - **Observability**: Prometheus metrics and OpenTelemetry tracing out of the box.
+
+   ## Installation & Quickstart
+
+   Ensure Go 1.22+ and Docker are installed locally.
+
+   ```bash
+   # Clone the repository
+   git clone https://github.com/acme/gateway.git
+   cd gateway
+
+   # Install dependencies and build binary
+   make build
+
+   # Start the gateway locally
+   ./bin/gateway --config ./configs/local.yaml
+   ```
+
+   ## Configuration
+
+   Copy `.env.example` to `.env` and configure required ports and upstream addresses:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   ## License
+
+   Distributed under the MIT License. See `LICENSE` for details.
+
+.. _github-collaboration:
+
+Collaborative Project Management: Issues, Project Boards, and Peer Reviews
+--------------------------------------------------------------------------
+
+Collaborative software development requires synchronizing tasks across team
+members, tracking bugs, and conducting rigorous code reviews before code is
+merged to the production branch.
+
+.. figure:: assets/github-collaboration-lifecycle.svg
+   :alt: Five-stage collaborative development loop on GitHub: Issue Intake with labels and assignees, Project Board Kanban tracking, Feature Branch and Pull Request opening, Peer Code Review with diff comments and approvals, and Merge with automatic issue closure and branch cleanup.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Five-stage team collaboration feedback loop from issue intake to peer review and automated closure.
+
+.. _github-collaborators:
+
+Collaborator Access and Role-Based Permissions (RBAC)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To invite teammates to a repository:
+
+1. Navigate to **Settings → Collaborators** on the GitHub web interface.
+2. Click **Add people** and search by GitHub username or email address.
+3. Select an appropriate role matching the team member's operational duties:
+
+.. list-table:: GitHub Repository Permission Roles
+   :header-rows: 1
+   :widths: 16 42 42
+
+   * - Role
+     - Intended Use Case
+     - Granted Permissions
+   * - **Read**
+     - Non-coding contributors, documentation reviewers, or external auditors.
+     - Can view code, clone repository, open issues, and submit PRs from forks.
+       Cannot push branches directly.
+   * - **Triage**
+     - Issue managers, project coordinators, and QA team members.
+     - Can manage, label, close, and assign issues and pull requests without
+       having write access to repository code.
+   * - **Write**
+     - Active software engineers and core team developers.
+     - Can push to non-protected branches, open pull requests, and edit wiki pages.
+   * - **Maintain**
+     - Engineering leads and technical managers.
+     - Can manage repository settings, configure branch protection, and manage
+       collaborators without access to Danger Zone operations.
+   * - **Admin**
+     - Repository owners and infrastructure administrators.
+     - Full control including repository deletion, visibility changes, and
+       billing configuration.
+
+Working with Issues
+~~~~~~~~~~~~~~~~~~~
+
+GitHub Issues track bugs, user feedback, enhancement requests, and architectural
+tasks:
+
+- **Creating an Issue**: Click **Issues → New issue**. Provide a descriptive title,
+  reproduction steps, expected outcome, and error logs.
+- **Labels**: Categorize tasks visually with standard badges (e.g. ``bug``,
+  ``enhancement``, ``documentation``, ``good first issue``).
+- **Assignees**: Assign ownership of the task to one or more collaborators to
+  prevent duplicate effort.
+- **Milestones**: Group related issues into a release milestone (e.g. ``v1.2.0``)
+  to monitor sprint completion.
+
+Working with Projects (Kanban Boards)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+GitHub Projects (v2) provides customizable Kanban and roadmap views for agile
+sprint planning:
+
+- **Create a Board**: Navigate to **Projects → New project** and choose the **Board**
+  template.
+- **Standard Columns**: Organize workflow into explicit status columns:
+  - ``To Do``: Prioritized backlog of issues ready for implementation.
+  - ``In Progress``: Active tasks currently checked out on developer branches.
+  - ``In Review``: Pull requests awaiting peer review and passing CI gates.
+  - ``Done``: Merged and completed tasks.
+- **Automated Workflows**: Configure built-in automation rules to move issue cards
+  to ``In Progress`` when a branch is assigned, to ``In Review`` when a pull
+  request is opened, and to ``Done`` when the PR is merged.
+
+Interactive Code Review Process
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Peer code review maintains code quality, catches regression bugs, and shares
+architectural context across the team:
+
+1. **Review Diffs**: Open the pull request and navigate to the **Files changed**
+   tab to inspect line-by-line unified diffs.
+2. **Inline Comments**: Hover over any line number and click the blue ``+`` icon to
+   leave focused inline commentary. Click **Start a review** to batch multiple
+   comments into a single coherent submission.
+3. **Review Verdicts**: Click **Review changes** in the top right to choose from
+   three decisive signals:
+
+   - **Approve**: Submit positive feedback confirming the code is production-ready.
+   - **Request changes**: Submit mandatory feedback that explicitly blocks the PR
+     from merging until the author pushes corrective commits.
+   - **Comment**: Submit general inquiries, style notes, or non-blocking suggestions.
+
+4. **Closing Linked Issues**: Include closing keywords in the PR description (such as
+   ``Fixes #42`` or ``Closes #18``). When the pull request is merged into the
+   repository's default branch, GitHub automatically resolves and closes the linked
+   issue (see :ref:`github-issue-linking`).
 
 .. _github-ssh-authentication:
 
@@ -164,6 +494,8 @@ GitHub offers three ways to integrate a pull request into the base branch
   many small work-in-progress commits.
 - **Rebase and merge**: Replays each commit from the pull request branch
   linearly onto the base branch with new commit IDs and no merge commit.
+
+.. _github-issue-linking:
 
 Close an Issue from a Pull Request
 ----------------------------------
@@ -353,6 +685,195 @@ Verify the remaining Codespaces:
 .. code-block:: bash
 
    gh codespace list
+
+.. _github-features-and-best-practices:
+
+GitHub Platform Ecosystem and Operational Best Practices
+--------------------------------------------------------
+
+GitHub integrates a broad suite of software development and delivery tools.
+Pairing these platform capabilities with rigorous engineering hygiene guarantees
+that repositories remain secure, maintainable, and easy for new team members to
+navigate.
+
+.. figure:: assets/github-features-and-best-practices.svg
+   :alt: Two-panel landscape diagram comparing GitHub core ecosystem features (Issues, Pull Requests, Actions CI/CD, Projects, Discussions, GitHub Pages, Wiki, and Security) on the left with seven production version-control best practices (Atomic commits, branch naming, gitignore hygiene, code review gates, frequent syncing, branch pruning, and 2FA authentication) on the right.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   GitHub platform feature matrix paired with seven production operational best practices.
+
+The Eight Pillars of the GitHub Ecosystem
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: GitHub Platform Capabilities
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Feature
+     - Primary Capability
+     - Operational Value
+   * - **Issues**
+     - Track defects, feature requests, architectural tasks, and enhancements.
+     - Centralizes project scope, enables triage with labels, and assigns ownership.
+   * - **Pull Requests**
+     - Propose, discuss, and review code changes with line-by-line unified diffs.
+     - Acts as the quality gate preventing regressions before code enters ``main``.
+   * - **GitHub Actions**
+     - Native continuous integration and continuous deployment (CI/CD) pipelines.
+     - Automates testing, container builds, security scans, and production deployments.
+   * - **Projects (Kanban)**
+     - Customizable sprint boards, roadmaps, and automated status syncing.
+     - Provides engineering managers and developers real-time delivery visibility.
+   * - **Discussions**
+     - Open community message boards, RFC proposals, and Q&A threads.
+     - Separates conversational exploration from actionable work tickets in Issues.
+   * - **GitHub Pages**
+     - Static website hosting directly from a Git branch or ``/docs`` directory.
+     - Hosts project documentation sites, design guides, or portfolio applications.
+   * - **Wiki**
+     - Git-backed long-form markdown documentation and knowledge base.
+     - Stores developer runbooks, deployment playbooks, and onboarding guides.
+   * - **Security Suite**
+     - Dependabot dependency alerts, CodeQL static analysis (SAST), and Secret Scanning.
+     - Automatically intercepts exposed API tokens and vulnerable dependencies before release.
+
+Seven Operational Best Practices for Git & GitHub
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Write Atomic, Semantic Commit Messages**:
+   Follow the Conventional Commits specification. Prefix commits with a clear type
+   (``feat:``, ``fix:``, ``docs:``, ``refactor:``, ``test:``) and isolate one logical
+   change per commit. This makes git bisect, cherry-picking, and rollbacks trivial.
+
+2. **Adopt Descriptive Branch Naming Conventions**:
+   Use structured, hyphen-separated branch names indicating the branch purpose:
+   ``feature/user-auth``, ``bugfix/cart-race-condition``, or ``docs/api-reference``.
+   Avoid generic labels such as ``patch`` or ``test``.
+
+3. **Maintain Modular Repository Organization**:
+   Structure your codebase into clear boundaries (e.g. ``src/``, ``tests/``,
+   ``docs/``, ``configs/``, ``scripts/``). A clean directory hierarchy prevents
+   merge conflicts and helps automated tooling locate target files.
+
+4. **Enforce Mandatory Code Review Gates**:
+   Never push directly to the ``main`` branch. Protect default branches with rule
+   sets that require at least one peer approval and passing automated CI status checks
+   before merging.
+
+5. **Maintain Disciplined .gitignore Hygiene**:
+   Ensure virtual environments (``.venv/``), dependencies (``node_modules/``),
+   compiled binaries, system metadata (``.DS_Store``), and secret configuration files
+   (``.env``) are never committed to version control. Check patterns with
+   ``git check-ignore -v <path>``.
+
+6. **Synchronize Frequently with Upstream**:
+   Avoid long-lived branches that drift from ``main``. Pull and rebase frequently
+   using ``git pull --rebase origin main`` to resolve integration conflicts early
+   while code is still fresh in mind.
+
+7. **Harden Account and Repository Security**:
+   Mandate Two-Factor Authentication (2FA) across all repository contributors. Use
+   hardware security keys or authenticator apps, and sign commits cryptographically
+   using SSH or GPG keys to guarantee commit authenticity.
+
+.. _github-cheat-sheet:
+
+GitHub Quick Reference Cheat Sheet
+----------------------------------
+
+This quick reference consolidates the most frequent Git CLI operations, remote
+synchronization commands, and GitHub Web UI shortcuts:
+
+.. list-table:: Essential Git & GitHub Command Matrix
+   :header-rows: 1
+   :widths: 22 28 50
+
+   * - Domain
+     - Command / Action
+     - Description and Syntax
+   * - **Basic Setup**
+     - ``git config --global user.name "Name"``
+     - Configure commit author name globally.
+   * - 
+     - ``git config --global user.email "email"``
+     - Configure commit author email matching your GitHub account.
+   * - 
+     - ``git --version``
+     - Verify installed Git binary version.
+   * - **Repositories**
+     - ``git init``
+     - Initialize a brand new Git repository in the current directory.
+   * - 
+     - ``git clone <url>``
+     - Clone remote repository to local workstation.
+   * - 
+     - ``git status``
+     - Inspect untracked, modified, and staged files.
+   * - 
+     - ``git add <file>`` (or ``git add .``)
+     - Stage changes into the index for the next commit.
+   * - 
+     - ``git commit -m "<message>"``
+     - Record staged snapshot in local commit history.
+   * - **Branching**
+     - ``git branch``
+     - List local branches (``*`` indicates active branch).
+   * - 
+     - ``git switch -c <name>``
+     - Create and immediately checkout a new branch (modern equivalent of ``git checkout -b``).
+   * - 
+     - ``git switch <name>``
+     - Switch working tree to an existing branch.
+   * - 
+     - ``git merge <branch>``
+     - Merge specified branch into the currently checked-out branch.
+   * - 
+     - ``git branch -d <name>``
+     - Delete a merged branch safely (refuses if unmerged).
+   * - 
+     - ``git branch -D <name>``
+     - Force-delete a branch regardless of merge status.
+   * - **Remotes**
+     - ``git remote -v``
+     - View configured remote repositories and URLs.
+   * - 
+     - ``git remote add origin <url>``
+     - Add a new remote alias pointing to GitHub.
+   * - 
+     - ``git remote set-url origin <url>``
+     - Update the URL of an existing remote.
+   * - 
+     - ``git remote remove origin``
+     - Disconnect and remove a remote repository alias.
+   * - 
+     - ``git push -u origin <branch>``
+     - Push commits and bind upstream tracking reference.
+   * - 
+     - ``git pull --rebase origin <branch>``
+     - Fetch remote commits and replay local work cleanly on top.
+   * - 
+     - ``git fetch --prune origin``
+     - Download remote state and purge stale tracking references.
+   * - **GitHub Web UI**
+     - **Settings → General**
+     - Configure project name, description, and website URL.
+   * - 
+     - **Settings → Collaborators**
+     - Invite developers and assign RBAC roles (Read, Write, Admin).
+   * - 
+     - **Settings → Branches**
+     - Enforce branch protection rules and required pull request reviews.
+   * - 
+     - **Settings → Webhooks**
+     - Connect repository events to external web services.
+   * - 
+     - **Settings → Pages**
+     - Deploy static documentation sites from repository branches.
+   * - 
+     - **Settings → Danger Zone**
+     - Toggle repository visibility (Public/Private), transfer, or delete.
 
 Open-Source Discovery and Contribution
 --------------------------------------

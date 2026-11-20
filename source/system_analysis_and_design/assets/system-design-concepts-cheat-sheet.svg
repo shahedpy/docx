@@ -140,6 +140,24 @@
         --diagram-shadow-opacity: .05;
       }
       .font-sans { font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -152,7 +170,7 @@
   <!-- Header Banner -->
   <g class="font-sans" transform="translate(40, 36)">
     <rect width="180" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="90" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">INTERVIEW REFERENCE</text>
+    <text x="90" y="16" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">INTERVIEW REFERENCE</text>
     <text x="0" y="54" font-size="26" font-weight="800" fill="var(--diagram-title)">System Design Core Concepts: Architectural Matrix</text>
     <text x="0" y="78" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">13 Foundational distributed systems building blocks: problem intuition, mechanisms, and production trade-offs.</text>
   </g>
@@ -177,7 +195,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Bigger single server vs pool of machines.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Scale-up hits hardware limits; scale-out</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">adds load balancing &amp; state coordination cost.</tspan>
       </text>
@@ -195,7 +213,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Travel duration vs vehicles per hour.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Batching raises throughput by amortizing</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">overhead, but increases per-request latency.</tspan>
       </text>
@@ -213,7 +231,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Party planning: guest counts, food, seats.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Rough, aggressive rounding beats slow exact</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">math; sizes IOPS, RAM, and storage scale.</tspan>
       </text>
@@ -231,7 +249,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Host seating guests at open dining tables.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Spreads load and bypasses dead servers;</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">requires redundant pairs to avoid balancer SPOF.</tspan>
       </text>
@@ -249,7 +267,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Turnstile admitting a fixed quota per min.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Stops abusive traffic &amp; surges; overly</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">strict rules risk blocking legitimate users.</tspan>
       </text>
@@ -267,12 +285,9 @@
       <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-purple)"/>
       <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">06</text>
       <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">DNS (Domain Name System)</text>
-      <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
-        <tspan dx="4" fill="var(--diagram-text-muted)">Smartphone contacts list: name to phone #.</tspan>
-      </text>
+      <text x="14" y="56" font-size="12" fill="var(--diagram-text)"><tspan font-weight="600">Core Intuition:</tspan> <tspan fill="var(--diagram-text-muted)">Contacts map names to numbers.</tspan></text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Answers are cached for speed (TTL); record</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">updates take time to propagate globally.</tspan>
       </text>
@@ -290,7 +305,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Warehouses stocking goods in each city.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Low TTFB &amp; reduced origin load; cache</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">invalidation &amp; stale asset hazards at edge.</tspan>
       </text>
@@ -305,10 +320,10 @@
       <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">API Gateway</text>
       <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
         <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
-        <tspan dx="4" fill="var(--diagram-text-muted)">Hotel reception desk routing guest requests.</tspan>
+        <tspan dx="4" fill="var(--diagram-text-muted)">Hotel reception routes guest requests.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Single entry point for auth, routing &amp; limits;</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">must stay thin to avoid distributed monolith.</tspan>
       </text>
@@ -326,7 +341,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">Checking mailbox vs open telephone call.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Persistent sockets give instant duplex updates;</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">consumes open server file descriptors &amp; RAM.</tspan>
       </text>
@@ -352,20 +367,20 @@
 
   <!-- ==================== COLUMN 3 ==================== -->
   <g class="font-sans" transform="translate(804, 134)">
-    <text x="0" y="0" font-size="13" font-weight="700" fill="var(--diagram-success)" letter-spacing="0.5">PILLAR 3: DATA &amp; CONSISTENCY</text>
+    <text x="0" y="0" font-size="13" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-emerald-label)">PILLAR 3: DATA &amp; CONSISTENCY</text>
 
     <!-- Card 4: CAP Theorem -->
     <g transform="translate(0, 14)">
       <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
       <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
-      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">04</text>
+      <text x="28" y="28" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">04</text>
       <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">The CAP Theorem</text>
       <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
         <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Bank branches losing phone connection.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">During a partition (P), choose Consistency</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">(refuse/wait) or Availability (serve stale).</tspan>
       </text>
@@ -376,14 +391,14 @@
     <g transform="translate(0, 144)">
       <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
       <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
-      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">05</text>
+      <text x="28" y="28" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">05</text>
       <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Consistency (Strong vs Eventual)</text>
       <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
         <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Live TV broadcast vs word of mouth news.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Strong gives freshest state but adds sync</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">delay; eventual gives fast writes with lag.</tspan>
       </text>
@@ -394,14 +409,14 @@
     <g transform="translate(0, 274)">
       <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
       <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
-      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">12</text>
+      <text x="28" y="28" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">12</text>
       <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">SQL vs. NoSQL Databases</text>
       <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
         <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Strict tabular sheet vs flexible file folders.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">SQL provides ACID &amp; joins; NoSQL fits</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">specialized access patterns. Both scale!</tspan>
       </text>
@@ -412,14 +427,14 @@
     <g transform="translate(0, 404)">
       <rect width="354" height="116" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
       <rect x="14" y="14" width="28" height="20" rx="4" fill="var(--diagram-success)"/>
-      <text x="28" y="28" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">13</text>
+      <text x="28" y="28" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">13</text>
       <text x="50" y="29" font-size="14" font-weight="700" fill="var(--diagram-title)">Database Indexing (B-Tree)</text>
       <text x="14" y="56" font-size="12" fill="var(--diagram-text)">
         <tspan x="14" dy="0" font-weight="600">Core Intuition:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">The index at the back of a reference book.</tspan>
       </text>
       <text x="14" y="76" font-size="11" fill="var(--diagram-text)">
-        <tspan x="14" dy="0" font-weight="600" fill="var(--diagram-warning)">Trade-off:</tspan>
+        <tspan x="14" dy="0" font-weight="600" style="fill: var(--diagram-amber-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text-muted)">Fast reads O(log N) bypassing table scans;</tspan>
         <tspan x="14" dy="16" fill="var(--diagram-text-muted)">degrades write speeds &amp; inflates storage.</tspan>
       </text>
@@ -431,8 +446,8 @@
       <rect width="354" height="116" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="18" y="28" font-size="12" font-weight="700" fill="var(--diagram-title)">SCENARIO SELF-CHECK QUIZ</text>
       <text x="18" y="50" font-size="11" fill="var(--diagram-text)">• Slow Brazil asset load: <tspan font-weight="700" fill="var(--diagram-accent)">Deploy Edge CDN</tspan></text>
-      <text x="18" y="68" font-size="11" fill="var(--diagram-text)">• Bot flooding API: <tspan font-weight="700" fill="var(--diagram-warning)">Token Bucket Rate Limit</tspan></text>
-      <text x="18" y="86" font-size="11" fill="var(--diagram-text)">• Bank balances: <tspan font-weight="700" fill="var(--diagram-success)">Strong ACID Consistency</tspan></text>
+      <text x="18" y="68" font-size="11" fill="var(--diagram-text)">• Bot flooding API: <tspan font-weight="700" style="fill: var(--diagram-amber-label-2)">Token Bucket Rate Limit</tspan></text>
+      <text x="18" y="86" font-size="11" fill="var(--diagram-text)">• Bank balances: <tspan font-weight="700" style="fill: var(--diagram-emerald-label)">Strong ACID Consistency</tspan></text>
     </g>
   </g>
 

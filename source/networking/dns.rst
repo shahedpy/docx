@@ -3,14 +3,6 @@
 Domain Name System (DNS)
 ========================
 
-.. figure:: assets/dns-resolution-chain.svg
-   :alt: Animated 3-step DNS resolution: (1) Client requests domain name yourapp.com for target server at 52.84.12.7, (2) on a cache miss, the recursive resolver queries Root, TLD (.com), and Authoritative servers, (3) the resolver caches the answer for its TTL and answers subsequent requests instantly.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   The 3-step DNS name resolution process: client query, recursive hierarchy lookup on cache miss, and instant local response via TTL caching.
-
 Overview
 --------
 
@@ -28,6 +20,14 @@ use DNS to find the correct IP address associated with a website or service.
 Humans communicate using memorable names, while routers, switches, and network
 interfaces route traffic using numeric addresses. Without DNS, users would have
 to memorize and type raw IP addresses for every service on the internet.
+
+.. figure:: assets/dns-name-to-address.svg
+   :alt: A browser knows a domain name and must resolve it to an IP address before reaching the server.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The browser needs a numeric destination address before it can connect.
 
 .. legacy-anchor:: how-dns-works-resolution-lifecycle
 
@@ -65,6 +65,14 @@ an IP address:
    The resolver caches the IP address according to the record's **Time to Live
    (TTL)** and returns it to the client device. The browser uses the IP address
    to initiate a TCP/TLS connection with the web server, and the webpage loads.
+
+.. figure:: assets/dns-resolution-chain.svg
+   :alt: A recursive resolver queries root, TLD, and authoritative nameservers in order after a cache miss.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Each referral tells the resolver which nameserver to query next.
 
 The Four DNS Server Types
 -------------------------
@@ -149,6 +157,14 @@ Delegation is the administrative handoff of authority from a parent zone to a ch
 
 Caching Layers
 --------------
+
+.. figure:: assets/dns-resolver-cache.svg
+   :alt: The resolver answers a repeat query from its cache while the record remains valid.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A cache hit reuses the stored address until the record expires.
 
 To minimize external network queries and reduce latency, DNS responses are
 cached at multiple layers:

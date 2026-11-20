@@ -138,13 +138,31 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-fast, .pulse-alert, .pulse-beacon {
           animation: none !important;
-        .flow-packet {
-          display: none !important;
         }
+        .flow-packet { display: none !important; }
       }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-red-label: #B91C1C;
+        --diagram-slate-label-2: #FFFFFF;
+        --diagram-amber-label: #B45309;
+        --diagram-slate-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label-3: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-slate-label: #172033;
+          --diagram-red-label: #F87171;
+          --diagram-slate-label-2: #26364D;
+          --diagram-amber-label: #FBBF24;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label-3: #A8B6C8;
         }
       }
     </style>
@@ -171,7 +189,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="50" y="24" width="250" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
-    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">NETWORKING / LOAD BALANCING</text>
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-blue-label)">NETWORKING / LOAD BALANCING</text>
 
     <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="28" font-weight="800" fill="var(--diagram-title)">Load Balancing: Traffic Distribution and Failover</text>
     <text x="50" y="105" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted)">Distributing traffic across backend servers, preventing overload, and skipping dead instances.</text>
@@ -189,9 +207,9 @@
 
     <!-- Header content -->
     <circle cx="74" cy="141" r="11" fill="var(--diagram-danger)" />
-    <text x="74" y="145" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="74" y="145" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">1</text>
     <text x="96" y="146" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">1. One server takes every request</text>
-    <text x="1130" y="145" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-danger)" text-anchor="end">Single Point of Failure (SPOF)</text>
+    <text x="1130" y="145" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="end" style="fill: var(--diagram-red-label)">Single Point of Failure (SPOF)</text>
 
     <!-- Client Box (Left) -->
     <g id="step1-clients">
@@ -228,7 +246,7 @@
       <text x="170" y="306" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Concurrent Users</text>
       <text x="170" y="324" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">All traffic hits single node</text>
       <rect x="95" y="336" width="150" height="20" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="170" y="350" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">No Load Balancer</text>
+      <text x="170" y="350" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">No Load Balancer</text>
     </g>
 
     <!-- Center Flow Connectors & Alert Callout -->
@@ -258,10 +276,10 @@
       <!-- Center Warning Box (Exact vertical center on line y=268: box_y = 268 - 38 = 230) -->
       <rect x="415" y="230" width="270" height="76" rx="10" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" filter="url(#shadow)" />
       <circle cx="442" cy="268" r="16" fill="var(--diagram-danger)" />
-      <text x="442" y="274" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">!</text>
-      <text x="468" y="253" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" fill="var(--diagram-danger)">Too much traffic</text>
+      <text x="442" y="274" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">!</text>
+      <text x="468" y="253" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="800" style="fill: var(--diagram-red-label)">Too much traffic</text>
       <text x="468" y="272" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">Connection queue saturates</text>
-      <text x="468" y="291" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-danger)">Slow, then it dies</text>
+      <text x="468" y="291" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" style="fill: var(--diagram-red-label)">Slow, then it dies</text>
     </g>
 
     <!-- Right Server Container (Monolithic Single Server) -->
@@ -297,15 +315,15 @@
         <text x="926" y="219" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)">Unprotected monolithic host</text>
 
         <rect x="926" y="231" width="185" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <text x="936" y="247" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">CPU Load: 100% (Pegged)</text>
+        <text x="936" y="247" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-red-label)">CPU Load: 100% (Pegged)</text>
 
         <rect x="926" y="261" width="185" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-        <text x="936" y="277" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Latency: 8,450 ms (Timeout)</text>
+        <text x="936" y="277" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-red-label)">Latency: 8,450 ms (Timeout)</text>
 
         <!-- Crash Alert Box -->
         <rect x="926" y="294" width="185" height="52" rx="6" fill="var(--diagram-danger)" />
-        <text x="1018" y="316" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">CRASHED / OFFLINE</text>
-        <text x="1018" y="335" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="#FEE2E2" text-anchor="middle">HTTP 503 Unavailable</text>
+        <text x="1018" y="316" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">CRASHED / OFFLINE</text>
+        <text x="1018" y="335" font-family="ui-monospace,monospace" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">HTTP 503 Unavailable</text>
       </g>
     </g>
 
@@ -325,7 +343,7 @@
 
     <!-- Header content -->
     <circle cx="74" cy="421" r="11" fill="var(--diagram-accent)" />
-    <text x="74" y="425" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="74" y="425" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">2</text>
     <text x="96" y="426" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">2. A load balancer spreads requests across servers</text>
     <text x="1130" y="425" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="end">Traffic Distribution &amp; Horizontal Scale</text>
 
@@ -364,7 +382,7 @@
       <text x="170" y="586" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">3 Clients Connecting</text>
       <text x="170" y="604" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Public endpoint target:</text>
       <rect x="95" y="616" width="150" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="170" y="630" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">yourapp.com</text>
+      <text x="170" y="630" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">yourapp.com</text>
     </g>
 
     <!-- Ingress Flow from Clients to Load Balancer: Balanced 30px vertical intervals -->
@@ -393,7 +411,7 @@
       
       <!-- Eyebrow domain tag -->
       <rect x="465" y="487" width="115" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="522" y="501" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">yourapp.com</text>
+      <text x="522" y="501" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">yourapp.com</text>
 
       <text x="522" y="530" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Load Balancer</text>
       <text x="522" y="547" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Reverse Proxy Layer</text>
@@ -442,12 +460,12 @@
         <!-- User Badge -->
         <rect x="975" y="473" width="87" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
         <circle cx="989" cy="487" r="8" fill="var(--diagram-accent)" />
-        <text x="989" y="490.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U1</text>
-        <text x="1027" y="491" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 1</text>
+        <text x="989" y="490.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">U1</text>
+        <text x="1027" y="491" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">User 1</text>
 
         <!-- Node Number Badge -->
         <rect x="1070" y="473" width="42" height="28" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-        <text x="1091" y="492" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">1</text>
+        <text x="1091" y="492" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">1</text>
       </g>
 
       <!-- Server 2 -->
@@ -463,12 +481,12 @@
         <!-- User Badge -->
         <rect x="975" y="535" width="87" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
         <circle cx="989" cy="549" r="8" fill="var(--diagram-accent)" />
-        <text x="989" y="552.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U2</text>
-        <text x="1027" y="553" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 2</text>
+        <text x="989" y="552.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">U2</text>
+        <text x="1027" y="553" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">User 2</text>
 
         <!-- Node Number Badge -->
         <rect x="1070" y="535" width="42" height="28" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-        <text x="1091" y="554" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">2</text>
+        <text x="1091" y="554" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">2</text>
       </g>
 
       <!-- Server 3 -->
@@ -484,12 +502,12 @@
         <!-- User Badge -->
         <rect x="975" y="597" width="87" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
         <circle cx="989" cy="611" r="8" fill="var(--diagram-accent)" />
-        <text x="989" y="614.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U3</text>
-        <text x="1027" y="615" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 3</text>
+        <text x="989" y="614.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">U3</text>
+        <text x="1027" y="615" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">User 3</text>
 
         <!-- Node Number Badge -->
         <rect x="1070" y="597" width="42" height="28" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-        <text x="1091" y="616" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">3</text>
+        <text x="1091" y="616" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">3</text>
       </g>
     </g>
 
@@ -509,9 +527,9 @@
 
     <!-- Header content -->
     <circle cx="74" cy="701" r="11" fill="var(--diagram-success)" />
-    <text x="74" y="705" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="74" y="705" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">3</text>
     <text x="96" y="706" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title)">3. It checks every server and skips a dead one</text>
-    <text x="1130" y="705" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-success)" text-anchor="end">Active Health Probing &amp; Auto-Failover</text>
+    <text x="1130" y="705" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="600" text-anchor="end" style="fill: var(--diagram-emerald-label)">Active Health Probing &amp; Auto-Failover</text>
 
     <!-- Client Box (Left) -->
     <g id="step3-clients">
@@ -548,7 +566,7 @@
       <text x="170" y="868" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Continuous Ingress</text>
       <text x="170" y="886" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Healthy hosts serve traffic</text>
       <rect x="95" y="898" width="150" height="20" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-      <text x="170" y="912" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Reduced Disruption</text>
+      <text x="170" y="912" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Reduced Disruption</text>
     </g>
 
     <!-- Ingress Flow from Clients to Load Balancer: Balanced 30px vertical intervals -->
@@ -577,7 +595,7 @@
       
       <!-- Eyebrow health check pill -->
       <rect x="440" y="760" width="170" height="22" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-      <text x="525" y="775" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Configured health checks</text>
+      <text x="525" y="775" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Configured health checks</text>
 
       <text x="525" y="804" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Load Balancer</text>
       <text x="525" y="821" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Active Health Monitor</text>
@@ -586,14 +604,14 @@
 
       <!-- Pool Status Mini-Boxes -->
       <rect x="438" y="842" width="82" height="34" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-      <text x="479" y="857" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">2 Healthy</text>
-      <text x="479" y="869" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Active in pool</text>
+      <text x="479" y="857" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">2 Healthy</text>
+      <text x="479" y="869" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-3)">Active in pool</text>
 
       <rect x="528" y="842" width="84" height="34" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="570" y="857" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">1 Evicted</text>
-      <text x="570" y="869" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-danger)" text-anchor="middle">Server 3 dead</text>
+      <text x="570" y="857" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">1 Evicted</text>
+      <text x="570" y="869" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" text-anchor="middle" style="fill: var(--diagram-red-label)">Server 3 dead</text>
 
-      <text x="525" y="904" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Reroutes traffic around node 3</text>
+      <text x="525" y="904" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Reroutes traffic around node 3</text>
     </g>
 
     <!-- Egress Connectors: Active to Server 1 & 2, Evicted from Server 3 -->
@@ -622,7 +640,7 @@
 
       <!-- Skipped Traffic Callout Badge on path 3 (centered vertically: box_y = 882 - 14 = 868) -->
       <rect x="675" y="868" width="90" height="28" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="720" y="886" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">&#x2715; Skipped</text>
+      <text x="720" y="886" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">&#x2715; Skipped</text>
     </g>
 
     <!-- Right Server Pool (Server 1 & 2 healthy, Server 3 dead) -->
@@ -635,21 +653,21 @@
         <line x1="810" y1="765" x2="817" y2="765" stroke="var(--diagram-border)" stroke-width="1.5" />
         <line x1="810" y1="771" x2="817" y2="771" stroke="var(--diagram-border)" stroke-width="1.5" />
         <text x="832" y="765" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 1</text>
-        <text x="832" y="783" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">Healthy · Absorbs U3 load</text>
+        <text x="832" y="783" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-emerald-label)">Healthy · Absorbs U3 load</text>
         
         <!-- User Badges for User 1 and User 3 -->
         <g id="s3-s1-badges">
           <!-- User 1 Avatar Pill -->
           <rect x="968" y="754" width="72" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
           <circle cx="982" cy="768" r="8" fill="var(--diagram-accent)" />
-          <text x="982" y="771.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U1</text>
-          <text x="1014" y="772" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 1</text>
+          <text x="982" y="771.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">U1</text>
+          <text x="1014" y="772" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">User 1</text>
 
           <!-- User 3 Avatar Pill -->
           <rect x="1044" y="754" width="72" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
           <circle cx="1058" cy="768" r="8" fill="var(--diagram-accent)" />
-          <text x="1058" y="771.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U3</text>
-          <text x="1090" y="772" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 3</text>
+          <text x="1058" y="771.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">U3</text>
+          <text x="1090" y="772" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">User 3</text>
         </g>
       </g>
 
@@ -661,13 +679,13 @@
         <line x1="810" y1="831" x2="817" y2="831" stroke="var(--diagram-border)" stroke-width="1.5" />
         <line x1="810" y1="837" x2="817" y2="837" stroke="var(--diagram-border)" stroke-width="1.5" />
         <text x="832" y="831" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Server 2</text>
-        <text x="832" y="849" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">Healthy · Serves U2 load</text>
+        <text x="832" y="849" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-emerald-label)">Healthy · Serves U2 load</text>
         
         <!-- User Badge for User 2 -->
         <rect x="1044" y="820" width="72" height="28" rx="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
         <circle cx="1058" cy="834" r="8" fill="var(--diagram-accent)" />
-        <text x="1058" y="837.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">U2</text>
-        <text x="1090" y="838" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">User 2</text>
+        <text x="1058" y="837.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">U2</text>
+        <text x="1090" y="838" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">User 2</text>
       </g>
 
       <!-- Server 3 (DEAD / Evicted with red crosses) -->
@@ -677,19 +695,19 @@
         <circle cx="802" cy="900" r="3" fill="var(--diagram-danger)" class="pulse-alert" />
         <line x1="810" y1="897" x2="817" y2="897" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
         <line x1="810" y1="903" x2="817" y2="903" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
-        <text x="832" y="897" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-danger)">Server 3</text>
-        <text x="832" y="915" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Dead · Health check failed (500)</text>
+        <text x="832" y="897" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" style="fill: var(--diagram-red-label)">Server 3</text>
+        <text x="832" y="915" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-red-label)">Dead · Health check failed (500)</text>
         
         <!-- Red Cross Marks (✕ ✕) as in user's diagram -->
         <g id="s3-dead-crosses">
           <circle cx="1016" cy="900" r="11" fill="var(--diagram-danger)" />
-          <text x="1016" y="904.5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">&#x2715;</text>
+          <text x="1016" y="904.5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" text-anchor="middle" style="fill: var(--diagram-slate-label)">&#x2715;</text>
 
           <circle cx="1044" cy="900" r="11" fill="var(--diagram-danger)" />
-          <text x="1044" y="904.5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">&#x2715;</text>
+          <text x="1044" y="904.5" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" text-anchor="middle" style="fill: var(--diagram-slate-label)">&#x2715;</text>
 
           <rect x="1064" y="886" width="46" height="28" rx="5" fill="var(--diagram-danger)" />
-          <text x="1087" y="904" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">DEAD</text>
+          <text x="1087" y="904" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">DEAD</text>
         </g>
       </g>
     </g>

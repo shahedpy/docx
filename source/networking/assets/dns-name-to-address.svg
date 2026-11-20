@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 215" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">DNS Names and IP Addresses</title>
+  <desc id="desc">A client knows a domain name and needs the numeric IP address before connecting to the target server.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-hover: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #34D399;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-pulse: #4F46E5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272E59;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-accent-hover: #A5B4FC;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #6EE7B7;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .3;
+          --diagram-pulse: #818CF8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272E59;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-accent-hover: #A5B4FC;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #6EE7B7;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .3;
+        --diagram-pulse: #818CF8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-hover: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #34D399;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-pulse: #4F46E5;
+      }
+
+      /* Animated path and pulse effects */
+      .flow-stream {
+        stroke-dasharray: 8 8;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .flow-stream-reverse {
+        stroke-dasharray: 8 8;
+        animation: flowDashRev 2.4s linear infinite;
+      }
+      .flow-stream-fast {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -32; }
+      }
+      @keyframes flowDashRev {
+        to { stroke-dashoffset: 32; }
+      }
+
+      .pulse-beacon {
+        animation: pulseFade 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        transform-origin: center;
+      }
+      @keyframes pulseFade {
+        0%, 100% { opacity: 0.3; transform: scale(0.92); }
+        50% { opacity: 0.95; transform: scale(1.08); }
+      }
+
+      .glow-badge {
+        animation: badgeGlow 3s ease-in-out infinite;
+      }
+      @keyframes badgeGlow {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(79, 70, 229, 0.2)); }
+        50% { filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.6)); }
+      }
+
+      .cache-pulse {
+        animation: cachePop 2.8s ease-in-out infinite;
+      }
+      @keyframes cachePop {
+        0%, 100% { stroke: var(--diagram-success); stroke-width: 1.5; }
+        50% { stroke: var(--diagram-success); stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4)); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-reverse, .flow-stream-fast, .pulse-beacon, .glow-badge, .cache-pulse {
+          animation: none !important;
+        }
+        .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-slate-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1138" height="213" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <g transform="translate(-30, -105)">
+    <!-- Problem: Device knows name, not address -->
+    <g id="step1-card">
+      <!-- 1. Background fill -->
+      <rect x="50" y="125" width="1100" height="175" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+      <!-- 2. Header background with top arcs and square bottom -->
+      <path d="M 50 139 A 14 14 0 0 1 64 125 H 1136 A 14 14 0 0 1 1150 139 V 162 H 50 Z" fill="var(--diagram-surface-strong)" />
+      <line x1="50" y1="162" x2="1150" y2="162" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+      <!-- Step 1 Header content -->
+      <text x="68" y="148" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Your phone knows the name, not the address</text>
+      <text x="1130" y="147" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Initial Lookup Problem</text>
+
+      <!-- Client Box (Left) -->
+      <g id="step1-client">
+        <rect x="75" y="177" width="225" height="106" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+        <!-- Device Icon -->
+        <rect x="95" y="196" width="30" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2" />
+        <rect x="103" y="234" width="14" height="3" rx="1.5" fill="var(--diagram-accent)" />
+        <line x1="102" y1="202" x2="118" y2="202" stroke="var(--diagram-border)" stroke-width="1" />
+        <!-- Labels -->
+        <text x="140" y="206" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text)">Client / Phone</text>
+        <text x="140" y="226" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted)">User requests:</text>
+        <rect x="140" y="235" width="145" height="24" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+        <text x="212" y="251" font-family="Courier,monospace,sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-indigo-label)">yourapp.com</text>
+      </g>
+
+      <!-- The domain must resolve before the browser can connect to the server. -->
+      <g id="step1-connector">
+        <!-- Underlying path -->
+        <path id="path-step1" d="M 325 230 H 382 Q 388 230 388 236 V 272 Q 388 278 394 278 H 736 Q 742 278 742 272 V 236 Q 742 230 748 230 H 850" fill="none" stroke="var(--diagram-border)" stroke-width="2" />
+        <!-- Flow animation stream -->
+        <path d="M 325 230 H 382 Q 388 230 388 236 V 272 Q 388 278 394 278 H 736 Q 742 278 742 272 V 236 Q 742 230 748 230 H 850" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream" marker-end="url(#arrow-accent)" />
+
+        <!-- Glowing traveling packet -->
+        <circle class="flow-packet" r="5" fill="var(--diagram-accent)">
+          <animateMotion path="M 325 230 H 382 Q 388 230 388 236 V 272 Q 388 278 394 278 H 736 Q 742 278 742 272 V 236 Q 742 230 748 230 H 850" dur="2.4s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Center Question Callout -->
+        <rect x="420" y="192" width="290" height="76" rx="10" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
+        <circle cx="448" cy="230" r="16" fill="var(--diagram-warning)" />
+        <text x="448" y="236" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">?</text>
+        <text x="476" y="218" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="700" style="fill: var(--diagram-amber-label)">Where is yourapp.com?</text>
+        <text x="476" y="236" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Internet routers only route by IP</text>
+        <text x="476" y="252" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">Numerical address needed to connect</text>
+      </g>
+
+      <!-- Destination Server Box (Right) -->
+      <g id="step1-server">
+        <rect x="850" y="177" width="275" height="106" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+        <!-- Server Rack Icon -->
+        <rect x="872" y="196" width="36" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-text-muted)" stroke-width="1.5" />
+        <line x1="877" y1="208" x2="903" y2="208" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <line x1="877" y1="220" x2="903" y2="220" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <circle cx="881" cy="232" r="2" fill="var(--diagram-success)" />
+        <circle cx="887" cy="232" r="2" fill="var(--diagram-accent)" />
+        <!-- Labels -->
+        <text x="922" y="206" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-text)">The Target Server</text>
+        <text x="922" y="226" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted)">Lives at IP address:</text>
+        <rect x="922" y="235" width="150" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="997" y="251" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">52.84.12.7</text>
+      </g>
+
+      <!-- 5. CRITICAL: Outer card border brought to the top -->
+      <rect x="50" y="125" width="1100" height="175" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+    </g>
+
+  </g>
+</svg>

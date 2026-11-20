@@ -180,6 +180,28 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-rose-label: #BE123C;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-slate-label-2: #FFFFFF;
+        --diagram-slate-label-3: #000000;
+        --diagram-red-label: #991B1B;
+        --diagram-slate-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-rose-label: #FB7185;
+          --diagram-slate-label: #26364D;
+          --diagram-slate-label-2: #172033;
+          --diagram-slate-label-3: #000000;
+          --diagram-red-label: #FCA5A5;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow-hall" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -198,7 +220,7 @@
   <!-- Header -->
   <g id="header-group">
     <rect x="36" y="16" width="248" height="22" rx="5" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
-    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--card2-accent)" letter-spacing="0.5">FACTUAL ACCURACY &amp; GROUNDING</text>
+    <text x="48" y="31" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-rose-label)">FACTUAL ACCURACY &amp; GROUNDING</text>
 
     <text x="36" y="62" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Hallucination and Evidence Grounding in LLMs</text>
     <text x="36" y="83" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Models can produce unsupported answers; retrieval and source checks can help detect or reduce them.</text>
@@ -210,7 +232,7 @@
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 266 A 10 10 0 0 1 276 10 V 38 H 0 Z" fill="var(--card1-header)" />
     <line x1="0" y1="38" x2="276" y2="38" stroke="var(--card1-border)" stroke-width="1" />
     <circle cx="20" cy="19" r="10" fill="var(--card1-accent)" />
-    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">1</text>
     <text x="38" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--card1-text)">Statistical Prediction</text>
 
     <!-- Eyebrow & Explanatory Copy -->
@@ -264,7 +286,7 @@
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 266 A 10 10 0 0 1 276 10 V 38 H 0 Z" fill="var(--card2-header)" />
     <line x1="0" y1="38" x2="276" y2="38" stroke="var(--card2-border)" stroke-width="1" />
     <circle cx="20" cy="19" r="10" fill="var(--card2-accent)" />
-    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">2</text>
     <text x="38" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--card2-text)">Confident Fabrication</text>
 
     <!-- Eyebrow & Explanatory Copy -->
@@ -289,9 +311,9 @@
         <rect width="224" height="50" rx="6" fill="var(--alert-bg)" stroke="var(--alert-border)" stroke-width="1.5" />
         <!-- Red Cross Circle -->
         <circle cx="22" cy="25" r="12" fill="var(--card2-accent)" />
-        <text x="22" y="30" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle">✕</text>
-        <text x="42" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--alert-text)">Fictional example</text>
-        <text x="42" y="35" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--alert-text)">This citation is not a source.</text>
+        <text x="22" y="30" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" text-anchor="middle" style="fill: var(--diagram-slate-label-3); fill-opacity: 1">✕</text>
+        <text x="42" y="21" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-red-label)">Fictional example</text>
+        <text x="42" y="35" font-family="Inter,Arial,sans-serif" font-size="8.5" style="fill: var(--diagram-red-label)">This citation is not a source.</text>
       </g>
     </g>
 
@@ -301,8 +323,8 @@
       <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Fluency Does Not Equal Truth</text>
       <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">A model predicts fluent phrasing</text>
       <text x="12" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">even when inventing citations.</text>
-      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card2-accent)">High confidence reflects linguistic</text>
-      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card2-accent)">coherence, not real-world validity.</text>
+      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-rose-label)">High confidence reflects linguistic</text>
+      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-rose-label)">coherence, not real-world validity.</text>
     </g>
 
     <rect width="276" height="358" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
@@ -317,11 +339,11 @@
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 266 A 10 10 0 0 1 276 10 V 38 H 0 Z" fill="var(--card3-header)" />
     <line x1="0" y1="38" x2="276" y2="38" stroke="var(--card3-border)" stroke-width="1" />
     <circle cx="20" cy="19" r="10" fill="var(--card3-accent)" />
-    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="20" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">3</text>
     <text x="38" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--card3-text)">Retrieve and Review</text>
 
     <!-- Eyebrow & Explanatory Copy -->
-    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--card3-accent)" letter-spacing="0.5">RETRIEVAL &amp; CITATIONS</text>
+    <text x="16" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-emerald-label)">RETRIEVAL &amp; CITATIONS</text>
     <text x="16" y="71" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Find relevant sources:</text>
     <text x="16" y="87" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Use retrieved evidence:</text>
 
@@ -333,7 +355,7 @@
       <g transform="translate(12, 12)">
         <rect width="224" height="26" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
         <circle cx="14" cy="13" r="6" fill="var(--card1-accent)" />
-        <text x="14" y="16" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+        <text x="14" y="16" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">1</text>
         <text x="26" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Search an allowed source</text>
       </g>
 
@@ -341,7 +363,7 @@
       <g transform="translate(12, 44)">
         <rect width="224" height="26" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
         <circle cx="14" cy="13" r="6" fill="var(--card3-accent)" />
-        <text x="14" y="16" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+        <text x="14" y="16" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">2</text>
         <text x="26" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Read Evidence Passage</text>
       </g>
 
@@ -349,7 +371,7 @@
       <g transform="translate(12, 76)">
         <rect width="224" height="26" rx="5" fill="var(--check-bg)" stroke="var(--check-border)" stroke-width="1.5" />
         <circle cx="14" cy="13" r="6" fill="var(--card3-accent)" />
-        <text x="14" y="16" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+        <text x="14" y="16" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">3</text>
         <text x="26" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--check-text)">Answer + Source ID</text>
       </g>
 
@@ -357,7 +379,7 @@
       <g transform="translate(12, 108)">
         <rect width="224" height="36" rx="5" fill="var(--diagram-surface)" stroke="var(--check-border)" stroke-width="1" />
         <circle cx="18" cy="18" r="9" fill="var(--card3-accent)" />
-        <text x="18" y="22" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="900" fill="#FFFFFF" text-anchor="middle">✓</text>
+        <text x="18" y="22" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="900" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">✓</text>
         <text x="34" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--check-text)">Source Checking</text>
         <text x="34" y="28" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Check that source IDs resolve.</text>
       </g>
@@ -369,8 +391,8 @@
       <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Retrieved Evidence</text>
       <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">Retrieving evidence into context</text>
       <text x="12" y="48" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text)">can reduce unsupported claims. Users can</text>
-      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card3-accent)">check whether each cited</text>
-      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--card3-accent)">reference supports the claim.</text>
+      <text x="12" y="62" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-emerald-label)">check whether each cited</text>
+      <text x="12" y="75" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-emerald-label)">reference supports the claim.</text>
     </g>
 
     <rect width="276" height="358" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1" />

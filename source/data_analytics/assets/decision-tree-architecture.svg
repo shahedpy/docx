@@ -227,6 +227,26 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #FFFFFF;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #475569;
+        --diagram-slate-label-2: #FFFFFF;
+        --diagram-amber-label: #B45309;
+        --diagram-rose-label: #BE123C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #172033;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #A8B6C8;
+          --diagram-slate-label-2: #26364D;
+          --diagram-amber-label: #FBBF24;
+          --diagram-rose-label: #FB7185;
+        }
+      }
     </style>
 
     <filter id="shadow" x="-3%" y="-2%" width="106%" height="106%">
@@ -253,6 +273,12 @@
     <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
+
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, :has(> animateMotion) { display: none !important; }
+      }
+    </style>
   </defs>
 
   <rect width="1000" height="620" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2" />
@@ -268,7 +294,7 @@
     <rect x="0" y="0" width="388" height="514" rx="10" fill="var(--diagram-surface)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 378 A 10 10 0 0 1 388 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
     <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">1</text>
     <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Mathematical Model &amp; Impurity</text>
     <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Entropy, Gini impurity &amp; Information Gain</text>
 
@@ -313,7 +339,7 @@
     <!-- SECTION C -->
     <g transform="translate(14, 310)">
       <rect x="0" y="0" width="360" height="190" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">USE CASES &amp; PRUNING</text>
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.04em" style="fill: var(--diagram-emerald-label)">USE CASES &amp; PRUNING</text>
       <g transform="translate(12, 22)" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
         <text x="0" y="14">• Interpretable visual logic and rules</text>
         <text x="0" y="30">• Non-linear splits &amp; mixed data types</text>
@@ -332,7 +358,7 @@
     <rect x="0" y="0" width="532" height="216" rx="10" fill="var(--diagram-surface)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
     <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">2</text>
     <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Recursive Tree Induction</text>
     <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Top-down greedy recursive partitioning from root to pure leaves</text>
 
@@ -342,7 +368,7 @@
       <rect x="0" y="0" width="86" height="48" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.2" />
       <text x="43" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">STEP 1</text>
       <text x="43" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Root Node</text>
-      <text x="43" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">All Data in S</text>
+      <text x="43" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle" style="fill: var(--diagram-sky-label)">All Data in S</text>
     </g>
     <line x1="98" y1="76" x2="112" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
 
@@ -351,7 +377,7 @@
       <rect x="0" y="0" width="94" height="48" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
       <text x="47" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">STEP 2</text>
       <text x="47" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Best Split</text>
-      <text x="47" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Max Info Gain</text>
+      <text x="47" y="41" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" text-anchor="middle" style="fill: var(--diagram-sky-label)">Max Info Gain</text>
     </g>
     <line x1="210" y1="76" x2="224" y2="76" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#arrow)" />
 
@@ -405,7 +431,7 @@
     <rect x="0" y="0" width="532" height="286" rx="10" fill="var(--diagram-surface)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 522 A 10 10 0 0 1 532 10 V 44 H 0 Z" fill="var(--c-blue-soft)" />
     <circle cx="22" cy="22" r="11" fill="var(--c-blue)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">3</text>
     <text x="42" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--c-blue-text)">Decision Tree Example: "Play Tennis"</text>
     <text x="42" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="500" fill="var(--c-blue-text)" opacity="0.85">Root decision on Outlook branches into Humidity and Wind sub-tests</text>
 
@@ -421,12 +447,12 @@
       <!-- Left: Sunny -> Humidity -->
       <path d="M 154 38 L 76 76" stroke="var(--chart-axis)" stroke-width="1.6" marker-end="url(#arrow)" />
       <rect x="92" y="42" width="38" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.8" />
-      <text x="111" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-amber)" text-anchor="middle">Sunny</text>
+      <text x="111" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Sunny</text>
 
       <!-- Middle: Overcast -> Yes (Play) -->
       <path d="M 184 38 L 184 144" stroke="var(--c-emerald)" stroke-width="1.8" marker-end="url(#arrow)" />
       <rect x="160" y="78" width="48" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="0.8" />
-      <text x="184" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald)" text-anchor="middle">Overcast</text>
+      <text x="184" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Overcast</text>
 
       <!-- Right: Rain -> Wind -->
       <path d="M 214 38 L 292 76" stroke="var(--chart-axis)" stroke-width="1.6" marker-end="url(#arrow)" />
@@ -445,7 +471,7 @@
 
       <path d="M 98 106 L 126 144" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
       <rect x="102" y="118" width="36" height="14" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.6" />
-      <text x="120" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald)" text-anchor="middle">Normal</text>
+      <text x="120" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Normal</text>
 
       <!-- INTERNAL DECISION NODE 2: Wind -->
       <g transform="translate(248, 76)">
@@ -459,7 +485,7 @@
 
       <path d="M 314 106 L 342 144" stroke="var(--chart-axis)" stroke-width="1.4" marker-end="url(#arrow)" />
       <rect x="324" y="118" width="32" height="14" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.6" />
-      <text x="340" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald)" text-anchor="middle">Weak</text>
+      <text x="340" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Weak</text>
 
       <!-- LEAF NODES -->
       <!-- Leaf 1: Sunny + High -> No -->
@@ -504,15 +530,15 @@
       <text x="10" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" letter-spacing="0.04em">TREE RULES</text>
       <text x="10" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text)">
         <tspan x="10" dy="0" font-weight="700">Predict: Play Tennis?</tspan>
-        <tspan x="10" dy="14">• Overcast → <tspan font-weight="700" fill="var(--c-emerald)">Play</tspan></tspan>
+        <tspan x="10" dy="14">• Overcast → <tspan font-weight="700" style="fill: var(--diagram-emerald-label)">Play</tspan></tspan>
         <tspan x="10" dy="13">• Sunny +</tspan>
-        <tspan x="10" dy="11">  Normal → <tspan font-weight="700" fill="var(--c-emerald)">Play</tspan></tspan>
+        <tspan x="10" dy="11">  Normal → <tspan font-weight="700" style="fill: var(--diagram-emerald-label)">Play</tspan></tspan>
         <tspan x="10" dy="13">• Sunny +</tspan>
-        <tspan x="10" dy="11">  High → <tspan font-weight="700" fill="var(--c-rose)">Don't</tspan></tspan>
+        <tspan x="10" dy="11">  High → <tspan font-weight="700" style="fill: var(--diagram-rose-label)">Don't</tspan></tspan>
         <tspan x="10" dy="13">• Rain +</tspan>
-        <tspan x="10" dy="11">  Weak → <tspan font-weight="700" fill="var(--c-emerald)">Play</tspan></tspan>
+        <tspan x="10" dy="11">  Weak → <tspan font-weight="700" style="fill: var(--diagram-emerald-label)">Play</tspan></tspan>
         <tspan x="10" dy="13">• Rain +</tspan>
-        <tspan x="10" dy="11">  Strong → <tspan font-weight="700" fill="var(--c-rose)">Don't</tspan></tspan>
+        <tspan x="10" dy="11">  Strong → <tspan font-weight="700" style="fill: var(--diagram-rose-label)">Don't</tspan></tspan>
       </text>
       <line x1="10" y1="146" x2="124" y2="146" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="10" y="160" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue)">COMPLEXITY</text>

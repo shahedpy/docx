@@ -131,14 +131,36 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet { display: none; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #1D4ED8;
+        --diagram-blue-label-2: #2563EB;
+        --diagram-slate-label: #526176;
+        --diagram-amber-label: #A04B0D;
+        --diagram-amber-label-2: #B45309;
+        --diagram-teal-label: #0F766E;
+        --diagram-violet-label: #6D28D9;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #7DD3FC;
+          --diagram-blue-label-2: #38BDF8;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+          --diagram-teal-label: #2DD4BF;
+          --diagram-violet-label: #C4B5FD;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
     </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
     </marker>
   </defs>
@@ -148,27 +170,27 @@
   <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
   <!-- Flow Paths Layer (Rendered underneath nodes) -->
-  <path id="path-academics-to-exam" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
-  <path id="path-exam-to-attendance" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
-  <path id="path-exam-to-fee" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
-  <path id="path-fee-to-logistics" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
-  <path id="path-attendance-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+  <path id="path-academics-to-exam" class="flow-path" d="M 370 215 H 395" marker-end="url(#arrow-accent)"/>
+  <path id="path-exam-to-attendance" class="flow-path" d="M 600 302 V 320" marker-end="url(#arrow-accent)"/>
+  <path id="path-exam-to-fee" class="flow-path" d="M 805 220 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-fee-to-logistics" class="flow-path" d="M 805 370 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-attendance-to-infra" class="flow-path" d="M 600 504 V 520" marker-end="url(#arrow)"/>
 
   <!-- Animated flow packets -->
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 H 395"/>
     <set attributeName="opacity" to="1" begin="0.1s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 600 302 V 320"/>
     <set attributeName="opacity" to="1" begin="0.4s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 805 220 H 830"/>
     <set attributeName="opacity" to="1" begin="0.8s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 805 370 H 830"/>
     <set attributeName="opacity" to="1" begin="1.2s"/>
   </circle>
 
@@ -225,7 +247,7 @@
     <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
     <text class="col-header" x="16" y="22">1. Academic Structure &amp; Portals</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">HIERARCHY</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-blue-label)">HIERARCHY</text>
 
     <!-- Card 1A: Multi-Branch Academic Matrix -->
     <g transform="translate(0, 44)">
@@ -237,9 +259,9 @@
       <text class="card-item" x="16" y="90">&#8226; Subject Allocation &amp; Period Timetable Solver</text>
       <text class="card-item" x="16" y="110">&#8226; Annual Batch Promotion &amp; Graduation Rollover</text>
       <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">SESSION_ROLLOVER</text>
+      <text class="badge-text" x="24" y="142" style="fill: var(--diagram-blue-label-2)">SESSION_ROLLOVER</text>
       <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
-      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">TIMETABLE_ENGINE</text>
+      <text class="badge-text" x="168" y="142" style="fill: var(--diagram-slate-label)">TIMETABLE_ENGINE</text>
     </g>
 
     <!-- Card 1B: Stakeholder Roles & Student CRM -->
@@ -264,25 +286,25 @@
     <rect width="410" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
     <text class="col-header" x="16" y="22">2. Examination Master &amp; Attendance Hub</text>
     <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
-    <text class="badge-text" x="314" y="20" fill="var(--diagram-amber)">ASSESSMENT</text>
+    <text class="badge-text" x="314" y="20" style="fill: var(--diagram-amber-label)">ASSESSMENT</text>
 
     <!-- Card 2A: Exam Master & Report Cards -->
     <g transform="translate(0, 44)">
-      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect width="410" height="122" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-amber)"/>
       <text class="card-title" x="26" y="25">Exam Master &amp; Report Card Generator</text>
       <text class="card-item" x="16" y="48">&#8226; Terms, Continuous Assessments &amp; Online CBT Exams</text>
       <text class="card-item" x="16" y="68">&#8226; Grading Systems: GPA, Weighted Percentages, Letter Marks</text>
       <text class="card-item" x="16" y="88">&#8226; Automated PDF Term Report Card Builder with Remarks</text>
       <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-      <text class="badge-text" x="24" y="110" fill="var(--diagram-amber)">GPA_SCALING_ENGINE</text>
+      <text class="badge-text" x="24" y="110" style="fill: var(--diagram-amber-label-2)">GPA_SCALING_ENGINE</text>
       <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
-      <text class="badge-text" x="162" y="110" fill="var(--diagram-teal)">PDF_REPORT_CARD_GEN</text>
+      <text class="badge-text" x="162" y="110" style="fill: var(--diagram-teal-label)">PDF_REPORT_CARD_GEN</text>
     </g>
 
     <!-- Card 2B: Biometric Attendance & Parent Alerts -->
-    <g transform="translate(0, 180)">
-      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    <g transform="translate(0, 184)">
+      <rect width="410" height="184" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
       <text class="card-title" x="26" y="25">Attendance Engine &amp; Biometric RFID Gateway</text>
       <text class="card-item" x="16" y="50">&#8226; Gate Ingress: Biometric Fingerprint &amp; RFID Card Swipes</text>
@@ -291,9 +313,9 @@
       <text class="card-item" x="16" y="110">&#8226; Minimum Attendance Thresholds for Exam Eligibility (75%)</text>
       <text class="card-item" x="16" y="130">&#8226; Staff Attendance, Leave Requests &amp; Payroll Timesheets</text>
       <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
-      <text class="badge-text" x="24" y="164" fill="var(--diagram-teal)">RFID_GATE_TRIGGER</text>
+      <text class="badge-text" x="24" y="164" style="fill: var(--diagram-teal-label)">RFID_GATE_TRIGGER</text>
       <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-      <text class="badge-text" x="176" y="164" fill="var(--diagram-accent)">PARENT_SMS_GATEWAY</text>
+      <text class="badge-text" x="176" y="164" style="fill: var(--diagram-blue-label-2)">PARENT_SMS_GATEWAY</text>
     </g>
   </g>
 
@@ -305,7 +327,7 @@
     <rect width="330" height="34" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
     <text class="col-header" x="16" y="22">3. Fees, Logistics &amp; Operations</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-purple)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-purple)">OPERATIONS</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-violet-label)">OPERATIONS</text>
 
     <!-- Card 3A: Tuition Fee Ledger -->
     <g transform="translate(0, 44)">
@@ -316,7 +338,7 @@
       <text class="card-item" x="16" y="68">&#8226; Payment Plans: Monthly, Quarterly &amp; Annual</text>
       <text class="card-item" x="16" y="88">&#8226; Automated Sibling Discounts &amp; Late Fee Penalties</text>
       <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">FEE_DISCOUNT_RULES</text>
+      <text class="badge-text" x="22" y="110" style="fill: var(--diagram-amber-label-2)">FEE_DISCOUNT_RULES</text>
     </g>
 
     <!-- Card 3B: Campus Logistics -->
@@ -348,7 +370,7 @@
     <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="20" y="21">Platform Backbone: Biometric Ingestion Bus, Multi-Branch Partitioning &amp; Archival Store</text>
     <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">MULTI_BRANCH</text>
+    <text class="badge-text" x="998" y="19" style="fill: var(--diagram-blue-label)">MULTI_BRANCH</text>
 
     <!-- Block 1: Real-Time Event & SMS Bus -->
     <g transform="translate(20, 44)">

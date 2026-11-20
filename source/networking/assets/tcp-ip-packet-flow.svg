@@ -156,6 +156,28 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #FFFFFF;
+        --diagram-blue-label: #2563EB;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-violet-label: #7C3AED;
+        --diagram-slate-label-on-light: #172033;
+        --diagram-slate-label-2: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #26364D;
+          --diagram-blue-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-violet-label: #C084FC;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-slate-label-2: #A8B6C8;
+        }
+      }
     </style>
 
     <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
@@ -178,7 +200,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <!-- Category Eyebrow Pill -->
-    <rect x="50" y="24" width="284" height="26" rx="13" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <rect x="50" y="24" width="300" height="26" rx="13" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <circle cx="64" cy="37" r="4" fill="var(--diagram-accent, #2563EB)"/>
     <text x="76" y="41" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-text-muted, #526176)">NETWORKING · TCP/IP PROTOCOL SUITE</text>
 
@@ -200,18 +222,18 @@
 
     <!-- Header Strip Content -->
     <circle cx="70" cy="151" r="9" fill="var(--diagram-accent, #2563EB)"/>
-    <text x="70" y="154.5" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">⇄</text>
+    <text x="70" y="154.5" text-anchor="middle" font-size="11" font-weight="800" style="fill: var(--diagram-slate-label)">⇄</text>
     <text x="88" y="156" font-size="13.5" font-weight="750" fill="var(--diagram-title, #0F172A)">End-to-End Journey: Host Segmentation, Independent Routing, and Buffer Reassembly</text>
 
     <!-- Header Protocol Badges -->
     <rect x="740" y="141" width="118" height="22" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
-    <text x="799" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">SENDER: TCP (L4)</text>
+    <text x="799" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" style="fill: var(--diagram-blue-label)">SENDER: TCP (L4)</text>
 
     <rect x="868" y="141" width="126" height="22" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
-    <text x="931" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-warning, #D97706)">TRANSIT: IP (L3)</text>
+    <text x="931" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label)">TRANSIT: IP (L3)</text>
 
     <rect x="1004" y="141" width="128" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="1068" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)">RECEIVER: TCP (L4)</text>
+    <text x="1068" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">RECEIVER: TCP (L4)</text>
 
     <!-- ==================== 1. SENDER SUB-CARD ==================== -->
     <g id="sender-subcard">
@@ -221,7 +243,7 @@
       <rect x="70" y="184" width="260" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="82" y="204" font-size="12.5" font-weight="750" fill="var(--diagram-title, #0F172A)">Sender Host (Client)</text>
       <rect x="256" y="190" width="64" height="18" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
-      <text x="288" y="202.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">L4 → L3</text>
+      <text x="288" y="202.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-blue-label)">L4 → L3</text>
 
       <!-- Application Layer Stream -->
       <rect x="80" y="222" width="240" height="48" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2"/>
@@ -240,9 +262,9 @@
       <rect x="94" y="322" width="42" height="18" rx="3" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
       <text x="115" y="334.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">IP Hdr</text>
       <rect x="140" y="322" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
-      <text x="163" y="334.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 1</text>
+      <text x="163" y="334.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-violet-label)">Seq 1</text>
       <rect x="190" y="322" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="214" y="334.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte A</text>
+      <text x="214" y="334.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Byte A</text>
       <text x="286" y="335" text-anchor="middle" font-size="11" font-weight="750" fill="var(--diagram-text-muted, #526176)">#1</text>
       <text x="190" y="349" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Congested route</text>
 
@@ -251,9 +273,9 @@
       <rect x="94" y="372" width="42" height="18" rx="3" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
       <text x="115" y="384.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">IP Hdr</text>
       <rect x="140" y="372" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
-      <text x="163" y="384.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 2</text>
+      <text x="163" y="384.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-violet-label)">Seq 2</text>
       <rect x="190" y="372" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="214" y="384.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte B</text>
+      <text x="214" y="384.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Byte B</text>
       <text x="286" y="385" text-anchor="middle" font-size="11" font-weight="750" fill="var(--diagram-accent, #2563EB)">#2</text>
       <text x="190" y="399" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Fast path · Overtakes #1</text>
 
@@ -262,9 +284,9 @@
       <rect x="94" y="422" width="42" height="18" rx="3" fill="var(--diagram-surface-strong, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
       <text x="115" y="434.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)">IP Hdr</text>
       <rect x="140" y="422" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
-      <text x="163" y="434.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 3</text>
+      <text x="163" y="434.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-violet-label)">Seq 3</text>
       <rect x="190" y="422" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="214" y="434.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte C</text>
+      <text x="214" y="434.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Byte C</text>
       <text x="286" y="435" text-anchor="middle" font-size="11" font-weight="750" fill="var(--diagram-text-muted, #526176)">#3</text>
       <text x="190" y="449" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Standard transit</text>
 
@@ -275,7 +297,7 @@
       <text x="200" y="512" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)">FEEDBACK &amp; SLIDING WINDOW</text>
       <text x="200" y="534" text-anchor="middle" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Receives ACK 4</text>
       <text x="200" y="552" text-anchor="middle" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Bytes A, B, C acknowledged</text>
-      <text x="200" y="567" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--diagram-success, #059669)">Advances send window</text>
+      <text x="200" y="567" text-anchor="middle" font-size="9.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Advances send window</text>
 
       <!-- Border Rendered Last in Subcard -->
       <rect x="70" y="184" width="260" height="404" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
@@ -290,13 +312,13 @@
       <rect x="345" y="184" width="510" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="358" y="204" font-size="12.5" font-weight="750" fill="var(--diagram-title, #0F172A)">IP Network (Best-Effort Routing)</text>
       <rect x="696" y="190" width="146" height="18" rx="3" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
-      <text x="769" y="202.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-warning, #D97706)">NO ORDER GUARANTEE</text>
+      <text x="769" y="202.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-amber-label)">NO ORDER GUARANTEE</text>
 
       <!-- Alert Callout Banner -->
       <rect x="358" y="222" width="484" height="44" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2"/>
       <circle cx="376" cy="244" r="10" fill="var(--diagram-warning, #D97706)"/>
-      <text x="376" y="248" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">!</text>
-      <text x="394" y="239" font-size="11.5" font-weight="700" fill="var(--diagram-warning, #D97706)">Independent Routing: Seq 2 takes a fast link and overtakes Seq 1</text>
+      <text x="376" y="248" text-anchor="middle" font-size="11" font-weight="800" style="fill: var(--diagram-slate-label-on-light)">!</text>
+      <text x="394" y="239" font-size="11.5" font-weight="700" style="fill: var(--diagram-amber-label)">Independent Routing: Seq 2 takes a fast link and overtakes Seq 1</text>
       <text x="394" y="254" font-size="10" fill="var(--diagram-text-muted, #526176)">IP delivers datagrams as they arrive without ordering, sequencing, or reassembly.</text>
     </g>
 
@@ -308,7 +330,7 @@
       <rect x="870" y="184" width="260" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="882" y="204" font-size="12.5" font-weight="750" fill="var(--diagram-title, #0F172A)">Receiver Host (Server)</text>
       <rect x="1056" y="190" width="64" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="1088" y="202.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">L3 → L4</text>
+      <text x="1088" y="202.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">L3 → L4</text>
 
       <!-- TCP Receive Buffer Box -->
       <rect x="880" y="222" width="240" height="260" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
@@ -318,46 +340,46 @@
       <!-- Slot 1: Seq 2 (Arrived 1st) -->
       <rect x="888" y="264" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-accent, #2563EB)" stroke-width="1.5"/>
       <rect x="894" y="274" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
-      <text x="917" y="286.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 2</text>
+      <text x="917" y="286.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-violet-label)">Seq 2</text>
       <rect x="944" y="274" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="968" y="286.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte B</text>
+      <text x="968" y="286.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Byte B</text>
       <rect x="1022" y="274" width="82" height="18" rx="9" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
-      <text x="1063" y="286.5" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-accent, #2563EB)">ARRIVED 1ST</text>
+      <text x="1063" y="286.5" text-anchor="middle" font-size="8.5" font-weight="750" style="fill: var(--diagram-blue-label)">ARRIVED 1ST</text>
       <text x="1000" y="301" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">Buffered: Waiting for missing Seq 1</text>
 
       <!-- Slot 2: Seq 1 (Arrived 2nd) -->
       <rect x="888" y="314" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
       <rect x="894" y="324" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
-      <text x="917" y="336.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 1</text>
+      <text x="917" y="336.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-violet-label)">Seq 1</text>
       <rect x="944" y="324" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="968" y="336.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte A</text>
+      <text x="968" y="336.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Byte A</text>
       <rect x="1022" y="324" width="82" height="18" rx="9" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="1063" y="336.5" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-success, #059669)">ARRIVED 2ND</text>
-      <text x="1000" y="351" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Head gap filled: 1 &amp; 2 contiguous</text>
+      <text x="1063" y="336.5" text-anchor="middle" font-size="8.5" font-weight="750" style="fill: var(--diagram-emerald-label)">ARRIVED 2ND</text>
+      <text x="1000" y="351" text-anchor="middle" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Head gap filled: 1 &amp; 2 contiguous</text>
 
       <!-- Slot 3: Seq 3 (Arrived 3rd) -->
       <rect x="888" y="364" width="224" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <rect x="894" y="374" width="46" height="18" rx="3" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1"/>
-      <text x="917" y="386.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-purple, #7C3AED)">Seq 3</text>
+      <text x="917" y="386.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-violet-label)">Seq 3</text>
       <rect x="944" y="374" width="48" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="968" y="386.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)">Byte C</text>
+      <text x="968" y="386.5" text-anchor="middle" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">Byte C</text>
       <rect x="1022" y="374" width="82" height="18" rx="9" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <text x="1063" y="386.5" text-anchor="middle" font-size="8.5" font-weight="750" fill="var(--diagram-text-muted, #526176)">ARRIVED 3RD</text>
       <text x="1000" y="401" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Sequence 1-3 complete</text>
 
       <!-- Reassembly Confirmation Pill -->
       <rect x="918" y="420" width="164" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="1000" y="433.5" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">Reassembled: 1 → 2 → 3</text>
+      <text x="1000" y="433.5" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">Reassembled: 1 → 2 → 3</text>
 
       <!-- Downward Arrow -->
       <path d="M 1000 448 V 480" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.8" marker-end="url(#arrow-success)"/>
 
       <!-- Application Delivery Box -->
       <rect x="880" y="488" width="240" height="88" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.5"/>
-      <text x="1000" y="508" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-success, #059669)">DELIVERED TO APP (IN ORDER)</text>
+      <text x="1000" y="508" text-anchor="middle" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">DELIVERED TO APP (IN ORDER)</text>
       <text x="1000" y="530" text-anchor="middle" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)">Stream: "A B C"</text>
-      <text x="1000" y="548" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--diagram-success, #059669)">Zero missing bytes · Fully ordered</text>
-      <text x="1000" y="563" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">Continuous reliable byte stream</text>
+      <text x="1000" y="548" text-anchor="middle" font-size="9.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Zero missing bytes · Fully ordered</text>
+      <text x="1000" y="563" text-anchor="middle" font-size="9" style="fill: var(--diagram-slate-label-2)">Continuous reliable byte stream</text>
 
       <!-- Border Rendered Last in Subcard -->
       <rect x="870" y="184" width="260" height="404" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
@@ -409,7 +431,7 @@
         <rect x="546" y="334" width="108" height="32" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.4"/>
         <circle cx="560" cy="350" r="4" fill="var(--diagram-purple, #7C3AED)"/>
         <text x="572" y="354" font-size="11" font-weight="750" fill="var(--diagram-title, #0F172A)">R2</text>
-        <text x="594" y="354" font-size="8.5" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Queue delay</text>
+        <text x="594" y="354" font-size="8.5" font-weight="600" style="fill: var(--diagram-violet-label)">Queue delay</text>
       </g>
 
       <!-- Router R3 (Standard Route on Path 3) -->
@@ -423,7 +445,7 @@
       <!-- TCP ACK 4 Badge Pill (Declared Over Reverse Stream) -->
       <rect x="470" y="508" width="260" height="28" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.4"/>
       <circle cx="488" cy="522" r="4.5" fill="var(--diagram-success, #059669)" class="pulse-beacon"/>
-      <text x="608" y="526" text-anchor="middle" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)">TCP ACK 4 (Cumulative Confirmation)</text>
+      <text x="608" y="526" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">TCP ACK 4 (Cumulative Confirmation)</text>
     </g>
 
     <!-- Center Zone Outer Border (Rendered Last) -->
@@ -440,7 +462,7 @@
 
     <!-- Banner Header Pill -->
     <rect x="70" y="635" width="350" height="22" rx="11" fill="var(--diagram-accent, #2563EB)"/>
-    <text x="245" y="650" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.4" fill="#FFFFFF">ARCHITECTURAL PRINCIPLE: END-TO-END DELIVERY</text>
+    <text x="245" y="650" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.4" style="fill: var(--diagram-slate-label)">ARCHITECTURAL PRINCIPLE: END-TO-END DELIVERY</text>
 
     <!-- Dual-line Explanation -->
     <text x="70" y="678" font-size="12.5" xml:space="preserve">

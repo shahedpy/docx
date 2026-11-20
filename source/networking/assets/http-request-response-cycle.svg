@@ -162,13 +162,21 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-reverse, .pulse-beacon {
           animation: none !important;
-        .flow-packet {
-          display: none !important;
         }
+        .flow-packet { display: none !important; }
       }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
         }
       }
     </style>
@@ -192,7 +200,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="50" y="24" width="235" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1"/>
-    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">NETWORKING / HTTP PROTOCOL</text>
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-blue-label)">NETWORKING / HTTP PROTOCOL</text>
 
     <text x="50" y="76" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title)">HTTP Request and Response Cycle</text>
     <text x="50" y="100" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">Request and response messages travel in opposite directions across an end-to-end TCP/TLS connection.</text>
@@ -212,7 +220,7 @@
     <text x="74" y="143" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">⇄</text>
     <text x="96" y="144" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-title)">Full-Duplex Client-Server Exchange</text>
     <rect x="880" y="129" width="250" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="1005" y="143" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Stateless Application Layer · TLS 1.3</text>
+    <text x="1005" y="143" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-blue-label)">Stateless Application Layer · TLS 1.3</text>
 
     <!-- ==================== UNDERLYING FLOW PATHS & ANIMATION ==================== -->
     <!-- Top Flow: Request Path (Client -> Request Terminal -> Server) -->
@@ -283,7 +291,7 @@
         <!-- Phase 1 -->
         <g transform="translate(14, 34)">
           <circle cx="8" cy="8" r="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
-          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">1</text>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">1</text>
           <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Prepares Request</text>
           <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Builds method, path, headers</text>
         </g>
@@ -307,8 +315,8 @@
         <!-- Phase 4 -->
         <g transform="translate(14, 166)">
           <circle cx="8" cy="8" r="8" fill="var(--diagram-success)"/>
-          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">4</text>
-          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)">Parses Payload</text>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">4</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Parses Payload</text>
           <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Renders DOM or updates UI</text>
         </g>
       </g>
@@ -369,7 +377,7 @@
         <rect x="2" y="5" width="10" height="8" rx="1.5" fill="var(--diagram-accent)"/>
         <path d="M 4 5 V 3 A 3 3 0 0 1 10 3 V 5" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
       </g>
-      <text x="185" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.4">TLS 1.3 ENCRYPTED CHANNEL (PORT 443)</text>
+      <text x="185" y="17.5" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.4" style="fill: var(--diagram-blue-label)">TLS 1.3 ENCRYPTED CHANNEL (PORT 443)</text>
     </g>
 
     <!-- Bottom Card: HTTP/1.1 RESPONSE TERMINAL -->
@@ -389,7 +397,7 @@
 
       <!-- Status Code Badge -->
       <rect x="775" y="412" width="70" height="18" rx="4" fill="var(--diagram-success)"/>
-      <text x="810" y="425" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">200 OK</text>
+      <text x="810" y="425" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">200 OK</text>
 
       <!-- Code Lines -->
       <g transform="translate(365, 458)" font-family="ui-monospace,Menlo,Monaco,Consolas,monospace" font-size="12" line-height="1.5">
@@ -406,7 +414,7 @@
           <tspan fill="#FBBF24">84</tspan>
           <tspan fill="#94A3B8">  ·  Date: Thu, 05 Nov 2026 GMT</tspan>
         </text>
-        <text x="0" y="63" fill="#64748B" font-size="11">[CRLF Header-Body Boundary]</text>
+        <text x="0" y="63" font-size="11" style="fill: #94A3B8">[CRLF Header-Body Boundary]</text>
         <text x="0" y="84" font-weight="600" fill="#34D399">[{"id": 101, "name": "Switch"}, {"id": 102, "name": "Router"}]</text>
       </g>
     </g>
@@ -425,7 +433,7 @@
 
       <!-- Port Badge -->
       <rect x="1062" y="182" width="50" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-      <text x="1087" y="196" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">:443</text>
+      <text x="1087" y="196" font-family="ui-monospace,monospace" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">:443</text>
 
       <!-- Server Chassis Rack Graphic -->
       <g id="server-rack" transform="translate(920, 222)">
@@ -469,7 +477,7 @@
         <!-- Phase 2 -->
         <g transform="translate(14, 78)">
           <circle cx="8" cy="8" r="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
-          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">2</text>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">2</text>
           <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Routes &amp; Authorizes</text>
           <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Matches path &amp; inspects headers</text>
         </g>
@@ -477,7 +485,7 @@
         <!-- Phase 3 -->
         <g transform="translate(14, 122)">
           <circle cx="8" cy="8" r="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.2"/>
-          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">3</text>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">3</text>
           <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Executes Logic</text>
           <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Queries database / serializes</text>
         </g>
@@ -485,8 +493,8 @@
         <!-- Phase 4 -->
         <g transform="translate(14, 166)">
           <circle cx="8" cy="8" r="8" fill="var(--diagram-success)"/>
-          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">4</text>
-          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)">Dispatches 200 OK</text>
+          <text x="8" y="11.5" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">4</text>
+          <text x="24" y="8" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Dispatches 200 OK</text>
           <text x="24" y="21" font-family="Inter,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Streams response to client</text>
         </g>
       </g>

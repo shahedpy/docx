@@ -133,6 +133,18 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
@@ -216,7 +228,7 @@
     <circle cx="665" cy="172" r="4" fill="var(--diagram-warning, #D97706)"/>
     <text x="681" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start" data-safe-width="320" data-safe-height="18"><tspan x="681" dy="0">APACHE: PROCESS / THREAD PER REQUEST</tspan></text>
     <rect x="1015" y="163" width="110" height="20" rx="4" fill="var(--diagram-warning, #D97706)"/>
-    <text x="1070" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle" data-safe-width="100" data-safe-height="14"><tspan x="1070" dy="0">MULTI-PROCESS</tspan></text>
+    <text x="1070" y="177" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="800" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle" data-safe-width="100" data-safe-height="14"><tspan x="1070" dy="0" style="fill: var(--diagram-orange-label-on-light)">MULTI-PROCESS</tspan></text>
 
     <!-- Architecture Visual Schema: Process / Thread Pool Container (Extended to 166px height) -->
     <rect x="635" y="206" width="485" height="166" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -248,7 +260,7 @@
     <rect x="930" y="244" width="175" height="96" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1.5"/>
     <text x="1017" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" data-safe-width="160" data-safe-height="16"><tspan x="1017" dy="0">MPM Concurrency</tspan></text>
     <text x="1017" y="292" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="1017" dy="0">Prefork / Worker / Event</tspan></text>
-    <text x="1017" y="314" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="1017" dy="0">Linear O(N) RAM Growth</tspan></text>
+    <text x="1017" y="314" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle" data-safe-width="160" data-safe-height="14"><tspan x="1017" dy="0" style="fill: var(--diagram-amber-label)">Linear O(N) RAM Growth</tspan></text>
 
     <!-- Apache Trait Points -->
     <rect x="635" y="384" width="485" height="180" rx="8" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>

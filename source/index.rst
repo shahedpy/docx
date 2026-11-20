@@ -33,7 +33,8 @@ For AWS target health and multi-AZ EC2 capacity, see
 :doc:`Elastic Load Balancing and EC2 Auto Scaling
 <devops/aws/elastic_load_balancing_and_auto_scaling>`.
 The Databases and Data Analysis learning path builds from data preparation to
-machine learning and model evaluation.
+machine learning, :doc:`data and model training pipelines <data_analytics/machine_learning/data_and_model_training>`,
+and model evaluation.
 The AI learning path introduces :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
 alongside the sequential :doc:`AI Learning Path <ai/index>`,
 :doc:`practical prompting <ai/prompt_engineering>`,

@@ -103,6 +103,16 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #A8B6C8;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
@@ -130,7 +140,7 @@
   <text x="412" y="367" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="226" data-safe-height="163"><tspan x="412" dy="0">Match User</tspan><tspan x="412" dy="26">Force internal-sftp</tspan><tspan x="412" dy="26">No shell / forwarding</tspan></text>
   <rect x="750" y="195" width="390" height="425" rx="22" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
   <text x="775" y="240" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="340" data-safe-height="30"><tspan x="775" dy="0">CHROOT /backup/client</tspan></text>
-  <text x="775" y="285" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="340" data-safe-height="60"><tspan x="775" dy="0">Owner: root</tspan><tspan x="775" dy="30">Not client-writable</tspan></text>
+  <text x="775" y="285" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="340" data-safe-height="60"><tspan x="775" dy="0" style="fill: var(--diagram-slate-label)">Owner: root</tspan><tspan x="775" dy="30" style="fill: var(--diagram-slate-label)">Not client-writable</tspan></text>
   <path d="M802 390H1059L1095 426V575H790V402Q790 390 802 390Z" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="2" filter="url(#shadow)"/>
   <path d="M1059 390v36h36" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="2" stroke-linejoin="round"/>
   <text x="810" y="450" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="23" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="265" data-safe-height="30"><tspan x="810" dy="0">data/</tspan></text>
@@ -141,7 +151,7 @@
     <set attributeName="opacity" to="1" begin="0.00s" /><animateMotion dur="2.8s" begin="0.00s" calcMode="linear" repeatCount="indefinite" path="M305 355H390" /></circle>
   <!-- internal-sftp confines access to the chroot -->
   <path d="M660 355H750" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0.9" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="0.55s" /><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M660 355H750" /></circle>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
   <text x="60" y="656" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="1080" data-safe-height="54"><tspan x="60" dy="0">Test upload, listing, retrieval, and permissions; the chroot path itself must remain root-owned.</tspan></text>

@@ -253,6 +253,18 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06" />
@@ -308,7 +320,7 @@
 
     <!-- Program Break (brk) indicator at y=286 -->
     <line x1="76" y1="286" x2="110" y2="286" stroke="var(--heap-accent, #059669)" stroke-width="1.5" stroke-dasharray="3 3" />
-    <text x="72" y="289" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--heap-accent, #059669)" text-anchor="end">brk / sbrk</text>
+    <text x="72" y="289" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9.5" font-weight="700" text-anchor="end" style="fill: var(--diagram-emerald-label)">brk / sbrk</text>
 
     <!-- Heap Base at y=378 -->
     <line x1="76" y1="378" x2="110" y2="378" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
@@ -365,7 +377,7 @@
       <set attributeName="opacity" to="1" begin="0.1s" />
       <animateMotion path="M 452 265 V 235" begin="0.1s" dur="1.8s" repeatCount="indefinite" />
     </circle>
-    <text x="452" y="278" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--heap-accent, #059669)" text-anchor="middle">malloc ↑</text>
+    <text x="452" y="278" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">malloc ↑</text>
 
     <!-- Middle Unallocated Space Callout Pill & Warning -->
     <rect x="180" y="228" width="240" height="24" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" filter="url(#shadow)" />
@@ -380,7 +392,7 @@
     <circle cx="128" cy="297" r="5" fill="var(--heap-accent, #059669)" />
     <text x="140" y="301" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--heap-text, #047857)">HEAP SEGMENT</text>
     <rect x="382" y="291" width="96" height="16" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--heap-border, #A7F3D0)" stroke-width="1" />
-    <text x="430" y="302" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--heap-accent, #059669)" text-anchor="middle">grows upward ↑</text>
+    <text x="430" y="302" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">grows upward ↑</text>
 
     <text x="124" y="330" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text, #1E293B)">Dynamic Runtime Allocations (malloc, calloc, new, objects)</text>
     <text x="124" y="350" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="400" fill="var(--diagram-text-muted, #475569)">Managed via Program Break (brk / sbrk) or mmap() system calls</text>
@@ -478,11 +490,11 @@
       <line x1="530" y1="318" x2="1020" y2="318" stroke="var(--heap-border, #A7F3D0)" stroke-width="1" />
 
       <circle cx="548" cy="306" r="8" fill="var(--badge-heap, #059669)" />
-      <text x="548" y="309.5" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="548" y="309.5" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: #0F172A">3</text>
       <text x="564" y="309" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--heap-text, #047857)">Dynamic Heap &amp; Runtime Memory</text>
 
       <rect x="872" y="299" width="138" height="16" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--heap-border, #A7F3D0)" stroke-width="1" />
-      <text x="941" y="310" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" fill="var(--heap-accent, #059669)" text-anchor="middle">brk / sbrk / mmap()</text>
+      <text x="941" y="310" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">brk / sbrk / mmap()</text>
 
       <text x="548" y="336" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text, #1E293B)">Manages dynamic variables requested at runtime via malloc(), calloc(), or new.</text>
       <text x="548" y="354" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted, #475569)">Grows upward toward higher memory; requires manual free() or garbage collection.</text>
@@ -501,7 +513,7 @@
       <text x="564" y="401" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--data-text, #B45309)">Data (Initialized) &amp; BSS (Uninitialized)</text>
 
       <rect x="872" y="391" width="138" height="16" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--data-border, #FDE68A)" stroke-width="1" />
-      <text x="941" y="402" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" fill="var(--data-accent, #D97706)" text-anchor="middle">Global &amp; Static Scope</text>
+      <text x="941" y="402" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Global &amp; Static Scope</text>
 
       <text x="548" y="428" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text, #1E293B)">Initialized Data stores globals with explicit values; BSS reserves zero-filled statics.</text>
       <text x="548" y="446" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted, #475569)">Allocated at load time and persists for the entire program execution lifecycle.</text>

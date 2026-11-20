@@ -95,6 +95,22 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label-on-dark: #0EA5E9;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-rose-label: #BE123C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label-on-dark: #94A3B8;
+          --diagram-slate-label: #172033;
+          --diagram-rose-label: #FB7185;
+        }
+      }
     </style>
 
     <marker id="arrow-smp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -112,7 +128,7 @@
   <!-- Top Title Bar -->
   <g transform="translate(40, 24)">
     <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--smp-surface)" stroke="var(--smp-border)" stroke-width="1"/>
-    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--smp-accent)" text-anchor="middle" letter-spacing="0.8">HARDWARE &amp; SECURITY</text>
+    <text x="69" y="14" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.8" style="fill: var(--diagram-emerald-label)">HARDWARE &amp; SECURITY</text>
     <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Multiprocessing Parallelism vs. Multi-User Isolation</text>
     <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Multi-Core Hardware Execution vs. Multi-User Access Control</text>
   </g>
@@ -122,7 +138,7 @@
     <rect width="465" height="340" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 457 0 Q 465 0 465 8 L 465 30 L 0 30 Z" fill="var(--smp-surface)"/>
     <line x1="0" y1="30" x2="465" y2="30" stroke="var(--smp-border)" stroke-width="1"/>
-    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--smp-accent)">PANEL A: MULTIPROCESSING (SMP HARDWARE PARALLELISM)</text>
+    <text x="16" y="20" font-size="11" font-weight="800" style="fill: var(--diagram-emerald-label)">PANEL A: MULTIPROCESSING (SMP HARDWARE PARALLELISM)</text>
 
     <!-- OS Scheduler Box -->
     <g transform="translate(16, 42)">
@@ -135,7 +151,7 @@
 
       <g transform="translate(300, 10)">
         <rect width="120" height="26" rx="4" fill="var(--smp-surface)" stroke="var(--smp-border)" stroke-width="1"/>
-        <text x="60" y="17" font-size="8.5" font-weight="700" fill="var(--smp-accent)" text-anchor="middle">Processes P1, P2, P3, P4</text>
+        <text x="60" y="17" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Processes P1, P2, P3, P4</text>
       </g>
     </g>
 
@@ -154,7 +170,7 @@
         <rect x="8" y="26" width="82" height="24" rx="3" fill="#1E293B"/>
         <text x="49" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P1</text>
         <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
-        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+        <text x="10" y="78" font-size="7" style="fill: var(--diagram-sky-label-on-dark)">Active Parallel Run</text>
       </g>
 
       <!-- Core 1 -->
@@ -164,7 +180,7 @@
         <rect x="8" y="26" width="82" height="24" rx="3" fill="#1E293B"/>
         <text x="49" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P2</text>
         <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
-        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+        <text x="10" y="78" font-size="7" style="fill: var(--diagram-sky-label-on-dark)">Active Parallel Run</text>
       </g>
 
       <!-- Core 2 -->
@@ -174,7 +190,7 @@
         <rect x="8" y="26" width="82" height="24" rx="3" fill="#1E293B"/>
         <text x="49" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P3</text>
         <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
-        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+        <text x="10" y="78" font-size="7" style="fill: var(--diagram-sky-label-on-dark)">Active Parallel Run</text>
       </g>
 
       <!-- Core 3 -->
@@ -184,7 +200,7 @@
         <rect x="8" y="26" width="87" height="24" rx="3" fill="#1E293B"/>
         <text x="51" y="42" font-size="8.5" font-weight="750" fill="#38BDF8" text-anchor="middle">Executing P4</text>
         <text x="10" y="66" font-size="7.5" fill="var(--cpu-text)">Registers + L1/L2</text>
-        <text x="10" y="78" font-size="7" fill="var(--diagram-text-muted)">Active Parallel Run</text>
+        <text x="10" y="78" font-size="7" style="fill: var(--diagram-sky-label-on-dark)">Active Parallel Run</text>
       </g>
     </g>
 
@@ -197,7 +213,7 @@
     <!-- Shared Bus and RAM Box -->
     <g transform="translate(16, 228)">
       <rect width="433" height="96" rx="6" fill="var(--smp-surface)" stroke="var(--smp-border)" stroke-width="1"/>
-      <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--smp-accent)">COHERENT MEMORY BUS &amp; SHARED RAM</text>
+      <text x="14" y="20" font-size="9.5" font-weight="800" style="fill: var(--diagram-emerald-label)">COHERENT MEMORY BUS &amp; SHARED RAM</text>
       <text x="14" y="34" font-size="8" fill="var(--diagram-text)">Hardware cache snooping (MESI protocol) ensures cache consistency across all 4 cores.</text>
 
       <g transform="translate(12, 44)">
@@ -215,7 +231,7 @@
       <g transform="translate(298, 44)">
         <rect width="122" height="42" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
         <text x="10" y="18" font-size="8.5" font-weight="700" fill="var(--diagram-title)">True Parallelism</text>
-        <text x="10" y="32" font-size="7.5" fill="var(--smp-accent)">4 instructions / cycle</text>
+        <text x="10" y="32" font-size="7.5" style="fill: var(--diagram-emerald-label)">4 instructions / cycle</text>
       </g>
     </g>
 
@@ -256,10 +272,10 @@
       <g transform="translate(296, 0)">
         <rect width="137" height="56" rx="6" fill="var(--sec-surface)" stroke="var(--sec-border)" stroke-width="1"/>
         <rect x="8" y="8" width="54" height="16" rx="3" fill="var(--sec-accent)"/>
-        <text x="35" y="19" font-size="8" font-weight="750" fill="#FFFFFF" text-anchor="middle">Root</text>
+        <text x="35" y="19" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-slate-label)">Root</text>
         <text x="66" y="20" font-size="8" font-weight="700" fill="var(--sec-text)" class="mono">UID 0</text>
         <text x="8" y="36" font-size="7.5" fill="var(--sec-text)">System Admin / tty0</text>
-        <text x="8" y="47" font-size="7" fill="var(--sec-accent)">Full privilege access</text>
+        <text x="8" y="47" font-size="7" style="fill: var(--diagram-rose-label)">Full privilege access</text>
       </g>
     </g>
 
@@ -342,7 +358,7 @@
     <rect width="960" height="72" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <g transform="translate(20, 14)">
-      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--smp-accent)">MULTIPROCESSING ESSENCE</text>
+      <text x="0" y="14" font-size="10.5" font-weight="800" style="fill: var(--diagram-emerald-label)">MULTIPROCESSING ESSENCE</text>
       <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
         <tspan x="0" dy="0">Hardware-level parallelism;</tspan>
         <tspan x="0" dy="12">multiple cores run tasks at once.</tspan>

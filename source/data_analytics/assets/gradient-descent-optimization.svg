@@ -199,16 +199,26 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-rose-label: #BE123C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-rose-label: #FB7185;
+        }
+      }
     </style>
 
     <filter id="gd-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
 
-    <marker id="gd-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="gd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-rose)"/>
     </marker>
-    <marker id="gd-arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="gd-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-blue)"/>
     </marker>
   </defs>
@@ -239,7 +249,7 @@
       <line x1="30" y1="184" x2="380" y2="184" stroke="var(--diagram-border)" stroke-width="1.8" marker-end="url(#gd-arrow-blue)"/>
       <line x1="30" y1="184" x2="30" y2="20" stroke="var(--diagram-border)" stroke-width="1.8" marker-end="url(#gd-arrow)"/>
       <text x="14" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-rose-text)">Loss L(θ)</text>
-      <text x="350" y="202" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text-muted)">θ (parameter)</text>
+      <text x="336" y="202" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text-muted)">θ (parameter)</text>
 
       <!-- Parabolic Loss Curve -->
       <path d="M 44 42 Q 186 216 354 42" fill="none" stroke="var(--c-rose)" stroke-width="3" stroke-linecap="round"/>
@@ -394,7 +404,7 @@
       <text x="16" y="72" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)">theta = 0.0; alpha = 0.01; n_iter = 1000</text>
       
       <text x="16" y="94" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--c-purple)">for <tspan fill="var(--diagram-text)">_</tspan> in <tspan fill="var(--diagram-text)">range(n_iter):</tspan></text>
-      <text x="32" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)"><tspan fill="var(--c-rose)">grad</tspan> = (2/len(X)) * np.sum(X * (X * theta - y))</text>
+      <text x="32" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)"><tspan style="fill: var(--diagram-rose-label)">grad</tspan> = (2/len(X)) * np.sum(X * (X * theta - y))</text>
       <text x="32" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="var(--diagram-text)"><tspan fill="var(--c-blue)">theta</tspan> = theta - alpha * grad</text>
     </g>
 

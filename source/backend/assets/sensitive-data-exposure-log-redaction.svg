@@ -18,7 +18,7 @@
         --diagram-success: #059669;
         --diagram-success-bg: #ecfdf5;
         --diagram-success-border: #6ee7b7;
-        --badge-success-text: #ffffff;
+        --badge-success-text: #000000;
         --diagram-accent: #0f6cbd;
         --diagram-accent-bg: #eff6ff;
         --diagram-accent-border: #bfdbfe;
@@ -86,14 +86,15 @@
         --diagram-success: #059669;
         --diagram-success-bg: #ecfdf5;
         --diagram-success-border: #6ee7b7;
-        --badge-success-text: #ffffff;
+        --badge-success-text: #000000;
         --diagram-accent: #0f6cbd;
         --diagram-accent-bg: #eff6ff;
         --diagram-accent-border: #bfdbfe;
         --diagram-code-bg: #0f172a;
         --diagram-code-text: #38bdf8;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -111,6 +112,20 @@
       @media (prefers-reduced-motion: reduce) {
         .stream-secure, .stream-danger { animation: none !important; stroke-dasharray: none; }
         .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-sky-label: #7DD3FC;
+        }
       }
     </style>
     <marker id="log-arr-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
@@ -161,11 +176,11 @@
 
   <!-- TLS Pill Indicator -->
   <rect x="174" y="128" width="62" height="18" rx="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-  <text x="205" y="141" font-size="8.5" class="bold" fill="var(--diagram-success)" text-anchor="middle">TLS 1.3</text>
+  <text x="205" y="141" font-size="8.5" class="bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">TLS 1.3</text>
 
   <!-- AES-256 Pill Indicator -->
   <rect x="444" y="128" width="62" height="18" rx="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-  <text x="475" y="141" font-size="8.5" class="bold" fill="var(--diagram-success)" text-anchor="middle">AES-256</text>
+  <text x="475" y="141" font-size="8.5" class="bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">AES-256</text>
 
   <!-- NODES & CARDS (DOM Order 2) -->
 
@@ -204,7 +219,7 @@
     <rect x="520" y="96" width="150" height="92" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 520 106 A 10 10 0 0 1 530 96 H 660 A 10 10 0 0 1 670 106 V 118 H 520 Z" fill="var(--diagram-success-bg)"/>
     <line x1="520" y1="118" x2="670" y2="118" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="595" y="110" font-size="10" class="bold" fill="var(--diagram-success)" text-anchor="middle">SECURE STORAGE</text>
+    <text x="595" y="110" font-size="10" class="bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">SECURE STORAGE</text>
 
     <!-- Database Cylinder -->
     <g transform="translate(581, 126)">
@@ -222,8 +237,8 @@
     <rect x="602" y="196" width="326" height="66" rx="8" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2"/>
     <rect x="612" y="204" width="76" height="16" rx="3" fill="var(--diagram-danger)"/>
     <text x="650" y="215.5" font-size="8" class="bold badge-danger-text" text-anchor="middle">EXPOSED LOG</text>
-    <text x="696" y="216" font-size="9" class="bold" fill="var(--diagram-danger)">&#9888; Raw Headers &amp; Secrets</text>
-    <text x="612" y="235" font-size="8.5" class="mono" fill="var(--diagram-danger)">Authorization: Bearer eyJhbGciOi...</text>
+    <text x="696" y="216" font-size="9" class="bold" style="fill: var(--diagram-red-label)">&#9888; Raw Headers &amp; Secrets</text>
+    <text x="612" y="235" font-size="8.5" class="mono" style="fill: var(--diagram-red-label)">Authorization: Bearer eyJhbGciOi...</text>
     <text x="612" y="249" font-size="8" class="muted">Exposes credentials to SIEM, aggregators &amp; read-access staff</text>
   </g>
 
@@ -232,8 +247,8 @@
     <rect x="602" y="272" width="326" height="66" rx="8" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
     <rect x="612" y="280" width="84" height="16" rx="3" fill="var(--diagram-success)"/>
     <text x="654" y="291.5" font-size="8" class="bold badge-success-text" text-anchor="middle">REDACTED LOG</text>
-    <text x="704" y="292" font-size="9" class="bold" fill="var(--diagram-success)">&#10003; Essential Diagnostics</text>
-    <text x="612" y="311" font-size="8.5" class="mono" fill="var(--diagram-code-text)">Authorization: [REDACTED] req_id=42 status=200</text>
+    <text x="704" y="292" font-size="9" class="bold" style="fill: var(--diagram-emerald-label)">&#10003; Essential Diagnostics</text>
+    <text x="612" y="311" font-size="8.5" class="mono" style="fill: var(--diagram-sky-label)">Authorization: [REDACTED] req_id=42 status=200</text>
     <text x="612" y="325" font-size="8" class="muted">Troubleshooting data retained without leaking sensitive secrets</text>
   </g>
 

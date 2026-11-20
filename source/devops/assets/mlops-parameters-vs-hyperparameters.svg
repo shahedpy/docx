@@ -91,8 +91,8 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 6; animation: pvh-flow 1.8s linear infinite; }
@@ -101,6 +101,18 @@
         .flow-stream {
           animation: none !important;
           stroke-dasharray: none !important;
+        }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #7DD3FC;
+          --diagram-sky-label-2: #A8B6C8;
         }
       }
     </style>
@@ -127,10 +139,10 @@
     <!-- Card header -->
     <path d="M28 94 Q28 80 42 80 H458 Q472 80 472 94 V116 H28 Z" fill="var(--diagram-accent-tint)"/>
     <line x1="28" y1="116" x2="472" y2="116" stroke="var(--diagram-accent)" stroke-width="1" opacity="0.3"/>
-    <text x="44" y="103" font-size="13.5" font-weight="750" style="fill:var(--diagram-accent)">PARAMETERS: Learned Weights</text>
+    <text x="44" y="103" font-size="13.5" font-weight="750" style="fill: var(--diagram-sky-label)">PARAMETERS: Learned Weights</text>
     <!-- Right Header Pill -->
-    <rect x="340" y="89" width="118" height="20" rx="4" fill="var(--diagram-accent)"/>
-    <text x="399" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-accent-text)">INTERNAL WEIGHTS</text>
+    <rect x="318" y="89" width="140" height="20" rx="4" fill="var(--diagram-accent)"/>
+    <text x="388" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-accent-text)">INTERNAL WEIGHTS</text>
 
     <!-- Mini-Pipeline -->
     <rect x="42" y="126" width="108" height="32" rx="6" fill="var(--diagram-band)"/>
@@ -140,7 +152,7 @@
     <path d="M150 142 H182" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#pvh-arrow-accent)"/>
 
     <rect x="186" y="126" width="128" height="32" rx="6" fill="var(--diagram-accent-tint)"/>
-    <text x="250" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">Weights &amp; Biases</text>
+    <text x="250" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label)">Weights &amp; Biases</text>
     <rect x="186" y="126" width="128" height="32" rx="6" fill="none" stroke="var(--diagram-accent)" stroke-width="1"/>
 
     <path d="M314 142 H346" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#pvh-arrow-accent)"/>
@@ -149,32 +161,23 @@
     <text x="405" y="146" text-anchor="middle" font-size="11" font-weight="700">Model File on Disk</text>
     <rect x="350" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
-    <!-- 3 Core Points with number badges and multi-line tspans -->
-    <!-- Point 1 -->
-    <rect x="42" y="172" width="22" height="22" rx="5" fill="var(--diagram-accent-tint)"/>
-    <text x="53" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">01</text>
-    <text x="72" y="182" font-size="11.5">
+    <!-- Comparison details -->
+    <text x="48" y="182" font-size="11.5">
       <tspan font-weight="700">Definition:</tspan>
       <tspan class="muted"> Internal mathematical weights &amp; biases</tspan>
-      <tspan x="72" dy="16" class="muted">fitted from data during training.</tspan>
+      <tspan x="48" dy="16" class="muted">fitted from data during training.</tspan>
     </text>
 
-    <!-- Point 2 -->
-    <rect x="42" y="210" width="22" height="22" rx="5" fill="var(--diagram-accent-tint)"/>
-    <text x="53" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">02</text>
-    <text x="72" y="220" font-size="11.5">
+    <text x="48" y="220" font-size="11.5">
       <tspan font-weight="700">Infrastructure Impact:</tspan>
       <tspan class="muted"> Parameter counts directly dictate</tspan>
-      <tspan x="72" dy="16" class="muted">the minimum GPU VRAM required to host.</tspan>
+      <tspan x="48" dy="16" class="muted">the minimum GPU VRAM required to host.</tspan>
     </text>
 
-    <!-- Point 3 -->
-    <rect x="42" y="248" width="22" height="22" rx="5" fill="var(--diagram-accent-tint)"/>
-    <text x="53" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">03</text>
-    <text x="72" y="258" font-size="11.5">
+    <text x="48" y="258" font-size="11.5">
       <tspan font-weight="700">Example:</tspan>
       <tspan class="muted"> 7B parameters × 2 bytes (FP16)</tspan>
-      <tspan x="72" dy="16" class="muted">= ~14 GB minimum GPU VRAM floor.</tspan>
+      <tspan x="48" dy="16" class="muted">= ~14 GB minimum GPU VRAM floor.</tspan>
     </text>
 
     <!-- DevOps Tip Callout -->
@@ -197,12 +200,12 @@
     <line x1="488" y1="116" x2="932" y2="116" stroke="var(--diagram-purple)" stroke-width="1" opacity="0.3"/>
     <text x="504" y="103" font-size="13.5" font-weight="750" style="fill:var(--diagram-purple)">HYPERPARAMETERS: Tuned Knobs</text>
     <!-- Right Header Pill -->
-    <rect x="806" y="89" width="110" height="20" rx="4" fill="var(--diagram-purple)"/>
-    <text x="861" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-purple-text)">EXTERNAL CONFIG</text>
+    <rect x="782" y="89" width="134" height="20" rx="4" fill="var(--diagram-purple)"/>
+    <text x="849" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-purple-text)">EXTERNAL CONFIG</text>
 
     <!-- Mini-Pipeline -->
     <rect x="502" y="126" width="112" height="32" rx="6" fill="var(--diagram-band)"/>
-    <text x="558" y="146" text-anchor="middle" font-size="11" font-weight="700">You Set (Git/YAML)</text>
+    <text x="558" y="146" text-anchor="middle" font-size="11" font-weight="700">Your Git/YAML</text>
     <rect x="502" y="126" width="112" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <path d="M614 142 H646" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#pvh-arrow-purple)"/>
@@ -217,32 +220,23 @@
     <text x="865" y="146" text-anchor="middle" font-size="11" font-weight="700">Tuned Model</text>
     <rect x="810" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
-    <!-- 3 Core Points with number badges and multi-line tspans -->
-    <!-- Point 1 -->
-    <rect x="502" y="172" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
-    <text x="513" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">01</text>
-    <text x="532" y="182" font-size="11.5">
+    <!-- Comparison details -->
+    <text x="508" y="182" font-size="11.5">
       <tspan font-weight="700">Definition:</tspan>
       <tspan class="muted"> External dials chosen before training</tspan>
-      <tspan x="532" dy="16" class="muted">(learning rate, batch size, epochs, precision).</tspan>
+      <tspan x="508" dy="16" class="muted">(learning rate, batch size, epochs, precision).</tspan>
     </text>
 
-    <!-- Point 2 -->
-    <rect x="502" y="210" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
-    <text x="513" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">02</text>
-    <text x="532" y="220" font-size="11.5">
+    <text x="508" y="220" font-size="11.5">
       <tspan font-weight="700">Configuration Source:</tspan>
       <tspan class="muted"> The model does not learn them;</tspan>
-      <tspan x="532" dy="16" class="muted">human engineers set them in configuration.</tspan>
+      <tspan x="508" dy="16" class="muted">human engineers set them in configuration.</tspan>
     </text>
 
-    <!-- Point 3 -->
-    <rect x="502" y="248" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
-    <text x="513" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">03</text>
-    <text x="532" y="258" font-size="11.5">
+    <text x="508" y="258" font-size="11.5">
       <tspan font-weight="700">Failure Modes:</tspan>
       <tspan class="muted"> Bad values cause diverging loss,</tspan>
-      <tspan x="532" dy="16" class="muted">wasted GPU hours, or degenerate models.</tspan>
+      <tspan x="508" dy="16" class="muted">wasted GPU hours, or degenerate models.</tspan>
     </text>
 
     <!-- DevOps Tip Callout -->
@@ -250,7 +244,7 @@
     <line x1="502" y1="292" x2="502" y2="366" stroke="var(--diagram-success)" stroke-width="4"/>
     <text x="516" y="310" font-size="10" font-weight="800" letter-spacing="0.05em" style="fill:var(--diagram-success)">DEVOPS TIP • CONFIGURATION AS CODE &amp; TRACKING</text>
     <text x="516" y="328" font-size="11.5" font-weight="600">Store all hyperparameters in version control (Git) with code.</text>
-    <text x="516" y="346" font-size="11" class="muted">Log run metadata with MLflow so every experiment is 100% reproducible.</text>
+    <text x="516" y="346" font-size="11" class="muted" style="fill: var(--diagram-sky-label-2)">Log run metadata with MLflow so every experiment is 100% reproducible.</text>
     <rect x="502" y="292" width="418" height="74" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
 
     <!-- Outer card border overlay (kept in front) -->

@@ -152,6 +152,20 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #F87171;
+          --diagram-slate-label: #94A3B8;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow-3" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -172,7 +186,7 @@
   <g transform="translate(30, 75)" filter="url(#shadow-3)">
     <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-danger-surface)"/>
-    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">Anti-Pattern: Serialized JSON in String</text>
+    <text x="16" y="20" font-size="11.5" font-weight="700" style="fill: var(--diagram-red-label)">Anti-Pattern: Serialized JSON in String</text>
     <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="0.8"/>
     <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-danger)" text-anchor="middle">Full Rewrites</text>
 
@@ -182,7 +196,7 @@
       <text x="37.5" y="17" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user:42</text>
       <text x="88" y="18" font-size="12" class="t-title">→</text>
       <rect x="105" y="0" width="290" height="26" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-      <text x="250" y="17" font-size="9" class="t-mono" fill="var(--diagram-danger)" text-anchor="middle">&#123; "name": "Asha", "city": "Pune", "plan": "Pro" &#125;</text>
+      <text x="250" y="17" font-size="9" class="t-mono" text-anchor="middle" style="fill: var(--diagram-red-label)">&#123; "name": "Asha", "city": "Pune", "plan": "Pro" &#125;</text>
     </g>
 
     <!-- Bottleneck Explanation -->
@@ -190,9 +204,9 @@
       <rect x="0" y="0" width="395" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="14" y="18" font-size="9.5" class="t-title" fill="var(--diagram-danger)">Mutation Workflow Penalty (Updating city to "Mumbai"):</text>
       <text x="14" y="34" font-size="9" class="t-muted">
-        <tspan x="14" dy="0">1. Client executes <tspan font-weight="600">GET</tspan> to fetch entire JSON payload over network.</tspan>
-        <tspan x="14" dy="14">2. App deserializes JSON, mutates field, and reserializes string.</tspan>
-        <tspan x="14" dy="14">3. Client sends full mutated JSON string back using <tspan font-weight="600">SET</tspan>.</tspan>
+        <tspan x="14" dy="0" style="fill: var(--diagram-slate-label)">1. Client executes <tspan font-weight="600" style="fill: var(--diagram-slate-label)">GET</tspan> to fetch entire JSON payload over network.</tspan>
+        <tspan x="14" dy="14" style="fill: var(--diagram-slate-label)">2. App deserializes JSON, mutates field, and reserializes string.</tspan>
+        <tspan x="14" dy="14" style="fill: var(--diagram-slate-label)">3. Client sends full mutated JSON string back using <tspan font-weight="600" style="fill: var(--diagram-slate-label)">SET</tspan>.</tspan>
       </text>
     </g>
 
@@ -206,12 +220,12 @@
     <!-- Risk Pill -->
     <rect x="20" y="250" width="395" height="62" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
     <text x="32" y="268" font-size="9.5">
-      <tspan font-weight="700" fill="var(--diagram-danger)">Major Drawback: </tspan>
+      <tspan font-weight="700" style="fill: var(--diagram-red-label)">Major Drawback: </tspan>
       <tspan class="t-text">Read-modify-write race hazard &amp; bandwidth waste.</tspan>
     </text>
     <text x="32" y="285" font-size="9" class="t-muted">
-      <tspan x="32" dy="0">Any concurrent write between GET and SET causes silent data loss,</tspan>
-      <tspan x="32" dy="13">requiring distributed locks or WATCH transactions to mutate safely.</tspan>
+      <tspan x="32" dy="0" style="fill: var(--diagram-slate-label)">Any concurrent write between GET and SET causes silent data loss,</tspan>
+      <tspan x="32" dy="13" style="fill: var(--diagram-slate-label)">requiring distributed locks or WATCH transactions to mutate safely.</tspan>
     </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-danger-border)" stroke-width="1.2"/>
@@ -248,8 +262,8 @@
         <line x1="0" y1="48" x2="290" y2="48" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
 
         <!-- Row 2: city (highlighted in emerald) -->
-        <text x="65" y="63" font-size="9" class="t-mono" fill="var(--diagram-success)" text-anchor="middle">city</text>
-        <text x="210" y="63" font-size="9" font-weight="700" class="t-mono" fill="var(--diagram-success)" text-anchor="middle">"Pune" → "Mumbai"</text>
+        <text x="65" y="63" font-size="9" class="t-mono" text-anchor="middle" style="fill: var(--diagram-emerald-label)">city</text>
+        <text x="210" y="63" font-size="9" font-weight="700" class="t-mono" text-anchor="middle" style="fill: var(--diagram-emerald-label)">"Pune" → "Mumbai"</text>
 
         <!-- Unbroken Outer Border -->
         <rect x="0" y="0" width="290" height="75" rx="5" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1"/>
@@ -271,8 +285,8 @@
       <tspan class="t-text">User profiles, shopping carts, and partial updates.</tspan>
     </text>
     <text x="32" y="285" font-size="9" class="t-muted">
-      <tspan x="32" dy="0">Uses memory-efficient <tspan font-weight="600">listpack / ziplist</tspan> encoding when</tspan>
-      <tspan x="32" dy="13">fields &lt; 128 items, saving up to 60% memory overhead.</tspan>
+      <tspan x="32" dy="0" style="fill: var(--diagram-slate-label)">Uses memory-efficient <tspan font-weight="600" style="fill: var(--diagram-slate-label)">listpack / ziplist</tspan> encoding when</tspan>
+      <tspan x="32" dy="13" style="fill: var(--diagram-slate-label)">fields &lt; 128 items, saving up to 60% memory overhead.</tspan>
     </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1.2"/>

@@ -524,12 +524,12 @@ throughput and creates unnecessary database bottlenecks.
 ---------------------------
 
 .. figure:: ../networking/assets/dns-resolution-chain.svg
-   :alt: Visual breakdown of DNS query resolution showing the recursive resolver querying root servers, TLD nameservers, and authoritative nameservers, followed by caching the record with a TTL.
+   :alt: A recursive resolver follows referrals from root and TLD nameservers to the authoritative nameserver.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   DNS translates human-readable domain names into IP addresses through a hierarchical resolution and caching chain.
+   On a cache miss, the resolver follows referrals to the authoritative nameserver.
 
 Problem Statement
 ~~~~~~~~~~~~~~~~~

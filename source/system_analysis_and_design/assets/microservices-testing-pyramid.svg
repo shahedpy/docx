@@ -91,13 +91,27 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       @media (prefers-reduced-motion: reduce) {
         .flow-stream { animation: none !important; stroke-dasharray: none !important; }
         .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #475569;
+        --diagram-sky-label-3: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #7DD3FC;
+          --diagram-sky-label-2: #CBD5E1;
+          --diagram-sky-label-3: #A8B6C8;
+        }
       }
     </style>
     <filter id="tp-shadow" x="-4%" y="-4%" width="108%" height="112%">
@@ -144,8 +158,8 @@
   <!-- Tier 2: Integration Testing -->
   <g filter="url(#tp-shadow)">
     <rect x="148" y="234" width="360" height="62" rx="10" fill="var(--diagram-accent-tint)"/>
-    <text x="328" y="259" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--diagram-accent)">Integration Tests (Testcontainers)</text>
-    <text x="328" y="280" text-anchor="middle" font-size="11.5" class="muted">REST controllers · real DB &amp; Kafka containers</text>
+    <text x="328" y="259" text-anchor="middle" font-size="13.5" font-weight="700" style="fill: var(--diagram-sky-label)">Integration Tests (Testcontainers)</text>
+    <text x="328" y="280" text-anchor="middle" font-size="11.5" class="muted" style="fill: var(--diagram-sky-label-2)">REST controllers · real DB &amp; Kafka containers</text>
     <rect x="148" y="234" width="360" height="62" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
   </g>
 
@@ -153,7 +167,7 @@
   <g filter="url(#tp-shadow)">
     <rect x="108" y="308" width="440" height="66" rx="10" fill="var(--diagram-success-tint)"/>
     <text x="328" y="334" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--diagram-success)">Unit Tests (JUnit 5 · Mockito)</text>
-    <text x="328" y="356" text-anchor="middle" font-size="12" class="muted">Isolated domain &amp; service rules in milliseconds per commit</text>
+    <text x="328" y="356" text-anchor="middle" font-size="12" class="muted" style="fill: var(--diagram-sky-label-3)">Isolated domain &amp; service rules in milliseconds per commit</text>
     <rect x="108" y="308" width="440" height="66" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
   </g>
 
@@ -175,7 +189,7 @@
   <g filter="url(#tp-shadow)">
     <rect x="576" y="240" width="356" height="134" rx="14" fill="var(--diagram-band)"/>
     <path d="M576 254 Q576 240 590 240 H918 Q932 240 932 254 V274 H576 Z" fill="var(--diagram-accent-tint)"/>
-    <text x="594" y="262" font-size="13.5" font-weight="700" style="fill:var(--diagram-accent)">Resilience &amp; Readiness Checks</text>
+    <text x="594" y="262" font-size="13.5" font-weight="700" style="fill: var(--diagram-sky-label)">Resilience &amp; Readiness Checks</text>
 
     <rect x="592" y="286" width="324" height="74" rx="9" fill="var(--diagram-surface)"/>
     <text x="608" y="308" font-size="12.5" font-weight="700">Probes &amp; Chaos Verification</text>

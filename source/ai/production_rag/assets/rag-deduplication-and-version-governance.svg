@@ -135,6 +135,26 @@
         --badge-indigo-text: #FFFFFF;
         --diagram-shadow: rgba(15, 23, 42, 0.06);
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label-2: #000000;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label-2: #082F49;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
 
     <filter id="card-shadow-3" x="-4%" y="-4%" width="108%" height="112%">
@@ -148,10 +168,10 @@
   <!-- Header -->
   <g id="header-group">
     <rect x="36" y="14" width="286" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" letter-spacing="0.5">CORPUS PURITY • DEDUPLICATION &amp; GOVERNANCE</text>
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" letter-spacing="0.5" style="fill: var(--diagram-amber-label)">CORPUS PURITY • DEDUPLICATION &amp; GOVERNANCE</text>
 
     <rect x="710" y="14" width="214" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="817" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">Every Top-k Slot Must Count</text>
+    <text x="817" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-sky-label)">Every Top-k Slot Must Count</text>
 
     <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Three-Tier Deduplication &amp; Version Conflict Governance</text>
     <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Unchecked duplicates crowd out relevant passages; unmanaged versions force models into arbitrary hallucinations.</text>
@@ -167,9 +187,9 @@
     <g transform="translate(50, 124)">
       <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <rect x="10" y="8" width="102" height="18" rx="3" fill="var(--diagram-success)" />
-      <text x="61" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">1. EXACT DUPLICATE</text>
+      <text x="61" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">1. EXACT DUPLICATE</text>
       <rect x="328" y="8" width="64" height="18" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
-      <text x="360" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">CHEAP O(1)</text>
+      <text x="360" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">CHEAP O(1)</text>
 
       <text x="10" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">sha256(normalize_spaces(text.lower()))</text>
       <text x="10" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Drops identical uploads, replicated sections, and redundant records.</text>
@@ -179,9 +199,9 @@
     <g transform="translate(50, 194)">
       <rect width="402" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <rect x="10" y="8" width="98" height="18" rx="3" fill="var(--diagram-accent)" />
-      <text x="59" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">2. NEAR DUPLICATE</text>
+      <text x="59" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2); fill-opacity: 1">2. NEAR DUPLICATE</text>
       <rect x="332" y="8" width="60" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-      <text x="362" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">MEDIUM</text>
+      <text x="362" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">MEDIUM</text>
 
       <text x="10" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-text)">Jaccard = len(sa &amp; sb) / len(sa | sb) &gt; 0.90</text>
       <text x="10" y="52" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Shingling / MinHash catches minor wording tweaks and revisions.</text>
@@ -202,7 +222,7 @@
     <!-- Danger Callout Box (y=334, h=74) -->
     <g transform="translate(50, 334)">
       <rect width="402" height="74" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-danger)">CRITICAL IMPACT ON RETRIEVAL QUALITY</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-red-label)">CRITICAL IMPACT ON RETRIEVAL QUALITY</text>
       <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
         <tspan x="12" dy="0">Without deduplication, top_k = 5 returns 5 copies of the same refund</tspan>
         <tspan x="12" dy="13">policy (v2, v3, FAQ page, support email). Every diverse evidence slot is</tspan>
@@ -217,7 +237,7 @@
   <g id="versioning-container" filter="url(#card-shadow-3)">
     <rect x="494" y="88" width="430" height="330" rx="10" fill="var(--diagram-surface)" />
     <path d="M 494 98 A 10 10 0 0 1 504 88 L 914 88 A 10 10 0 0 1 924 98 L 924 114 L 494 114 Z" fill="var(--diagram-warning-surface)" />
-    <text x="506" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-warning)">VERSION CONFLICTS &amp; CONTRADICTION GOVERNANCE</text>
+    <text x="506" y="105" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" style="fill: var(--diagram-amber-label)">VERSION CONFLICTS &amp; CONTRADICTION GOVERNANCE</text>
 
     <!-- The Contradiction Hazard Box (y=124, h=76) -->
     <g transform="translate(508, 124)">
@@ -226,8 +246,8 @@
       <text x="82" y="20.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">CONTRADICTION HAZARD</text>
 
       <text x="12" y="38" font-family="monospace" font-size="7.5" fill="var(--diagram-danger)">
-        <tspan x="12" dy="0">policy_v2.pdf : "Refunds processed within 14 days."</tspan>
-        <tspan x="12" dy="12">policy_v3.pdf : "Refunds processed within 30 days."</tspan>
+        <tspan x="12" dy="0" style="fill: var(--diagram-red-label)">policy_v2.pdf : "Refunds processed within 14 days."</tspan>
+        <tspan x="12" dy="12" style="fill: var(--diagram-red-label)">policy_v3.pdf : "Refunds processed within 30 days."</tspan>
       </text>
       <text x="12" y="68" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text)">If both indexed, model picks randomly or blends an untrue compromise.</text>
     </g>
@@ -238,12 +258,12 @@
 
       <!-- Fix 1 -->
       <rect x="10" y="8" width="124" height="18" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
-      <text x="72" y="20" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">1. INDEX CURRENT ONLY</text>
+      <text x="72" y="20" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">1. INDEX CURRENT ONLY</text>
       <text x="144" y="20" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Superseded documents never enter vector index</text>
 
       <!-- Fix 2 -->
       <rect x="10" y="44" width="124" height="18" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-      <text x="72" y="56" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">2. METADATA FILTER</text>
+      <text x="72" y="56" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label)">2. METADATA FILTER</text>
       <text x="144" y="56" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">Enforce filter={"status": "current"} at retrieval</text>
 
       <!-- Fix 3 -->
@@ -255,7 +275,7 @@
     <!-- Governance Callout (y=334, h=74) -->
     <g transform="translate(508, 334)">
       <rect width="402" height="74" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning)">THE CORE GOVERNANCE QUESTION</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-amber-label)">THE CORE GOVERNANCE QUESTION</text>
       <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">
         <tspan x="12" dy="0">"Who marks a document superseded in your organization?"</tspan>
         <tspan x="12" dy="13">If the answer is "nobody", no reranker or prompt can prevent the</tspan>

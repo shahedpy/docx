@@ -95,6 +95,18 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-violet-label: #7C3AED;
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-violet-label: #C4B5FD;
+          --diagram-sky-label: #38BDF8;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -110,7 +122,7 @@
   <!-- Header -->
   <g id="header-group">
     <rect x="36" y="18" width="220" height="22" rx="5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-purple)" letter-spacing="0.5">MODEL TOOL INVOCATION</text>
+    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-violet-label)">MODEL TOOL INVOCATION</text>
 
     <text x="36" y="66" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Function Calling Multi-Turn Execution Loop</text>
     <text x="36" y="88" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">The model proposes a call; the application validates and executes it.</text>
@@ -121,7 +133,7 @@
     <rect width="200" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 190 A 10 10 0 0 1 200 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
     <line x1="0" y1="38" x2="200" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
-    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">1. Tool Declaration</text>
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-violet-label)">1. Tool Declaration</text>
 
     <g transform="translate(14, 52)">
       <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Host Supplies Schemas</text>
@@ -152,7 +164,7 @@
     <rect width="200" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 190 A 10 10 0 0 1 200 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
     <line x1="0" y1="38" x2="200" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
-    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">2. Model Selection</text>
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-violet-label)">2. Model Selection</text>
 
     <g transform="translate(14, 52)">
       <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">LLM Outputs tool_calls</text>
@@ -184,7 +196,7 @@
     <rect width="200" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 190 A 10 10 0 0 1 200 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
     <line x1="0" y1="38" x2="200" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
-    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">3. Application Execution</text>
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-violet-label)">3. Application Execution</text>
 
     <g transform="translate(14, 52)">
       <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Application Dispatch</text>
@@ -216,7 +228,7 @@
     <rect width="198" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 188 A 10 10 0 0 1 198 10 V 38 H 0 Z" fill="var(--diagram-purple-surface)" />
     <line x1="0" y1="38" x2="198" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1" />
-    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">4. State Synthesis</text>
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-violet-label)">4. State Synthesis</text>
 
     <g transform="translate(14, 52)">
       <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Append Result to Turns</text>
@@ -226,7 +238,7 @@
       <text x="8" y="58" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)">"role": "tool"</text>
       <text x="8" y="72" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text)">"tool_call_id": "982a"</text>
       <text x="8" y="86" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-text-muted)">"content": "{\"cpu\":42}"</text>
-      <text x="8" y="100" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-accent)">Tool result returned</text>
+      <text x="8" y="100" font-family="Courier,monospace,sans-serif" font-size="9" style="fill: var(--diagram-sky-label)">Tool result returned</text>
 
       <text x="0" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">State preserved across</text>
       <text x="0" y="146" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">subsequent turns.</text>

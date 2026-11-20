@@ -83,10 +83,22 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-sky-label-2: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #7DD3FC;
+          --diagram-sky-label-2: #A8B6C8;
+        }
+      }
     </style>
     <filter id="vram-shadow" x="-3%" y="-3%" width="106%" height="108%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -119,7 +131,7 @@
     <!-- Card header -->
     <path d="M28 164 Q28 152 40 152 H300 Q312 152 312 164 V184 H28 Z" fill="var(--diagram-accent-tint)"/>
     <line x1="28" y1="184" x2="312" y2="184" stroke="var(--diagram-accent)" stroke-width="1" opacity="0.3"/>
-    <text x="42" y="171" font-size="13" font-weight="750" style="fill:var(--diagram-accent)">1. The Numbers the Model Learns</text>
+    <text x="42" y="171" font-size="13" font-weight="750" style="fill: var(--diagram-sky-label)">1. The Numbers the Model Learns</text>
 
     <text x="42" y="206" font-size="11.5" font-weight="700">Parameter Definition:</text>
     <text x="42" y="222" font-size="11" class="muted">Internal mathematical weights &amp; biases</text>
@@ -152,7 +164,7 @@
     <text x="358" y="211" font-size="11" font-weight="750">7 Billion Parameter Model (7B)</text>
     <text x="358" y="228" font-size="10.5" class="mono">• FP16 : 7B × 2B = <tspan font-weight="700">14 GB VRAM</tspan></text>
     <text x="358" y="244" font-size="9.5" class="muted">Target: 1x 24GB GPU (RTX 4090 / A10G)</text>
-    <text x="358" y="260" font-size="10.5" class="mono">• INT4 : 7B × 0.5B = <tspan font-weight="700">3.5 GB</tspan> (Edge / CPU)</text>
+    <text x="358" y="260" font-size="10.5" class="mono">• INT4: 7B × 0.5B = <tspan font-weight="700">3.5 GB</tspan> (Edge/CPU)</text>
     <rect x="348" y="194" width="264" height="74" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <!-- 70B Model Card -->
@@ -160,7 +172,7 @@
     <text x="358" y="293" font-size="11" font-weight="750">70 Billion Parameter Model (70B)</text>
     <text x="358" y="310" font-size="10.5" class="mono">• FP16 : 70B × 2B = <tspan font-weight="700">140 GB VRAM</tspan></text>
     <text x="358" y="326" font-size="9.5" class="muted">Target: 2x 80GB A100 or 4x 40GB A100</text>
-    <text x="358" y="342" font-size="10.5" class="mono">• INT4 : 70B × 0.5B = <tspan font-weight="700">35 GB</tspan> (1x 48GB GPU)</text>
+    <text x="358" y="342" font-size="10.5" class="mono">• INT4: 70B × 0.5B = <tspan font-weight="700">35 GB</tspan> (48GB GPU)</text>
     <rect x="348" y="276" width="264" height="76" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <text x="352" y="372" font-size="10" class="muted">Quantization slashes GPU host costs by 50–75%.</text>
@@ -195,7 +207,10 @@
     <rect x="660" y="294" width="260" height="74" rx="6" fill="var(--diagram-success-tint)"/>
     <text x="670" y="312" font-size="10.5" font-weight="800" style="fill:var(--diagram-success)">DEVOPS SIZING RULE:</text>
     <text x="670" y="330" font-size="11" font-weight="600">Never size GPU VRAM equal to weights!</text>
-    <text x="670" y="348" font-size="10" class="muted">A 14GB model will crash on a 16GB GPU under load.</text>
+    <text x="670" y="344" font-size="10" class="muted">
+      <tspan x="670" dy="0" style="fill: var(--diagram-sky-label-2)">A 14GB model may crash under load</tspan>
+      <tspan x="670" dy="12" style="fill: var(--diagram-sky-label-2)">on a 16GB GPU.</tspan>
+    </text>
     <rect x="660" y="294" width="260" height="74" rx="6" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
 
     <!-- Outer card border -->

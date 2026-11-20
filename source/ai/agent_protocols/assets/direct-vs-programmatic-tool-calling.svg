@@ -155,6 +155,36 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-violet-label: #7C3AED;
+        --diagram-sky-label: #0369A1;
+        --diagram-red-label: #B91C1C;
+        --diagram-sky-label-2: #0369A1;
+        --diagram-slate-label: #526176;
+        --diagram-blue-label: #000000;
+        --diagram-slate-label-2: #526176;
+        --diagram-emerald-label: #047857;
+        --diagram-red-label-2: #B91C1C;
+        --diagram-red-label-3: #DC2626;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-violet-label: #C4B5FD;
+          --diagram-sky-label: #38BDF8;
+          --diagram-red-label: #FCA5A5;
+          --diagram-sky-label-2: #7DD3FC;
+          --diagram-slate-label: #CBD5E1;
+          --diagram-blue-label: #0F172A;
+          --diagram-slate-label-2: #A8B6C8;
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label-2: #F87171;
+          --diagram-red-label-3: #FCA5A5;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
     <filter id="shadow" x="-3%" y="-4%" width="106%" height="110%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -176,7 +206,7 @@
   <!-- Header Section -->
   <g id="header-group">
     <rect x="36" y="18" width="190" height="22" rx="5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-purple)" letter-spacing="0.5">TOOL EXECUTION MODELS</text>
+    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-violet-label)">TOOL EXECUTION MODELS</text>
 
     <text x="36" y="64" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Direct vs. Programmatic Tool Calling</text>
     <text x="36" y="84" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Comparing multi-turn model tool dispatching against sandboxed programmatic code execution</text>
@@ -187,7 +217,7 @@
     <rect width="888" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow)" />
 
     <!-- Task Column -->
-    <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.3">TARGET GOAL</text>
+    <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="0.3" style="fill: var(--diagram-sky-label)">TARGET GOAL</text>
     <text x="16" y="37" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">Which project had the most failed runs yesterday?</text>
 
     <!-- Divider -->
@@ -196,10 +226,10 @@
     <!-- Tools Column -->
     <text x="350" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-purple)" letter-spacing="0.3">AVAILABLE TOOLS</text>
     <rect x="350" y="26" width="94" height="18" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
-    <text x="397" y="38.5" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)" text-anchor="middle">list_projects()</text>
+    <text x="397" y="38.5" font-family="Courier,monospace,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-violet-label)">list_projects()</text>
 
     <rect x="450" y="26" width="166" height="18" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
-    <text x="533" y="38.5" font-family="Courier,monospace,sans-serif" font-size="9" fill="var(--diagram-purple)" text-anchor="middle">get_runs(project, yesterday)</text>
+    <text x="533" y="38.5" font-family="Courier,monospace,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-violet-label)">get_runs(project, yesterday)</text>
 
     <!-- Divider -->
     <line x1="626" y1="10" x2="626" y2="42" stroke="var(--diagram-border-subtle)" stroke-width="1" />
@@ -211,7 +241,7 @@
       <text x="54" y="11" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)">B: 4 fail</text>
       <text x="110" y="11" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">C: 1 fail</text>
       <rect x="160" y="0" width="76" height="16" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="198" y="11" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">B IS WORST</text>
+      <text x="198" y="11" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">B IS WORST</text>
     </g>
   </g>
 
@@ -223,22 +253,22 @@
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 878 A 10 10 0 0 1 888 10 V 32 H 0 Z" fill="var(--diagram-accent-surface)" />
     <line x1="0" y1="32" x2="888" y2="32" stroke="var(--diagram-accent-border)" stroke-width="1" />
 
-    <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">Direct Tool Calling (Native Round-Trips)</text>
-    <text x="276" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">• 3 Model Turns • Raw Records in Context</text>
+    <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-sky-label-2)">Direct Tool Calling (Native Round-Trips)</text>
+    <text x="276" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" style="fill: var(--diagram-slate-label)">• 3 Model Turns • Raw Records in Context</text>
 
     <rect x="724" y="7" width="150" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
-    <text x="799" y="19.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">PARALLEL API SUPPORTED</text>
+    <text x="799" y="19.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">PARALLEL API SUPPORTED</text>
 
     <!-- Step 1: Request Projects -->
     <g transform="translate(16, 42)">
       <rect width="20" height="16" rx="4" fill="var(--diagram-accent)" />
-      <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+      <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">1</text>
       <text x="26" y="12" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Request Projects</text>
 
       <!-- LLM Turn 1 -->
       <rect x="0" y="24" width="52" height="52" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-      <text x="26" y="47" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">LLM</text>
-      <text x="26" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Turn 1</text>
+      <text x="26" y="47" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">LLM</text>
+      <text x="26" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Turn 1</text>
 
       <!-- Arrow to tool -->
       <path d="M 52 48 H 76" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
@@ -248,24 +278,24 @@
       <rect x="80" y="24" width="88" height="52" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="124" y="43" font-family="Courier,monospace,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">list_projects()</text>
       <rect x="88" y="50" width="72" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="124" y="62.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">['A', 'B', 'C']</text>
+      <text x="124" y="62.5" font-family="Courier,monospace,sans-serif" font-size="8" text-anchor="middle" style="fill: var(--diagram-sky-label)">['A', 'B', 'C']</text>
 
       <!-- Connector to Turn 2 -->
       <path d="M 168 50 H 198" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
       <path d="M 168 50 H 198" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
-      <text x="183" y="42" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">IDs</text>
+      <text x="183" y="42" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">IDs</text>
     </g>
 
     <!-- Step 2: Request Runs for All Projects -->
     <g transform="translate(222, 42)">
       <rect width="20" height="16" rx="4" fill="var(--diagram-accent)" />
-      <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">2</text>
+      <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">2</text>
       <text x="26" y="12" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Request Runs (Parallel Calls)</text>
 
       <!-- LLM Turn 2 -->
       <rect x="0" y="24" width="52" height="52" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-      <text x="26" y="47" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">LLM</text>
-      <text x="26" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Turn 2</text>
+      <text x="26" y="47" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">LLM</text>
+      <text x="26" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Turn 2</text>
 
       <!-- Fan-out to 3 calls -->
       <path d="M 52 42 L 72 26" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" marker-end="url(#arr-purple)" />
@@ -280,11 +310,11 @@
         <!-- Glyphs: 3 pass, 2 fail -->
         <g transform="translate(86, 2)">
           <rect width="66" height="16" rx="2" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-          <text x="7" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
-          <text x="19" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
-          <text x="31" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
-          <text x="43" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
-          <text x="55" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
+          <text x="7" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="19" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label-2)">✗</text>
+          <text x="31" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label-2)">✗</text>
+          <text x="43" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="55" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
         </g>
       </g>
 
@@ -296,11 +326,11 @@
         <!-- Glyphs: 1 pass, 4 fail -->
         <g transform="translate(86, 2)">
           <rect width="66" height="16" rx="2" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-          <text x="7" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
-          <text x="19" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
-          <text x="31" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
-          <text x="43" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
-          <text x="55" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
+          <text x="7" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label)">✗</text>
+          <text x="19" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label)">✗</text>
+          <text x="31" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="43" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label)">✗</text>
+          <text x="55" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label)">✗</text>
         </g>
       </g>
 
@@ -312,11 +342,11 @@
         <!-- Glyphs: 4 pass, 1 fail -->
         <g transform="translate(86, 2)">
           <rect width="66" height="16" rx="2" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-          <text x="7" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
-          <text x="19" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
-          <text x="31" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-danger)" font-weight="700">✗</text>
-          <text x="43" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
-          <text x="55" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-emerald)" font-weight="700">✓</text>
+          <text x="7" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="19" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="31" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-red-label-2)">✗</text>
+          <text x="43" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="55" y="11.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">✓</text>
         </g>
       </g>
 
@@ -331,35 +361,35 @@
       
       <!-- Label on the data stream -->
       <rect x="254" y="34" width="138" height="15" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="323" y="44.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">15 Raw Records Ingested</text>
+      <text x="323" y="44.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">15 Raw Records Ingested</text>
       <text x="323" y="63" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Consumes Prompt Context</text>
     </g>
 
     <!-- Step 3: Count + Answer -->
     <g transform="translate(630, 42)">
       <rect width="20" height="16" rx="4" fill="var(--diagram-accent)" />
-      <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">3</text>
+      <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">3</text>
       <text x="26" y="12" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Token Count + Answer</text>
 
       <!-- LLM Turn 3 -->
       <rect x="0" y="24" width="52" height="52" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-      <text x="26" y="47" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">LLM</text>
-      <text x="26" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Turn 3</text>
+      <text x="26" y="47" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">LLM</text>
+      <text x="26" y="61" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Turn 3</text>
 
       <path d="M 52 50 H 76" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
       <path d="M 52 50 H 76" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
 
       <!-- Final Answer Card -->
       <rect x="80" y="20" width="134" height="60" rx="6" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald)" stroke-width="1.5" />
-      <text x="147" y="40" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-emerald)" text-anchor="middle">Project B</text>
-      <text x="147" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">4 Failures</text>
-      <text x="147" y="69" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Reasoning in token space</text>
+      <text x="147" y="40" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Project B</text>
+      <text x="147" y="55" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label-3)">4 Failures</text>
+      <text x="147" y="69" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Reasoning in token space</text>
     </g>
 
     <!-- Bottom summary line in Direct panel -->
     <rect x="16" y="160" width="856" height="26" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
     <text x="28" y="177" font-family="Inter,Arial,sans-serif" font-size="10">
-      <tspan font-weight="700" fill="var(--diagram-accent)">Direct Call Characteristic:</tspan>
+      <tspan font-weight="700" style="fill: var(--diagram-sky-label)">Direct Call Characteristic:</tspan>
       <tspan fill="var(--diagram-text)"> Supports parallel dispatches, but requires 3 model conversational round-trips with full raw payload context consumption.</tspan>
     </text>
   </g>
@@ -372,55 +402,55 @@
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 878 A 10 10 0 0 1 888 10 V 32 H 0 Z" fill="var(--diagram-emerald-surface)" />
     <line x1="0" y1="32" x2="888" y2="32" stroke="var(--diagram-emerald-border)" stroke-width="1" />
 
-    <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-emerald)">Programmatic Tool Calling (Code Mode)</text>
-    <text x="360" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)">• 1-2 Model Turns • In-Sandbox Filtering</text>
+    <text x="16" y="21" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-emerald-label)">Programmatic Tool Calling (Code Mode)</text>
+    <text x="360" y="21" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" style="fill: var(--diagram-slate-label-2)">• 1-2 Model Turns • In-Sandbox Filtering</text>
 
     <rect x="744" y="7" width="130" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-emerald)" stroke-width="1" />
-    <text x="809" y="19.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">TOKEN-EFFICIENT</text>
+    <text x="809" y="19.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">TOKEN-EFFICIENT</text>
 
     <!-- LEFT COLUMN: LLM Operations (Step 1 Write Program, Step 2 Answer) -->
     <g transform="translate(16, 54)">
       <!-- Step 1: Write Program -->
       <g transform="translate(0, 0)">
         <rect width="20" height="16" rx="4" fill="var(--diagram-emerald)" />
-        <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">1</text>
+        <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">1</text>
         <text x="26" y="12" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Write Program</text>
 
         <!-- LLM Box Turn 1 -->
         <rect x="6" y="22" width="56" height="46" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-        <text x="34" y="45" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">LLM</text>
-        <text x="34" y="58" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Turn 1</text>
+        <text x="34" y="45" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">LLM</text>
+        <text x="34" y="58" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Turn 1</text>
 
         <!-- Directed arrow connecting directly into Sandbox at x=190 -->
         <path d="M 62 45 H 190" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
         <path d="M 62 45 H 190" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-purple)" />
         <rect x="80" y="34" width="82" height="17" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
-        <text x="121" y="46" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Python Script</text>
+        <text x="121" y="46" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">Python Script</text>
       </g>
 
       <!-- Step 2: Answer & Result -->
       <g transform="translate(0, 84)">
         <rect width="20" height="16" rx="4" fill="var(--diagram-emerald)" />
-        <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">2</text>
+        <text x="10" y="11.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">2</text>
         <text x="26" y="12" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Answer &amp; Result</text>
 
         <!-- LLM Box Turn 2 -->
         <rect x="6" y="20" width="56" height="46" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
-        <text x="34" y="43" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">LLM</text>
-        <text x="34" y="56" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Turn 2</text>
+        <text x="34" y="43" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">LLM</text>
+        <text x="34" y="56" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">Turn 2</text>
 
         <!-- Arrow receiving counts directly from Sandbox at x=190 -->
         <path d="M 190 43 H 66" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
         <path d="M 190 43 H 66" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
         <rect x="74" y="32" width="94" height="17" rx="3" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
-        <text x="121" y="44" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Selected Counts</text>
+        <text x="121" y="44" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Selected Counts</text>
 
         <!-- Result Pill attached below LLM - plenty of clearance -->
         <g transform="translate(0, 74)">
           <rect width="170" height="28" rx="4" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald)" stroke-width="1.2" />
-          <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-emerald)">Project B:</text>
-          <text x="70" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-danger)">4 Failures</text>
-          <text x="128" y="17.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-text-muted)">(Exact)</text>
+          <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" style="fill: var(--diagram-emerald-label)">Project B:</text>
+          <text x="70" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-red-label-3)">4 Failures</text>
+          <text x="128" y="17.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" style="fill: var(--diagram-slate-label-2)">(Exact)</text>
         </g>
       </g>
     </g>
@@ -432,7 +462,7 @@
       <rect width="390" height="192" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-emerald)" stroke-width="1.5" stroke-dasharray="4 2" />
       <rect x="92" y="-9" width="206" height="18" rx="3" fill="var(--diagram-surface)" />
       <rect x="92" y="-9" width="206" height="18" rx="3" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald)" stroke-width="1" />
-      <text x="195" y="3.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">CODE SANDBOX (ISOLATED RUNTIME)</text>
+      <text x="195" y="3.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">CODE SANDBOX (ISOLATED RUNTIME)</text>
 
       <!-- Stage 1 inside sandbox: Positioned at y=30 to align with list_projects() and avoid header collision -->
       <g transform="translate(10, 30)">
@@ -440,7 +470,7 @@
         <text x="8" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">1. Call list_projects()</text>
         <path d="M 112 15 H 124" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
         <rect x="128" y="5" width="124" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-        <text x="190" y="18.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-accent)" text-anchor="middle">projs = ['A', 'B', 'C']</text>
+        <text x="190" y="18.5" font-family="Courier,monospace,sans-serif" font-size="8" text-anchor="middle" style="fill: var(--diagram-sky-label)">projs = ['A', 'B', 'C']</text>
         <text x="312" y="19" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-text-muted)">IDs in RAM</text>
       </g>
 
@@ -452,7 +482,7 @@
         <rect x="128" y="5" width="124" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
         <text x="190" y="18.5" font-family="Courier,monospace,sans-serif" font-size="8" fill="var(--diagram-purple)" text-anchor="middle">gather(get_runs(p))</text>
         <rect x="256" y="5" width="106" height="20" rx="3" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
-        <text x="309" y="18.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">15 Records in RAM</text>
+        <text x="309" y="18.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">15 Records in RAM</text>
       </g>
 
       <!-- Stage 3 inside sandbox: Deterministic Code Filter -->
@@ -467,27 +497,27 @@
       <!-- Stage 4 inside sandbox: Local Aggregation -->
       <g transform="translate(10, 144)">
         <rect width="370" height="34" rx="4" fill="var(--diagram-emerald-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1.2" />
-        <text x="8" y="21" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-emerald)">4. Local Aggregation</text>
+        <text x="8" y="21" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" style="fill: var(--diagram-emerald-label)">4. Local Aggregation</text>
         <path d="M 112 17 H 124" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.2" />
         <rect x="128" y="5" width="234" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-emerald-border)" stroke-width="1" />
-        <text x="245" y="20.5" font-family="Courier,monospace,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Counter(failed) -> {'A': 2, 'B': 4, 'C': 1}</text>
+        <text x="245" y="20.5" font-family="Courier,monospace,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Counter(failed) -> {'A': 2, 'B': 4, 'C': 1}</text>
       </g>
     </g>
 
     <!-- Connectors between Sandbox and Host Tools / APIs - lowered so they point cleanly to API boxes, well below the header line -->
     <!-- Top connector: API call 1 & return - aligned with list_projects() at y=94 and y=110 -->
     <path d="M 596 94 H 666" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
-    <text x="631" y="88" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">API call</text>
+    <text x="631" y="88" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">API call</text>
 
     <path d="M 666 110 H 596" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
-    <text x="631" y="122" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">IDs return</text>
+    <text x="631" y="122" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">IDs return</text>
 
     <!-- Bottom connector: Parallel API calls & raw returns - aligned with get_runs group at y=144 and y=162 -->
     <path d="M 596 144 H 666" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-accent)" />
-    <text x="631" y="138" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">API calls (parallel)</text>
+    <text x="631" y="138" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">API calls (parallel)</text>
 
     <path d="M 666 162 H 596" fill="none" stroke="var(--diagram-emerald)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-emerald)" />
-    <text x="631" y="174" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" fill="var(--diagram-emerald)" text-anchor="middle">Run records return</text>
+    <text x="631" y="174" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Run records return</text>
 
     <!-- RIGHT COLUMN: External Host Tools / APIs Container -->
     <g transform="translate(666, 54)">
@@ -524,7 +554,7 @@
     <!-- Bottom summary line in Programmatic panel - perfectly padded with 16px above and 12px below -->
     <rect x="16" y="262" width="856" height="26" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
     <text x="28" y="279" font-family="Inter,Arial,sans-serif" font-size="10">
-      <tspan font-weight="700" fill="var(--diagram-emerald)">Programmatic Call Characteristic:</tspan>
+      <tspan font-weight="700" style="fill: var(--diagram-emerald-label)">Programmatic Call Characteristic:</tspan>
       <tspan fill="var(--diagram-text)"> Same 4 API calls executed; code execution adds sandbox overhead while cutting model turns and context token bloat.</tspan>
     </text>
   </g>
@@ -534,16 +564,16 @@
     <rect width="888" height="76" rx="8" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" filter="url(#shadow)" />
     
     <text x="20" y="24" font-family="Inter,Arial,sans-serif" font-size="11">
-      <tspan font-weight="800" fill="var(--diagram-purple)">Key Architectural Trade-Off:</tspan>
+      <tspan font-weight="800" style="fill: var(--diagram-violet-label)">Key Architectural Trade-Off:</tspan>
       <tspan x="190" font-weight="500" fill="var(--diagram-text)">Programmatic tool calling offloads data filtering, arithmetic, and loop orchestration to deterministic code in a sandbox.</tspan>
     </text>
     <text x="20" y="44" font-family="Inter,Arial,sans-serif" font-size="11">
-      <tspan font-weight="800" fill="var(--diagram-purple)">Cost &amp; Context Economy:</tspan>
+      <tspan font-weight="800" style="fill: var(--diagram-violet-label)">Cost &amp; Context Economy:</tspan>
       <tspan x="190" font-weight="500" fill="var(--diagram-text)">Preserves identical backend API work while significantly reducing intermediate model turns and context token consumption.</tspan>
     </text>
     <text x="20" y="63" font-family="Inter,Arial,sans-serif" font-size="10.5">
-      <tspan font-weight="700" fill="var(--diagram-text-muted)">Takeaway Principle:</tspan>
-      <tspan x="190" font-weight="500" fill="var(--diagram-text-muted)">Use Direct calling for simple single-step actions; use Programmatic calling (Code Mode) for multi-step pipelines and data transformations.</tspan>
+      <tspan font-weight="700" style="fill: var(--diagram-slate-label-2)">Takeaway Principle:</tspan>
+      <tspan x="190" font-weight="500" style="fill: var(--diagram-slate-label-2)">Use Direct calling for simple single-step actions; use Programmatic calling (Code Mode) for multi-step pipelines and data transformations.</tspan>
     </text>
   </g>
 </svg>

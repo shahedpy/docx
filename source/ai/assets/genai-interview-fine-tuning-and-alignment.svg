@@ -99,6 +99,24 @@
       .font-mono {
         font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label-on-light: #172033;
+        --diagram-sky-label-on-dark: #0EA5E9;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-emerald-label: #047857;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-sky-label-on-dark: #94A3B8;
+          --diagram-slate-label: #172033;
+          --diagram-emerald-label: #34D399;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
 
     <linearGradient id="tuneBgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -106,7 +124,7 @@
       <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
     </linearGradient>
 
-    <marker id="arrow-tune" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-tune" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
     </marker>
   </defs>
@@ -135,7 +153,7 @@
       <g transform="translate(0, 0)">
         <rect x="0" y="0" width="232" height="74" rx="8" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" />
         <rect x="12" y="10" width="160" height="20" rx="4" fill="var(--diagram-highlight, #D97706)" />
-        <text x="92" y="24" class="font-sans" font-size="9.5" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">Needs Knowledge &#8594; RAG</text>
+        <text x="92" y="24" class="font-sans" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">Needs Knowledge &#8594; RAG</text>
         <text x="12" y="46" class="font-sans" font-size="9.5" fill="var(--diagram-title, #0F172A)">• Dynamic / rapidly changing facts</text>
         <text x="12" y="60" class="font-sans" font-size="9.5" fill="var(--diagram-title, #0F172A)">• Strict source attribution &amp; citations</text>
       </g>
@@ -173,11 +191,11 @@
       <!-- Frozen Base Model Card -->
       <rect x="0" y="0" width="170" height="130" rx="8" fill="var(--diagram-code-bg, #101C2A)" stroke="var(--diagram-code-border, #25364A)" stroke-width="1.5" />
       <text x="14" y="22" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-code-text, #D9FBEF)">Base Model</text>
-      <text x="14" y="38" class="font-mono" font-size="10" fill="var(--diagram-text-muted, #475569)">W₀ ∈ ℝ^(d × k)</text>
+      <text x="14" y="38" class="font-mono" font-size="10" style="fill: var(--diagram-sky-label-on-dark)">W₀ ∈ ℝ^(d × k)</text>
       <rect x="14" y="52" width="70" height="18" rx="4" fill="var(--diagram-rose, #E11D48)" />
-      <text x="49" y="64" class="font-sans" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">FROZEN</text>
-      <text x="14" y="88" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">Pre-trained weights</text>
-      <text x="14" y="102" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">4-bit NF4 in QLoRA</text>
+      <text x="49" y="64" class="font-sans" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">FROZEN</text>
+      <text x="14" y="88" class="font-sans" font-size="9" style="fill: var(--diagram-sky-label-on-dark)">Pre-trained weights</text>
+      <text x="14" y="102" class="font-sans" font-size="9" style="fill: var(--diagram-sky-label-on-dark)">4-bit NF4 in QLoRA</text>
 
       <!-- Low-Rank Adapter Box (LoRA) -->
       <g transform="translate(186, 0)">
@@ -187,10 +205,10 @@
 
         <!-- Matrix A & B representation -->
         <rect x="14" y="50" width="64" height="18" rx="3" fill="var(--diagram-highlight, #D97706)" />
-        <text x="46" y="62" class="font-mono" font-size="8.5" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">B (d × r)</text>
+        <text x="46" y="62" class="font-mono" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">B (d × r)</text>
 
         <rect x="14" y="74" width="64" height="18" rx="3" fill="var(--diagram-highlight, #D97706)" />
-        <text x="46" y="86" class="font-mono" font-size="8.5" font-weight="700" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">A (r × k)</text>
+        <text x="46" y="86" class="font-mono" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">A (r × k)</text>
 
         <text x="46" y="112" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">r = 8 or 16</text>
       </g>
@@ -214,7 +232,7 @@
     <rect x="0" y="0" width="250" height="270" rx="10" fill="var(--diagram-surface, #FFFFFF)" />
     <path d="M 0 10 Q 0 0 10 0 L 240 0 Q 250 0 250 10 L 250 30 L 0 30 Z" fill="var(--diagram-success-bg, #D1FAE5)" />
     <line x1="0" y1="30" x2="250" y2="30" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-success, #059669)">03. Alignment: DPO vs RLHF</text>
+    <text x="14" y="20" class="font-sans" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">03. Alignment: DPO vs RLHF</text>
 
     <g transform="translate(14, 44)">
       <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Pairwise Preference Optimization:</text>
@@ -223,7 +241,7 @@
       <g transform="translate(0, 20)">
         <rect x="0" y="0" width="222" height="42" rx="6" fill="var(--diagram-success-bg, #D1FAE5)" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
         <rect x="10" y="10" width="84" height="22" rx="4" fill="var(--diagram-success, #059669)" />
-        <text x="52" y="24" class="font-mono" font-size="9" font-weight="700" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">Answer A  ✓</text>
+        <text x="52" y="24" class="font-mono" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">Answer A  ✓</text>
         <text x="102" y="24" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">Preferred response (y_w)</text>
       </g>
 
@@ -231,7 +249,7 @@
       <g transform="translate(0, 70)">
         <rect x="0" y="0" width="222" height="42" rx="6" fill="var(--diagram-rose-bg, #FFE4E6)" stroke="var(--diagram-rose, #E11D48)" stroke-width="1.5" />
         <rect x="10" y="10" width="84" height="22" rx="4" fill="var(--diagram-rose, #E11D48)" />
-        <text x="52" y="24" class="font-mono" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">Answer B  ✗</text>
+        <text x="52" y="24" class="font-mono" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">Answer B  ✗</text>
         <text x="102" y="24" class="font-sans" font-size="9" fill="var(--diagram-text, #1E293B)">Dispreferred (y_l)</text>
       </g>
 

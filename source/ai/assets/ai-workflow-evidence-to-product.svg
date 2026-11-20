@@ -159,17 +159,33 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .06)" />
     </filter>
-    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="11" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #6D4AFF)" />
     </marker>
     <marker id="arrow-success" viewBox="-2 -2 18 16" refX="11" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success, #059669)" />
     </marker>
-    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="11" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <marker id="arrow-warning" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-warning, #D97706)" />
     </marker>
   </defs>
@@ -246,9 +262,9 @@
     <!-- Centered Feedback Badge Pill -->
     <rect x="270" y="532" width="660" height="28" rx="14" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.5" filter="url(#shadow)" />
     <circle cx="286" cy="546" r="8" fill="var(--diagram-warning, #D97706)" />
-    <text x="286" y="549.5" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="900" fill="var(--badge-warning-text, #FFFFFF)" text-anchor="middle">&#x21A9;</text>
+    <text x="286" y="549.5" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="900" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">&#x21A9;</text>
     <text x="306" y="550" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning, #D97706)">
-      <tspan font-weight="800">REVISE FAILED CHECKS:</tspan>
+      <tspan font-weight="800" style="fill: var(--diagram-amber-label)">REVISE FAILED CHECKS:</tspan>
       <tspan font-weight="500" fill="var(--diagram-text, #1E293B)"> Invalidated assumptions feed back into evidence &amp; source validation</tspan>
     </text>
   </g>
@@ -388,10 +404,10 @@
 
     <!-- Header content -->
     <circle cx="880" cy="148" r="11" fill="var(--diagram-success, #059669)" />
-    <text x="880" y="152" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">3</text>
+    <text x="880" y="152" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">3</text>
     <text x="902" y="153" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title, #0F172A)">Productize</text>
     <rect x="1040" y="137" width="96" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1" />
-    <text x="1088" y="152" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle">Tested Version</text>
+    <text x="1088" y="152" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Tested Version</text>
 
     <!-- Top Graphic Box: Production App Window & Green Check -->
     <g id="productize-graphic">
@@ -416,7 +432,7 @@
       <!-- Verified Success Check Badge -->
       <circle cx="1066" cy="245" r="23" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="2" />
       <path d="M1056 245 L1063 252 L1076 238" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="1066" y="279" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-success, #059669)" text-anchor="middle" letter-spacing="0.5">DEPLOYED</text>
+      <text x="1066" y="279" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-emerald-label)">DEPLOYED</text>
     </g>
 
     <!-- Operational Detail Checklist -->
@@ -433,11 +449,11 @@
     <!-- Deliverable Box -->
     <rect x="874" y="415" width="260" height="26" rx="5" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
     <text x="884" y="432" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-text-muted, #526176)">ARTIFACT:</text>
-    <text x="946" y="432" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)">Production Release &amp; Runbook</text>
+    <text x="946" y="432" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Production Release &amp; Runbook</text>
 
     <!-- Bottom Stage Status Pill -->
     <rect x="874" y="452" width="260" height="34" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1" />
-    <text x="1004" y="473" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle">Outcome: Working Production V1</text>
+    <text x="1004" y="473" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Outcome: Working Production V1</text>
 
     <!-- Topmost stroke overlay -->
     <rect x="858" y="130" width="292" height="375" rx="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />

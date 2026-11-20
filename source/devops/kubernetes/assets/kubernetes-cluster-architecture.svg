@@ -83,8 +83,8 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono {
         font-family: "SFMono-Regular", Menlo, Consolas, monospace;
@@ -124,6 +124,16 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #7DD3FC;
+        }
+      }
     </style>
     <filter id="k8s-shadow" x="-4%" y="-4%" width="108%" height="112%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -156,9 +166,13 @@
     <rect x="24" y="206" width="110" height="88" rx="12" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
   </g>
 
+  <!-- Control Plane Container -->
+  <g filter="url(#k8s-shadow)">
+    <rect x="208" y="88" width="328" height="308" rx="14" fill="var(--diagram-band)"/>
+
   <!-- Connector: kubectl -> API Server -->
-  <path id="k8s-kubectl-path" d="M134 250 H224" class="flow-rail"/>
-  <path d="M134 250 H224" class="flow-stream" marker-end="url(#k8s-arrow-accent)"/>
+  <path id="k8s-kubectl-path" d="M134 250 H228" class="flow-rail"/>
+  <path d="M134 250 H228" class="flow-stream" marker-end="url(#k8s-arrow-accent)"/>
   <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
     <set attributeName="opacity" to="1" begin="0.05s"/>
     <animateMotion dur="2.2s" begin="0.05s" repeatCount="indefinite" rotate="auto">
@@ -166,12 +180,8 @@
     </animateMotion>
   </circle>
   <text x="171" y="236" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--diagram-accent)">HTTPS</text>
-
-  <!-- Control Plane Container -->
-  <g filter="url(#k8s-shadow)">
-    <rect x="208" y="88" width="328" height="308" rx="14" fill="var(--diagram-band)"/>
     <path d="M208 102 Q208 88 222 88 H522 Q536 88 536 102 V124 H208 Z" fill="var(--diagram-accent-tint)"/>
-    <text x="372" y="111" text-anchor="middle" font-size="14.5" font-weight="700" style="fill:var(--diagram-accent)">Control Plane</text>
+    <text x="372" y="111" text-anchor="middle" font-size="14.5" font-weight="700" style="fill: var(--diagram-sky-label)">Control Plane</text>
 
     <!-- Scheduler -->
     <g>
@@ -193,7 +203,7 @@
     <g>
       <rect x="228" y="218" width="288" height="64" rx="10" fill="var(--diagram-surface)"/>
       <path d="M228 228 Q228 218 238 218 H506 Q516 218 516 228 V243 H228 Z" fill="var(--diagram-accent-tint)"/>
-      <text x="372" y="235" text-anchor="middle" font-size="13.5" font-weight="700" class="mono" style="fill:var(--diagram-accent)">kube-apiserver</text>
+      <text x="372" y="235" text-anchor="middle" font-size="13.5" font-weight="700" class="mono" style="fill: var(--diagram-sky-label)">kube-apiserver</text>
       <text x="372" y="263" text-anchor="middle" font-size="12" font-weight="600">REST Hub · AuthN/Z · Admission · Watch</text>
       <rect x="228" y="218" width="288" height="64" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="2"/>
     </g>
@@ -243,7 +253,7 @@
 
     <!-- Node agents -->
     <rect x="606" y="132" width="152" height="30" rx="8" fill="var(--diagram-accent-tint)"/>
-    <text x="682" y="151" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--diagram-accent)">kubelet (node agent)</text>
+    <text x="682" y="151" text-anchor="middle" font-size="12" font-weight="600" style="fill: var(--diagram-sky-label)">kubelet (node agent)</text>
     <rect x="606" y="132" width="152" height="30" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
 
     <rect x="770" y="132" width="152" height="30" rx="8" fill="var(--diagram-surface)"/>
@@ -273,7 +283,7 @@
 
     <!-- Node agents -->
     <rect x="606" y="294" width="152" height="30" rx="8" fill="var(--diagram-accent-tint)"/>
-    <text x="682" y="313" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--diagram-accent)">kubelet (node agent)</text>
+    <text x="682" y="313" text-anchor="middle" font-size="12" font-weight="600" style="fill: var(--diagram-sky-label)">kubelet (node agent)</text>
     <rect x="606" y="294" width="152" height="30" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
 
     <rect x="770" y="294" width="152" height="30" rx="8" fill="var(--diagram-surface)"/>

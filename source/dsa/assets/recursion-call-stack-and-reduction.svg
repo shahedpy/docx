@@ -156,6 +156,28 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-slate-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+        --diagram-blue-label: #2563EB;
+        --diagram-sky-label: #475569;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label-on-light-2: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-slate-label-on-light: #0B1120;
+          --diagram-amber-label: #FBBF24;
+          --diagram-blue-label: #38BDF8;
+          --diagram-sky-label: #A8B6C8;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label-on-light-2: #0B1120;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06" />
@@ -180,7 +202,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="50" y="24" width="220" height="24" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1" />
-    <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #4F46E5)" letter-spacing="0.6">DSA / ALGORITHMIC PATTERNS</text>
+    <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-indigo-label)">DSA / ALGORITHMIC PATTERNS</text>
 
     <text x="50" y="78" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title, #0F172A)">Recursion: Call Stack Mechanics and Reduction Flow</text>
     <text x="50" y="104" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="400" fill="var(--diagram-text-muted, #475569)">How recursive problems decompose into self-similar calls, hold state in activation frames, and resolve return values.</text>
@@ -202,7 +224,7 @@
       <!-- Formula Container -->
       <g transform="translate(68, 218)">
         <rect width="394" height="84" rx="8" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1.2" />
-        <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #4F46E5)" letter-spacing="0.5">THE UNIVERSAL FORMULA</text>
+        <text x="14" y="22" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-indigo-label)">THE UNIVERSAL FORMULA</text>
         <text x="14" y="44" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Recursion = Smaller Subproblem</text>
         <text x="90" y="62" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">+ Self-Call + Base Case</text>
         <text x="14" y="76" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted, #475569)">Each step must make progress toward the termination boundary.</text>
@@ -223,9 +245,9 @@
       <g transform="translate(68, 385)">
         <rect width="394" height="88" rx="8" fill="var(--diagram-base-surface, #FFFBEB)" stroke="var(--diagram-base-border, #FDE68A)" stroke-width="1.2" />
         <rect x="14" y="10" width="50" height="20" rx="4" fill="var(--diagram-base, #D97706)" />
-        <text x="39" y="24" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">STOP</text>
+        <text x="39" y="24" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-slate-label-on-light)">STOP</text>
         <text x="72" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Base Case (Stopping Condition)</text>
-        <text x="16" y="46" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-base, #D97706)">if (n &lt;= 1) return 1;</text>
+        <text x="16" y="46" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-amber-label)">if (n &lt;= 1) return 1;</text>
         <text x="16" y="63" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text, #1E293B)">Tells the recursion when to terminate directly.</text>
         <text x="16" y="78" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #475569)">Without it, the function recurses infinitely into overflow.</text>
       </g>
@@ -236,9 +258,9 @@
         <rect x="14" y="10" width="50" height="20" rx="4" fill="var(--diagram-call, #2563EB)" />
         <text x="39" y="24" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">STEP</text>
         <text x="72" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Recursive Step (Self-Call)</text>
-        <text x="16" y="46" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-call, #2563EB)">return n * factorial(n - 1);</text>
+        <text x="16" y="46" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-blue-label)">return n * factorial(n - 1);</text>
         <text x="16" y="63" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text, #1E293B)">Calls the identical function on a strictly reduced input.</text>
-        <text x="16" y="78" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #475569)">Moves the state one step closer toward the base case.</text>
+        <text x="16" y="78" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" style="fill: var(--diagram-sky-label)">Moves the state one step closer toward the base case.</text>
       </g>
       <!-- Topmost outer border overlay -->
       <rect x="50" y="336" width="430" height="248" rx="14" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
@@ -279,7 +301,7 @@
 
     <text x="520" y="148" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title, #0F172A)">Execution Lifecycle: Tracing factorial(4) = 24</text>
     <rect x="940" y="133" width="195" height="22" rx="5" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1" />
-    <text x="1037" y="148" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle">Descent &amp; Ascent Flows</text>
+    <text x="1037" y="148" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-indigo-label)">Descent &amp; Ascent Flows</text>
 
     <!-- Code Preview Bar -->
     <g transform="translate(520, 172)">
@@ -293,7 +315,7 @@
     <text x="566" y="232" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-call, #2563EB)" text-anchor="middle">CALL PHASE &#x2193;</text>
     <text x="566" y="245" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Pushes frames</text>
 
-    <text x="1084" y="232" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-return, #059669)" text-anchor="middle">RETURN PHASE &#x2191;</text>
+    <text x="1084" y="232" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">RETURN PHASE &#x2191;</text>
     <text x="1084" y="245" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Evaluates &amp; pops</text>
 
     <!-- ==================== 4 STACK FRAMES ==================== -->
@@ -306,7 +328,7 @@
       <text x="30" y="16" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Frame 4: factorial(4)</text>
       <text x="396" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-call, #2563EB)" text-anchor="end">n = 4</text>
       <text x="16" y="44" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #1E293B)">Calls: 4 * factorial(3) [waits]</text>
-      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-return, #059669)">Returns: 4 * 6 = 24  (Final answer)</text>
+      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-emerald-label)">Returns: 4 * 6 = 24  (Final answer)</text>
       <rect width="410" height="74" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
     </g>
 
@@ -319,7 +341,7 @@
       <text x="30" y="16" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Frame 3: factorial(3)</text>
       <text x="396" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-call, #2563EB)" text-anchor="end">n = 3</text>
       <text x="16" y="44" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #1E293B)">Calls: 3 * factorial(2) [waits]</text>
-      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-return, #059669)">Returns: 3 * 2 = 6  (to Frame 4)</text>
+      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-emerald-label)">Returns: 3 * 2 = 6  (to Frame 4)</text>
       <rect width="410" height="74" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
     </g>
 
@@ -332,7 +354,7 @@
       <text x="30" y="16" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Frame 2: factorial(2)</text>
       <text x="396" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-call, #2563EB)" text-anchor="end">n = 2</text>
       <text x="16" y="44" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #1E293B)">Calls: 2 * factorial(1) [waits]</text>
-      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-return, #059669)">Returns: 2 * 1 = 2  (to Frame 3)</text>
+      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" style="fill: var(--diagram-emerald-label)">Returns: 2 * 1 = 2  (to Frame 3)</text>
       <rect width="410" height="74" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
     </g>
 
@@ -341,10 +363,10 @@
       <rect width="410" height="74" rx="8" fill="var(--diagram-base-surface, #FFFBEB)" />
       <line x1="0" y1="24" x2="410" y2="24" stroke="var(--diagram-base-border, #FDE68A)" stroke-width="1" />
       <circle cx="16" cy="12" r="6" fill="var(--diagram-base, #D97706)" />
-      <text x="30" y="16" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-base, #D97706)">Frame 1: factorial(1) &#x2014; BASE CASE HIT</text>
-      <text x="396" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-base, #D97706)" text-anchor="end">n = 1</text>
+      <text x="30" y="16" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-amber-label)">Frame 1: factorial(1) &#x2014; BASE CASE HIT</text>
+      <text x="396" y="16" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" text-anchor="end" style="fill: var(--diagram-amber-label)">n = 1</text>
       <text x="16" y="44" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Condition (n &lt;= 1) is TRUE &#x2192; Stops Recursion</text>
-      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-return, #059669)">Returns: 1  (unwinds call stack to Frame 2)</text>
+      <text x="16" y="63" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-emerald-label)">Returns: 1  (unwinds call stack to Frame 2)</text>
       <rect width="410" height="74" rx="8" fill="none" stroke="var(--diagram-base, #D97706)" stroke-width="1.6" />
     </g>
 
@@ -364,8 +386,8 @@
     <!-- Descent Callout Badge (Vertically Centered at y=415, height=30 => y=400) -->
     <g transform="translate(521, 400)">
       <rect width="90" height="30" rx="6" fill="var(--diagram-call-surface, #EFF6FF)" stroke="var(--diagram-call-border, #93C5FD)" stroke-width="1.2" filter="url(#shadow)" />
-      <text x="45" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-call, #2563EB)" text-anchor="middle">n - 1</text>
-      <text x="45" y="24" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-call, #2563EB)" text-anchor="middle">SUBPROBLEM</text>
+      <text x="45" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">n - 1</text>
+      <text x="45" y="24" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-blue-label)">SUBPROBLEM</text>
     </g>
 
     <!-- Step connectors branching from descent line into each frame -->
@@ -388,8 +410,8 @@
     <!-- Ascent Callout Badge (Vertically Centered at y=415, height=30 => y=400) -->
     <g transform="translate(1039, 400)">
       <rect width="90" height="30" rx="6" fill="var(--diagram-return-surface, #ECFDF5)" stroke="var(--diagram-return-border, #A7F3D0)" stroke-width="1.2" filter="url(#shadow)" />
-      <text x="45" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-return, #059669)" text-anchor="middle">val * n</text>
-      <text x="45" y="24" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-return, #059669)" text-anchor="middle">BUBBLE UP</text>
+      <text x="45" y="14" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">val * n</text>
+      <text x="45" y="24" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">BUBBLE UP</text>
     </g>
 
     <!-- Connectors feeding from frames into ascent line -->
@@ -410,38 +432,38 @@
         <!-- Step 1 (Base Case) -->
         <g id="step-base" transform="translate(0, 0)">
           <rect width="126" height="42" rx="6" fill="var(--diagram-base-surface, #FFFBEB)" stroke="var(--diagram-base, #D97706)" stroke-width="1.2" />
-          <text x="12" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-base, #D97706)">Step 1 (Base Case)</text>
-          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-base, #D97706)">factorial(1) = 1</text>
+          <text x="12" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-amber-label)">Step 1 (Base Case)</text>
+          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-amber-label)">factorial(1) = 1</text>
         </g>
 
         <!-- Arrow 1 -->
-        <text x="139" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-return, #059669)" text-anchor="middle">&#x2192;</text>
+        <text x="139" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">&#x2192;</text>
 
         <!-- Step 2 (Frame 2) -->
         <g id="step-frame2" transform="translate(152, 0)">
           <rect width="126" height="42" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
           <text x="12" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)">Step 2 (Frame 2)</text>
-          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-return, #059669)">2 * 1 = 2</text>
+          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">2 * 1 = 2</text>
         </g>
 
         <!-- Arrow 2 -->
-        <text x="291" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-return, #059669)" text-anchor="middle">&#x2192;</text>
+        <text x="291" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">&#x2192;</text>
 
         <!-- Step 3 (Frame 3) -->
         <g id="step-frame3" transform="translate(304, 0)">
           <rect width="126" height="42" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
           <text x="12" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)">Step 3 (Frame 3)</text>
-          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-return, #059669)">3 * 2 = 6</text>
+          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">3 * 2 = 6</text>
         </g>
 
         <!-- Arrow 3 -->
-        <text x="443" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="var(--diagram-return, #059669)" text-anchor="middle">&#x2192;</text>
+        <text x="443" y="27" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">&#x2192;</text>
 
         <!-- Step 4 (Result) -->
         <g id="step-result" transform="translate(456, 0)">
           <rect width="126" height="42" rx="6" fill="var(--diagram-return-surface, #ECFDF5)" stroke="var(--diagram-return, #059669)" stroke-width="1.4" />
           <text x="12" y="16" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)">Step 4 (Final Result)</text>
-          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-return, #059669)">4 * 6 = 24</text>
+          <text x="12" y="32" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-emerald-label)">4 * 6 = 24</text>
         </g>
       </g>
 
@@ -449,7 +471,7 @@
       <g transform="translate(14, 88)">
         <rect width="582" height="50" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
         <circle cx="20" cy="25" r="8" fill="var(--diagram-return, #059669)" />
-        <text x="20" y="29" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="900" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">&#x2713;</text>
+        <text x="20" y="29" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="900" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light-2)">&#x2713;</text>
         <text x="36" y="21" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">All 4 stack frames allocated and popped in strict LIFO order</text>
         <text x="36" y="37" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #475569)">Peak memory depth was 4 frames. Once Frame 4 resolves, all stack memory is completely reclaimed.</text>
       </g>

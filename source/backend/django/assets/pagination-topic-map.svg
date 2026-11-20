@@ -113,14 +113,17 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
-        .flow-packet {
-          display: none !important;
         }
+        .flow-packet, :has(> animateMotion) { display: none !important; }
       }
-        animate,
-        animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #526176;
         }
       }
     </style>
@@ -177,7 +180,7 @@
   <rect x="706" y="506" width="80" height="50" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
   <text x="746" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="66" data-safe-height="26"><tspan x="746" dy="0">2</tspan></text>
   <rect x="804" y="506" width="80" height="50" rx="8" fill="var(--diagram-accent, #087F5B)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
-  <text x="844" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="middle" data-safe-width="66" data-safe-height="26"><tspan x="844" dy="0">3</tspan></text>
+  <text x="844" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-header-text, #FFFFFF)" text-anchor="middle" data-safe-width="66" data-safe-height="26"><tspan x="844" dy="0" style="fill: var(--diagram-slate-label)">3</tspan></text>
   <rect x="902" y="506" width="80" height="50" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>
   <text x="942" y="538" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="middle" data-safe-width="66" data-safe-height="26"><tspan x="942" dy="0">4</tspan></text>
   <rect x="1000" y="506" width="80" height="50" rx="8" fill="var(--diagram-surface-strong, #ECFDF5)" stroke="var(--diagram-accent, #087F5B)" stroke-width="1.5"/>

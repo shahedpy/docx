@@ -101,6 +101,18 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
@@ -182,10 +194,10 @@
     <text x="190" y="440" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="190" dy="0">Higher (Double write)</tspan></text>
 
     <text x="70" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="70" dy="0">• Consistency:</tspan></text>
-    <text x="190" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="190" dy="0">Strong (In-sync)</tspan></text>
+    <text x="190" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="190" dy="0" style="fill: var(--diagram-emerald-label)">Strong (In-sync)</tspan></text>
 
     <text x="70" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="70" dy="0">• Data Loss Risk:</tspan></text>
-    <text x="190" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="190" dy="0">Near Zero</tspan></text>
+    <text x="190" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="190" dy="0" style="fill: var(--diagram-emerald-label)">Near Zero</tspan></text>
 
     <!-- Workload Suitability Box -->
     <rect x="70" y="504" width="306" height="94" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -220,7 +232,7 @@
 
     <!-- Node: Dirty Write Queue / Async Buffer -->
     <rect x="633" y="274" width="125" height="32" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1.2" stroke-dasharray="3 2"/>
-    <text x="695.5" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle"><tspan x="695.5" dy="0">Dirty Write Queue</tspan></text>
+    <text x="695.5" y="294" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle"><tspan x="695.5" dy="0" style="fill: var(--diagram-amber-label)">Dirty Write Queue</tspan></text>
 
     <!-- Node: Database -->
     <rect x="638" y="334" width="115" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="1.5"/>
@@ -236,12 +248,12 @@
 
     <!-- Step 2 Flow: Cache -> Application (Immediate Ack) -->
     <path id="path-wb-2" d="M 638 234 H 545" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-success)"/>
-    <text x="591.5" y="248" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle"><tspan x="591.5" dy="0">2. Instant Ack</tspan></text>
+    <text x="591.5" y="248" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle"><tspan x="591.5" dy="0" style="fill: var(--diagram-emerald-label)">2. Instant Ack</tspan></text>
 
     <!-- Step 3 Flow: Cache -> Dirty Write Queue -> Database (Async Flush) -->
     <path id="path-wb-3" d="M 695.5 248 V 274" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" marker-end="url(#arrow-warning)"/>
     <path id="path-wb-4" d="M 695.5 306 V 334" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-warning)"/>
-    <text x="623" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="end"><tspan x="623" dy="0">3. Async Batch</tspan></text>
+    <text x="623" y="323" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="end"><tspan x="623" dy="0" style="fill: var(--diagram-amber-label)">3. Async Batch</tspan></text>
 
     <!-- Divider Line -->
     <path d="M 447 394 H 753" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -250,10 +262,10 @@
     <text x="447" y="416" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="447" dy="0">Operational Characteristics:</tspan></text>
 
     <text x="447" y="440" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="447" dy="0">• Write Latency:</tspan></text>
-    <text x="567" y="440" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="567" dy="0">Ultra-Low (RAM speed)</tspan></text>
+    <text x="567" y="440" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="567" dy="0" style="fill: var(--diagram-emerald-label)">Ultra-Low (RAM speed)</tspan></text>
 
     <text x="447" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="447" dy="0">• Consistency:</tspan></text>
-    <text x="567" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-warning, #D97706)"><tspan x="567" dy="0">Eventual (Queue delay)</tspan></text>
+    <text x="567" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-warning, #D97706)"><tspan x="567" dy="0" style="fill: var(--diagram-amber-label)">Eventual (Queue delay)</tspan></text>
 
     <text x="447" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="447" dy="0">• Data Loss Risk:</tspan></text>
     <text x="567" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-danger, #DC2626)"><tspan x="567" dy="0">High (If cache crashes)</tspan></text>
@@ -315,10 +327,10 @@
     <text x="944" y="440" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)"><tspan x="944" dy="0">Moderate (Single DB write)</tspan></text>
 
     <text x="824" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="824" dy="0">• Cache Pollution:</tspan></text>
-    <text x="944" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="944" dy="0">Zero (No wasted RAM)</tspan></text>
+    <text x="944" y="462" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #059669)"><tspan x="944" dy="0" style="fill: var(--diagram-emerald-label)">Zero (No wasted RAM)</tspan></text>
 
     <text x="824" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text, #172033)"><tspan x="824" dy="0">• Read After Write:</tspan></text>
-    <text x="944" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-warning, #D97706)"><tspan x="944" dy="0">Incurs Initial Miss</tspan></text>
+    <text x="944" y="484" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-warning, #D97706)"><tspan x="944" dy="0" style="fill: var(--diagram-amber-label)">Incurs Initial Miss</tspan></text>
 
     <!-- Workload Suitability Box -->
     <rect x="824" y="504" width="306" height="94" rx="8" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>

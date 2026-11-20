@@ -168,6 +168,30 @@
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .06;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-rose-label: #BE123C;
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label-2: #047857;
+        --diagram-red-label: #DC2626;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-sky-label: #7DD3FC;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-rose-label: #FB7185;
+          --diagram-blue-label: #60A5FA;
+          --diagram-emerald-label-2: #10B981;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
 
     <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
@@ -181,7 +205,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="40" y="22" width="210" height="24" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1" />
-    <text x="52" y="38" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #4F46E5)" letter-spacing="0.6">REST RESOURCE DESIGN</text>
+    <text x="52" y="38" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-indigo-label)">REST RESOURCE DESIGN</text>
 
     <text x="40" y="72" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">Anatomy of an API Endpoint</text>
     <text x="40" y="94" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Deconstructing URL components, hierarchical resource paths, identifier scoping, and query parameters.</text>
@@ -193,7 +217,7 @@
     <rect width="1000" height="68" rx="10" fill="var(--diagram-code-bg, #0F172A)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
 
     <!-- Prompt icon -->
-    <text x="24" y="40" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" font-weight="800" fill="#64748B">&gt;</text>
+    <text x="24" y="40" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="16" font-weight="800" style="fill: #94A3B8">&gt;</text>
 
     <!-- Method tag inside bar -->
     <rect x="46" y="20" width="56" height="28" rx="5" fill="#2563EB" />
@@ -203,13 +227,13 @@
     <!-- 1. Scheme: https:// -->
     <g transform="translate(114, 18)">
       <rect width="70" height="32" rx="4" fill="#0C4A6E" stroke="#0284C7" stroke-width="1" />
-      <text x="35" y="21" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="#38BDF8" text-anchor="middle">https://</text>
+      <text x="35" y="21" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle" style="fill: #7DD3FC">https://</text>
     </g>
 
     <!-- 2. Host: api.example.com -->
     <g transform="translate(188, 18)">
       <rect width="144" height="32" rx="4" fill="#272E59" stroke="#4338CA" stroke-width="1" />
-      <text x="72" y="21" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="#818CF8" text-anchor="middle">api.example.com</text>
+      <text x="72" y="21" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" text-anchor="middle" style="fill: #A5B4FC">api.example.com</text>
     </g>
 
     <!-- 3. Version: /v1 -->
@@ -251,7 +275,7 @@
       <!-- Header -->
       <path d="M 0 8 Q 0 0 8 0 L 144 0 Q 152 0 152 8 L 152 28 L 0 28 Z" fill="var(--diagram-scheme-surface, #F0F9FF)" />
       <line x1="0" y1="28" x2="152" y2="28" stroke="var(--diagram-scheme-border, #BAE6FD)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-scheme, #0284C7)">1. SCHEME</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-sky-label)">1. SCHEME</text>
 
       <text x="12" y="46" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">https://</text>
       <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Transport Security</text>
@@ -268,7 +292,7 @@
       <!-- Header -->
       <path d="M 0 8 Q 0 0 8 0 L 148 0 Q 156 0 156 8 L 156 28 L 0 28 Z" fill="var(--diagram-host-surface, #EEF2FF)" />
       <line x1="0" y1="28" x2="156" y2="28" stroke="var(--diagram-host-border, #C7D2FE)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-host, #4F46E5)">2. HOST / AUTHORITY</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-indigo-label)">2. HOST / AUTHORITY</text>
 
       <text x="12" y="46" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">api.example.com</text>
       <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Network Gateway</text>
@@ -302,7 +326,7 @@
       <!-- Header -->
       <path d="M 0 8 Q 0 0 8 0 L 158 0 Q 166 0 166 8 L 166 28 L 0 28 Z" fill="var(--diagram-collection-surface, #ECFDF5)" />
       <line x1="0" y1="28" x2="166" y2="28" stroke="var(--diagram-collection-border, #A7F3D0)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-collection, #059669)">4. RESOURCE COLLECTION</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-emerald-label)">4. RESOURCE COLLECTION</text>
 
       <text x="12" y="46" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">/customers</text>
       <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Plural Entity Noun</text>
@@ -319,7 +343,7 @@
       <!-- Header -->
       <path d="M 0 8 Q 0 0 8 0 L 152 0 Q 160 0 160 8 L 160 28 L 0 28 Z" fill="var(--diagram-id-surface, #FFFBEB)" />
       <line x1="0" y1="28" x2="160" y2="28" stroke="var(--diagram-id-border, #FDE68A)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-id, #D97706)">5. PATH PARAMETER</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-amber-label)">5. PATH PARAMETER</text>
 
       <text x="12" y="46" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">/{customer_id}</text>
       <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Instance Scoping</text>
@@ -336,7 +360,7 @@
       <!-- Header -->
       <path d="M 0 8 Q 0 0 8 0 L 142 0 Q 150 0 150 8 L 150 28 L 0 28 Z" fill="var(--diagram-query-surface, #FFF1F2)" />
       <line x1="0" y1="28" x2="150" y2="28" stroke="var(--diagram-query-border, #FECDD3)" stroke-width="1" />
-      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-query, #E11D48)">6. QUERY PARAMETERS</text>
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" style="fill: var(--diagram-rose-label)">6. QUERY PARAMETERS</text>
 
       <text x="12" y="46" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">?status&amp;limit</text>
       <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text, #1E293B)">Non-Destructive Filter</text>
@@ -359,16 +383,16 @@
       <line x1="0" y1="32" x2="490" y2="32" stroke="var(--diagram-collection-border, #A7F3D0)" stroke-width="1" />
       
       <circle cx="18" cy="16" r="5" fill="var(--diagram-collection, #059669)" />
-      <text x="32" y="20" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-collection, #059669)">PRODUCTION STANDARD: RESTful Resource Hierarchy</text>
+      <text x="32" y="20" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" style="fill: var(--diagram-emerald-label)">PRODUCTION STANDARD: RESTful Resource Hierarchy</text>
 
       <text x="16" y="52" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="var(--diagram-title, #0F172A)">
-        <tspan font-weight="700" fill="#2563EB">GET</tspan>    /v1/customers/42/orders?status=shipped
+        <tspan font-weight="700" style="fill: var(--diagram-blue-label)">GET</tspan>    /v1/customers/42/orders?status=shipped
       </text>
       <text x="16" y="70" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="var(--diagram-title, #0F172A)">
-        <tspan font-weight="700" fill="#059669">POST</tspan>   /v1/customers/42/orders
+        <tspan font-weight="700" style="fill: var(--diagram-emerald-label-2)">POST</tspan>   /v1/customers/42/orders
       </text>
       <text x="16" y="88" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="var(--diagram-title, #0F172A)">
-        <tspan font-weight="700" fill="#DC2626">DELETE</tspan> /v1/orders/8492
+        <tspan font-weight="700" style="fill: var(--diagram-red-label)">DELETE</tspan> /v1/orders/8492
       </text>
 
       <text x="16" y="112" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #526176)">
@@ -385,16 +409,16 @@
       <line x1="0" y1="32" x2="490" y2="32" stroke="var(--diagram-query-border, #FECDD3)" stroke-width="1" />
       
       <circle cx="18" cy="16" r="5" fill="var(--diagram-query, #E11D48)" />
-      <text x="32" y="20" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-query, #E11D48)">ANTI-PATTERN: RPC Verbs In Endpoint Path</text>
+      <text x="32" y="20" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" style="fill: var(--diagram-rose-label)">ANTI-PATTERN: RPC Verbs In Endpoint Path</text>
 
       <text x="16" y="52" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="var(--diagram-title, #0F172A)">
-        <tspan font-weight="700" fill="#2563EB">POST</tspan>   /getCustomerOrdersByStatus?id=42
+        <tspan font-weight="700" style="fill: var(--diagram-blue-label)">POST</tspan>   /getCustomerOrdersByStatus?id=42
       </text>
       <text x="16" y="70" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="var(--diagram-title, #0F172A)">
-        <tspan font-weight="700" fill="#2563EB">POST</tspan>   /createNewCustomerOrder
+        <tspan font-weight="700" style="fill: var(--diagram-blue-label)">POST</tspan>   /createNewCustomerOrder
       </text>
       <text x="16" y="88" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" fill="var(--diagram-title, #0F172A)">
-        <tspan font-weight="700" fill="#2563EB">GET</tspan>    /deleteOrderById?orderId=8492  <tspan fill="#DC2626" font-weight="700">(Dangerous!)</tspan>
+        <tspan font-weight="700" style="fill: var(--diagram-blue-label)">GET</tspan>    /deleteOrderById?orderId=8492  <tspan font-weight="700" style="fill: var(--diagram-red-label)">(Dangerous!)</tspan>
       </text>
 
       <text x="16" y="112" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #526176)">

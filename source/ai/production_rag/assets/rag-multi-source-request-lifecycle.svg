@@ -130,6 +130,20 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
 
     <marker id="arrow-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -153,14 +167,14 @@
   <!-- ==================== HEADER ==================== -->
   <g id="seq-header">
     <rect x="36" y="14" width="168" height="20" rx="10" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
-    <text x="120" y="28" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-warning, #D97706)" letter-spacing="0.5" text-anchor="middle">REQUEST LIFECYCLE • 8 HOPS</text>
+    <text x="120" y="28" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" letter-spacing="0.5" text-anchor="middle" style="fill: var(--diagram-amber-label)">REQUEST LIFECYCLE • 8 HOPS</text>
 
     <text x="36" y="50" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title, #0F172A)">Multi-Source RAG: End-to-End Execution Sequence</text>
     <text x="36" y="68" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">Tracing a single diagnostic question across unstructured vector documents, structured metrics, and model synthesis.</text>
 
     <!-- Top Right Query Callout -->
     <rect x="696" y="14" width="228" height="24" rx="12" fill="var(--diagram-accent-surface, #E0F2FE)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
-    <text x="810" y="30" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">Query: &quot;Why did our AI bill jump?&quot;</text>
+    <text x="810" y="30" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">Query: &quot;Why did our AI bill jump?&quot;</text>
   </g>
 
   <!-- ==================== LIFELINES (5 ACTORS) ==================== -->
@@ -179,13 +193,13 @@
   <line x1="305" y1="148" x2="305" y2="420" stroke="var(--diagram-warning, #D97706)" stroke-width="1.5" stroke-dasharray="4 4"/>
   <g transform="translate(250, 110)" filter="url(#shadow-seq)">
     <rect width="110" height="38" rx="6" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.5"/>
-    <text x="55" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-warning, #D97706)" text-anchor="middle">ADVISOR API</text>
+    <text x="55" y="19" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">ADVISOR API</text>
     <text x="55" y="31" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Gateway Orchestrator</text>
   </g>
 
   <!-- Sub-badge at bottom of Advisor API lane (well below Hop 8 with zero overlap) -->
   <rect x="252" y="428" width="106" height="18" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1"/>
-  <text x="305" y="441" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-warning, #D97706)" text-anchor="middle">RAG LIVES HERE</text>
+  <text x="305" y="441" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-amber-label)">RAG LIVES HERE</text>
 
   <!-- Lifeline 3: VECTOR DB (x = 500) -->
   <line x1="500" y1="148" x2="500" y2="430" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -277,7 +291,7 @@
         <text x="36" y="212" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="900" fill="var(--badge-warning-text, #0F172A)" text-anchor="middle">2</text>
       </g>
       <rect x="345" y="197" width="110" height="22" rx="4" fill="var(--diagram-accent-surface, #E0F2FE)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
-      <text x="400" y="212" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">embed + search</text>
+      <text x="400" y="212" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" text-anchor="middle" style="fill: var(--diagram-sky-label)">embed + search</text>
     </g>
 
     <!-- HOP 3 -->
@@ -291,7 +305,7 @@
         <text x="36" y="244" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="900" fill="var(--badge-warning-text, #0F172A)" text-anchor="middle">3</text>
       </g>
       <rect x="340" y="229" width="125" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
-      <text x="402" y="244" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">top-4 pricing chunks</text>
+      <text x="402" y="244" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">top-4 pricing chunks</text>
     </g>
 
     <!-- HOP 4 -->
@@ -305,7 +319,7 @@
         <text x="36" y="278" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="900" fill="var(--badge-warning-text, #0F172A)" text-anchor="middle">4</text>
       </g>
       <rect x="420" y="263" width="145" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="492" y="278" font-family="Courier,monospace" font-size="8.5" font-weight="750" fill="var(--diagram-success, #059669)" text-anchor="middle">SELECT cost by model</text>
+      <text x="492" y="278" font-family="Courier,monospace" font-size="8.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label)">SELECT cost by model</text>
     </g>
 
     <!-- HOP 5 -->
@@ -319,7 +333,7 @@
         <text x="36" y="312" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="900" fill="var(--badge-warning-text, #0F172A)" text-anchor="middle">5</text>
       </g>
       <rect x="425" y="297" width="135" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="492" y="312" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success, #059669)" text-anchor="middle">7 days of usage rows</text>
+      <text x="492" y="312" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">7 days of usage rows</text>
     </g>
 
     <!-- HOP 6 -->
@@ -362,7 +376,7 @@
       </g>
       <!-- Grounded answer card placed cleanly on Hop 8 between User and Advisor lane with zero overlap -->
       <rect x="125" y="403" width="100" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="175" y="418" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-success, #059669)" text-anchor="middle">grounded answer</text>
+      <text x="175" y="418" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">grounded answer</text>
     </g>
   </g>
 
@@ -371,7 +385,7 @@
     <rect width="888" height="62" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#shadow-seq)"/>
 
     <rect x="16" y="13" width="104" height="20" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="68" y="27" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-success, #059669)" text-anchor="middle">CORE PRINCIPLE</text>
+    <text x="68" y="27" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">CORE PRINCIPLE</text>
 
     <text x="132" y="26" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-title, #0F172A)">The model doesn't guess your bill. It reads the data first, then answers.</text>
     <text x="132" y="45" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Real-world RAG combines unstructured knowledge retrieval (Vector DB rate cards) with structured operational state (Usage DB rows) before model invocation.</text>

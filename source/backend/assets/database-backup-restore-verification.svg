@@ -73,7 +73,8 @@
         --diagram-code-bg: #0f172a;
         --diagram-code-text: #38bdf8;
       }
-      text { font-family: Inter, Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -83,6 +84,18 @@
       @keyframes flow-dr { to { stroke-dashoffset: -32; } }
       @media (prefers-reduced-motion: reduce) {
         .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+        }
       }
     </style>
     <marker id="arrow-dr-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
@@ -155,7 +168,7 @@
   <g>
     <rect x="488" y="94" width="200" height="254" rx="12" fill="var(--diagram-surface)"/>
     <path d="M488 106 Q488 94 500 94 H676 Q688 94 688 106 V128 H488 Z" fill="var(--diagram-warning-bg)"/>
-    <text x="500" y="116" font-size="13" class="bold" style="fill:var(--diagram-warning);" data-safe-width="176" data-safe-height="16">3. Restore Drill</text>
+    <text x="500" y="116" font-size="13" class="bold" style="fill: var(--diagram-amber-label)" data-safe-width="176" data-safe-height="16">3. Restore Drill</text>
 
     <text x="502" y="152" font-size="12" class="bold" data-safe-width="170" data-safe-height="16">Isolated Container</text>
     <text x="502" y="170" font-size="11.5" class="muted" data-safe-width="170" data-safe-height="15">Automated spin-up</text>
@@ -179,14 +192,14 @@
   <g>
     <rect x="716" y="94" width="212" height="254" rx="12" fill="var(--diagram-surface)"/>
     <path d="M716 106 Q716 94 728 94 H916 Q928 94 928 106 V128 H716 Z" fill="var(--diagram-success-bg)"/>
-    <text x="728" y="116" font-size="13" class="bold" style="fill:var(--diagram-success);" data-safe-width="188" data-safe-height="16">4. Recovery Certified</text>
+    <text x="728" y="116" font-size="13" class="bold" style="fill: var(--diagram-emerald-label)" data-safe-width="188" data-safe-height="16">4. Recovery Certified</text>
 
     <text x="730" y="152" font-size="12" class="bold" data-safe-width="180" data-safe-height="16">Integrity Assertions</text>
     <text x="730" y="170" font-size="11.5" class="muted" data-safe-width="180" data-safe-height="15">&#10003; Row counts match</text>
     <text x="730" y="186" font-size="11.5" class="muted" data-safe-width="180" data-safe-height="15">&#10003; Constraints valid</text>
 
     <rect x="728" y="212" width="188" height="52" rx="6" fill="var(--diagram-success-bg)"/>
-    <text x="736" y="232" font-size="11.5" class="bold" style="fill:var(--diagram-success);" data-safe-width="170" data-safe-height="15">Recovery Proven</text>
+    <text x="736" y="232" font-size="11.5" class="bold" style="fill: var(--diagram-emerald-label)" data-safe-width="170" data-safe-height="15">Recovery Proven</text>
     <text x="736" y="250" font-size="11" class="muted" data-safe-width="170" data-safe-height="14">No unverified assumptions</text>
 
     <text x="730" y="294" font-size="11.5" class="muted" data-safe-width="180" data-safe-height="15">Run weekly drill in CI/CD</text>

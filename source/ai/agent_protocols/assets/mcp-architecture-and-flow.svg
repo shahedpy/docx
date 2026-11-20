@@ -95,6 +95,16 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -110,7 +120,7 @@
   <!-- Header -->
   <g id="header-group">
     <rect x="36" y="18" width="220" height="22" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1" />
-    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" letter-spacing="0.5">CONTEXT &amp; TOOL INTEGRATION</text>
+    <text x="48" y="33" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" style="fill: var(--diagram-amber-label)">CONTEXT &amp; TOOL INTEGRATION</text>
 
     <text x="36" y="66" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Model Context Protocol (MCP) Architecture</text>
     <text x="36" y="88" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">A shared JSON-RPC interface for tools, data, and prompt templates.</text>
@@ -121,7 +131,7 @@
     <rect width="250" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 240 A 10 10 0 0 1 250 10 V 38 H 0 Z" fill="var(--diagram-warning-surface)" />
     <line x1="0" y1="38" x2="250" y2="38" stroke="var(--diagram-warning-border)" stroke-width="1" />
-    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-warning)">MCP Host &amp; Embedded Client</text>
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" style="fill: var(--diagram-amber-label)">MCP Host &amp; Embedded Client</text>
 
     <g transform="translate(14, 50)">
       <rect width="222" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
@@ -154,7 +164,7 @@
   <g transform="translate(370, 177)">
     <rect width="180" height="26" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
     <circle cx="14" cy="13" r="3.5" fill="var(--diagram-warning)" />
-    <text x="24" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-warning)">JSON-RPC: tools/call</text>
+    <text x="24" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-amber-label)">JSON-RPC: tools/call</text>
   </g>
 
   <!-- Return Response: Server -> Host (result) at y=260 -->
@@ -169,7 +179,7 @@
   <g transform="translate(370, 247)">
     <rect width="180" height="26" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5" filter="url(#shadow)" />
     <circle cx="14" cy="13" r="3.5" fill="var(--diagram-warning)" />
-    <text x="24" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-warning)">result: { content: [...] }</text>
+    <text x="24" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-amber-label)">result: { content: [...] }</text>
   </g>
 
   <!-- Transport Indicator Pill in Middle -->
@@ -183,26 +193,26 @@
     <rect width="284" height="236" rx="10" fill="var(--diagram-surface)" filter="url(#shadow)" />
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 274 A 10 10 0 0 1 284 10 V 38 H 0 Z" fill="var(--diagram-warning-surface)" />
     <line x1="0" y1="38" x2="284" y2="38" stroke="var(--diagram-warning-border)" stroke-width="1" />
-    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-warning)">MCP Server Primitives</text>
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" style="fill: var(--diagram-amber-label)">MCP Server Primitives</text>
 
     <g transform="translate(14, 48)">
       <!-- Primitive 1: Tools -->
       <rect y="4" width="256" height="50" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="10" y="21" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Tools</text>
       <text x="10" y="35" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Operations the host may invoke after checks</text>
-      <text x="10" y="47" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-warning)">Examples: queries, PRs, scripts</text>
+      <text x="10" y="47" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-amber-label)">Examples: queries, PRs, scripts</text>
 
       <!-- Primitive 2: Resources (App-Controlled) -->
       <rect y="60" width="256" height="50" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="10" y="77" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Resources</text>
       <text x="10" y="91" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Data the host can provide as context</text>
-      <text x="10" y="103" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-warning)">Examples: file://, db://, https://</text>
+      <text x="10" y="103" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-amber-label)">Examples: file://, db://, https://</text>
 
       <!-- Primitive 3: Prompts -->
       <rect y="116" width="256" height="50" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="10" y="133" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-text)">Prompts</text>
       <text x="10" y="147" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="400" fill="var(--diagram-text-muted)">Reusable templates with declared inputs</text>
-      <text x="10" y="159" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-warning)">For example: /review-pr, /summarize</text>
+      <text x="10" y="159" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-amber-label)">For example: /review-pr, /summarize</text>
     </g>
 
     <rect width="284" height="236" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />

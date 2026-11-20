@@ -163,19 +163,43 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label: #526176;
+        --diagram-violet-label: #7C3AED;
+        --diagram-sky-label-2: #0369A1;
+        --diagram-amber-label: #A04B0D;
+        --diagram-emerald-label: #047857;
+        --diagram-rose-label: #BE123C;
+        --diagram-amber-label-2: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label: #94A3B8;
+          --diagram-violet-label: #A78BFA;
+          --diagram-sky-label-2: #0EA5E9;
+          --diagram-amber-label: #F59E0B;
+          --diagram-emerald-label: #10B981;
+          --diagram-rose-label: #F43F5E;
+          --diagram-amber-label-2: #F59E0B;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.07"/>
     </filter>
     
     <!-- Directed Flow Markers -->
-    <marker id="arrow-access" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-access" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-access, #E11D48)"/>
     </marker>
-    <marker id="arrow-refresh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-refresh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-refresh, #059669)"/>
     </marker>
-    <marker id="arrow-grant" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-grant" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-resource, #D97706)"/>
     </marker>
   </defs>
@@ -188,14 +212,14 @@
   <!-- ============================================== -->
   <g id="header-group">
     <rect x="40" y="24" width="1120" height="84" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow)"/>
-    <text x="64" y="52" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)" letter-spacing="1.5">AUTHENTICATION &amp; TOKEN SECURITY / RFC 6749 &amp; 7519</text>
+    <text x="64" y="52" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" style="fill: var(--diagram-sky-label)">AUTHENTICATION &amp; TOKEN SECURITY / RFC 6749 &amp; 7519</text>
     <text x="64" y="80" font-family="Inter,system-ui,sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title, #0F172A)">3-Party Token Lifecycle &amp; Exchange Flow</text>
     <text x="64" y="98" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #64748B)">Decoupled token lifecycle: silent credential renewal with token rotation and stateless resource authorization.</text>
 
     <g transform="translate(940, 42)">
       <rect x="0" y="0" width="196" height="48" rx="8" fill="var(--diagram-accent-bg, #E0F2FE)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
-      <text x="98" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">PROTOCOL LIFECYCLE</text>
-      <text x="98" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">RTR &amp; Stateless Verification</text>
+      <text x="98" y="22" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">PROTOCOL LIFECYCLE</text>
+      <text x="98" y="38" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">RTR &amp; Stateless Verification</text>
     </g>
     <rect x="40" y="24" width="1120" height="84" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
   </g>
@@ -210,15 +234,15 @@
     <g transform="translate(30, 42)">
       <rect width="190" height="185" rx="10" fill="var(--diagram-surface-card, #F1F5F9)" stroke="var(--c-client-border, #DDD6FE)" stroke-width="1.5"/>
       <circle cx="95" cy="46" r="24" fill="var(--c-client-bg, #EDE9FE)" stroke="var(--c-client, #7C3AED)" stroke-width="1.5"/>
-      <text x="95" y="52" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="900" fill="var(--c-client, #7C3AED)" text-anchor="middle">CLI</text>
+      <text x="95" y="52" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="900" text-anchor="middle" style="fill: var(--diagram-violet-label)">CLI</text>
       
       <text x="95" y="92" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">CLIENT</text>
-      <text x="95" y="109" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="500" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Browser SPA / Mobile App</text>
+      <text x="95" y="109" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">Browser SPA / Mobile App</text>
       
       <line x1="16" y1="122" x2="174" y2="122" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <text x="95" y="142" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Memory: Access Token</text>
       <text x="95" y="158" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Cookie: Refresh Token</text>
-      <text x="95" y="174" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">(Intercepts 401s)</text>
+      <text x="95" y="174" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="400" text-anchor="middle" style="fill: var(--diagram-slate-label)">(Intercepts 401s)</text>
     </g>
 
     <!-- 2. AUTH SERVER NODE (Top Right) -->
@@ -227,9 +251,9 @@
       <rect x="14" y="16" width="36" height="36" rx="6" fill="var(--c-auth-bg, #E0F2FE)"/>
       <path d="M 26 34 L 32 25 L 38 34 Z" fill="none" stroke="var(--c-auth, #0369A1)" stroke-width="2"/>
       <text x="60" y="32" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title, #0F172A)">AUTH SERVER</text>
-      <text x="60" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #64748B)">Token Issuer / Identity Provider</text>
+      <text x="60" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" style="fill: var(--diagram-slate-label)">Token Issuer / Identity Provider</text>
       <line x1="14" y1="60" x2="226" y2="60" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
-      <text x="120" y="75" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="var(--c-auth, #0369A1)" text-anchor="middle">Validates Refresh Token in DB / Redis</text>
+      <text x="120" y="75" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-sky-label-2)">Validates Refresh Token in DB / Redis</text>
     </g>
 
     <!-- 3. RESOURCE SERVER NODE (Bottom Right) -->
@@ -239,9 +263,9 @@
       <rect x="24" y="26" width="16" height="16" rx="3" fill="none" stroke="var(--c-resource, #D97706)" stroke-width="1.5"/>
       <circle cx="32" cy="34" r="3" fill="var(--c-resource, #D97706)"/>
       <text x="60" y="32" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title, #0F172A)">RESOURCE SERVER</text>
-      <text x="60" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #64748B)">Backend REST API / Microservices</text>
+      <text x="60" y="47" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="500" style="fill: var(--diagram-slate-label)">Backend REST API / Microservices</text>
       <line x1="14" y1="60" x2="226" y2="60" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
-      <text x="120" y="75" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" fill="var(--c-resource, #D97706)" text-anchor="middle">Stateless JWT Signature Verification</text>
+      <text x="120" y="75" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-amber-label)">Stateless JWT Signature Verification</text>
     </g>
 
     <!-- ============================================== -->
@@ -255,7 +279,7 @@
       <set attributeName="opacity" to="1" begin="0.00s" />
     </circle>
     <rect x="335" y="48" width="390" height="24" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--c-refresh-border, #A7F3D0)" stroke-width="1.2"/>
-    <text x="530" y="64" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-refresh, #059669)" text-anchor="middle">1. Send Refresh Token (Silent renewal on 401 / expiry)</text>
+    <text x="530" y="64" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">1. Send Refresh Token (Silent renewal on 401 / expiry)</text>
 
     <!-- Arrow 2: Auth Server -> Client (Access Token) -->
     <path d="M 840 96 L 220 96" fill="none" stroke="var(--c-access, #E11D48)" stroke-width="2" marker-end="url(#arrow-access)"/>
@@ -264,7 +288,7 @@
       <set attributeName="opacity" to="1" begin="0.70s" />
     </circle>
     <rect x="335" y="84" width="390" height="24" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--c-access-border, #FECDD3)" stroke-width="1.2"/>
-    <text x="530" y="100" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-access, #E11D48)" text-anchor="middle">2. Return Fresh Access Token (+ Rotated Refresh Token)</text>
+    <text x="530" y="100" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-rose-label)">2. Return Fresh Access Token (+ Rotated Refresh Token)</text>
 
     <!-- FLOW 3 & 4: Client <-> Resource Server (Protected API Access) -->
     <!-- Arrow 3: Client -> Resource Server (Access Token) -->
@@ -274,7 +298,7 @@
       <set attributeName="opacity" to="1" begin="1.40s" />
     </circle>
     <rect x="335" y="150" width="390" height="24" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--c-access-border, #FECDD3)" stroke-width="1.2"/>
-    <text x="530" y="166" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-access, #E11D48)" text-anchor="middle">3. Send Access Token (Authorization: Bearer &lt;jwt&gt;)</text>
+    <text x="530" y="166" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-rose-label)">3. Send Access Token (Authorization: Bearer &lt;jwt&gt;)</text>
 
     <!-- Arrow 4: Resource Server -> Client (Access Granted) -->
     <path d="M 840 198 L 220 198" fill="none" stroke="var(--c-resource, #D97706)" stroke-width="2" marker-end="url(#arrow-grant)"/>
@@ -283,7 +307,7 @@
       <set attributeName="opacity" to="1" begin="2.10s" />
     </circle>
     <rect x="335" y="186" width="390" height="24" rx="6" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--c-resource-border, #FDE68A)" stroke-width="1.2"/>
-    <text x="530" y="202" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--c-resource, #D97706)" text-anchor="middle">4. Access Granted (200 OK + Requested Resource Data)</text>
+    <text x="530" y="202" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label-2)">4. Access Granted (200 OK + Requested Resource Data)</text>
 
     <!-- Keep Card Border in Front -->
     <rect x="0" y="0" width="1120" height="260" rx="12" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
@@ -294,7 +318,7 @@
   <!-- ============================================== -->
   <g id="footer-group" transform="translate(40, 404)">
     <rect x="0" y="0" width="1120" height="38" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
-    <text x="24" y="24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)">CORE INVARIANT:</text>
+    <text x="24" y="24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label)">CORE INVARIANT:</text>
     <text x="150" y="24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="500" fill="var(--diagram-text-muted, #64748B)">Resource servers NEVER handle refresh tokens. Authorization servers NEVER share database sessions with microservices.</text>
   </g>
 </svg>

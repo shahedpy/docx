@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="fbp-title fbp-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="fbp-title">GitHub Platform Features and Operational Best Practices</title>
+  <desc id="fbp-desc">Two-panel landscape diagram comparing GitHub core ecosystem features (Issues, Pull Requests, Actions CI/CD, Projects, Discussions, GitHub Pages, Wiki, and Security) on the left with seven production version-control best practices (Atomic commits, branch naming, gitignore hygiene, code review gates, frequent syncing, branch pruning, and 2FA authentication) on the right.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-accent-surface: #FFF4F1;
+        --diagram-accent-border: #F5B8AA;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152232;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-border-subtle: #263548;
+          --diagram-primary: #60A5FA;
+          --diagram-primary-surface: #1E3A5F;
+          --diagram-primary-border: #3B82F6;
+          --diagram-accent: #FB7185;
+          --diagram-accent-surface: #3B1D17;
+          --diagram-accent-border: #7F2D3A;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6D28D9;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #382806;
+          --diagram-amber-border: #85530E;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .30;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152232;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-border-subtle: #263548;
+        --diagram-primary: #60A5FA;
+        --diagram-primary-surface: #1E3A5F;
+        --diagram-primary-border: #3B82F6;
+        --diagram-accent: #FB7185;
+        --diagram-accent-surface: #3B1D17;
+        --diagram-accent-border: #7F2D3A;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6D28D9;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #382806;
+        --diagram-amber-border: #85530E;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .30;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-surface: #EFF6FF;
+        --diagram-primary-border: #BFDBFE;
+        --diagram-accent: #D9482B;
+        --diagram-accent-surface: #FFF4F1;
+        --diagram-accent-border: #F5B8AA;
+        --diagram-success: #087A55;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+      }
+    </style>
+    <filter id="shadow-fbp" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-success, #087A55)">PLATFORM CAPABILITIES &amp; ENGINEERING HYGIENE</text>
+  <text x="28" y="58" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" fill="var(--diagram-title, #0F172A)">GitHub Platform Features &amp; Operational Best Practices</text>
+  <text x="28" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="var(--diagram-text-muted, #526176)">Integrated developer platform services paired with foundational repository hygiene and security controls.</text>
+
+  <!-- ==================== LEFT PANEL: GITHUB FEATURES MATRIX ==================== -->
+  <g transform="translate(28, 98)">
+    <rect width="440" height="298" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" filter="url(#shadow-fbp)"/>
+    
+    <!-- Panel Header -->
+    <rect x="0" y="0" width="440" height="36" rx="12" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <rect x="0" y="24" width="440" height="12" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="36" x2="440" y2="36" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">GitHub Platform Feature Suite</text>
+    <rect x="330" y="8" width="96" height="20" rx="10" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+    <text x="378" y="22" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">8 SERVICES</text>
+
+    <!-- Grid 2x4 (x=12, w=202; x=226, w=202) -->
+    <!-- Row 1: y=46, h=54 -->
+    <!-- 1. Issues -->
+    <g transform="translate(12, 46)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-primary, #2563EB)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Issues</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Track bugs, tasks, and</tspan>
+        <tspan x="12" dy="11">feature triage workflows.</tspan>
+      </text>
+    </g>
+    <!-- 2. Pull Requests -->
+    <g transform="translate(226, 46)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-success, #087A55)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Pull Requests</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Peer code review, unified</tspan>
+        <tspan x="12" dy="11">diffs, and merge gates.</tspan>
+      </text>
+    </g>
+
+    <!-- Row 2: y=108, h=54 -->
+    <!-- 3. Actions -->
+    <g transform="translate(12, 108)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-purple, #7C3AED)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">GitHub Actions</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Automate CI/CD pipelines,</tspan>
+        <tspan x="12" dy="11">tests, and build releases.</tspan>
+      </text>
+    </g>
+    <!-- 4. Projects -->
+    <g transform="translate(226, 108)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-amber, #D97706)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Projects (Kanban)</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Agile sprint boards, custom</tspan>
+        <tspan x="12" dy="11">fields, and task sync.</tspan>
+      </text>
+    </g>
+
+    <!-- Row 3: y=170, h=54 -->
+    <!-- 5. Discussions -->
+    <g transform="translate(12, 170)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-accent, #D9482B)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Discussions</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Community RFC proposals,</tspan>
+        <tspan x="12" dy="11">questions, and ideation.</tspan>
+      </text>
+    </g>
+    <!-- 6. GitHub Pages -->
+    <g transform="translate(226, 170)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-primary, #2563EB)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">GitHub Pages</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Host static documentation</tspan>
+        <tspan x="12" dy="11">and websites from branches.</tspan>
+      </text>
+    </g>
+
+    <!-- Row 4: y=232, h=54 -->
+    <!-- 7. Wiki -->
+    <g transform="translate(12, 232)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-purple, #7C3AED)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Wiki</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Long-form developer guides</tspan>
+        <tspan x="12" dy="11">and internal team runbooks.</tspan>
+      </text>
+    </g>
+    <!-- 8. Security -->
+    <g transform="translate(226, 232)">
+      <rect width="202" height="54" rx="8" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <circle cx="16" cy="18" r="5" fill="var(--diagram-success, #087A55)"/>
+      <text x="28" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title, #0F172A)">Security Analysis</text>
+      <text x="12" y="34" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+        <tspan x="12" dy="0">Dependabot alerts, CodeQL,</tspan>
+        <tspan x="12" dy="11">and secret scanning.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: 7 OPERATIONAL BEST PRACTICES ==================== -->
+  <g transform="translate(492, 98)">
+    <rect width="440" height="298" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" filter="url(#shadow-fbp)"/>
+    
+    <!-- Panel Header -->
+    <rect x="0" y="0" width="440" height="36" rx="12" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <rect x="0" y="24" width="440" height="12" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="36" x2="440" y2="36" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="16" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Operational Best Practices</text>
+    <rect x="330" y="8" width="96" height="20" rx="10" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="378" y="22" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success, #087A55)">7 PRINCIPLES</text>
+
+    <!-- 7 Vertically Stacked Cards (h=31px, gap=5px, y=44 to 290) -->
+    <!-- Item 1: Commit Messages -->
+    <g transform="translate(12, 44)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">1</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Semantic Commits:</text>
+      <text x="138" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">feat: and fix: prefixes for single-purpose snapshots.</text>
+    </g>
+
+    <!-- Item 2: Branch Naming -->
+    <g transform="translate(12, 80)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">2</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Branch Naming:</text>
+      <text x="122" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">feature/* and bugfix/* structured hyphenated names.</text>
+    </g>
+
+    <!-- Item 3: Repo Organization -->
+    <g transform="translate(12, 116)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">3</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Clean Organization:</text>
+      <text x="142" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Maintain clear folders and modular package layout.</text>
+    </g>
+
+    <!-- Item 4: Code Review -->
+    <g transform="translate(12, 152)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">4</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Peer Review Gate:</text>
+      <text x="136" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Protect main; require passing CI and reviews to merge.</text>
+    </g>
+
+    <!-- Item 5: .gitignore Hygiene -->
+    <g transform="translate(12, 188)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">5</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Strict .gitignore:</text>
+      <text x="130" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Exclude .env secrets, virtualenvs, and build outputs.</text>
+    </g>
+
+    <!-- Item 6: Frequent Sync -->
+    <g transform="translate(12, 224)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">6</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Frequent Upstream Sync:</text>
+      <text x="168" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Rebase regularly to minimize merge divergence.</text>
+    </g>
+
+    <!-- Item 7: 2FA & Security -->
+    <g transform="translate(12, 260)">
+      <rect width="416" height="31" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+      <rect x="6" y="6" width="18" height="18" rx="4" fill="var(--diagram-primary-surface, #EFF6FF)" stroke="var(--diagram-primary-border, #BFDBFE)" stroke-width="1"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-primary, #2563EB)">7</text>
+      <text x="32" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Mandatory 2FA &amp; Signing:</text>
+      <text x="174" y="19" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Enforce 2FA and sign git commits cryptographically.</text>
+    </g>
+  </g>
+</svg>

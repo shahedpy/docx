@@ -229,6 +229,20 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label-on-light: #0F172A;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-4%" y="-2%" width="108%" height="106%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -280,7 +294,7 @@
     <!-- Memory Wipe Divider -->
     <g transform="translate(14, 134)">
       <line x1="8" y1="12" x2="256" y2="12" stroke="var(--card1-accent)" stroke-width="1.5" class="wipe-line" />
-      <rect x="45" y="2" width="174" height="20" rx="10" fill="var(--alert-bg)" stroke="var(--alert-border)" stroke-width="1" />
+      <rect x="28" y="2" width="208" height="20" rx="10" fill="var(--alert-bg)" stroke="var(--alert-border)" stroke-width="1" />
       <text x="132" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--alert-text)" text-anchor="middle">No state carried into next request</text>
     </g>
 
@@ -416,14 +430,14 @@
     <!-- Card Header Banner (Square bottom corners) -->
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 282 A 10 10 0 0 1 292 10 V 44 H 0 Z" fill="var(--card3-header)" />
     <circle cx="22" cy="22" r="11" fill="var(--card3-accent)" />
-    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--badge-num-text, #FFFFFF)" text-anchor="middle">3</text>
+    <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label-on-light)">3</text>
     <text x="40" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--card3-text)">Compounding Overhead</text>
     <text x="40" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="var(--card3-text)" opacity="0.85">Long chats get slower and cost more</text>
 
     <!-- Visual Token Growth Bars (Slide 4 exact representation) -->
     <g transform="translate(14, 54)">
       <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">INPUT TOKENS SENT PER TURN</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-amber-label)">INPUT TOKENS SENT PER TURN</text>
       
       <!-- Bar 1: Turn 1 -->
       <g transform="translate(10, 24)">
@@ -453,7 +467,7 @@
     <!-- Quadratic Formula / Scaling Box -->
     <g transform="translate(14, 198)">
       <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
-      <text x="12" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">QUADRATIC ACCUMULATION</text>
+      <text x="12" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-amber-label)">QUADRATIC ACCUMULATION</text>
       <text x="12" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Cumulative Input Tokens: O(N²)</text>
       <text x="12" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text-muted)">Earlier turns are re-sent and re-billed</text>
       <text x="12" y="59" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text-muted)">on every subsequent interaction.</text>
@@ -465,17 +479,17 @@
       <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Production Mitigation Patterns:</text>
 
       <g transform="translate(12, 28)">
-        <text x="0" y="11" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--card3-accent)">1. Sliding Window (FIFO):</text>
+        <text x="0" y="11" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label-2)">1. Sliding Window (FIFO):</text>
         <text x="0" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Keep only the last K turns; drop oldest.</text>
       </g>
 
       <g transform="translate(12, 58)">
-        <text x="0" y="11" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--card3-accent)">2. Hierarchical Summarization:</text>
+        <text x="0" y="11" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label-2)">2. Hierarchical Summarization:</text>
         <text x="0" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Compress older turns into a running summary.</text>
       </g>
 
       <g transform="translate(12, 88)">
-        <text x="0" y="11" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--card3-accent)">3. Prompt / Prefix Caching:</text>
+        <text x="0" y="11" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label-2)">3. Prompt / Prefix Caching:</text>
         <text x="0" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Caching and pricing vary by provider.</text>
       </g>
     </g>

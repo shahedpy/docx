@@ -99,6 +99,22 @@
       .font-mono {
         font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #A04B0D;
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label-2: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #7DD3FC;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label-2: #38BDF8;
+        }
+      }
     </style>
 
     <linearGradient id="agentBgGrad" x1="0" y1="0" x2="1" y2="1">
@@ -106,13 +122,13 @@
       <stop offset="100%" stop-color="var(--diagram-bg-end, #F4F1FF)" />
     </linearGradient>
 
-    <marker id="arrow-agent-accent" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-agent-accent" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent, #6D4AFF)" />
     </marker>
-    <marker id="arrow-agent-warn" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-agent-warn" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-highlight, #D97706)" />
     </marker>
-    <marker id="arrow-agent-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="arrow-agent-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-cyan, #0284C7)" />
     </marker>
     <marker id="arrow-agent-success" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
@@ -154,15 +170,15 @@
     <!-- Node 2: Act (Top-Right) -->
     <g transform="translate(206, 46)">
       <rect x="0" y="0" width="146" height="44" rx="6" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.5" />
-      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-highlight, #D97706)" text-anchor="middle">2. Act (Tool Call)</text>
-      <text x="73" y="33" class="font-mono" font-size="8.5" fill="var(--diagram-highlight, #D97706)" text-anchor="middle">Emits tool_call(JSON)</text>
+      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">2. Act (Tool Call)</text>
+      <text x="73" y="33" class="font-mono" font-size="8.5" text-anchor="middle" style="fill: var(--diagram-amber-label)">Emits tool_call(JSON)</text>
     </g>
 
     <!-- Node 3: Observe (Bottom-Right) -->
     <g transform="translate(206, 118)">
       <rect x="0" y="0" width="146" height="44" rx="6" fill="var(--diagram-cyan-bg, #E0F2FE)" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.5" />
-      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="middle">3. Observe (Result)</text>
-      <text x="73" y="33" class="font-mono" font-size="8.5" fill="var(--diagram-cyan, #0284C7)" text-anchor="middle">Parses payload / error</text>
+      <text x="73" y="19" class="font-sans" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">3. Observe (Result)</text>
+      <text x="73" y="33" class="font-mono" font-size="8.5" text-anchor="middle" style="fill: var(--diagram-sky-label)">Parses payload / error</text>
     </g>
 
     <!-- Flow 3: Observe -> Memory Context -->
@@ -198,7 +214,7 @@
     <!-- Header with Square Bottom Corners -->
     <path d="M 0 10 Q 0 0 10 0 L 430 0 Q 440 0 440 10 L 440 32 L 0 32 Z" fill="var(--diagram-highlight-bg, #FEF3C7)" />
     <line x1="0" y1="32" x2="440" y2="32" stroke="var(--diagram-highlight, #D97706)" stroke-width="1" />
-    <text x="16" y="21" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-highlight, #D97706)">02. Deterministic Tools &amp; Model Context Protocol (MCP)</text>
+    <text x="16" y="21" class="font-sans" font-size="12" font-weight="700" style="fill: var(--diagram-amber-label)">02. Deterministic Tools &amp; Model Context Protocol (MCP)</text>
 
     <!-- INCOMING TOOL CALL DISPATCH ROUTER (Amber Bus at x=20) -->
     <line x1="0" y1="68" x2="20" y2="68" stroke="var(--diagram-highlight, #D97706)" stroke-width="2.5" />
@@ -271,7 +287,7 @@
           <rect x="0" y="0" width="88" height="44" rx="6" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
           <path d="M 0 6 Q 0 0 6 0 L 82 0 Q 88 0 88 6 L 88 18 L 0 18 Z" fill="var(--diagram-success-bg, #D1FAE5)" />
           <line x1="0" y1="18" x2="88" y2="18" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-          <text x="44" y="13" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-success, #059669)" text-anchor="middle" letter-spacing="0.04em">MCP SERVER</text>
+          <text x="44" y="13" class="font-sans" font-size="9.5" font-weight="800" text-anchor="middle" letter-spacing="0.04em" style="fill: var(--diagram-emerald-label)">MCP SERVER</text>
           <text x="44" y="32" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Tool Provider</text>
           <rect x="0" y="0" width="88" height="44" rx="6" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="1.5" />
         </g>
@@ -298,8 +314,8 @@
     <!-- Bottom Bar: Observation Feedback & Self-Correction (y=216) -->
     <g transform="translate(16, 216)">
       <rect x="0" y="0" width="408" height="62" rx="6" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
-      <text x="12" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-cyan, #0284C7)">Observation Feedback &amp; Self-Correction Pipeline:</text>
-      <text x="12" y="33" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">1. Structured tool return payloads flow directly back into <tspan font-weight="700" fill="var(--diagram-cyan, #0284C7)">3. Observe</tspan>.</text>
+      <text x="12" y="17" class="font-sans" font-size="10.5" font-weight="700" style="fill: var(--diagram-sky-label-2)">Observation Feedback &amp; Self-Correction Pipeline:</text>
+      <text x="12" y="33" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">1. Structured tool return payloads flow directly back into <tspan font-weight="700" style="fill: var(--diagram-sky-label-2)">3. Observe</tspan>.</text>
       <text x="12" y="49" class="font-sans" font-size="9" fill="var(--diagram-text-muted, #475569)">2. Tool execution tracebacks trigger self-healing loops to retry or replan.</text>
     </g>
 
@@ -311,12 +327,12 @@
   <!-- 1. Outbound Tool Call Highway (y=158) from 2. Act (x=388) to Panel 2 (x=484) -->
   <line x1="388" y1="158" x2="484" y2="158" stroke="var(--diagram-highlight, #D97706)" stroke-width="2.5" />
   <rect x="398" y="146" width="76" height="24" rx="5" fill="var(--diagram-highlight-bg, #FEF3C7)" stroke="var(--diagram-highlight, #D97706)" stroke-width="1.2" />
-  <text x="436" y="161" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-highlight, #D97706)" text-anchor="middle">Tool Call &#8594;</text>
+  <text x="436" y="161" class="font-sans" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Tool Call &#8594;</text>
 
   <!-- 2. Inbound Observation Highway (y=230) from Panel 2 (x=484) into 3. Observe (x=388) -->
   <line x1="484" y1="230" x2="388" y2="230" stroke="var(--diagram-cyan, #0284C7)" stroke-width="2.5" marker-end="url(#arrow-agent-cyan)" />
   <rect x="398" y="218" width="76" height="24" rx="5" fill="var(--diagram-cyan-bg, #E0F2FE)" stroke="var(--diagram-cyan, #0284C7)" stroke-width="1.2" />
-  <text x="436" y="233" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-cyan, #0284C7)" text-anchor="middle">&#8592; Observation</text>
+  <text x="436" y="233" class="font-sans" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">&#8592; Observation</text>
 
   <!-- Footer Insight -->
   <g transform="translate(36, 404)">

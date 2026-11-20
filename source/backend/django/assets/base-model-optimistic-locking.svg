@@ -35,15 +35,8 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream {
           animation: none !important;
-        .flow-packet {
-          display: none !important;
         }
-      }
-        animate,
-        animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
-        }
+        .flow-packet, :has(> animateMotion) { display: none !important; }
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -108,6 +101,18 @@
         --diagram-danger-surface: #FEF2F2;
         --diagram-shadow-color: #0F172A;
         --diagram-shadow-opacity: .04;
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-green-label: #15803D;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-green-label: #4ADE80;
+          --diagram-red-label: #F87171;
+        }
       }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
@@ -204,7 +209,7 @@
     <animateMotion path="M600 455H190" dur="6.4s" begin="2.3s" repeatCount="indefinite"/>
   </circle>
   <rect x="270" y="433" width="250" height="22" rx="11" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success, #16A34A)" stroke-width="1"/>
-  <text x="395" y="449" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-success, #16A34A)" text-anchor="middle">1 row changed, version 2 (committed)</text>
+  <text x="395" y="449" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" text-anchor="middle" style="fill: var(--diagram-green-label)">1 row changed, version 2 (committed)</text>
 
   <!-- 7. System B attempts update where version = 1 (stale!) -->
   <path d="M1010 500H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -223,7 +228,7 @@
     <animateMotion path="M600 540H1010" dur="6.4s" begin="3.5s" repeatCount="indefinite"/>
   </circle>
   <rect x="680" y="518" width="250" height="22" rx="11" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1"/>
-  <text x="805" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">0 rows changed, conflict detected</text>
+  <text x="805" y="534" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">0 rows changed, conflict detected</text>
 
   <!-- 9. System B reloads product -->
   <path d="M1010 585H600" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/>
@@ -264,7 +269,7 @@
     <animateMotion path="M600 750H1010" dur="6.4s" begin="5.7s" repeatCount="indefinite"/>
   </circle>
   <rect x="680" y="728" width="250" height="22" rx="11" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success, #16A34A)" stroke-width="1"/>
-  <text x="805" y="744" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-success, #16A34A)" text-anchor="middle">1 row changed, version 3 (committed)</text>
+  <text x="805" y="744" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" text-anchor="middle" style="fill: var(--diagram-green-label)">1 row changed, version 3 (committed)</text>
 
   <!-- Footer Divider and Takeaway -->
   <path d="M60 820H1140" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1" stroke-linejoin="round"/>

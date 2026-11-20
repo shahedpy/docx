@@ -212,6 +212,7 @@ requires a different design.
 Related Topics
 --------------
 
+* :doc:`Data and Model Training <data_and_model_training>`
 * :doc:`Supervised Learning <supervised_learning>`
 * :doc:`Unsupervised Learning <unsupervised_learning>`
 * :doc:`Computational Time Complexity <time_complexity>`

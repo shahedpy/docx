@@ -103,6 +103,22 @@
         --diagram-alert-border: #EF4444;
         --diagram-alert-text: #B91C1C;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label-on-dark: #000000;
+        --diagram-slate-label: #0F172A;
+        --diagram-slate-label-2: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label-on-dark: #F0F9FF;
+          --diagram-slate-label: #F0FDFA;
+          --diagram-slate-label-2: #CBD5E1;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
@@ -115,7 +131,7 @@
   <rect width="1200" height="720" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
 
   <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="start">
-    <tspan x="50" dy="0">HIGH AVAILABILITY / CLUSTER ARCHITECTURE</tspan>
+    <tspan x="50" dy="0" style="fill: var(--diagram-sky-label)">HIGH AVAILABILITY / CLUSTER ARCHITECTURE</tspan>
   </text>
   <text x="50" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start">
     <tspan x="50" dy="0">Proxmox VE Clustering, Quorum, and High Availability</tspan>
@@ -129,7 +145,7 @@
   <path d="M 50 159 A 14 14 0 0 1 64 145 H 381 A 14 14 0 0 1 395 159 V 195 H 50 Z" fill="var(--diagram-node-header, #0284C7)"/>
   <line x1="50" y1="195" x2="395" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
   <text x="70" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-node-header-text, #FFFFFF)">
-    <tspan x="70" dy="0">Node 1: pve-node-01 (1 Vote)</tspan>
+    <tspan x="70" dy="0" style="fill: var(--diagram-slate-label-on-dark); fill-opacity: 1">Node 1: pve-node-01 (1 Vote)</tspan>
   </text>
 
   <rect x="70" y="210" width="305" height="60" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -171,7 +187,7 @@
   <path d="M 425 159 A 14 14 0 0 1 439 145 H 756 A 14 14 0 0 1 770 159 V 195 H 425 Z" fill="var(--diagram-node-header, #0284C7)"/>
   <line x1="425" y1="195" x2="770" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
   <text x="445" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-node-header-text, #FFFFFF)">
-    <tspan x="445" dy="0">Node 2: pve-node-02 (1 Vote)</tspan>
+    <tspan x="445" dy="0" style="fill: var(--diagram-slate-label-on-dark); fill-opacity: 1">Node 2: pve-node-02 (1 Vote)</tspan>
   </text>
 
   <rect x="445" y="210" width="305" height="60" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -213,7 +229,7 @@
   <path d="M 800 159 A 14 14 0 0 1 814 145 H 1136 A 14 14 0 0 1 1150 159 V 195 H 800 Z" fill="var(--diagram-node-header, #0284C7)"/>
   <line x1="800" y1="195" x2="1150" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
   <text x="820" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--diagram-node-header-text, #FFFFFF)">
-    <tspan x="820" dy="0">Node 3: pve-node-03 (1 Vote)</tspan>
+    <tspan x="820" dy="0" style="fill: var(--diagram-slate-label-on-dark); fill-opacity: 1">Node 3: pve-node-03 (1 Vote)</tspan>
   </text>
 
   <rect x="820" y="210" width="310" height="60" rx="8" fill="var(--diagram-pill-bg, #F1F5F9)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
@@ -255,7 +271,7 @@
   <path d="M 50 519 A 14 14 0 0 1 64 505 H 1136 A 14 14 0 0 1 1150 519 V 545 H 50 Z" fill="var(--diagram-storage-header, #0D9488)"/>
   <line x1="50" y1="545" x2="1150" y2="545" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
   <text x="75" y="531" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="16" font-weight="700" fill="var(--diagram-storage-header-text, #FFFFFF)">
-    <tspan x="75" dy="0">Shared Storage &amp; Quorum Consensus Subsystem</tspan>
+    <tspan x="75" dy="0" style="fill: var(--diagram-slate-label)">Shared Storage &amp; Quorum Consensus Subsystem</tspan>
   </text>
 
   <!-- Left: Quorum Status Box -->
@@ -275,9 +291,9 @@
     <tspan x="600" dy="0">Shared Storage Fabric (Ceph RBD / SAN / NFS)</tspan>
   </text>
   <text x="600" y="612" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">
-    <tspan x="600" dy="0">• VM disks reside simultaneously on shared distributed storage</tspan>
-    <tspan x="600" dy="18">• Enables instant live migration without copying virtual disk images</tspan>
-    <tspan x="600" dy="18">• When a node dies, survivor nodes restart VMs in seconds</tspan>
+    <tspan x="600" dy="0" style="fill: var(--diagram-slate-label-2)">• VM disks reside simultaneously on shared distributed storage</tspan>
+    <tspan x="600" dy="18" style="fill: var(--diagram-slate-label-2)">• Enables instant live migration without copying virtual disk images</tspan>
+    <tspan x="600" dy="18" style="fill: var(--diagram-slate-label-2)">• When a node dies, survivor nodes restart VMs in seconds</tspan>
   </text>
   <rect x="50" y="505" width="1100" height="175" rx="14" fill="none" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1.5"/>
 </svg>

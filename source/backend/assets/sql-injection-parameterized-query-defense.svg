@@ -18,7 +18,7 @@
         --diagram-success: #059669;
         --diagram-success-bg: #ecfdf5;
         --diagram-success-border: #6ee7b7;
-        --badge-success-text: #ffffff;
+        --badge-success-text: #000000;
         --diagram-accent: #0f6cbd;
         --diagram-accent-bg: #eff6ff;
         --diagram-accent-border: #bfdbfe;
@@ -86,14 +86,15 @@
         --diagram-success: #059669;
         --diagram-success-bg: #ecfdf5;
         --diagram-success-border: #6ee7b7;
-        --badge-success-text: #ffffff;
+        --badge-success-text: #000000;
         --diagram-accent: #0f6cbd;
         --diagram-accent-bg: #eff6ff;
         --diagram-accent-border: #bfdbfe;
         --diagram-code-bg: #0f172a;
         --diagram-code-text: #38bdf8;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -111,6 +112,18 @@
       @media (prefers-reduced-motion: reduce) {
         .stream-danger, .stream-secure { animation: none !important; stroke-dasharray: none; }
         .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #F87171;
+          --diagram-emerald-label: #34D399;
+        }
       }
     </style>
     <marker id="sqli-arr-danger" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
@@ -160,14 +173,14 @@
     <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 32 84 A 10 10 0 0 1 42 74 H 458 A 10 10 0 0 1 468 84 V 104 H 32 Z" fill="var(--diagram-danger-bg)"/>
     <line x1="32" y1="104" x2="468" y2="104" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-    <text x="46" y="94" font-size="11" class="bold" fill="var(--diagram-danger)">VULNERABLE: STRING CONCATENATION</text>
+    <text x="46" y="94" font-size="11" class="bold" style="fill: var(--diagram-red-label)">VULNERABLE: STRING CONCATENATION</text>
     <rect x="376" y="80" width="82" height="18" rx="4" fill="var(--diagram-danger)"/>
     <text x="417" y="93" font-size="8.5" class="bold badge-danger-text" text-anchor="middle">EXPLOITABLE</text>
 
     <!-- Code Block -->
     <rect x="44" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="54" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">String sql = "SELECT id FROM users WHERE email = '"</text>
-    <text x="54" y="144" font-size="9" class="mono" fill="#f87171;">           + email + "';"; // Injects into AST</text>
+    <text x="54" y="144" font-size="9" class="mono" style="fill: #F87171">           + email + "';"; // Injects into AST</text>
     <text x="54" y="160" font-size="9" class="mono" fill="var(--diagram-code-text)">Statement stmt = connection.createStatement();</text>
 
     <text x="44" y="186" font-size="9.5" class="muted">User input becomes executable SQL syntax. The query parser cannot distinguish</text>
@@ -177,16 +190,16 @@
     <!-- Step 1: Input -->
     <rect x="44" y="222" width="95" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
     <text x="91" y="238" font-size="9" class="bold" text-anchor="middle">1. User Input</text>
-    <text x="91" y="254" font-size="8.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">' OR 1=1 --</text>
+    <text x="91" y="254" font-size="8.5" class="mono" text-anchor="middle" style="fill: var(--diagram-red-label)">' OR 1=1 --</text>
     <text x="91" y="270" font-size="7.5" class="muted" text-anchor="middle">Malicious quote</text>
-    <text x="91" y="282" font-size="7" fill="var(--diagram-danger)" text-anchor="middle">Syntax Alteration</text>
+    <text x="91" y="282" font-size="7" text-anchor="middle" style="fill: var(--diagram-red-label)">Syntax Alteration</text>
 
     <!-- Step 2: Concat -->
     <rect x="171" y="222" width="115" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="228" y="238" font-size="9" class="bold" text-anchor="middle">2. Concat Syntax</text>
-    <text x="228" y="254" font-size="8" class="mono" fill="var(--diagram-danger)" text-anchor="middle">WHERE email=''</text>
-    <text x="228" y="268" font-size="8" class="mono" fill="var(--diagram-danger)" text-anchor="middle">OR 1=1 --'</text>
-    <text x="228" y="282" font-size="7" fill="var(--diagram-danger)" text-anchor="middle">Predicate Bypassed</text>
+    <text x="228" y="254" font-size="8" class="mono" text-anchor="middle" style="fill: var(--diagram-red-label)">WHERE email=''</text>
+    <text x="228" y="268" font-size="8" class="mono" text-anchor="middle" style="fill: var(--diagram-red-label)">OR 1=1 --'</text>
+    <text x="228" y="282" font-size="7" text-anchor="middle" style="fill: var(--diagram-red-label)">Predicate Bypassed</text>
 
     <!-- Step 3: Database Exfiltration -->
     <rect x="318" y="222" width="135" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
@@ -196,7 +209,7 @@
       <path d="M 0 4 V 14 A 14 3.5 0 0 0 28 14 V 4" fill="none" stroke="var(--diagram-danger)" stroke-width="1"/>
       <ellipse cx="14" cy="9" rx="14" ry="3" fill="none" stroke="var(--diagram-danger)" stroke-width="1"/>
     </g>
-    <text x="385" y="268" font-size="8" class="bold" fill="var(--diagram-danger)" text-anchor="middle">DATA EXFILTRATED</text>
+    <text x="385" y="268" font-size="8" class="bold" text-anchor="middle" style="fill: var(--diagram-red-label)">DATA EXFILTRATED</text>
     <text x="385" y="281" font-size="7.5" class="muted" text-anchor="middle">Dumps Entire Table</text>
 
     <text x="44" y="316" font-size="9.5" class="bold" fill="var(--diagram-danger)">&#9888; Impact: Entire user table dumped without authentication</text>
@@ -208,7 +221,7 @@
     <rect x="492" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 492 84 A 10 10 0 0 1 502 74 H 918 A 10 10 0 0 1 928 84 V 104 H 492 Z" fill="var(--diagram-success-bg)"/>
     <line x1="492" y1="104" x2="928" y2="104" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="506" y="94" font-size="11" class="bold" fill="var(--diagram-success)">SECURE: PARAMETERIZED STATEMENTS</text>
+    <text x="506" y="94" font-size="11" class="bold" style="fill: var(--diagram-emerald-label)">SECURE: PARAMETERIZED STATEMENTS</text>
     <rect x="850" y="80" width="68" height="18" rx="4" fill="var(--diagram-success)"/>
     <text x="884" y="93" font-size="8.5" class="bold badge-success-text" text-anchor="middle">PROTECTED</text>
 
@@ -216,7 +229,7 @@
     <rect x="504" y="112" width="412" height="58" rx="6" fill="var(--diagram-code-bg)"/>
     <text x="514" y="128" font-size="9" class="mono" fill="var(--diagram-code-text)">String sql = "SELECT id FROM users WHERE email = ?";</text>
     <text x="514" y="144" font-size="9" class="mono" fill="var(--diagram-code-text)">PreparedStatement stmt = conn.prepareStatement(sql);</text>
-    <text x="514" y="160" font-size="9" class="mono" fill="#4ade80;">stmt.setString(1, email); // Literal parameter binding</text>
+    <text x="514" y="160" font-size="9" class="mono" style="fill: #4ADE80">stmt.setString(1, email); // Literal parameter binding</text>
 
     <text x="504" y="186" font-size="9.5" class="muted">SQL grammar is pre-compiled into an immutable query execution tree. Bound</text>
     <text x="504" y="200" font-size="9.5" class="muted">parameters are transmitted out-of-band and treated strictly as literal data.</text>
@@ -227,14 +240,14 @@
     <text x="551" y="238" font-size="9" class="bold" text-anchor="middle">1. User Input</text>
     <text x="551" y="254" font-size="8.5" class="mono" fill="var(--diagram-muted)" text-anchor="middle">' OR 1=1 --</text>
     <text x="551" y="270" font-size="7.5" class="muted" text-anchor="middle">Raw string value</text>
-    <text x="551" y="282" font-size="7" fill="var(--diagram-success)" text-anchor="middle">Zero Code Drift</text>
+    <text x="551" y="282" font-size="7" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Zero Code Drift</text>
 
     <!-- Step 2: Bound Parameter -->
     <rect x="631" y="222" width="115" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
     <text x="688" y="238" font-size="9" class="bold" text-anchor="middle">2. Parameter Binder</text>
-    <text x="688" y="254" font-size="8" class="mono" fill="var(--diagram-success)" text-anchor="middle">WHERE email = ?</text>
+    <text x="688" y="254" font-size="8" class="mono" text-anchor="middle" style="fill: var(--diagram-emerald-label)">WHERE email = ?</text>
     <text x="688" y="268" font-size="8" class="muted" text-anchor="middle">Strict data type</text>
-    <text x="688" y="282" font-size="7" fill="var(--diagram-success)" text-anchor="middle">&#10003; Bound as Literal</text>
+    <text x="688" y="282" font-size="7" text-anchor="middle" style="fill: var(--diagram-emerald-label)">&#10003; Bound as Literal</text>
 
     <!-- Step 3: Database Protected Result -->
     <rect x="778" y="222" width="135" height="68" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
@@ -244,10 +257,10 @@
       <path d="M 0 4 V 14 A 14 3.5 0 0 0 28 14 V 4" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
       <ellipse cx="14" cy="9" rx="14" ry="3" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
     </g>
-    <text x="845" y="268" font-size="8" class="bold" fill="var(--diagram-success)" text-anchor="middle">SAFE (0 ROWS MATCH)</text>
+    <text x="845" y="268" font-size="8" class="bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">SAFE (0 ROWS MATCH)</text>
     <text x="845" y="281" font-size="7.5" class="muted" text-anchor="middle">Zero Syntax Tampering</text>
 
-    <text x="504" y="316" font-size="9.5" class="bold" fill="var(--diagram-success)">&#10003; Defense: SQL syntax is completely immune to quotes and logic injections</text>
+    <text x="504" y="316" font-size="9.5" class="bold" style="fill: var(--diagram-emerald-label)">&#10003; Defense: SQL syntax is completely immune to quotes and logic injections</text>
     <rect x="492" y="74" width="436" height="258" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 

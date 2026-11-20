@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="mll-title mll-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="mll-title">The 8-Stage Machine Learning Lifecycle and Feedback Loops</title>
+  <desc id="mll-desc">An educational architecture infographic illustrating the end-to-end 8-stage ML lifecycle across Data Stages, Modelling Stages, and Operations Stages, highlighting stage questions, outputs, common failure modes, and closed-loop retraining feedback.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+      }
+
+      @keyframes flow-dash {
+        to { stroke-dashoffset: -20; }
+      }
+
+      .animated-flow {
+        stroke-dasharray: 6 5;
+        animation: flow-dash 2s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none;
+        }
+      }
+    </style>
+
+    <marker id="m-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-blue)" />
+    </marker>
+    <marker id="m-arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-purple)" />
+    </marker>
+    <marker id="m-arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-amber)" />
+    </marker>
+    <marker id="m-arrow-emerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--c-emerald)" />
+    </marker>
+    <filter id="m-shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1000" height="520" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header Section -->
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="280" height="22" rx="11" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+    <text x="140" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle" letter-spacing="0.5">THE 8-STAGE MACHINE LEARNING LIFECYCLE</text>
+    <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="var(--diagram-title)">Machine Learning System Lifecycle &amp; Closed Feedback Loops</text>
+    <text x="0" y="63" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Real-world ML systems are operational pipelines where telemetry feeds back into continuous data curation and retraining.</text>
+  </g>
+
+  <!-- ==================== TOP ROW: DATA STAGES (1 to 4) ==================== -->
+  <g transform="translate(30, 96)">
+    <!-- Container background for Data Stages -->
+    <rect width="940" height="136" rx="10" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+
+    <!-- Phase Tag -->
+    <rect x="14" y="8" width="310" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1" />
+    <text x="169" y="20.5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">DATA STAGES (LIGHT SHADED) — 80% OF OPERATIONAL FAILURES</text>
+
+    <!-- Stage 1: Define Problem -->
+    <g transform="translate(14, 32)">
+      <rect width="206" height="92" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#m-shadow)" />
+      <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">1. Define Problem</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: What decision does model aid?</text>
+      <text x="12" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-blue-text)">Out: Target metric, SLAs, cost bounds</text>
+      <line x1="12" y1="58" x2="194" y2="58" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Wrong business metric</text>
+      <text x="12" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Optimizing disconnected proxies</text>
+    </g>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="222" y1="78" x2="246" y2="78" stroke="var(--c-blue)" stroke-width="2" marker-end="url(#m-arrow-blue)" class="animated-flow" />
+
+    <!-- Stage 2: Collect Data -->
+    <g transform="translate(250, 32)">
+      <rect width="206" height="92" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#m-shadow)" />
+      <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">2. Collect Data</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: Is data representative &amp; unbiased?</text>
+      <text x="12" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-blue-text)">Out: Raw datasets, source schemas</text>
+      <line x1="12" y1="58" x2="194" y2="58" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Sampling &amp; selection bias</text>
+      <text x="12" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Sparse edge cases; ungrounded logs</text>
+    </g>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="458" y1="78" x2="482" y2="78" stroke="var(--c-blue)" stroke-width="2" marker-end="url(#m-arrow-blue)" class="animated-flow" />
+
+    <!-- Stage 3: Clean & Label -->
+    <g transform="translate(486, 32)">
+      <rect width="206" height="92" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#m-shadow)" />
+      <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">3. Clean &amp; Label</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: Are labels trustworthy &amp; clean?</text>
+      <text x="12" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-blue-text)">Out: Validated ground-truth records</text>
+      <line x1="12" y1="58" x2="194" y2="58" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Label noise &amp; corruption</text>
+      <text x="12" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Silent nulls, unhandled duplicates</text>
+    </g>
+
+    <!-- Connector 3 -> 4 -->
+    <line x1="694" y1="78" x2="718" y2="78" stroke="var(--c-blue)" stroke-width="2" marker-end="url(#m-arrow-blue)" class="animated-flow" />
+
+    <!-- Stage 4: Features & Split -->
+    <g transform="translate(722, 32)">
+      <rect width="204" height="92" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" filter="url(#m-shadow)" />
+      <text x="12" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">4. Features &amp; Split</text>
+      <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: Which signals help? How to split?</text>
+      <text x="12" y="49" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-blue-text)">Out: Transformed features; test split</text>
+      <line x1="12" y1="58" x2="192" y2="58" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="71" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Catastrophic data leakage</text>
+      <text x="12" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Fitting transformers before splitting</text>
+    </g>
+  </g>
+
+  <!-- Vertical connector from Stage 4 (top right) down to Stage 5 (bottom right) -->
+  <line x1="854" y1="234" x2="854" y2="258" stroke="var(--c-purple)" stroke-width="2.2" marker-end="url(#m-arrow-purple)" class="animated-flow" />
+
+  <!-- ==================== BOTTOM ROW: MODELLING & OPERATIONS (8 <- 7 <- 6 <- 5) ==================== -->
+  <g transform="translate(30, 262)">
+    <!-- Stage 8: Monitor & Retrain (Operations) -->
+    <g transform="translate(14, 0)">
+      <rect width="206" height="94" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--c-amber-border)" stroke-width="1.4" filter="url(#m-shadow)" />
+      <rect x="8" y="7" width="100" height="15" rx="7.5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="58" y="17.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">OPERATIONS</text>
+      <text x="12" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">8. Monitor &amp; Retrain</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: Has data or concept drifted?</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-amber-text)">Out: PSI/KS drift metrics, alerts</text>
+      <line x1="12" y1="68" x2="194" y2="68" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Silent accuracy decay</text>
+      <text x="12" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Unmonitored feature distribution shift</text>
+    </g>
+
+    <!-- Connector 8 <- 7 -->
+    <line x1="246" y1="47" x2="222" y2="47" stroke="var(--c-amber)" stroke-width="2" marker-end="url(#m-arrow-amber)" class="animated-flow" />
+
+    <!-- Stage 7: Deploy (Operations) -->
+    <g transform="translate(250, 0)">
+      <rect width="206" height="94" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--c-amber-border)" stroke-width="1.4" filter="url(#m-shadow)" />
+      <rect x="8" y="7" width="100" height="15" rx="7.5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="58" y="17.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">OPERATIONS</text>
+      <text x="12" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">7. Deploy Model</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: How to serve at SLA latency?</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-amber-text)">Out: Pickled pipeline, REST/gRPC</text>
+      <line x1="12" y1="68" x2="194" y2="68" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Train-serving skew</text>
+      <text x="12" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Inconsistent runtime feature logic</text>
+    </g>
+
+    <!-- Connector 7 <- 6 -->
+    <line x1="482" y1="47" x2="458" y2="47" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#m-arrow-purple)" class="animated-flow" />
+
+    <!-- Stage 6: Evaluate & Tune (Modelling) -->
+    <g transform="translate(486, 0)">
+      <rect width="206" height="94" rx="8" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1.4" filter="url(#m-shadow)" />
+      <rect x="8" y="7" width="90" height="15" rx="7.5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="53" y="17.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">MODELLING</text>
+      <text x="12" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">6. Evaluate &amp; Tune</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: How good on unseen slices?</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-purple-text)">Out: Tuned hyperparameters, ROC</text>
+      <line x1="12" y1="68" x2="194" y2="68" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Tuning on test set</text>
+      <text x="12" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Optimistic bias from data peeking</text>
+    </g>
+
+    <!-- Connector 6 <- 5 -->
+    <line x1="718" y1="47" x2="694" y2="47" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#m-arrow-purple)" class="animated-flow" />
+
+    <!-- Stage 5: Train Model (Modelling) -->
+    <g transform="translate(722, 0)">
+      <rect width="204" height="94" rx="8" fill="var(--diagram-surface)" stroke="var(--c-purple-border)" stroke-width="1.4" filter="url(#m-shadow)" />
+      <rect x="8" y="7" width="90" height="15" rx="7.5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="53" y="17.5" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">MODELLING</text>
+      <text x="12" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">5. Train Model</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Q: Which algorithm &amp; loss?</text>
+      <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--c-purple-text)">Out: Fitted weights θ, loss curves</text>
+      <line x1="12" y1="68" x2="192" y2="68" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--c-rose-text)">⚠ Risk: Under/Overfitting</text>
+      <text x="12" y="90" font-family="system-ui, -apple-system, sans-serif" font-size="8" fill="var(--diagram-text-muted)">Unregularized capacity; high variance</text>
+    </g>
+  </g>
+
+  <!-- ==================== CLOSED-LOOP FEEDBACK ARROW ==================== -->
+  <!-- From Stage 8 (x=147, y=262) vertically UP to Stage 1 (x=147, y=232) -->
+  <line x1="147" y1="262" x2="147" y2="236" stroke="var(--c-emerald)" stroke-width="2.5" marker-end="url(#m-arrow-emerald)" class="animated-flow" />
+
+  <!-- Feedback label pill -->
+  <g transform="translate(44, 238)">
+    <rect width="210" height="20" rx="10" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2" />
+    <text x="105" y="13.5" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">↺ FEEDBACK: RETRAIN &amp; NEW SAMPLES</text>
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY RAIL: 3 PILLARS ==================== -->
+  <g transform="translate(30, 396)">
+    <rect width="940" height="106" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#m-shadow)" />
+
+    <!-- Pillar 1: Data Governance -->
+    <g transform="translate(18, 14)">
+      <rect width="288" height="78" rx="6" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-blue-text)">Pillar 1: Data Foundation (Stages 1-4)</text>
+      <text x="14" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">
+        <tspan x="14" dy="0">Models cannot transcend data quality. Schema</tspan>
+        <tspan x="14" dy="13">contracts, missingness imputation, and strict</tspan>
+        <tspan x="14" dy="13">zero-leakage splitting yield the highest ROI.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 2: Modelling & Slices -->
+    <g transform="translate(326, 14)">
+      <rect width="288" height="78" rx="6" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-purple-text)">Pillar 2: Objective Evaluation (Stages 5-6)</text>
+      <text x="14" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">
+        <tspan x="14" dy="0">Establish trivial baselines first. Evaluate</tspan>
+        <tspan x="14" dy="13">underrepresented cohorts and slices. The test</tspan>
+        <tspan x="14" dy="13">set must remain locked until final sign-off.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar 3: Production Operations -->
+    <g transform="translate(634, 14)">
+      <rect width="288" height="78" rx="6" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1" />
+      <text x="14" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-amber-text)">Pillar 3: Serving &amp; Telemetry (Stages 7-8)</text>
+      <text x="14" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">
+        <tspan x="14" dy="0">Encapsulate pipelines to prevent serving skew.</tspan>
+        <tspan x="14" dy="13">Track feature and concept drift via PSI/KS tests,</tspan>
+        <tspan x="14" dy="13">triggering automated continuous retraining.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

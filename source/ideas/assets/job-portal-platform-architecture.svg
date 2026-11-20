@@ -131,14 +131,36 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet { display: none; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #1D4ED8;
+        --diagram-blue-label-2: #2563EB;
+        --diagram-slate-label: #526176;
+        --diagram-teal-label: #115E59;
+        --diagram-teal-label-2: #0F766E;
+        --diagram-amber-label: #B45309;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #7DD3FC;
+          --diagram-blue-label-2: #38BDF8;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-teal-label: #5EEAD4;
+          --diagram-teal-label-2: #2DD4BF;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
     </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
     </marker>
   </defs>
@@ -148,27 +170,27 @@
   <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
   <!-- Flow Paths Layer (Rendered underneath nodes) -->
-  <path id="path-search-to-posting" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
-  <path id="path-apply-to-ats" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
-  <path id="path-posting-to-matcher" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
-  <path id="path-ats-to-alerts" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
-  <path id="path-ats-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+  <path id="path-search-to-posting" class="flow-path" d="M 370 215 H 395" marker-end="url(#arrow-accent)"/>
+  <path id="path-apply-to-ats" class="flow-path" d="M 600 302 V 320" marker-end="url(#arrow-accent)"/>
+  <path id="path-posting-to-matcher" class="flow-path" d="M 805 220 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-ats-to-alerts" class="flow-path" d="M 805 370 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-ats-to-infra" class="flow-path" d="M 600 504 V 520" marker-end="url(#arrow)"/>
 
   <!-- Animated flow packets -->
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 H 395"/>
     <set attributeName="opacity" to="1" begin="0.1s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 600 302 V 320"/>
     <set attributeName="opacity" to="1" begin="0.4s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 805 220 H 830"/>
     <set attributeName="opacity" to="1" begin="0.8s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 805 370 H 830"/>
     <set attributeName="opacity" to="1" begin="1.2s"/>
   </circle>
 
@@ -225,7 +247,7 @@
     <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
     <text class="col-header" x="16" y="22">1. Candidate Portal &amp; Discovery</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">JOB_SEEKER</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-blue-label)">JOB_SEEKER</text>
 
     <!-- Card 1A: Faceted Search & Filtering -->
     <g transform="translate(0, 44)">
@@ -237,9 +259,9 @@
       <text class="card-item" x="16" y="90">&#8226; Salary Range Normalization (Annual vs. Hourly)</text>
       <text class="card-item" x="16" y="110">&#8226; Popular Search Suggestions &amp; Auto-Complete</text>
       <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">ELASTIC_SEARCH_FTS</text>
+      <text class="badge-text" x="24" y="142" style="fill: var(--diagram-blue-label-2)">ELASTIC_SEARCH_FTS</text>
       <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
-      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">GEO_RADIUS_FILTER</text>
+      <text class="badge-text" x="168" y="142" style="fill: var(--diagram-slate-label)">GEO_RADIUS_FILTER</text>
     </g>
 
     <!-- Card 1B: CV Profile & One-Click Apply -->
@@ -262,27 +284,27 @@
   <g id="col-employer" transform="translate(395, 136)">
     <!-- Column Header -->
     <rect width="410" height="34" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
-    <text class="col-header" x="16" y="22">2. Employer Hub &amp; ATS Recruitment Pipeline</text>
+    <text class="col-header" x="16" y="22">2. Employer Hub &amp; ATS Pipeline</text>
     <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-teal)" opacity="0.15"/>
-    <text class="badge-text" x="314" y="20" fill="var(--diagram-teal)">ATS_PIPELINE</text>
+    <text class="badge-text" x="314" y="20" style="fill: var(--diagram-teal-label)">ATS_PIPELINE</text>
 
     <!-- Card 2A: Job Posting Lifecycle -->
     <g transform="translate(0, 44)">
-      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect width="410" height="122" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-teal)"/>
       <text class="card-title" x="26" y="25">Job Posting Lifecycle &amp; Sponsorship</text>
       <text class="card-item" x="16" y="48">&#8226; States: DRAFT &#8594; PENDING_REVIEW &#8594; ACTIVE &#8594; EXPIRED</text>
       <text class="card-item" x="16" y="68">&#8226; Verified Employer Profile: Tech Stack, Perks &amp; Culture</text>
       <text class="card-item" x="16" y="88">&#8226; Sponsored Listing Boost &amp; Featured Category Pinning</text>
       <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
-      <text class="badge-text" x="24" y="110" fill="var(--diagram-teal)">FEATURED_POST_BOOST</text>
+      <text class="badge-text" x="24" y="110" style="fill: var(--diagram-teal-label-2)">FEATURED_POST_BOOST</text>
       <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-      <text class="badge-text" x="162" y="110" fill="var(--diagram-accent)">RECRUITER_SEAT_RBAC</text>
+      <text class="badge-text" x="162" y="110" style="fill: var(--diagram-blue-label-2)">RECRUITER_SEAT_RBAC</text>
     </g>
 
     <!-- Card 2B: Applicant Tracking System (ATS) Kanban -->
-    <g transform="translate(0, 180)">
-      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    <g transform="translate(0, 184)">
+      <rect width="410" height="184" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-blue)"/>
       <text class="card-title" x="26" y="25">Applicant Tracking System (ATS) Pipeline</text>
       <text class="card-item" x="16" y="50">&#8226; Kanban Pipeline: Applied &#8594; Screening &#8594; Interview &#8594; Offer</text>
@@ -293,7 +315,7 @@
       <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
       <text class="badge-text" x="24" y="164" fill="var(--diagram-blue)">ATS_KANBAN_DISPATCH</text>
       <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-      <text class="badge-text" x="176" y="164" fill="var(--diagram-amber)">INTERVIEW_CAL_SYNC</text>
+      <text class="badge-text" x="176" y="164" style="fill: var(--diagram-amber-label)">INTERVIEW_CAL_SYNC</text>
     </g>
   </g>
 
@@ -303,9 +325,9 @@
   <g id="col-matching" transform="translate(830, 136)">
     <!-- Column Header -->
     <rect width="330" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-    <text class="col-header" x="16" y="22">3. Matching, Alerts &amp; Monetization</text>
+    <text class="col-header" x="16" y="22">3. Matching, Alerts &amp; Billing</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-amber)">SERVICES</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-amber-label-2)">SERVICES</text>
 
     <!-- Card 3A: Skill Matching & Score -->
     <g transform="translate(0, 44)">
@@ -316,7 +338,7 @@
       <text class="card-item" x="16" y="68">&#8226; Weighted Scoring: Required vs. Preferred Skills</text>
       <text class="card-item" x="16" y="88">&#8226; Highlight Missing Skills to Job Applicants</text>
       <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">MATCH_SCORE_CALC</text>
+      <text class="badge-text" x="22" y="110" style="fill: var(--diagram-amber-label)">MATCH_SCORE_CALC</text>
     </g>
 
     <!-- Card 3B: Automated Alerts & Digests -->
@@ -348,7 +370,7 @@
     <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="20" y="21">Platform Backbone: Full-Text Search Cluster, Background Task Workers &amp; Resume Vault</text>
     <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">ENTERPRISE_ATS</text>
+    <text class="badge-text" x="998" y="19" style="fill: var(--diagram-blue-label)">ENTERPRISE_ATS</text>
 
     <!-- Block 1: Search Index & Faceting Engine -->
     <g transform="translate(20, 44)">

@@ -107,6 +107,18 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #526176;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #A8B6C8;
+          --diagram-red-label: #FB7185;
+        }
+      }
     </style>
     <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #4F46E5)"/>
@@ -130,7 +142,7 @@
   <circle cx="375" cy="190" r="12" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="3"/>
   <path d="M386 199L401 214M395 208L401 202M390 203L396 197" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="425" y="190" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="700" fill="var(--diagram-text, #172033)" data-safe-width="410" data-safe-height="28">Same secret key at both endpoints</text>
-  <text x="425" y="214" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" fill="var(--diagram-text-muted, #526176)" data-safe-width="410" data-safe-height="22">Shared securely before the message is sent</text>
+  <text x="425" y="214" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="15" font-weight="400" data-safe-width="410" data-safe-height="22" style="fill: var(--diagram-slate-label)">Shared securely before the message is sent</text>
 
   <!-- Message paths end at the boundaries of the sender, transformations, and receiver. -->
   <path class="flow-stream" d="M137 330H350" fill="none" stroke="var(--diagram-accent, #4F46E5)" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
@@ -140,11 +152,11 @@
   <path class="intercept-stream" d="M600 330V455" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow-danger)"/>
 
   <circle class="flow-packet" r="5" fill="var(--diagram-accent, #4F46E5)" opacity="0.95" aria-hidden="true" focusable="false"><animateMotion dur="1.8s" begin="0s" calcMode="linear" repeatCount="indefinite" path="M137 330H350"/></circle>
-  <circle class="flow-packet" r="5" fill="var(--diagram-cipher, #7C3AED)" opacity="0.95" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="5" fill="var(--diagram-cipher, #7C3AED)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="0.6s" /><animateMotion dur="1.8s" begin="0.6s" calcMode="linear" repeatCount="indefinite" path="M510 330H690"/></circle>
-  <circle class="flow-packet" r="5" fill="var(--diagram-accent, #4F46E5)" opacity="0.95" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="5" fill="var(--diagram-accent, #4F46E5)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="1.2s" /><animateMotion dur="1.8s" begin="1.2s" calcMode="linear" repeatCount="indefinite" path="M850 330H1068"/></circle>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger, #DC2626)" opacity="0.9" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="4" fill="var(--diagram-danger, #DC2626)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="1.5s" /><animateMotion dur="1.8s" begin="1.5s" calcMode="linear" repeatCount="indefinite" path="M600 330V455"/></circle>
 
   <!-- Sender and receiver symbols sit outside the message path. -->
@@ -184,7 +196,7 @@
   <text x="944" y="308" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="20" font-weight="700" fill="var(--diagram-success, #059669)" data-safe-width="80" data-safe-height="25">HELLO</text>
 
   <rect x="460" y="455" width="280" height="112" rx="16" fill="var(--diagram-danger-surface, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="2"/>
-  <text x="600" y="482" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" letter-spacing=".8" fill="var(--diagram-danger, #DC2626)" data-safe-width="240" data-safe-height="20">ATTACKER COPIES</text>
+  <text x="600" y="482" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="700" letter-spacing=".8" data-safe-width="240" data-safe-height="20" style="fill: var(--diagram-red-label)">ATTACKER COPIES</text>
   <text x="600" y="510" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="18" font-weight="700" fill="var(--diagram-cipher, #7C3AED)" data-safe-width="220" data-safe-height="24">9F 2A ···</text>
   <text x="600" y="539" text-anchor="middle" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="14" font-weight="400" fill="var(--diagram-text, #172033)" data-safe-width="250" data-safe-height="20">ciphertext only; no shared key</text>
 

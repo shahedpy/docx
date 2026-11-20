@@ -105,9 +105,27 @@
       .code-font {
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-red-label: #B91C1C;
+        --diagram-blue-label-2: #1D4ED8;
+        --diagram-emerald-label: #047857;
+        --diagram-emerald-label-2: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #60A5FA;
+          --diagram-red-label: #F87171;
+          --diagram-blue-label-2: #60A5FA;
+          --diagram-emerald-label: #34D399;
+          --diagram-emerald-label-2: #10B981;
+        }
+      }
     </style>
 
-    <marker id="axis-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-text-muted, #475569)" />
     </marker>
   </defs>
@@ -118,7 +136,7 @@
   <!-- Canvas Header -->
   <g id="header-group" transform="translate(30, 20)">
     <rect x="0" y="0" width="168" height="24" rx="12" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
-    <text x="84" y="16" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5">CONCURRENCY LOCKS</text>
+    <text x="84" y="16" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">CONCURRENCY LOCKS</text>
 
     <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">Locking Protocols &amp; Two-Phase Locking (2PL)</text>
     <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">Controlling access to shared rows prevents conflicting mutations and guarantees conflict-serializable transactions.</text>
@@ -137,7 +155,7 @@
 
     <!-- Header Band -->
     <path d="M 0 12 A 12 12 0 0 1 12 0 L 413 0 A 12 12 0 0 1 425 12 L 425 40 L 0 40 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
-    <text x="18" y="26" fill="var(--diagram-primary, #2563EB)" font-size="13" font-weight="700">Lock Types &amp; Compatibility Matrix</text>
+    <text x="18" y="26" font-size="13" font-weight="700" style="fill: var(--diagram-blue-label)">Lock Types &amp; Compatibility Matrix</text>
 
     <!-- Top Mini Cards: Shared vs Exclusive -->
     <g transform="translate(20, 52)">
@@ -148,7 +166,7 @@
         <!-- Lock Open / Read Icon -->
         <path d="M 19 22 L 27 22 L 27 28 L 19 28 Z M 21 22 L 21 18 A 2 2 0 0 1 25 18 L 25 20" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.6" />
         <text x="44" y="23" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="700">Shared (S) Lock</text>
-        <text x="44" y="36" fill="var(--diagram-primary, #2563EB)" font-size="10" font-weight="600">Read Access</text>
+        <text x="44" y="36" font-size="10" font-weight="600" style="fill: var(--diagram-blue-label)">Read Access</text>
         <text x="10" y="58" fill="var(--diagram-text-muted, #475569)" font-size="10">Multiple readers hold concurrently.</text>
       </g>
 
@@ -159,8 +177,8 @@
         <!-- Lock Closed / Write Icon -->
         <path d="M 19 21 L 27 21 L 27 28 L 19 28 Z M 20.5 21 L 20.5 17 A 2.5 2.5 0 0 1 25.5 17 L 25.5 21" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.6" />
         <text x="44" y="23" fill="var(--diagram-title, #0F172A)" font-size="12" font-weight="700">Exclusive (X) Lock</text>
-        <text x="44" y="36" fill="var(--diagram-danger, #DC2626)" font-size="10" font-weight="600">Write Access</text>
-        <text x="10" y="58" fill="var(--diagram-text-muted, #475569)" font-size="10">Only 1 writer; blocks all other S &amp; X.</text>
+        <text x="44" y="36" font-size="10" font-weight="600" style="fill: var(--diagram-red-label)">Write Access</text>
+        <text x="10" y="58" fill="var(--diagram-text-muted, #475569)" font-size="10">One writer; blocks other S &amp; X.</text>
       </g>
     </g>
 
@@ -172,30 +190,30 @@
       <!-- Table Header Row -->
       <path d="M 0 8 A 8 8 0 0 1 8 0 L 377 0 A 8 8 0 0 1 385 8 L 385 32 L 0 32 Z" fill="var(--diagram-border-subtle, #E2E8F0)" />
       <text x="15" y="21" fill="var(--diagram-title, #0F172A)" font-size="10.5" font-weight="700">Held \ Requested</text>
-      <text x="180" y="21" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle">S Lock (Read)</text>
-      <text x="305" y="21" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700" text-anchor="middle">X Lock (Write)</text>
+      <text x="180" y="21" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label-2)">S Lock (Read)</text>
+      <text x="305" y="21" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">X Lock (Write)</text>
 
       <!-- Row 1: Held = S -->
       <line x1="0" y1="32" x2="385" y2="32" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
-      <text x="15" y="57" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700">S Lock Held</text>
+      <text x="15" y="57" font-size="11" font-weight="700" style="fill: var(--diagram-blue-label)">S Lock Held</text>
       <!-- Cell S + S = Compatible -->
       <rect x="130" y="40" width="100" height="28" rx="5" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-      <text x="180" y="58" fill="var(--diagram-success, #059669)" font-size="11" font-weight="700" text-anchor="middle">✓ Compatible</text>
+      <text x="180" y="58" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">✓ Compatible</text>
 
       <!-- Cell S + X = Conflict -->
       <rect x="255" y="40" width="100" height="28" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="305" y="58" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700" text-anchor="middle">✗ Conflict (Wait)</text>
+      <text x="305" y="58" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">✗ Wait</text>
 
       <!-- Row 2: Held = X -->
       <line x1="0" y1="74" x2="385" y2="74" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
-      <text x="15" y="99" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700">X Lock Held</text>
+      <text x="15" y="99" font-size="11" font-weight="700" style="fill: var(--diagram-red-label)">X Lock Held</text>
       <!-- Cell X + S = Conflict -->
       <rect x="130" y="82" width="100" height="28" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="180" y="100" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700" text-anchor="middle">✗ Conflict (Wait)</text>
+      <text x="180" y="100" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">✗ Wait</text>
 
       <!-- Cell X + X = Conflict -->
       <rect x="255" y="82" width="100" height="28" rx="5" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="305" y="100" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700" text-anchor="middle">✗ Conflict (Wait)</text>
+      <text x="305" y="100" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">✗ Wait</text>
     </g>
 
     <!-- Footer Note -->
@@ -213,7 +231,7 @@
 
     <!-- Header Band -->
     <path d="M 0 12 A 12 12 0 0 1 12 0 L 443 0 A 12 12 0 0 1 455 12 L 455 40 L 0 40 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
-    <text x="18" y="26" fill="var(--diagram-primary, #2563EB)" font-size="13" font-weight="700">Two-Phase Locking (2PL) Lifecycle Curve</text>
+    <text x="18" y="26" font-size="13" font-weight="700" style="fill: var(--diagram-blue-label)">Two-Phase Locking (2PL) Lifecycle Curve</text>
 
     <!-- Visual 2PL Diagram (y=50 to 195) -->
     <g transform="translate(20, 50)">
@@ -234,10 +252,10 @@
       <!-- Lock Point Dot & Marker -->
       <circle cx="190" cy="40" r="5" fill="var(--diagram-danger, #DC2626)" />
       <rect x="145" y="14" width="90" height="20" rx="4" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" stroke-width="1" />
-      <text x="190" y="28" fill="var(--diagram-danger, #DC2626)" font-size="10" font-weight="700" text-anchor="middle">Lock Point (Max)</text>
+      <text x="190" y="28" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">Lock point</text>
 
       <!-- Phase Labels -->
-      <text x="110" y="115" fill="var(--diagram-primary, #2563EB)" font-size="11" font-weight="700" text-anchor="middle">Phase 1: Growing</text>
+      <text x="110" y="115" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">Phase 1: Growing</text>
       <text x="110" y="126" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">Acquires; cannot release</text>
 
       <text x="280" y="115" fill="var(--diagram-purple, #7C3AED)" font-size="11" font-weight="700" text-anchor="middle">Phase 2: Shrinking</text>
@@ -245,7 +263,7 @@
 
       <!-- Strict 2PL indicator line -->
       <line x1="360" y1="35" x2="360" y2="130" stroke="var(--diagram-success, #059669)" stroke-width="1.8" stroke-dasharray="3 3" />
-      <text x="360" y="25" fill="var(--diagram-success, #059669)" font-size="9" font-weight="700" text-anchor="middle">COMMIT</text>
+      <text x="360" y="25" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label-2)">COMMIT</text>
     </g>
 
     <!-- Strict 2PL & Deadlock Callout Box (y=205) -->
@@ -256,12 +274,12 @@
       <circle cx="15" cy="18" r="4" fill="var(--diagram-success, #059669)" />
       <text x="26" y="22" fill="var(--diagram-title, #0F172A)" font-size="11" font-weight="700">Strict 2PL (S2PL):</text>
       <text x="135" y="22" fill="var(--diagram-text, #1E293B)" font-size="10.5">Holds all Exclusive (X) locks until COMMIT.</text>
-      <text x="26" y="38" fill="var(--diagram-text-muted, #475569)" font-size="10">Prevents cascading aborts where one rollback forces other transactions to abort.</text>
+      <text x="26" y="38" fill="var(--diagram-text-muted, #475569)" font-size="10">Prevents one rollback from forcing other transactions to abort.</text>
 
       <!-- Deadlock Bullet -->
       <line x1="10" y1="48" x2="405" y2="48" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
       <circle cx="15" cy="62" r="4" fill="var(--diagram-danger, #DC2626)" />
-      <text x="26" y="65" fill="var(--diagram-danger, #DC2626)" font-size="11" font-weight="700">Deadlock Prevention:</text>
+      <text x="26" y="65" font-size="11" font-weight="700" style="fill: var(--diagram-red-label)">Deadlock Prevention:</text>
       <text x="150" y="65" fill="var(--diagram-text, #1E293B)" font-size="10.5">Wait-For Graphs (WFG) detect circular waits.</text>
       <text x="26" y="79" fill="var(--diagram-text-muted, #475569)" font-size="10">Engine aborts the least-costly victim transaction to unblock system progress.</text>
     </g>

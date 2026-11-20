@@ -236,6 +236,18 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-blue-label: #2563EB;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-blue-label: #38BDF8;
+        }
+      }
     </style>
 
     <filter id="shadow" x="-3%" y="-2%" width="106%" height="106%">
@@ -262,6 +274,12 @@
     <marker id="loop-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8 5 L 1 8.5" fill="none" stroke="var(--c-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
+
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, :has(> animateMotion) { display: none !important; }
+      }
+    </style>
   </defs>
 
   <rect width="1000" height="620" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2" />
@@ -318,7 +336,7 @@
     <!-- SECTION C -->
     <g transform="translate(14, 310)">
       <rect x="0" y="0" width="360" height="190" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald)" letter-spacing="0.04em">USE CASES &amp; FRONTIER MODELS</text>
+      <text x="12" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.04em" style="fill: var(--diagram-emerald-label)">USE CASES &amp; FRONTIER MODELS</text>
       <g transform="translate(12, 22)" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">
         <text x="0" y="14">• Sequential data: text, code &amp; audio</text>
         <text x="0" y="30">• Attention connects token positions</text>
@@ -430,7 +448,7 @@
       <rect x="0" y="0" width="492" height="44" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <!-- Input French -->
       <rect x="12" y="10" width="180" height="24" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1" />
-      <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-blue)">FR:</text>
+      <text x="22" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-blue-label)">FR:</text>
       <text x="42" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-blue-text)">"Je suis étudiant"</text>
 
       <!-- Arrow -->
@@ -438,7 +456,7 @@
 
       <!-- Output English -->
       <rect x="250" y="10" width="180" height="24" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1" />
-      <text x="260" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--c-emerald)">EN:</text>
+      <text x="260" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-emerald-label)">EN:</text>
       <text x="280" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)">"I am a student"</text>
     </g>
 
@@ -502,7 +520,7 @@
         <tspan x="12" dy="15" font-weight="700" fill="var(--c-purple)">• Syntactic Alignment:</tspan>
         <tspan x="12" dy="13">  "étudiant" attends to "suis"</tspan>
         <tspan x="12" dy="12">  to resolve grammatical agreement.</tspan>
-        <tspan x="12" dy="15" font-weight="700" fill="var(--c-emerald)">• Direct attention paths:</tspan>
+        <tspan x="12" dy="15" font-weight="700" style="fill: var(--diagram-emerald-label)">• Direct attention paths:</tspan>
         <tspan x="12" dy="13">  Any token directly links to</tspan>
         <tspan x="12" dy="12">  any other in a single step.</tspan>
       </text>

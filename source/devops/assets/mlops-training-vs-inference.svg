@@ -91,8 +91,8 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 6; animation: tvi-flow 1.8s linear infinite; }
@@ -149,32 +149,23 @@
     <text x="405" y="146" text-anchor="middle" font-size="11" font-weight="700">Learned Weights</text>
     <rect x="350" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
-    <!-- 3 Core Points with number badges and multi-line tspans -->
-    <!-- Point 1 -->
-    <rect x="42" y="172" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
-    <text x="53" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">01</text>
-    <text x="72" y="182" font-size="11.5">
+    <!-- Comparison details -->
+    <text x="48" y="182" font-size="11.5">
       <tspan font-weight="700">Definition:</tspan>
       <tspan class="muted"> Model learns patterns from data</tspan>
-      <tspan x="72" dy="16" class="muted">by adjusting internal mathematical weights.</tspan>
+      <tspan x="48" dy="16" class="muted">by adjusting internal mathematical weights.</tspan>
     </text>
 
-    <!-- Point 2 -->
-    <rect x="42" y="210" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
-    <text x="53" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">02</text>
-    <text x="72" y="220" font-size="11.5">
+    <text x="48" y="220" font-size="11.5">
       <tspan font-weight="700">Resource Needs:</tspan>
       <tspan class="muted"> Heavy GPU cluster batch jobs</tspan>
-      <tspan x="72" dy="16" class="muted">running continuously for hours, days, or weeks.</tspan>
+      <tspan x="48" dy="16" class="muted">running continuously for hours, days, or weeks.</tspan>
     </text>
 
-    <!-- Point 3 -->
-    <rect x="42" y="248" width="22" height="22" rx="5" fill="var(--diagram-purple-tint)"/>
-    <text x="53" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-purple)">03</text>
-    <text x="72" y="258" font-size="11.5">
+    <text x="48" y="258" font-size="11.5">
       <tspan font-weight="700">Failure Modes:</tspan>
       <tspan class="muted"> Hardware faults, CUDA OOM</tspan>
-      <tspan x="72" dy="16" class="muted">crashes, lost runs, and runaway cloud bills.</tspan>
+      <tspan x="48" dy="16" class="muted">crashes, lost runs, and runaway cloud bills.</tspan>
     </text>
 
     <!-- DevOps Tip Callout -->
@@ -197,52 +188,43 @@
     <line x1="488" y1="116" x2="932" y2="116" stroke="var(--diagram-success)" stroke-width="1" opacity="0.3"/>
     <text x="504" y="103" font-size="13.5" font-weight="750" style="fill:var(--diagram-success)">INFERENCE: Serve Live Requests</text>
     <!-- Right Header Pill -->
-    <rect x="818" y="89" width="98" height="20" rx="4" fill="var(--diagram-success)"/>
-    <text x="867" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-success-text)">ONLINE SERVICE</text>
+    <rect x="790" y="89" width="126" height="20" rx="4" fill="var(--diagram-success)"/>
+    <text x="853" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-success-text)">ONLINE SERVICE</text>
 
     <!-- Visual Process Mini-Pipeline -->
     <rect x="502" y="126" width="112" height="32" rx="6" fill="var(--diagram-band)"/>
-    <text x="558" y="146" text-anchor="middle" font-size="11" font-weight="700">New Input (Prompt)</text>
+    <text x="558" y="146" text-anchor="middle" font-size="11" font-weight="700">New prompt</text>
     <rect x="502" y="126" width="112" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <path d="M614 142 H646" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#tvi-arrow-success)"/>
 
     <rect x="650" y="126" width="124" height="32" rx="6" fill="var(--diagram-success-tint)"/>
-    <text x="712" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">Model (Weights Fixed)</text>
+    <text x="712" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-success)">Fixed weights</text>
     <rect x="650" y="126" width="124" height="32" rx="6" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
 
     <path d="M774 142 H806" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#tvi-arrow-success)"/>
 
     <rect x="810" y="126" width="110" height="32" rx="6" fill="var(--diagram-band)"/>
-    <text x="865" y="146" text-anchor="middle" font-size="11" font-weight="700">Answer (Fast SLA)</text>
+    <text x="865" y="146" text-anchor="middle" font-size="11" font-weight="700">Fast response</text>
     <rect x="810" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
-    <!-- 3 Core Points with number badges and multi-line tspans -->
-    <!-- Point 1 -->
-    <rect x="502" y="172" width="22" height="22" rx="5" fill="var(--diagram-success-tint)"/>
-    <text x="513" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">01</text>
-    <text x="532" y="182" font-size="11.5">
+    <!-- Comparison details -->
+    <text x="508" y="182" font-size="11.5">
       <tspan font-weight="700">Definition:</tspan>
       <tspan class="muted"> Trained model answers live queries;</tspan>
-      <tspan x="532" dy="16" class="muted">internal weights remain completely frozen.</tspan>
+      <tspan x="508" dy="16" class="muted">internal weights remain completely frozen.</tspan>
     </text>
 
-    <!-- Point 2 -->
-    <rect x="502" y="210" width="22" height="22" rx="5" fill="var(--diagram-success-tint)"/>
-    <text x="513" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">02</text>
-    <text x="532" y="220" font-size="11.5">
+    <text x="508" y="220" font-size="11.5">
       <tspan font-weight="700">Serving Architecture:</tspan>
       <tspan class="muted"> 24/7 online microservice behind a</tspan>
-      <tspan x="532" dy="16" class="muted">reverse proxy, gateway, or load balancer.</tspan>
+      <tspan x="508" dy="16" class="muted">reverse proxy, gateway, or load balancer.</tspan>
     </text>
 
-    <!-- Point 3 -->
-    <rect x="502" y="248" width="22" height="22" rx="5" fill="var(--diagram-success-tint)"/>
-    <text x="513" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-success)">03</text>
-    <text x="532" y="258" font-size="11.5">
+    <text x="508" y="258" font-size="11.5">
       <tspan font-weight="700">Failure Modes:</tspan>
       <tspan class="muted"> Traffic spikes, cold-start model</tspan>
-      <tspan x="532" dy="16" class="muted">download delays, and degraded p95 latency.</tspan>
+      <tspan x="508" dy="16" class="muted">download delays, and degraded p95 latency.</tspan>
     </text>
 
     <!-- DevOps Tip Callout -->

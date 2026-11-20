@@ -109,7 +109,8 @@
         --diagram-amber-bg: #fffbeb;
         --diagram-amber-border: #fcd34d;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text, #0f172a); }
       .muted { fill: var(--diagram-muted, #475569); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -121,6 +122,16 @@
         .spine-anim { animation: none !important; stroke-dasharray: none; }
         .flow-packet { display: none !important; }
         animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label-on-light: #022C22;
+        }
       }
     </style>
     <marker id="arrow-success" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
@@ -154,35 +165,35 @@
 
   <!-- Step 1 -->
   <circle cx="68" cy="154" r="13" fill="var(--diagram-success, #059669)"/>
-  <text x="68" y="158.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--badge-success-text, #ffffff)">1</text>
+  <text x="68" y="158.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--diagram-emerald-label-on-light)">1</text>
   <rect x="94" y="132" width="366" height="44" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
   <text x="106" y="150" font-size="12" class="bold mono">SpringApplication.run(App.class, args)</text>
   <text x="106" y="167" font-size="11" class="muted">Bootstraps environment, banner, and listeners from main()</text>
 
   <!-- Step 2 -->
   <circle cx="68" cy="214" r="13" fill="var(--diagram-success, #059669)"/>
-  <text x="68" y="218.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--badge-success-text, #ffffff)">2</text>
+  <text x="68" y="218.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--diagram-emerald-label-on-light)">2</text>
   <rect x="94" y="192" width="366" height="44" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
   <text x="106" y="210" font-size="12" class="bold">Create IoC Container (ApplicationContext)</text>
   <text x="106" y="227" font-size="11" class="muted">Instantiates registry holding singleton and scoped beans</text>
 
   <!-- Step 3 -->
   <circle cx="68" cy="274" r="13" fill="var(--diagram-success, #059669)"/>
-  <text x="68" y="278.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--badge-success-text, #ffffff)">3</text>
+  <text x="68" y="278.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--diagram-emerald-label-on-light)">3</text>
   <rect x="94" y="252" width="366" height="44" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
   <text x="106" y="270" font-size="12" class="bold">Component Scan &amp; Bean Wiring</text>
   <text x="106" y="287" font-size="11" class="muted">Finds @Service, @Repository, @RestController &amp; injects deps</text>
 
   <!-- Step 4 -->
   <circle cx="68" cy="334" r="13" fill="var(--diagram-success, #059669)"/>
-  <text x="68" y="338.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--badge-success-text, #ffffff)">4</text>
+  <text x="68" y="338.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--diagram-emerald-label-on-light)">4</text>
   <rect x="94" y="312" width="366" height="44" rx="8" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
   <text x="106" y="330" font-size="12" class="bold">Apply Auto-Configuration</text>
   <text x="106" y="347" font-size="11" class="muted">Evaluates @Conditional* rules for JPA, DataSource &amp; Jackson</text>
 
   <!-- Step 5 -->
   <circle cx="68" cy="394" r="13" fill="var(--diagram-success, #059669)"/>
-  <text x="68" y="398.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--badge-success-text, #ffffff)">5</text>
+  <text x="68" y="398.5" font-size="11.5" text-anchor="middle" class="bold" style="fill: var(--diagram-emerald-label-on-light)">5</text>
   <rect x="94" y="372" width="366" height="48" rx="8" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
   <text x="106" y="391" font-size="12" class="bold">Start Embedded Web Server (Tomcat)</text>
   <text x="106" y="408" font-size="11" class="muted">Binds port 8080 and opens DispatcherServlet traffic</text>

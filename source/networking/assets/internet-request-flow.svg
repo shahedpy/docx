@@ -147,6 +147,24 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label: #047857;
+        --diagram-violet-label: #7C3AED;
+        --diagram-amber-label: #B45309;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-violet-label: #C084FC;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .06)" />
@@ -171,7 +189,7 @@
   <!-- Eyebrow Pill -->
   <g transform="translate(50, 16)">
     <rect width="275" height="22" rx="11" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
-    <text x="137.5" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle" letter-spacing="0.5">NETWORKING / HOW THE INTERNET WORKS</text>
+    <text x="137.5" y="15" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">NETWORKING / HOW THE INTERNET WORKS</text>
   </g>
 
   <!-- Title & Subtitle -->
@@ -193,7 +211,7 @@
     <circle cx="77" cy="139" r="2.5" fill="var(--diagram-accent, #2563EB)"/>
 
     <text x="96" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Full-Stack Request Lifecycle Architecture</text>
-    <text x="375" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">Coordinated execution across client runtime, naming resolution, secure transport, and origin infrastructure</text>
+    <text x="375" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">Coordinates client, DNS, secure transport, and origin</text>
 
     <!-- Header Status Pill -->
     <rect x="896" y="127" width="238" height="24" rx="12" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
@@ -260,7 +278,7 @@
     <circle cx="91" cy="194" r="4" fill="var(--diagram-accent, #2563EB)" class="pulse-beacon" />
     <text x="103" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">1. Client / Browser</text>
     <rect x="238" y="184" width="52" height="18" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
-    <text x="264" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">:Client</text>
+    <text x="264" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">:Client</text>
 
     <!-- Box 1: URL & Cache Check -->
     <g transform="translate(87, 224)">
@@ -279,7 +297,7 @@
       <text x="10" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Parses HTML to construct DOM</text>
       <text x="10" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Parses CSS to build CSSOM</text>
       <text x="10" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Combines into Render Tree</text>
-      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Paints pixels to viewport</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Paints pixels to viewport</text>
     </g>
 
     <!-- Box 3: Secondary Assets & State -->
@@ -306,7 +324,7 @@
     <circle cx="356" cy="194" r="4" fill="var(--diagram-purple, #7C3AED)" class="pulse-beacon" />
     <text x="368" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">2. DNS Resolution</text>
     <rect x="496" y="184" width="58" height="18" rx="4" fill="var(--diagram-purple-surface, #F5F3FF)" stroke="var(--diagram-purple-border, #DDD6FE)" stroke-width="1" />
-    <text x="525" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--diagram-purple, #7C3AED)" text-anchor="middle">:53 UDP</text>
+    <text x="525" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label)">:53 UDP</text>
 
     <!-- Box 1: Hierarchical Lookup -->
     <g transform="translate(352, 224)">
@@ -315,7 +333,7 @@
       <text x="10" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Queries local ISP / 1.1.1.1</text>
       <text x="10" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Asks Root Server (.)</text>
       <text x="10" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Traverses TLD (.com, .org)</text>
-      <text x="10" y="78" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600" fill="var(--diagram-purple, #7C3AED)">Queries Authoritative NS</text>
+      <text x="10" y="78" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600" style="fill: var(--diagram-violet-label)">Queries Authoritative NS</text>
     </g>
 
     <!-- Box 2: Record Extraction -->
@@ -325,7 +343,7 @@
       <text x="10" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• A Record: 93.184.216.34</text>
       <text x="10" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• AAAA: 2606:2800:220::</text>
       <text x="10" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• CNAME: Canonical alias mapping</text>
-      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">IP returned to client</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">IP returned to client</text>
     </g>
 
     <!-- Box 3: TTL Caching -->
@@ -352,7 +370,7 @@
     <circle cx="621" cy="194" r="4" fill="var(--diagram-accent, #2563EB)" class="pulse-beacon" />
     <text x="633" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">3. Secure Transport</text>
     <rect x="765" y="184" width="75" height="18" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1" />
-    <text x="802.5" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #2563EB)" text-anchor="middle">TLS / QUIC</text>
+    <text x="802.5" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">TLS / QUIC</text>
 
     <!-- Box 1: Connection Handshake -->
     <g transform="translate(617, 224)">
@@ -371,7 +389,7 @@
       <text x="10" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Server certificate validation</text>
       <text x="10" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• ECDHE key exchange (PFS)</text>
       <text x="10" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Negotiates AES-GCM cipher</text>
-      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Encrypted channel secured</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Encrypted channel secured</text>
     </g>
 
     <!-- Box 3: Multiplexing Pipeline -->
@@ -398,7 +416,7 @@
     <circle cx="906" cy="194" r="4" fill="var(--diagram-warning, #D97706)" class="pulse-beacon" />
     <text x="918" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">4. CDN &amp; Origin Server</text>
     <rect x="1062" y="184" width="52" height="18" rx="4" fill="var(--diagram-warning-surface, #FFFBEB)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1" />
-    <text x="1088" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--diagram-warning, #D97706)" text-anchor="middle">:443</text>
+    <text x="1088" y="196.5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">:443</text>
 
     <!-- Box 1: Edge POP & WAF -->
     <g transform="translate(902, 224)">
@@ -407,7 +425,7 @@
       <text x="10" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Anycast routes to near POP</text>
       <text x="10" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• DDoS scrubbing &amp; WAF filter</text>
       <text x="10" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Evaluates Cache Key (HIT/MISS)</text>
-      <text x="10" y="78" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600" fill="var(--diagram-warning, #D97706)">Serves cached static assets</text>
+      <text x="10" y="78" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600" style="fill: var(--diagram-amber-label-2)">Serves cached static assets</text>
     </g>
 
     <!-- Box 2: Origin Web & App Server -->
@@ -427,7 +445,7 @@
       <text x="10" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Emits status code: 200 OK</text>
       <text x="10" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Sets Cache-Control &amp; ETag</text>
       <text x="10" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">• Compresses payload with Brotli</text>
-      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Streams payload to browser</text>
+      <text x="10" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Streams payload to browser</text>
     </g>
 
     <!-- Crisp outer border rendered last -->

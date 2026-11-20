@@ -124,6 +124,26 @@
         --diagram-shadow-opacity: .05;
       }
       .font-sans { font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-slate-label: #526176;
+        --diagram-orange-label-on-light: #172033;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-orange-label-on-light: #451A03;
+        }
+      }
     </style>
     <filter id="box-shadow" x="-3%" y="-4%" width="106%" height="110%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -136,7 +156,7 @@
   <!-- Header -->
   <g class="font-sans" transform="translate(48, 36)">
     <rect width="156" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="78" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">PERFORMANCE CORE</text>
+    <text x="78" y="16" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">PERFORMANCE CORE</text>
     <text x="0" y="54" font-size="24" font-weight="800" fill="var(--diagram-title)">Latency vs. Throughput: Latency Hierarchy &amp; Trade-offs</text>
     <text x="0" y="78" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">Understanding why caching in RAM beats disk by 100,000×, and how batching trades latency for capacity.</text>
   </g>
@@ -151,9 +171,9 @@
     <!-- Latency Tier 1: Memory Read -->
     <g transform="translate(24, 76)">
       <text x="0" y="14" font-size="13" font-weight="700" fill="var(--diagram-title)">Main Memory (RAM) Read</text>
-      <text x="0" y="32" font-size="12" font-weight="600" fill="var(--diagram-success)">~100 ns (0.0001 ms)</text>
+      <text x="0" y="32" font-size="12" font-weight="600" style="fill: var(--diagram-emerald-label)">~100 ns (0.0001 ms)</text>
       <rect x="220" y="8" width="40" height="24" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
-      <text x="272" y="24" font-size="11" font-weight="600" fill="var(--diagram-success)">Ultrafast / Cache-line</text>
+      <text x="272" y="24" font-size="11" font-weight="600" style="fill: var(--diagram-emerald-label)">Ultrafast / Cache-line</text>
     </g>
 
     <!-- Latency Tier 2: SSD Random Read -->
@@ -175,9 +195,9 @@
     <!-- Latency Tier 4: Disk Read -->
     <g transform="translate(24, 268)">
       <text x="0" y="14" font-size="13" font-weight="700" fill="var(--diagram-title)">Mechanical Disk 1MB Read</text>
-      <text x="0" y="32" font-size="12" font-weight="600" fill="var(--diagram-warning)">~20 ms (20,000 μs)</text>
+      <text x="0" y="32" font-size="12" font-weight="600" style="fill: var(--diagram-amber-label)">~20 ms (20,000 μs)</text>
       <rect x="220" y="8" width="150" height="24" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1.5"/>
-      <text x="382" y="24" font-size="11" font-weight="600" fill="var(--diagram-warning)">Disk head seek</text>
+      <text x="382" y="24" font-size="11" font-weight="600" style="fill: var(--diagram-amber-label)">Disk head seek</text>
     </g>
 
     <!-- Latency Tier 5: Intercontinental Network -->
@@ -224,20 +244,20 @@
     <g transform="translate(24, 188)">
       <rect width="488" height="100" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
       <rect x="16" y="14" width="96" height="22" rx="4" fill="var(--diagram-success)"/>
-      <text x="64" y="29" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">THROUGHPUT</text>
+      <text x="64" y="29" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">THROUGHPUT</text>
       <text x="120" y="30" font-size="13" font-weight="700" fill="var(--diagram-title)">Requests per Second (Capacity)</text>
       <text x="16" y="56" font-size="12" fill="var(--diagram-text)">
         <tspan x="16" dy="0" font-weight="600">Highway Metaphor:</tspan>
-        <tspan dx="4" fill="var(--diagram-text-muted)">How many vehicles pass under the toll gantry per hour.</tspan>
+        <tspan dx="4" style="fill: var(--diagram-slate-label)">How many vehicles pass under the toll gantry per hour.</tspan>
       </text>
-      <text x="16" y="80" font-size="11.5" fill="var(--diagram-text-muted)">Measured in QPS / RPS / megabytes per second bandwidth.</text>
+      <text x="16" y="80" font-size="11.5" style="fill: var(--diagram-slate-label)">Measured in QPS / RPS / megabytes per second bandwidth.</text>
     </g>
 
     <!-- The Architectural Trade-off: Batching -->
     <g transform="translate(24, 300)">
       <rect width="488" height="170" rx="8" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
       <rect x="16" y="14" width="118" height="22" rx="4" fill="var(--diagram-warning)"/>
-      <text x="75" y="29" font-size="11" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">KEY TRADEOFF</text>
+      <text x="75" y="29" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">KEY TRADEOFF</text>
       <text x="142" y="30" font-size="13" font-weight="700" fill="var(--diagram-title)">Batching: High Throughput vs. Latency</text>
       
       <text x="16" y="56" font-size="11.5" fill="var(--diagram-text)">
@@ -250,7 +270,7 @@
         <tspan dx="4" fill="var(--diagram-text-muted)">The first message in the batch waits in the buffer while</tspan>
         <tspan x="16" dy="17" fill="var(--diagram-text-muted)">remaining 999 messages arrive, degrading individual item latency.</tspan>
       </text>
-      <text x="16" y="152" font-size="11" font-weight="600" fill="var(--diagram-warning)">Production: Kafka batching, database bulk inserts, streaming pipelines.</text>
+      <text x="16" y="152" font-size="11" font-weight="600" style="fill: var(--diagram-amber-label)">Production: Kafka batching, database bulk inserts, streaming pipelines.</text>
     </g>
 
     <rect width="536" height="490" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>

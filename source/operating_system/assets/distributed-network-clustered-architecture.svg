@@ -105,6 +105,26 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-rose-label: #BE123C;
+        --diagram-green-label: #15803D;
+        --diagram-sky-label: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-slate-label: #172033;
+          --diagram-rose-label: #FB7185;
+          --diagram-green-label: #34D399;
+          --diagram-sky-label: #A8B6C8;
+        }
+      }
     </style>
 
     <marker id="arrow-nos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -257,18 +277,18 @@
     <rect width="300" height="360" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 292 0 Q 300 0 300 8 L 300 30 L 0 30 Z" fill="var(--clu-surface)"/>
     <line x1="0" y1="30" x2="300" y2="30" stroke="var(--clu-border)" stroke-width="1"/>
-    <text x="14" y="20" font-size="11" font-weight="800" fill="var(--clu-accent)">3. CLUSTERED OS (HIGH AVAILABILITY)</text>
+    <text x="14" y="20" font-size="11" font-weight="800" style="fill: var(--diagram-emerald-label)">3. CLUSTERED OS (HIGH AVAILABILITY)</text>
 
     <!-- Cluster Manager & Quorum -->
     <g transform="translate(14, 42)">
       <rect width="272" height="68" rx="6" fill="var(--clu-surface)" stroke="var(--clu-border)" stroke-width="1"/>
-      <text x="12" y="16" font-size="9.5" font-weight="800" fill="var(--clu-accent)">CLUSTER MANAGER &amp; QUORUM</text>
+      <text x="12" y="16" font-size="9.5" font-weight="800" style="fill: var(--diagram-emerald-label)">CLUSTER MANAGER &amp; QUORUM</text>
       <text x="12" y="28" font-size="8" fill="var(--diagram-text)">
         <tspan x="12" dy="0">Heartbeat monitoring; automatic failover</tspan>
         <tspan x="12" dy="11">if any active cluster server fails.</tspan>
       </text>
       <rect x="12" y="47" width="138" height="14" rx="3" fill="var(--clu-accent)"/>
-      <text x="81" y="57" font-size="7.5" font-weight="750" fill="var(--badge-clu-text)" text-anchor="middle">99.999% High Availability</text>
+      <text x="81" y="57" font-size="7.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">99.999% High Availability</text>
     </g>
 
     <!-- Cluster Nodes -->
@@ -277,7 +297,7 @@
       <g transform="translate(0, 0)">
         <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
         <rect x="8" y="12" width="70" height="18" rx="3" fill="var(--clu-accent)"/>
-        <text x="43" y="24" font-size="8" font-weight="750" fill="var(--badge-clu-text)" text-anchor="middle">ACTIVE</text>
+        <text x="43" y="24" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">ACTIVE</text>
         <text x="86" y="22" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Node 1: Database Primary</text>
         <text x="86" y="34" font-size="7.5" fill="var(--diagram-text-muted)">Heartbeat OK (50ms interval)</text>
       </g>
@@ -286,7 +306,7 @@
       <g transform="translate(0, 50)">
         <rect width="272" height="44" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
         <rect x="8" y="12" width="70" height="18" rx="3" fill="var(--clu-accent)"/>
-        <text x="43" y="24" font-size="8" font-weight="750" fill="var(--badge-clu-text)" text-anchor="middle">ACTIVE</text>
+        <text x="43" y="24" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">ACTIVE</text>
         <text x="86" y="22" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Node 2: Application Server</text>
         <text x="86" y="34" font-size="7.5" fill="var(--diagram-text-muted)">Heartbeat OK (50ms interval)</text>
       </g>
@@ -295,8 +315,8 @@
       <g transform="translate(0, 100)">
         <rect width="272" height="44" rx="4" fill="var(--failover-surface)" stroke="var(--failover-border)" stroke-width="1"/>
         <rect x="8" y="12" width="70" height="18" rx="3" fill="var(--failover-accent)"/>
-        <text x="43" y="24" font-size="8" font-weight="750" fill="#FFFFFF" text-anchor="middle">STANDBY</text>
-        <text x="86" y="22" font-size="8.5" font-weight="750" fill="var(--failover-accent)">Node 3: Failover Reserve</text>
+        <text x="43" y="24" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-slate-label)">STANDBY</text>
+        <text x="86" y="22" font-size="8.5" font-weight="750" style="fill: var(--diagram-rose-label)">Node 3: Failover Reserve</text>
         <text x="86" y="34" font-size="7.5" fill="var(--diagram-text-muted)">Auto takes over on Node 1/2 failure</text>
       </g>
     </g>
@@ -304,12 +324,12 @@
     <!-- Shared SAN Storage Block -->
     <g transform="translate(14, 276)">
       <rect width="272" height="68" rx="6" fill="var(--san-surface)" stroke="var(--san-border)" stroke-width="1"/>
-      <text x="12" y="16" font-size="9" font-weight="800" fill="var(--san-accent)">SHARED SAN / NAS STORAGE ARRAY</text>
+      <text x="12" y="16" font-size="9" font-weight="800" style="fill: var(--diagram-green-label)">SHARED SAN / NAS STORAGE ARRAY</text>
       <text x="12" y="28" font-size="8" fill="var(--diagram-text)">
         <tspan x="12" dy="0">Fibre Channel / iSCSI shared storage pool;</tspan>
         <tspan x="12" dy="11">all nodes share a clustered filesystem.</tspan>
       </text>
-      <text x="12" y="54" font-size="7.5" fill="var(--diagram-text-muted)">Oracle RAC, Windows Failover, Pacemaker</text>
+      <text x="12" y="54" font-size="7.5" style="fill: var(--diagram-sky-label)">Oracle RAC, Windows Failover, Pacemaker</text>
     </g>
 
     <!-- Card Border in Front -->
@@ -337,7 +357,7 @@
     </g>
 
     <g transform="translate(490, 14)">
-      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--clu-accent)">CLUSTERED OS (HA)</text>
+      <text x="0" y="14" font-size="10.5" font-weight="800" style="fill: var(--diagram-emerald-label)">CLUSTERED OS (HA)</text>
       <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
         <tspan x="0" dy="0">Enterprise server quorum;</tspan>
         <tspan x="0" dy="12">shared SAN for zero downtime.</tspan>

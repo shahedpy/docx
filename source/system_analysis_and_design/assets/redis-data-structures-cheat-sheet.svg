@@ -152,6 +152,22 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow-9" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -166,8 +182,8 @@
 
   <!-- Header -->
   <g transform="translate(30, 20)">
-    <rect x="0" y="0" width="165" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="82.5" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">QUICK REFERENCE CHEAT SHEET</text>
+    <rect x="0" y="0" width="196" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="98" y="12.5" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">QUICK REFERENCE CHEAT SHEET</text>
     <text x="0" y="38" font-size="18" class="t-title">7 Redis Data Structures: Complete Decision Matrix</text>
     <text x="0" y="54" font-size="11" class="t-muted">Stop memorizing individual commands. Select the structure that matches your application access patterns and invariants.</text>
   </g>
@@ -191,52 +207,52 @@
     <line x1="0" y1="26" x2="900" y2="26" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <!-- Row 1: String -->
-    <text x="20" y="47" font-size="9.5" font-weight="700" fill="var(--diagram-accent)">String</text>
+    <text x="20" y="47" font-size="9.5" font-weight="700" style="fill: var(--diagram-sky-label)">String</text>
     <text x="160" y="47" font-size="9" class="t-text">API response caching, session tokens, atomic counters</text>
     <text x="490" y="47" font-size="9" class="t-mono" fill="var(--diagram-title)">SET k v EX 300, GET, INCR, MGET</text>
-    <text x="810" y="47" font-size="9" class="t-mono" fill="var(--diagram-success)">O(1)</text>
+    <text x="810" y="47" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">O(1)</text>
     <line x1="0" y1="56" x2="900" y2="56" stroke="var(--diagram-border)" stroke-width="0.6"/>
 
     <!-- Row 2: Hash -->
     <text x="20" y="77" font-size="9.5" font-weight="700" fill="var(--diagram-purple)">Hash</text>
     <text x="160" y="77" font-size="9" class="t-text">User profiles, shopping carts, field-level record updates</text>
     <text x="490" y="77" font-size="9" class="t-mono" fill="var(--diagram-title)">HSET, HGET, HGETALL, HINCRBY</text>
-    <text x="810" y="77" font-size="9" class="t-mono" fill="var(--diagram-success)">O(1) per field</text>
+    <text x="810" y="77" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">O(1) per field</text>
     <line x1="0" y1="86" x2="900" y2="86" stroke="var(--diagram-border)" stroke-width="0.6"/>
 
     <!-- Row 3: List -->
-    <text x="20" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-warning)">List</text>
+    <text x="20" y="107" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label)">List</text>
     <text x="160" y="107" font-size="9" class="t-text">FIFO work queues, recent activity streams, capped feeds</text>
     <text x="490" y="107" font-size="9" class="t-mono" fill="var(--diagram-title)">LPUSH, BRPOP, LRANGE, LTRIM</text>
-    <text x="810" y="107" font-size="9" class="t-mono" fill="var(--diagram-success)">O(1) at ends</text>
+    <text x="810" y="107" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">O(1) at ends</text>
     <line x1="0" y1="116" x2="900" y2="116" stroke="var(--diagram-border)" stroke-width="0.6"/>
 
     <!-- Row 4: Set -->
-    <text x="20" y="137" font-size="9.5" font-weight="700" fill="var(--diagram-success)">Set</text>
+    <text x="20" y="137" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Set</text>
     <text x="160" y="137" font-size="9" class="t-text">Unique visitor deduplication, social tags, mutual friends</text>
     <text x="490" y="137" font-size="9" class="t-mono" fill="var(--diagram-title)">SADD, SISMEMBER, SINTER, SUNION</text>
-    <text x="810" y="137" font-size="9" class="t-mono" fill="var(--diagram-success)">O(1) / O(N)</text>
+    <text x="810" y="137" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">O(1) / O(N)</text>
     <line x1="0" y1="146" x2="900" y2="146" stroke="var(--diagram-border)" stroke-width="0.6"/>
 
     <!-- Row 5: Sorted Set -->
-    <text x="20" y="167" font-size="9.5" font-weight="700" fill="var(--diagram-accent)">Sorted Set</text>
+    <text x="20" y="167" font-size="9.5" font-weight="700" style="fill: var(--diagram-sky-label)">Sorted Set</text>
     <text x="160" y="167" font-size="9" class="t-text">Real-time gaming leaderboards, sliding-window rate limiters</text>
     <text x="490" y="167" font-size="9" class="t-mono" fill="var(--diagram-title)">ZADD, ZRANGE, ZREVRANGE, ZCARD</text>
-    <text x="810" y="167" font-size="9" class="t-mono" fill="var(--diagram-accent)">O(log N)</text>
+    <text x="810" y="167" font-size="9" class="t-mono" style="fill: var(--diagram-sky-label)">O(log N)</text>
     <line x1="0" y1="176" x2="900" y2="176" stroke="var(--diagram-border)" stroke-width="0.6"/>
 
     <!-- Row 6: Stream -->
-    <text x="20" y="197" font-size="9.5" font-weight="700" fill="var(--diagram-warning)">Stream</text>
+    <text x="20" y="197" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label-2)">Stream</text>
     <text x="160" y="197" font-size="9" class="t-text">Event pipelines, consumer groups, order workflow audit logs</text>
     <text x="490" y="197" font-size="9" class="t-mono" fill="var(--diagram-title)">XADD, XREADGROUP, XACK, XPENDING</text>
-    <text x="810" y="197" font-size="9" class="t-mono" fill="var(--diagram-success)">O(1) append</text>
+    <text x="810" y="197" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">O(1) append</text>
     <line x1="0" y1="206" x2="900" y2="206" stroke="var(--diagram-border)" stroke-width="0.6"/>
 
     <!-- Row 7: Geospatial -->
-    <text x="20" y="224" font-size="9.5" font-weight="700" fill="var(--diagram-success)">Geospatial</text>
+    <text x="20" y="224" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Geospatial</text>
     <text x="160" y="224" font-size="9" class="t-text">Ride-sharing driver matching, radius search, store locators</text>
     <text x="490" y="224" font-size="9" class="t-mono" fill="var(--diagram-title)">GEOADD, GEOSEARCH, GEODIST</text>
-    <text x="810" y="224" font-size="9" class="t-mono" fill="var(--diagram-accent)">O(N + log M)</text>
+    <text x="810" y="224" font-size="9" class="t-mono" style="fill: var(--diagram-sky-label)">O(N + log M)</text>
 
     <rect x="0" y="0" width="900" height="235" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
@@ -245,28 +261,28 @@
   <g transform="translate(30, 330)" filter="url(#shadow-9)">
     <rect x="0" y="0" width="900" height="100" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 24 L 0 24 Z" fill="var(--diagram-accent-surface)"/>
-    <text x="16" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">Architecture Decision Rules: What to Choose?</text>
+    <text x="16" y="16" font-size="10.5" font-weight="700" style="fill: var(--diagram-sky-label)">Architecture Decision Rules: What to Choose?</text>
 
     <!-- 6 Decision Pills (2 rows of 3) -->
     <!-- Pill 1: Uniqueness -->
     <g transform="translate(20, 34)">
       <rect x="0" y="0" width="270" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="10" y="17" font-size="9" class="t-text">Need uniqueness?</text>
-      <text x="190" y="17" font-size="10" font-weight="700" fill="var(--diagram-success)">→ Set</text>
+      <text x="190" y="17" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">→ Set</text>
     </g>
 
     <!-- Pill 2: Ordering by Score -->
     <g transform="translate(315, 34)">
       <rect x="0" y="0" width="270" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="10" y="17" font-size="9" class="t-text">Need ordering by score?</text>
-      <text x="180" y="17" font-size="10" font-weight="700" fill="var(--diagram-accent)">→ Sorted Set</text>
+      <text x="180" y="17" font-size="10" font-weight="700" style="fill: var(--diagram-sky-label)">→ Sorted Set</text>
     </g>
 
     <!-- Pill 3: FIFO Queue -->
     <g transform="translate(610, 34)">
       <rect x="0" y="0" width="270" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="10" y="17" font-size="9" class="t-text">Need a simple queue?</text>
-      <text x="190" y="17" font-size="10" font-weight="700" fill="var(--diagram-warning)">→ List</text>
+      <text x="190" y="17" font-size="10" font-weight="700" style="fill: var(--diagram-amber-label-2)">→ List</text>
     </g>
 
     <!-- Pill 4: Object Fields -->
@@ -280,14 +296,14 @@
     <g transform="translate(315, 66)">
       <rect x="0" y="0" width="270" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="10" y="17" font-size="9" class="t-text">Need consumer groups &amp; ack?</text>
-      <text x="190" y="17" font-size="10" font-weight="700" fill="var(--diagram-warning)">→ Stream</text>
+      <text x="190" y="17" font-size="10" font-weight="700" style="fill: var(--diagram-amber-label-2)">→ Stream</text>
     </g>
 
     <!-- Pill 6: Radius Discovery -->
     <g transform="translate(610, 66)">
       <rect x="0" y="0" width="270" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="10" y="17" font-size="9" class="t-text">Need proximity &amp; radius?</text>
-      <text x="180" y="17" font-size="10" font-weight="700" fill="var(--diagram-success)">→ Geospatial</text>
+      <text x="180" y="17" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">→ Geospatial</text>
     </g>
 
     <rect x="0" y="0" width="900" height="100" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>

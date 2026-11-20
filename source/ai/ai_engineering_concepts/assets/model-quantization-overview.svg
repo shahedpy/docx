@@ -224,6 +224,22 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-rose-label: #BE123C;
+        --diagram-green-label: #15803D;
+        --diagram-green-label-2: #166534;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-rose-label: #FB7185;
+          --diagram-green-label: #34D399;
+          --diagram-green-label-2: #34D399;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow" x="-4%" y="-2%" width="108%" height="106%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -253,7 +269,7 @@
     <!-- Precise Float Numbers (Slide 8 exact representation) -->
     <g transform="translate(14, 56)">
       <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card1-accent)">RAW FP32 / FP16 PARAMETER WEIGHTS</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-rose-label)">RAW FP32 / FP16 PARAMETER WEIGHTS</text>
 
       <!-- Float Box 1 -->
       <g transform="translate(10, 24)">
@@ -282,7 +298,7 @@
     <!-- VRAM Math Burden -->
     <g transform="translate(14, 202)">
       <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card1-surface)" stroke="var(--card1-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card1-accent)">MEMORY REQUIREMENT FORMULA</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-rose-label)">MEMORY REQUIREMENT FORMULA</text>
       <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)">Weight storage ≈ parameters × bytes/weight</text>
       <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• 7B in FP16: about 14 GB for weights</text>
       <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="400" fill="var(--diagram-text)">• 70B in FP16: about 140 GB for weights</text>
@@ -317,7 +333,7 @@
     <!-- Rounding Graphic (Slide 8 exact representation) -->
     <g transform="translate(14, 56)">
       <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card2-accent)">MAPPING FLOATS TO DISCRETE BINS</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-green-label)">MAPPING FLOATS TO DISCRETE BINS</text>
 
       <!-- Source: 32 bits Float -->
       <g transform="translate(10, 26)">
@@ -336,13 +352,13 @@
       <g transform="translate(150, 26)">
         <rect x="0" y="0" width="104" height="44" rx="5" fill="var(--round-target-bg)" stroke="var(--round-target-border)" stroke-width="1.5" />
         <text x="52" y="20" font-family="ui-monospace, monospace" font-size="12" font-weight="800" fill="var(--round-target-text)" text-anchor="middle">0.5</text>
-        <text x="52" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card2-accent)" text-anchor="middle">4 bits</text>
+        <text x="52" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-green-label-2)">4 bits</text>
       </g>
 
       <!-- Quantization formula -->
       <g transform="translate(10, 80)">
         <rect x="0" y="0" width="244" height="46" rx="4" fill="var(--diagram-surface)" stroke="var(--card2-border)" />
-        <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="var(--card2-accent)">Quantization Formula: q = round(w / s) + z</text>
+        <text x="10" y="16" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" style="fill: var(--diagram-green-label)">Quantization Formula: q = round(w / s) + z</text>
         <text x="10" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">Continuous floating range [-1.0, 1.0] maps to</text>
         <text x="10" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card2-text)">16 discrete integer levels in 4-bit space (2⁴ = 16)</text>
       </g>
@@ -351,7 +367,7 @@
     <!-- Memory Scaling Dividend -->
     <g transform="translate(14, 202)">
       <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card2-surface)" stroke="var(--card2-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card2-accent)">APPROXIMATE WEIGHT STORAGE</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-green-label)">APPROXIMATE WEIGHT STORAGE</text>
       <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• FP16: about 14 GB for 7B weights</text>
       <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• 8-bit: about 7 GB for 7B weights</text>
       <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card2-text)">• 4-bit: about 3.5 GB for 7B weights</text>
@@ -386,7 +402,7 @@
     <!-- Server to Laptop Transformation (Slide 8 exact representation) -->
     <g transform="translate(14, 56)">
       <rect x="0" y="0" width="264" height="136" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">LOCAL HARDWARE EXECUTION</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">LOCAL HARDWARE EXECUTION</text>
 
       <!-- Old Datacenter Server Rack (Crossed Out) -->
       <g transform="translate(10, 26)">
@@ -407,7 +423,7 @@
       <g transform="translate(94, 26)">
         <rect x="0" y="0" width="102" height="42" rx="5" fill="var(--round-target-bg)" stroke="var(--card3-accent)" stroke-width="1.5" />
         <text x="51" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--round-target-text)" text-anchor="middle">Your laptop</text>
-        <text x="51" y="32" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="var(--card3-accent)" text-anchor="middle">GGUF / Ollama</text>
+        <text x="51" y="32" font-family="ui-monospace, monospace" font-size="8" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">GGUF / Ollama</text>
       </g>
 
       <!-- Ollama / Llama Mascot Representation (Slide 8 icon) -->
@@ -421,7 +437,7 @@
         <ellipse cx="22" cy="26" rx="4" ry="2.5" fill="var(--card3-accent)" />
       </g>
 
-      <text x="10" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--card3-accent)">Hardware support depends on model and runtime:</text>
+      <text x="10" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Hardware support depends on model and runtime:</text>
       <text x="10" y="100" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">• Weight memory is only part of runtime memory</text>
       <text x="10" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="400" fill="var(--diagram-text)">• Hardware needs vary by model and context</text>
       <text x="10" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--card3-text)">• Measure speed on target hardware</text>
@@ -430,7 +446,7 @@
     <!-- Operational Advantages -->
     <g transform="translate(14, 202)">
       <rect x="0" y="0" width="264" height="68" rx="6" fill="var(--card3-surface)" stroke="var(--card3-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--card3-accent)">LOCAL INFERENCE BENEFITS</text>
+      <text x="10" y="16" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">LOCAL INFERENCE BENEFITS</text>
       <text x="10" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• Local inference can avoid hosted API calls</text>
       <text x="10" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">• No hosted API token charge for local calls</text>
       <text x="10" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card3-text)">• Avoids hosted API network round trips</text>
@@ -441,7 +457,7 @@
       <rect x="0" y="0" width="264" height="108" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="12" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Example format:</text>
       <text x="12" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">For Ollama or llama.cpp, Q4_K_M is one format</text>
-      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" fill="var(--card3-accent)">to evaluate on your model and hardware.</text>
+      <text x="12" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">to evaluate on your model and hardware.</text>
       <text x="12" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="400" fill="var(--diagram-text)">Compare quality and speed before choosing.</text>
 
       <rect x="10" y="74" width="244" height="24" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" />

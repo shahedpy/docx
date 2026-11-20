@@ -91,8 +91,8 @@
       }
       text {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        fill: var(--diagram-text);
       }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 6; animation: tvl-flow 1.8s linear infinite; }
@@ -101,6 +101,18 @@
         .flow-stream {
           animation: none !important;
           stroke-dasharray: none !important;
+        }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #475569;
+        --diagram-sky-label-2: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #A8B6C8;
+          --diagram-sky-label-2: #7DD3FC;
         }
       }
     </style>
@@ -149,32 +161,23 @@
     <text x="405" y="146" text-anchor="middle" font-size="11" font-weight="700">Prediction (Score)</text>
     <rect x="350" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
-    <!-- 3 Core Points with number badges and multi-line tspans -->
-    <!-- Point 1 -->
-    <rect x="42" y="172" width="22" height="22" rx="5" fill="var(--diagram-warning-tint)"/>
-    <text x="53" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-warning)">01</text>
-    <text x="72" y="182" font-size="11.5">
+    <!-- Comparison details -->
+    <text x="48" y="182" font-size="11.5">
       <tspan font-weight="700">Definition:</tspan>
       <tspan class="muted"> Targeted model trained for one exact task</tspan>
-      <tspan x="72" dy="16" class="muted">(e.g., fraud score, churn, demand forecast).</tspan>
+      <tspan x="48" dy="16" class="muted">(e.g., fraud score, churn, demand forecast).</tspan>
     </text>
 
-    <!-- Point 2 -->
-    <rect x="42" y="210" width="22" height="22" rx="5" fill="var(--diagram-warning-tint)"/>
-    <text x="53" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-warning)">02</text>
-    <text x="72" y="220" font-size="11.5">
+    <text x="48" y="220" font-size="11.5">
       <tspan font-weight="700">Capabilities:</tspan>
       <tspan class="muted"> Cheap, millisecond response times;</tspan>
-      <tspan x="72" dy="16" class="muted">runs efficiently on standard host CPUs.</tspan>
+      <tspan x="48" dy="16" class="muted">runs efficiently on standard host CPUs.</tspan>
     </text>
 
-    <!-- Point 3 -->
-    <rect x="42" y="248" width="22" height="22" rx="5" fill="var(--diagram-warning-tint)"/>
-    <text x="53" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-warning)">03</text>
-    <text x="72" y="258" font-size="11.5">
+    <text x="48" y="258" font-size="11.5">
       <tspan font-weight="700">Failure Modes:</tspan>
       <tspan class="muted"> Silent accuracy decay when live inputs</tspan>
-      <tspan x="72" dy="16" class="muted">drift away from training distributions.</tspan>
+      <tspan x="48" dy="16" class="muted">drift away from training distributions.</tspan>
     </text>
 
     <!-- DevOps Tip Callout -->
@@ -182,7 +185,7 @@
     <line x1="42" y1="292" x2="42" y2="366" stroke="var(--diagram-success)" stroke-width="4"/>
     <text x="56" y="310" font-size="10" font-weight="800" letter-spacing="0.05em" style="fill:var(--diagram-success)">DEVOPS TIP • THE GOLDEN SELECTION RULE</text>
     <text x="56" y="328" font-size="11.5" font-weight="600">If a small tabular model solves the problem, skip the LLM!</text>
-    <text x="56" y="346" font-size="11" class="muted">Deploy automated drift alerts (PSI / KS) to trigger pipeline retraining.</text>
+    <text x="56" y="346" font-size="11" class="muted" style="fill: var(--diagram-sky-label)">Deploy automated drift alerts (PSI / KS) to trigger pipeline retraining.</text>
     <rect x="42" y="292" width="416" height="74" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1"/>
 
     <!-- Outer card border overlay (kept in front) -->
@@ -195,7 +198,7 @@
     <!-- Card header -->
     <path d="M488 94 Q488 80 502 80 H918 Q932 80 932 94 V116 H488 Z" fill="var(--diagram-accent-tint)"/>
     <line x1="488" y1="116" x2="932" y2="116" stroke="var(--diagram-accent)" stroke-width="1" opacity="0.3"/>
-    <text x="504" y="103" font-size="13.5" font-weight="750" style="fill:var(--diagram-accent)">LLM: Foundation Model on Text</text>
+    <text x="504" y="103" font-size="13.5" font-weight="750" style="fill: var(--diagram-sky-label-2)">LLM: Foundation Model on Text</text>
     <!-- Right Header Pill -->
     <rect x="836" y="89" width="80" height="20" rx="4" fill="var(--diagram-accent)"/>
     <text x="876" y="103" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--badge-accent-text)">GPU-HEAVY</text>
@@ -208,7 +211,7 @@
     <path d="M614 142 H646" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#tvl-arrow-accent)"/>
 
     <rect x="650" y="126" width="124" height="32" rx="6" fill="var(--diagram-accent-tint)"/>
-    <text x="712" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill:var(--diagram-accent)">LLM (Billions Params)</text>
+    <text x="712" y="146" text-anchor="middle" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label-2)">LLM (B+ params)</text>
     <rect x="650" y="126" width="124" height="32" rx="6" fill="none" stroke="var(--diagram-accent)" stroke-width="1"/>
 
     <path d="M774 142 H806" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#tvl-arrow-accent)"/>
@@ -217,32 +220,23 @@
     <text x="865" y="146" text-anchor="middle" font-size="11" font-weight="700">Text Answer</text>
     <rect x="810" y="126" width="110" height="32" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
-    <!-- 3 Core Points with number badges and multi-line tspans -->
-    <!-- Point 1 -->
-    <rect x="502" y="172" width="22" height="22" rx="5" fill="var(--diagram-accent-tint)"/>
-    <text x="513" y="187" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">01</text>
-    <text x="532" y="182" font-size="11.5">
+    <!-- Comparison details -->
+    <text x="508" y="182" font-size="11.5">
       <tspan font-weight="700">Definition:</tspan>
       <tspan class="muted"> Billions of parameters trained on vast</tspan>
-      <tspan x="532" dy="16" class="muted">multi-modal web text corpora.</tspan>
+      <tspan x="508" dy="16" class="muted">multi-modal web text corpora.</tspan>
     </text>
 
-    <!-- Point 2 -->
-    <rect x="502" y="210" width="22" height="22" rx="5" fill="var(--diagram-accent-tint)"/>
-    <text x="513" y="225" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">02</text>
-    <text x="532" y="220" font-size="11.5">
+    <text x="508" y="220" font-size="11.5">
       <tspan font-weight="700">Capabilities:</tspan>
       <tspan class="muted"> General text tasks (summarize, code,</tspan>
-      <tspan x="532" dy="16" class="muted">chat) with zero task-specific retraining.</tspan>
+      <tspan x="508" dy="16" class="muted">chat) with zero task-specific retraining.</tspan>
     </text>
 
-    <!-- Point 3 -->
-    <rect x="502" y="248" width="22" height="22" rx="5" fill="var(--diagram-accent-tint)"/>
-    <text x="513" y="263" text-anchor="middle" font-size="10.5" font-weight="750" style="fill:var(--diagram-accent)">03</text>
-    <text x="532" y="258" font-size="11.5">
+    <text x="508" y="258" font-size="11.5">
       <tspan font-weight="700">Resource Costs:</tspan>
       <tspan class="muted"> Massive GPU VRAM, slower request</tspan>
-      <tspan x="532" dy="16" class="muted">latencies, and significant token spend.</tspan>
+      <tspan x="508" dy="16" class="muted">latencies, and significant token spend.</tspan>
     </text>
 
     <!-- DevOps Tip Callout -->

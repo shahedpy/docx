@@ -123,6 +123,20 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet, animateMotion { display: none !important; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-slate-label: #526176;
+        --diagram-blue-label: #000000;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #FB7185;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-blue-label: #0F172A;
+        }
+      }
     </style>
     <filter id="shadow-pp" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)"/>
@@ -142,7 +156,7 @@
   <rect width="960" height="400" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" fill="var(--diagram-accent, #D9482B)">GIT / REMOTES &amp; COLLABORATION</text>
+  <text x="28" y="32" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" style="fill: var(--diagram-red-label)">GIT / REMOTES &amp; COLLABORATION</text>
   <text x="28" y="60" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="700" fill="var(--diagram-title, #0F172A)">Push Local Commits and Pull Teammates' Work</text>
   <text x="28" y="83" font-family="Inter,Arial,sans-serif" font-size="13.5" fill="var(--diagram-text-muted, #526176)">git push publishes your branch to a remote like GitHub; git pull fetches and integrates upstream commits.</text>
 
@@ -155,7 +169,7 @@
   </circle>
   <!-- Embedded pill bisected at y=172 (box_y = 172 - 14 = 158, height 28) -->
   <rect x="394" y="158" width="172" height="28" rx="14" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1.2"/>
-  <text x="480" y="176" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--diagram-accent, #D9482B)">git push  (upload commits)</text>
+  <text x="480" y="176" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">git push  (upload commits)</text>
 
   <!-- 2. Fetch rail: Remote (622) -> Local (340) at y=224 -->
   <path d="M 622 224 L 340 224" fill="none" stroke="var(--diagram-arrow-muted, #64748B)" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="butt" marker-end="url(#arrow-pp-muted)"/>
@@ -193,7 +207,7 @@
     <rect x="54" y="219" width="70" height="24" rx="5" fill="var(--diagram-success, #087A55)"/>
     <text x="89" y="235" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--badge-success-text, #FFFFFF)">e291a17</text>
     <text x="134" y="229" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Fast-forward update</text>
-    <text x="134" y="244" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">main moves forward cleanly</text>
+    <text x="134" y="244" font-family="Inter,Arial,sans-serif" font-size="10.5" style="fill: var(--diagram-slate-label)">main moves forward cleanly</text>
 
     <!-- Footnote inside local card -->
     <text x="44" y="280" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="var(--diagram-text-muted, #526176)">
@@ -212,12 +226,12 @@
     <line x1="622" y1="136" x2="932" y2="136" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
     <text x="638" y="123" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">REMOTE (origin on GitHub)</text>
     <rect x="836" y="109" width="82" height="20" rx="5" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
-    <text x="877" y="123" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" fill="var(--diagram-accent, #D9482B)">SHARED</text>
+    <text x="877" y="123" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">SHARED</text>
 
     <!-- Remote commit pushed earlier -->
     <rect x="638" y="152" width="278" height="40" rx="8" fill="var(--diagram-accent-surface, #FFF4F1)" stroke="var(--diagram-accent-border, #F5B8AA)" stroke-width="1"/>
     <rect x="648" y="160" width="70" height="24" rx="5" fill="var(--diagram-accent, #D9482B)"/>
-    <text x="683" y="176" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle" fill="var(--badge-accent-text, #FFFFFF)">233b99b</text>
+    <text x="683" y="176" font-family="ui-monospace,Menlo,monospace" font-size="11.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label); fill-opacity: 1">233b99b</text>
     <text x="728" y="176" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title, #0F172A)">Published via git push</text>
 
     <!-- Teammate commit on remote -->

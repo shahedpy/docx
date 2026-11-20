@@ -152,6 +152,22 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #94A3B8;
+        }
+      }
     </style>
     <filter id="shadow-1" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, 0.05)"/>
@@ -177,7 +193,7 @@
   <!-- Header -->
   <g transform="translate(30, 24)">
     <rect x="0" y="0" width="168" height="18" rx="4" fill="var(--diagram-accent-surface, #F0F9FF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
-    <text x="84" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle" letter-spacing="0.5">TOPIC MAP &amp; OVERVIEW</text>
+    <text x="84" y="12.5" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">TOPIC MAP &amp; OVERVIEW</text>
     <text x="0" y="38" font-size="18" class="t-title">Redis Architecture: 7 Core In-Memory Data Structures</text>
     <text x="0" y="54" font-size="11" class="t-muted">Choosing the right data structure simplifies backend design—moving beyond simple key-value caching to full system capabilities.</text>
   </g>
@@ -208,11 +224,11 @@
     <rect x="0" y="0" width="160" height="100" rx="10" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 10 Q 0 0 10 0 L 150 0 Q 160 0 160 10 L 160 28 L 0 28 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
     <line x1="0" y1="28" x2="160" y2="28" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
-    <text x="80" y="19" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">REDIS SERVER</text>
+    <text x="80" y="19" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">REDIS SERVER</text>
     <text x="80" y="48" font-size="13" class="t-title" text-anchor="middle">In-Memory Engine</text>
     <text x="80" y="65" font-size="10" class="t-muted" text-anchor="middle">Single-Threaded Event Loop</text>
     <rect x="25" y="73" width="110" height="18" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
-    <text x="80" y="85.5" font-size="9" class="t-mono" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">&lt; 1 ms Latency</text>
+    <text x="80" y="85.5" font-size="9" class="t-mono" text-anchor="middle" style="fill: var(--diagram-sky-label)">&lt; 1 ms Latency</text>
     <rect x="0" y="0" width="160" height="100" rx="10" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.5"/>
   </g>
 
@@ -221,12 +237,12 @@
   <g transform="translate(30, 85)" filter="url(#shadow-1)">
     <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
-    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)">1. STRINGS</text>
+    <text x="12" y="16" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label)">1. STRINGS</text>
     <rect x="138" y="4" width="104" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="0.8"/>
-    <text x="190" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">Cache &amp; Counters</text>
+    <text x="190" y="15" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">Cache &amp; Counters</text>
     <text x="12" y="43" font-size="10" class="t-text">Scalar bytes, JSON, and counters.</text>
     <text x="12" y="58" font-size="9.5" class="t-muted">Workload: API responses, sessions, rate limits.</text>
-    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-accent, #0284C7)">SET key val EX 300 | INCR</text>
+    <text x="12" y="73" font-size="9" class="t-mono" style="fill: var(--diagram-sky-label)">SET key val EX 300 | INCR</text>
     <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.2"/>
   </g>
 
@@ -234,12 +250,12 @@
   <g transform="translate(30, 185)" filter="url(#shadow-1)">
     <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-warning-surface, #FFFBEB)"/>
-    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-warning, #D97706)">2. LISTS</text>
+    <text x="12" y="16" font-size="11" font-weight="700" style="fill: var(--diagram-amber-label)">2. LISTS</text>
     <rect x="138" y="4" width="104" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="0.8"/>
-    <text x="190" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-warning, #D97706)" text-anchor="middle">FIFO Work Queues</text>
+    <text x="190" y="15" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-amber-label)">FIFO Work Queues</text>
     <text x="12" y="43" font-size="10" class="t-text">Ordered sequence of string elements.</text>
     <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Producer-consumer background jobs.</text>
-    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-warning, #D97706)">LPUSH jobs task | BRPOP jobs 0</text>
+    <text x="12" y="73" font-size="9" class="t-mono" style="fill: var(--diagram-amber-label)">LPUSH jobs task | BRPOP jobs 0</text>
     <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2"/>
   </g>
 
@@ -247,12 +263,12 @@
   <g transform="translate(30, 285)" filter="url(#shadow-1)">
     <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
-    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)">3. SETS</text>
+    <text x="12" y="16" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">3. SETS</text>
     <rect x="120" y="4" width="122" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="0.8"/>
-    <text x="181" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)" text-anchor="middle">Unique Deduplication</text>
+    <text x="181" y="15" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Unique Deduplication</text>
     <text x="12" y="43" font-size="10" class="t-text">Unordered unique string members.</text>
     <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Likes, tags, visitor IDs, SINTER.</text>
-    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-success, #059669)">SADD post:likes u1 | SISMEMBER</text>
+    <text x="12" y="73" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">SADD post:likes u1 | SISMEMBER</text>
     <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
   </g>
 
@@ -274,12 +290,12 @@
   <g transform="translate(680, 185)" filter="url(#shadow-1)">
     <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-accent-surface, #F0F9FF)"/>
-    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent, #0284C7)">5. SORTED SETS</text>
+    <text x="12" y="16" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label)">5. SORTED SETS</text>
     <rect x="130" y="4" width="112" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="0.8"/>
-    <text x="186" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #0284C7)" text-anchor="middle">Rankings &amp; Scores</text>
+    <text x="186" y="15" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">Rankings &amp; Scores</text>
     <text x="12" y="43" font-size="10" class="t-text">Unique members ordered by numeric score.</text>
     <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Leaderboards, sliding rate limiters.</text>
-    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-accent, #0284C7)">ZADD rank 9500 u7 | ZREVRANGE</text>
+    <text x="12" y="73" font-size="9" class="t-mono" style="fill: var(--diagram-sky-label)">ZADD rank 9500 u7 | ZREVRANGE</text>
     <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.2"/>
   </g>
 
@@ -287,12 +303,12 @@
   <g transform="translate(680, 285)" filter="url(#shadow-1)">
     <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-warning-surface, #FFFBEB)"/>
-    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-warning, #D97706)">6. STREAMS</text>
+    <text x="12" y="16" font-size="11" font-weight="700" style="fill: var(--diagram-amber-label)">6. STREAMS</text>
     <rect x="116" y="4" width="126" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="0.8"/>
-    <text x="179" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-warning, #D97706)" text-anchor="middle">Event Pipelines &amp; Ack</text>
+    <text x="179" y="15" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-amber-label)">Event Pipelines &amp; Ack</text>
     <text x="12" y="43" font-size="10" class="t-text">Append-only log with auto IDs &amp; groups.</text>
     <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Order event streams, worker fanout.</text>
-    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-warning, #D97706)">XADD events * order 42 | XREADGROUP</text>
+    <text x="12" y="73" font-size="9" class="t-mono" style="fill: var(--diagram-amber-label)">XADD events * order 42 | XREADGROUP</text>
     <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-warning-border, #FDE68A)" stroke-width="1.2"/>
   </g>
 
@@ -300,12 +316,12 @@
   <g transform="translate(355, 295)" filter="url(#shadow-1)">
     <rect x="0" y="0" width="250" height="85" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
     <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-success-surface, #ECFDF5)"/>
-    <text x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-success, #059669)">7. GEOSPATIAL</text>
+    <text x="12" y="16" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">7. GEOSPATIAL</text>
     <rect x="128" y="4" width="114" height="16" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="0.8"/>
-    <text x="185" y="15" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)" text-anchor="middle">Radius &amp; Proximity</text>
+    <text x="185" y="15" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Radius &amp; Proximity</text>
     <text x="12" y="43" font-size="10" class="t-text">52-bit Geohash sorted set coordinates.</text>
     <text x="12" y="58" font-size="9.5" class="t-muted">Workload: Nearby drivers, delivery geofencing.</text>
-    <text x="12" y="73" font-size="9" class="t-mono" fill="var(--diagram-success, #059669)">GEOSEARCH loc BYRADIUS 3 km</text>
+    <text x="12" y="73" font-size="9" class="t-mono" style="fill: var(--diagram-emerald-label)">GEOSEARCH loc BYRADIUS 3 km</text>
     <rect x="0" y="0" width="250" height="85" rx="8" fill="none" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
   </g>
 
@@ -314,8 +330,8 @@
     <rect x="0" y="0" width="900" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
     <text x="16" y="18" font-size="10.5">
       <tspan font-weight="700" fill="var(--diagram-title, #0F172A)">Key Architectural Principle:</tspan>
-      <tspan x="180" fill="var(--diagram-text-muted, #64748B)">Do not force every entity into JSON strings. Choosing the right native data structure delivers</tspan>
+      <tspan x="180" style="fill: var(--diagram-slate-label)">Do not force every entity into JSON strings. Choosing the right native data structure delivers</tspan>
     </text>
-    <text x="180" y="33" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">atomic operations, eliminates serialization penalties, and guarantees sub-millisecond throughput.</text>
+    <text x="180" y="33" font-size="10.5" style="fill: var(--diagram-slate-label)">atomic operations, eliminates serialization penalties, and guarantees sub-millisecond throughput.</text>
   </g>
 </svg>

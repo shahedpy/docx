@@ -169,6 +169,24 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #A04B0D;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-rose-label: #BE123C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-rose-label: #FB7185;
+        }
+      }
     </style>
 
     <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
@@ -224,7 +242,7 @@
     <text x="54" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-post-text, #FFFFFF)" text-anchor="middle">REQUEST</text>
     
     <text x="104" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Client Request Headers Envelope</text>
-    <text x="474" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-post, #2563EB)" text-anchor="end">CLIENT → SERVER</text>
+    <text x="474" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="end" style="fill: var(--diagram-blue-label)">CLIENT → SERVER</text>
 
     <!-- Header Item 1: Authorization -->
     <g transform="translate(16, 50)">
@@ -251,7 +269,7 @@
       <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
       <rect x="10" y="8" width="94" height="18" rx="3" fill="#064E3B" />
       <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#A7F3D0" text-anchor="middle">MEDIA TYPE</text>
-      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-get, #059669)">Content-Type:</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">Content-Type:</text>
       <text x="210" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">application/json; charset=utf-8</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Defines MIME serialization of request body so parser deserializes accurately.</text>
     </g>
@@ -261,7 +279,7 @@
       <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
       <rect x="10" y="8" width="94" height="18" rx="3" fill="#451A03" />
       <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#FDE68A" text-anchor="middle">CONDITIONAL</text>
-      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-amber, #D97706)">If-None-Match:</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" style="fill: var(--diagram-amber-label)">If-None-Match:</text>
       <text x="220" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">"w/38f9b201"</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Validates client's cached copy; allows server to return 304 Not Modified.</text>
     </g>
@@ -289,17 +307,17 @@
     <line x1="0" y1="38" x2="490" y2="38" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
 
     <rect x="14" y="8" width="86" height="22" rx="4" fill="var(--diagram-get, #059669)" />
-    <text x="57" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">RESPONSE</text>
+    <text x="57" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">RESPONSE</text>
     
     <text x="110" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Server Response Headers Envelope</text>
-    <text x="474" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-get, #059669)" text-anchor="end">SERVER → CLIENT</text>
+    <text x="474" y="24" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="end" style="fill: var(--diagram-emerald-label)">SERVER → CLIENT</text>
 
     <!-- Header Item 1: Status & Location -->
     <g transform="translate(16, 50)">
       <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
       <rect x="10" y="8" width="94" height="18" rx="3" fill="#064E3B" />
       <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#A7F3D0" text-anchor="middle">STATUS / URI</text>
-      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-get, #059669)">Location:</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">Location:</text>
       <text x="185" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">/v1/orders/8492</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Identifies the newly created resource URI after a successful 201 Created POST.</text>
     </g>
@@ -309,7 +327,7 @@
       <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
       <rect x="10" y="8" width="94" height="18" rx="3" fill="#451A03" />
       <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#FDE68A" text-anchor="middle">CACHE CONTROL</text>
-      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-amber, #D97706)">Cache-Control:</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" style="fill: var(--diagram-amber-label)">Cache-Control:</text>
       <text x="225" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10" fill="var(--diagram-title, #0F172A)">public, max-age=3600</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Directs browser and CDN proxies how long the response can be safely cached.</text>
     </g>
@@ -319,7 +337,7 @@
       <rect width="458" height="56" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
       <rect x="10" y="8" width="94" height="18" rx="3" fill="#4C0519" />
       <text x="57" y="21" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="#FECDD3" text-anchor="middle">RATE LIMITING</text>
-      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-rose, #E11D48)">X-RateLimit-Remain:</text>
+      <text x="114" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" style="fill: var(--diagram-rose-label)">X-RateLimit-Remain:</text>
       <text x="272" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" fill="var(--diagram-title, #0F172A)">73 / 100</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted, #526176)">Communicates remaining budget; returns Retry-After on 429 Too Many Requests.</text>
     </g>

@@ -152,6 +152,24 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-slate-label: #64748B;
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label-2: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label-2: #94A3B8;
+        }
+      }
     </style>
     <filter id="shadow-5" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -167,7 +185,7 @@
   <!-- Header -->
   <g transform="translate(30, 20)">
     <rect x="0" y="0" width="145" height="18" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="72.5" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 4: SETS</text>
+    <text x="72.5" y="12.5" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-emerald-label)">DATA STRUCTURE 4: SETS</text>
     <text x="0" y="38" font-size="18" class="t-title">Sets: Guaranteed Uniqueness and Mathematical Set Operations</text>
   </g>
 
@@ -175,9 +193,9 @@
   <g transform="translate(30, 75)" filter="url(#shadow-5)">
     <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-success-surface)"/>
-    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Automatic Uniqueness &amp; Duplicate Rejection</text>
+    <text x="16" y="20" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Automatic Uniqueness &amp; Duplicate Rejection</text>
     <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.8"/>
-    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">No Duplicates</text>
+    <text x="375" y="18" font-size="9" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">No Duplicates</text>
 
     <!-- Visual: Attempting duplicate add -->
     <g transform="translate(20, 45)">
@@ -189,20 +207,20 @@
       <!-- Rejection Barrier -->
       <line x1="88" y1="36" x2="135" y2="36" stroke="var(--diagram-danger)" stroke-width="1.5" stroke-dasharray="3 2"/>
       <circle cx="145" cy="36" r="10" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger)" stroke-width="1.5"/>
-      <text x="145" y="40" font-size="11" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">✕</text>
+      <text x="145" y="40" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-red-label)">✕</text>
 
       <!-- Target Set Container -->
       <g transform="translate(170, 0)">
         <rect x="0" y="0" width="225" height="75" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-        <text x="112" y="18" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Set: post:42:likes</text>
+        <text x="112" y="18" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Set: post:42:likes</text>
         <!-- Unique pills inside -->
         <rect x="15" y="28" width="55" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.2"/>
-        <text x="42" y="44" font-size="9" class="t-mono" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">user7</text>
+        <text x="42" y="44" font-size="9" class="t-mono" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">user7</text>
         <rect x="85" y="28" width="55" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
         <text x="112" y="44" font-size="9" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user9</text>
         <rect x="155" y="28" width="55" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
         <text x="182" y="44" font-size="9" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">user12</text>
-        <text x="112" y="66" font-size="8.5" class="t-muted" text-anchor="middle">Unique members only (returns 0: ignored)</text>
+        <text x="112" y="66" font-size="8.5" class="t-muted" text-anchor="middle" style="fill: var(--diagram-slate-label)">Unique members only (returns 0: ignored)</text>
       </g>
     </g>
 
@@ -221,8 +239,8 @@
       <tspan class="t-text">Social likes, unique DAU tracking, and tag indices.</tspan>
     </text>
     <text x="32" y="286" font-size="9" class="t-muted">
-      <tspan x="32" dy="0">Uses memory-optimized <tspan font-weight="600">intset</tspan> encoding for small integer collections,</tspan>
-      <tspan x="32" dy="13">saving up to 80% RAM compared to standard hash tables.</tspan>
+      <tspan x="32" dy="0" style="fill: var(--diagram-slate-label)">Uses memory-optimized <tspan font-weight="600" style="fill: var(--diagram-slate-label)">intset</tspan> encoding for small integer collections,</tspan>
+      <tspan x="32" dy="13" style="fill: var(--diagram-slate-label)">saving up to 80% RAM compared to standard hash tables.</tspan>
     </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
@@ -232,9 +250,9 @@
   <g transform="translate(495, 75)" filter="url(#shadow-5)">
     <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
-    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-accent)">Mathematical Operations: SINTER, SUNION, SDIFF</text>
+    <text x="16" y="20" font-size="11.5" font-weight="700" style="fill: var(--diagram-sky-label)">Mathematical Operations: SINTER, SUNION, SDIFF</text>
     <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8"/>
-    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Set Math</text>
+    <text x="375" y="18" font-size="9" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">Set Math</text>
 
     <!-- Venn Diagram Visualization -->
     <g transform="translate(60, 45)">
@@ -246,15 +264,15 @@
       <!-- Labels -->
       <text x="85" y="32" font-size="9" class="t-mono" fill="var(--diagram-title)">user7</text>
       <text x="85" y="48" font-size="9" class="t-mono" fill="var(--diagram-title)">user15</text>
-      <text x="85" y="98" font-size="8.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Post #1 Likes</text>
+      <text x="85" y="98" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">Post #1 Likes</text>
 
       <!-- Center Intersection -->
-      <text x="157" y="42" font-size="10" class="t-mono" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">user9</text>
-      <text x="157" y="10" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">SINTER</text>
+      <text x="157" y="42" font-size="10" class="t-mono" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">user9</text>
+      <text x="157" y="10" font-size="8.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">SINTER</text>
 
       <!-- Right Exclusive -->
-      <text x="230" y="32" font-size="9" class="t-mono" fill="var(--diagram-title)">user12</text>
-      <text x="230" y="48" font-size="9" class="t-mono" fill="var(--diagram-title)">user20</text>
+      <text x="209" y="32" font-size="9" class="t-mono" fill="var(--diagram-title)">user12</text>
+      <text x="209" y="48" font-size="9" class="t-mono" fill="var(--diagram-title)">user20</text>
       <text x="230" y="98" font-size="8.5" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Post #2 Likes</text>
     </g>
 
@@ -272,8 +290,8 @@
       <tspan class="t-text">Mutual friend recommendations &amp; audience overlap.</tspan>
     </text>
     <text x="32" y="286" font-size="9" class="t-muted">
-      <tspan x="32" dy="0">Executes server-side in Redis memory in O(N) time without</tspan>
-      <tspan x="32" dy="13">shipping large lists across the network to application code.</tspan>
+      <tspan x="32" dy="0" style="fill: var(--diagram-slate-label-2)">Executes server-side in Redis memory in O(N) time without</tspan>
+      <tspan x="32" dy="13" style="fill: var(--diagram-slate-label-2)">shipping large lists across the network to application code.</tspan>
     </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>

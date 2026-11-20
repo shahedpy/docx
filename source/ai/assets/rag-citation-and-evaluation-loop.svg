@@ -121,12 +121,26 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #FFFFFF;
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #172033;
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
     <linearGradient id="rag-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="var(--diagram-bg-start)" />
       <stop offset="100%" stop-color="var(--diagram-bg-end)" />
     </linearGradient>
-    <marker id="rag-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <marker id="rag-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M1,1 L7,4 L1,7 Z" fill="var(--diagram-accent)" />
     </marker>
     <marker id="danger-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
@@ -153,7 +167,7 @@
     <!-- Step 1: Document Upload & Parse -->
     <rect x="30" y="105" width="165" height="100" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
     <rect x="42" y="117" width="56" height="18" rx="9" fill="var(--diagram-accent)" />
-    <text x="70" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">STEP 1</text>
+    <text x="70" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">STEP 1</text>
     <text x="42" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">PDF Ingestion</text>
     <text x="42" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">PyPDF / pdfplumber</text>
     <text x="42" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)">Extract text + page #</text>
@@ -164,7 +178,7 @@
     <!-- Step 2: Semantic Chunking -->
     <rect x="235" y="105" width="165" height="100" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
     <rect x="247" y="117" width="56" height="18" rx="9" fill="var(--diagram-accent)" />
-    <text x="275" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">STEP 2</text>
+    <text x="275" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">STEP 2</text>
     <text x="247" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Chunking</text>
     <text x="247" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">500-token windows</text>
     <text x="247" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)">Attach: {doc, page_no}</text>
@@ -175,7 +189,7 @@
     <!-- Step 3: Embeddings & Vector Store -->
     <rect x="440" y="105" width="165" height="100" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
     <rect x="452" y="117" width="56" height="18" rx="9" fill="var(--diagram-accent)" />
-    <text x="480" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">STEP 3</text>
+    <text x="480" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">STEP 3</text>
     <text x="452" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Vector Indexing</text>
     <text x="452" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Dense embedding model</text>
     <text x="452" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-accent)">FAISS / Chroma store</text>
@@ -186,10 +200,10 @@
     <!-- Step 4: Semantic Search & Top-k -->
     <rect x="645" y="105" width="285" height="100" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
     <rect x="657" y="117" width="56" height="18" rx="9" fill="var(--diagram-accent)" />
-    <text x="685" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">STEP 4</text>
+    <text x="685" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">STEP 4</text>
     <text x="657" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">Query Retrieval (Top-k)</text>
     <text x="657" y="170" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Cosine similarity matches</text>
-    <text x="657" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Retrieves passages with page # tags</text>
+    <text x="657" y="186" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Retrieves passages with page # tags</text>
   </g>
 
   <!-- Downward Flow from Retrieval to Decision Fork -->
@@ -202,21 +216,21 @@
     <text x="45" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-title)">The Beginner Trap: Hallucination vs. Grounded Fallback</text>
     <text x="45" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">When a user asks a question whose answer is <tspan font-weight="700" fill="var(--diagram-title)">not</tspan> in the retrieved context:</text>
     <text x="45" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">❌ Flawed Model: Fabricates convincing facts (hallucination)</text>
-    <text x="45" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">✓ Production Model: Explicitly states &quot;Not Found in Provided Context&quot;</text>
+    <text x="45" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-emerald-label)">✓ Production Model: Explicitly states &quot;Not Found in Provided Context&quot;</text>
 
     <!-- Branch A: Grounded Answer with Citations -->
     <rect x="510" y="235" width="205" height="85" rx="8" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1.5" />
-    <text x="522" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Evidence Present in Doc</text>
+    <text x="522" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Evidence Present in Doc</text>
     <text x="522" y="274" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Answer + Exact Citations</text>
     <text x="522" y="292" font-family="ui-monospace, monospace" font-size="10" font-weight="500" fill="var(--diagram-text)">&quot;Revenue was $4.2M&quot;</text>
-    <text x="522" y="306" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diagram-success)">[Source: Report.pdf, p. 14]</text>
+    <text x="522" y="306" font-family="ui-monospace, monospace" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">[Source: Report.pdf, p. 14]</text>
 
     <!-- Branch B: Refusal / Not Found -->
     <rect x="730" y="235" width="200" height="85" rx="8" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger)" stroke-width="1.5" />
-    <text x="742" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">Evidence Missing / OOD</text>
+    <text x="742" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" style="fill: var(--diagram-red-label)">Evidence Missing / OOD</text>
     <text x="742" y="274" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Strict &quot;Not Found&quot; Refusal</text>
     <text x="742" y="292" font-family="ui-monospace, monospace" font-size="10" font-weight="500" fill="var(--diagram-text)">&quot;Information not found</text>
-    <text x="742" y="306" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="var(--diagram-danger)">in provided context.&quot;</text>
+    <text x="742" y="306" font-family="ui-monospace, monospace" font-size="10" font-weight="700" style="fill: var(--diagram-red-label)">in provided context.&quot;</text>
   </g>
 
   <!-- Section 3: 10-Question Evaluation Benchmark Suite (Bottom Row) -->
@@ -225,7 +239,7 @@
     
     <!-- Left badge -->
     <rect x="45" y="348" width="175" height="22" rx="11" fill="var(--diagram-accent)" />
-    <text x="132" y="363" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">10-QUESTION TEST SUITE</text>
+    <text x="132" y="363" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">10-QUESTION TEST SUITE</text>
     
     <text x="45" y="388" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Quantitative RAG Evaluation Matrix</text>
     <text x="45" y="406" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Test against 6 factual questions, 2 multi-page syntheses, and 2 out-of-domain trick questions.</text>

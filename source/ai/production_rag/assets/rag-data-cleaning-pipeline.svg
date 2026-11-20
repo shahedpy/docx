@@ -155,6 +155,28 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-sky-label-2: #000000;
+        --diagram-amber-label: #B45309;
+        --diagram-orange-label-on-light: #172033;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-sky-label-2: #082F49;
+          --diagram-amber-label: #FBBF24;
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
 
     <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
@@ -178,10 +200,10 @@
   <!-- Header -->
   <g id="header-group">
     <rect x="36" y="14" width="270" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.5">ENTERPRISE RAG PRODUCTION GUIDE</text>
+    <text x="48" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">ENTERPRISE RAG PRODUCTION GUIDE</text>
 
     <rect x="670" y="14" width="254" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
-    <text x="797" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">Retrieval Quality = f(Upstream Cleanliness)</text>
+    <text x="797" y="29" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Retrieval Quality = f(Upstream Cleanliness)</text>
 
     <text x="36" y="56" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Seven-Stage RAG Data Preparation Pipeline</text>
     <text x="36" y="74" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Stages 2 to 6 are where critical context silently dies; structured sanitization bridges raw documents to vector search.</text>
@@ -235,7 +257,7 @@
     <path d="M 36 96 A 8 8 0 0 1 44 88 L 226 88 A 8 8 0 0 1 234 96 L 234 116 L 36 116 Z" fill="var(--diagram-surface-strong)" />
     <text x="48" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-text)">1. SOURCE INGESTION</text>
     <rect x="178" y="93" width="46" height="16" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-    <text x="201" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">INGEST</text>
+    <text x="201" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">INGEST</text>
 
     <!-- Card Body Content -->
     <text x="48" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Multi-Format Raw Docs</text>
@@ -256,9 +278,9 @@
   <g id="stage-2" filter="url(#card-shadow)">
     <rect x="264" y="88" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
     <path d="M 264 96 A 8 8 0 0 1 272 88 L 454 88 A 8 8 0 0 1 462 96 L 462 116 L 264 116 Z" fill="var(--diagram-danger-surface)" />
-    <text x="276" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-danger)">2. LAYOUT-AWARE EXTRACT</text>
+    <text x="276" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-red-label)">2. LAYOUT-AWARE</text>
     <rect x="390" y="93" width="62" height="16" rx="3" fill="var(--diagram-danger)" />
-    <text x="421" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">INFO DIES HERE</text>
+    <text x="421" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">LOSS RISK</text>
 
     <text x="276" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Match Tool to Document</text>
     <text x="276" y="152" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
@@ -268,7 +290,7 @@
       <tspan x="276" dy="15">• Scanned docs: OCR with Tesseract</tspan>
     </text>
     <rect x="276" y="218" width="174" height="16" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="0.7" />
-    <text x="363" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">Rule: 5 min doc inspection beats debug</text>
+    <text x="363" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">Rule: 5 min doc inspection beats debug</text>
 
     <rect x="264" y="88" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
   </g>
@@ -277,9 +299,9 @@
   <g id="stage-3" filter="url(#card-shadow)">
     <rect x="492" y="88" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
     <path d="M 492 96 A 8 8 0 0 1 500 88 L 682 88 A 8 8 0 0 1 690 96 L 690 116 L 492 116 Z" fill="var(--diagram-accent-surface)" />
-    <text x="504" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-accent)">3. SANITIZE &amp; CLEAN</text>
+    <text x="504" y="107" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-sky-label)">3. SANITIZE &amp; CLEAN</text>
     <rect x="626" y="93" width="54" height="16" rx="3" fill="var(--diagram-accent)" />
-    <text x="653" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">AT INGEST</text>
+    <text x="653" y="104.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-sky-label-2); fill-opacity: 1">AT INGEST</text>
 
     <text x="504" y="134" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Glyphs, Spacing &amp; Boilerplate</text>
     <text x="504" y="152" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
@@ -289,7 +311,7 @@
       <tspan x="504" dy="15">• Strip headers/footers (>60% freq)</tspan>
     </text>
     <rect x="504" y="218" width="174" height="16" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.7" />
-    <text x="591" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Prevents ~0.7 score compression</text>
+    <text x="591" y="229.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">Prevents ~0.7 score compression</text>
 
     <rect x="492" y="88" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
   </g>
@@ -320,9 +342,9 @@
   <g id="stage-5" filter="url(#card-shadow)">
     <rect x="36" y="280" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
     <path d="M 36 288 A 8 8 0 0 1 44 280 L 226 280 A 8 8 0 0 1 234 288 L 234 308 L 36 308 Z" fill="var(--diagram-warning-surface)" />
-    <text x="48" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning)">5. MULTI-TIER DEDUPLICATE</text>
+    <text x="48" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-amber-label)">5. MULTI-TIER DEDUPLICATE</text>
     <rect x="180" y="285" width="44" height="16" rx="3" fill="var(--diagram-warning)" />
-    <text x="202" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">3 TIERS</text>
+    <text x="202" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">3 TIERS</text>
 
     <text x="48" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Prevent Duplicate Sludge</text>
     <text x="48" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
@@ -332,7 +354,7 @@
       <tspan x="48" dy="15">• Versioning: Supersede old policies</tspan>
     </text>
     <rect x="48" y="410" width="174" height="16" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
-    <text x="135" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" fill="var(--diagram-warning)" text-anchor="middle">Stops top_k filled with same policy</text>
+    <text x="135" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="600" text-anchor="middle" style="fill: var(--diagram-amber-label)">Stops top_k filled with same policy</text>
 
     <rect x="36" y="280" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
   </g>
@@ -362,9 +384,9 @@
   <g id="stage-7" filter="url(#card-shadow)">
     <rect x="492" y="280" width="198" height="154" rx="8" fill="var(--diagram-surface)" />
     <path d="M 492 288 A 8 8 0 0 1 500 280 L 682 280 A 8 8 0 0 1 690 288 L 690 308 L 492 308 Z" fill="var(--diagram-warning-surface)" />
-    <text x="504" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-warning)">7. CHUNK &amp; VALIDATE GATE</text>
+    <text x="504" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-amber-label)">7. CHUNK &amp; VALIDATE GATE</text>
     <rect x="638" y="285" width="42" height="16" rx="3" fill="var(--diagram-warning)" />
-    <text x="659" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">GATE</text>
+    <text x="659" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">GATE</text>
 
     <text x="504" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Meaning Splits &amp; Safety</text>
     <text x="504" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
@@ -374,7 +396,7 @@
       <tspan x="504" dy="15">• Enforce terminal punctuation</tspan>
     </text>
     <rect x="504" y="410" width="174" height="16" rx="3" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="0.7" />
-    <text x="591" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Prevents silent 400-token truncation</text>
+    <text x="591" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Prevents silent 400-token truncation</text>
 
     <rect x="492" y="280" width="198" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
   </g>
@@ -383,9 +405,9 @@
   <g id="destination-index" filter="url(#card-shadow)">
     <rect x="720" y="280" width="204" height="154" rx="8" fill="var(--diagram-surface)" />
     <path d="M 720 288 A 8 8 0 0 1 728 280 L 916 280 A 8 8 0 0 1 924 288 L 924 308 L 720 308 Z" fill="var(--diagram-success-surface)" />
-    <text x="732" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-success)">DESTINATION: CLEAN VECTOR INDEX</text>
+    <text x="732" y="299" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" style="fill: var(--diagram-emerald-label)">VECTOR INDEX</text>
     <rect x="862" y="285" width="52" height="16" rx="3" fill="var(--diagram-success)" />
-    <text x="888" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">GROUNDED</text>
+    <text x="888" y="296.5" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">GROUNDED</text>
 
     <text x="732" y="326" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">High-Precision Retrieval</text>
     <text x="732" y="344" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
@@ -395,7 +417,7 @@
       <tspan x="732" dy="15">• Atomic chunk update on doc refresh</tspan>
     </text>
     <rect x="732" y="410" width="180" height="16" rx="3" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="0.7" />
-    <text x="822" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Zero sludge • Accurate LLM synthesis</text>
+    <text x="822" y="421.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Zero sludge • Accurate LLM synthesis</text>
 
     <rect x="720" y="280" width="204" height="154" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1" />
   </g>

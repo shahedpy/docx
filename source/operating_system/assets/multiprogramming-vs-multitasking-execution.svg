@@ -116,6 +116,24 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-pink-label: #BE185D;
+        --diagram-sky-label-on-dark: #0EA5E9;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #475569;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-pink-label: #F472B6;
+          --diagram-sky-label-on-dark: #94A3B8;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #A8B6C8;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
 
     <marker id="arrow-mp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -133,7 +151,7 @@
   <!-- Top Title Bar -->
   <g transform="translate(40, 24)">
     <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--mp-surface)" stroke="var(--mp-border)" stroke-width="1"/>
-    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--mp-accent)" text-anchor="middle" letter-spacing="0.8">SCHEDULING PARADIGMS</text>
+    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--mp-accent)" text-anchor="middle" letter-spacing="0.8">CPU SCHEDULING</text>
     <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Multiprogramming vs. Multitasking &amp; Time-Sharing</text>
     <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">I/O-Yield Utilization vs. Preemptive Time Slicing</text>
   </g>
@@ -153,7 +171,7 @@
       <!-- Program 1 -->
       <g transform="translate(10, 28)">
         <rect width="160" height="44" rx="4" fill="var(--io-bg)" stroke="var(--io-border)" stroke-width="1"/>
-        <text x="10" y="18" font-size="9" font-weight="800" fill="var(--io-accent)">Program 1: Yielded</text>
+        <text x="10" y="18" font-size="9" font-weight="800" style="fill: var(--diagram-pink-label)">Program 1: Yielded</text>
         <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">Awaiting Disk/Tape I/O</text>
       </g>
 
@@ -182,7 +200,7 @@
       <text x="14" y="20" font-size="10" font-weight="800" fill="var(--cpu-accent)">CPU CORE (ACTIVE)</text>
       <text x="14" y="38" font-size="9" font-weight="700" fill="var(--cpu-text)">Executes Program 2</text>
       <text x="14" y="54" font-size="8" fill="var(--cpu-accent)">No timer preemption;</text>
-      <text x="14" y="66" font-size="8" fill="var(--diagram-text-muted)">runs until P2 blocks on I/O or exits.</text>
+      <text x="14" y="66" font-size="8" style="fill: var(--diagram-sky-label-on-dark)">runs until P2 blocks on I/O or exits.</text>
       <rect x="14" y="74" width="102" height="14" rx="3" fill="#1E293B"/>
       <text x="65" y="84" font-size="7.5" font-weight="700" fill="#38BDF8" text-anchor="middle">CPU Idle Time = 0%</text>
     </g>
@@ -190,7 +208,7 @@
     <!-- I/O Controller Block -->
     <g transform="translate(250, 150)">
       <rect width="198" height="78" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--io-accent)">I/O CONTROLLER (DMA)</text>
+      <text x="12" y="18" font-size="9.5" font-weight="800" style="fill: var(--diagram-pink-label)">I/O CONTROLLER (DMA)</text>
       <text x="12" y="34" font-size="8.5" fill="var(--diagram-text)">Servicing Program 1 Disk Read</text>
       <text x="12" y="48" font-size="8" fill="var(--diagram-text-muted)">
         <tspan x="12" dy="0">When finished, hardware interrupt</tspan>
@@ -220,7 +238,7 @@
       <text x="102" y="64" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Idle</text>
 
       <rect x="156" y="52" width="180" height="18" rx="3" fill="var(--io-bg)" stroke="var(--io-border)" stroke-width="1"/>
-      <text x="246" y="64" font-size="8" font-weight="700" fill="var(--io-accent)" text-anchor="middle">Program 1 Disk Read (Concurrent)</text>
+      <text x="246" y="64" font-size="8" font-weight="700" text-anchor="middle" style="fill: var(--diagram-pink-label)">Program 1 Disk Read (Concurrent)</text>
     </g>
 
     <!-- Card Border in Front -->
@@ -232,7 +250,7 @@
     <rect width="465" height="340" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 457 0 Q 465 0 465 8 L 465 30 L 0 30 Z" fill="var(--mt-surface)"/>
     <line x1="0" y1="30" x2="465" y2="30" stroke="var(--mt-border)" stroke-width="1"/>
-    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--mt-accent)">PANEL B: MULTITASKING &amp; TIME-SHARING (TIME-SLICED)</text>
+    <text x="16" y="20" font-size="11" font-weight="800" style="fill: var(--diagram-emerald-label)">PANEL B: MULTITASKING &amp; TIME-SHARING (TIME-SLICED)</text>
 
     <!-- Task List (Left inner) -->
     <g transform="translate(16, 42)">
@@ -250,7 +268,7 @@
       <g transform="translate(10, 78)">
         <rect width="160" height="44" rx="4" fill="var(--p2-bg)" stroke="var(--p2-border)" stroke-width="1"/>
         <text x="10" y="18" font-size="9" font-weight="800" fill="var(--p2-text)">Task 2: Code Editor</text>
-        <text x="10" y="32" font-size="8" fill="var(--diagram-text-muted)">Waiting for Next Slice</text>
+        <text x="10" y="32" font-size="8" style="fill: var(--diagram-sky-label)">Waiting for Next Slice</text>
       </g>
 
       <!-- Task 3 -->
@@ -268,14 +286,14 @@
     <!-- Timer Interrupt Engine -->
     <g transform="translate(250, 42)">
       <rect width="198" height="96" rx="6" fill="var(--mt-surface)" stroke="var(--mt-border)" stroke-width="1"/>
-      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--mt-accent)">HARDWARE TIMER CLOCK</text>
+      <text x="12" y="18" font-size="9.5" font-weight="800" style="fill: var(--diagram-emerald-label)">HARDWARE TIMER CLOCK</text>
       <text x="12" y="34" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Interrupt Every Quantum (q)</text>
       <text x="12" y="48" font-size="8" fill="var(--diagram-text-muted)">
-        <tspan x="12" dy="0">Forces preemptive context switch even if</tspan>
-        <tspan x="12" dy="11">Task has not finished or requested I/O.</tspan>
+        <tspan x="12" dy="0" style="fill: var(--diagram-sky-label)">Forces preemptive context switch even if</tspan>
+        <tspan x="12" dy="11" style="fill: var(--diagram-sky-label)">Task has not finished or requested I/O.</tspan>
       </text>
       <rect x="12" y="74" width="88" height="14" rx="3" fill="var(--mt-accent)"/>
-      <text x="56" y="84" font-size="7.5" font-weight="700" fill="var(--badge-mt-text)" text-anchor="middle">Preemption Mode</text>
+      <text x="56" y="84" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">Preemption Mode</text>
     </g>
 
     <!-- Time Sharing Multiplexer -->
@@ -284,8 +302,8 @@
       <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--cpu-accent)">ROUND-ROBIN SCHEDULER</text>
       <text x="12" y="34" font-size="8.5" fill="var(--cpu-text)">Rotates CPU among tasks/users</text>
       <text x="12" y="48" font-size="8" fill="var(--diagram-text-muted)">
-        <tspan x="12" dy="0">High frequency (100–250 Hz)</tspan>
-        <tspan x="12" dy="11">creates illusion of simultaneous run.</tspan>
+        <tspan x="12" dy="0" style="fill: var(--diagram-sky-label-on-dark)">High frequency (100–250 Hz)</tspan>
+        <tspan x="12" dy="11" style="fill: var(--diagram-sky-label-on-dark)">creates illusion of simultaneous run.</tspan>
       </text>
     </g>
 
@@ -297,7 +315,7 @@
       <g transform="translate(12, 28)">
         <!-- T1 -->
         <rect x="0" y="0" width="60" height="26" rx="3" fill="var(--p1-bg)" stroke="var(--p1-border)" stroke-width="1"/>
-        <text x="30" y="16" font-size="8.5" font-weight="700" fill="var(--p1-text)" text-anchor="middle">T1 (Browser)</text>
+        <text x="30" y="16" font-size="8.5" font-weight="700" fill="var(--p1-text)" text-anchor="middle">T1 · Web</text>
 
         <!-- T2 -->
         <rect x="66" y="0" width="60" height="26" rx="3" fill="var(--p2-bg)" stroke="var(--p2-border)" stroke-width="1"/>
@@ -309,7 +327,7 @@
 
         <!-- T1 -->
         <rect x="198" y="0" width="60" height="26" rx="3" fill="var(--p1-bg)" stroke="var(--p1-border)" stroke-width="1"/>
-        <text x="228" y="16" font-size="8.5" font-weight="700" fill="var(--p1-text)" text-anchor="middle">T1 (Browser)</text>
+        <text x="228" y="16" font-size="8.5" font-weight="700" fill="var(--p1-text)" text-anchor="middle">T1 · Web</text>
 
         <!-- T2 -->
         <rect x="264" y="0" width="60" height="26" rx="3" fill="var(--p2-bg)" stroke="var(--p2-border)" stroke-width="1"/>
@@ -339,7 +357,7 @@
     </g>
 
     <g transform="translate(255, 14)">
-      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--mt-accent)">MULTITASKING TRIGGER</text>
+      <text x="0" y="14" font-size="10.5" font-weight="800" style="fill: var(--diagram-emerald-label)">MULTITASKING TRIGGER</text>
       <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
         <tspan x="0" dy="0">Preempts tasks automatically at</tspan>
         <tspan x="0" dy="12">fixed hardware timer slice expiry.</tspan>

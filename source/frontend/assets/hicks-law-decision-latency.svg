@@ -134,6 +134,24 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label: #C2410C;
+        --diagram-slate-label: #0F172A;
+        --diagram-green-label: #15803D;
+        --diagram-slate-label-2: #526176;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label: #FB923C;
+          --diagram-slate-label: #FFFFFF;
+          --diagram-green-label: #34D399;
+          --diagram-slate-label-2: #A8B6C8;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
     <filter id="shadow-hicks" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .05)" />
@@ -146,7 +164,7 @@
   <!-- ================= HEADER REGION ================= -->
   <g transform="translate(30, 20)">
     <rect x="0" y="0" width="244" height="20" rx="4" fill="var(--diagram-accent-surface, #FFF7ED)" stroke="var(--diagram-accent-border, #FDBA74)" stroke-width="1"/>
-    <text x="122" y="13.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent, #EA580C)" letter-spacing="0.06em" text-anchor="middle">HUMAN FACTORS / COGNITIVE LOAD</text>
+    <text x="122" y="13.5" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" letter-spacing="0.06em" text-anchor="middle" style="fill: var(--diagram-orange-label)">HUMAN FACTORS / COGNITIVE LOAD</text>
     <text x="0" y="42" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="750" fill="var(--diagram-title, #0F172A)">2. Hick's Law: Choice Architecture &amp; Decision Latency</text>
     <text x="0" y="60" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted, #526176)">Reaction time grows logarithmically with option count; curating choices speeds selection and prevents overload.</text>
   </g>
@@ -155,8 +173,8 @@
   <g id="card-hicks-comparison">
     <rect x="30" y="92" width="528" height="222" rx="12" fill="var(--diagram-surface, #FFFFFF)" filter="url(#shadow-hicks)"/>
     <path d="M 30 104 A 12 12 0 0 1 42 92 H 546 A 12 12 0 0 1 558 104 V 126 H 30 Z" fill="var(--diagram-header-bg, #EA580C)"/>
-    <text x="46" y="113" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)">2. HICK'S LAW</text>
-    <text x="148" y="113" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="var(--badge-accent-text, #FFFFFF)">• More Choices = Slower Decisions</text>
+    <text x="46" y="113" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-slate-label)">2. HICK'S LAW</text>
+    <text x="148" y="113" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" style="fill: var(--diagram-slate-label)">• More Choices = Slower Decisions</text>
 
     <!-- Sub-card A: 3 Choices (Fast) -->
     <g transform="translate(44, 138)">
@@ -164,7 +182,7 @@
       <g transform="translate(12, 10)">
         <circle cx="8" cy="8" r="8" fill="var(--diagram-success, #16A34A)"/>
         <path d="M 5 8 L 7.5 10.5 L 11.5 5.5" fill="none" stroke="var(--badge-success-text, #FFFFFF)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <text x="22" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-success, #16A34A)">3 CHOICES • FAST</text>
+        <text x="22" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" style="fill: var(--diagram-green-label)">3 CHOICES • FAST</text>
       </g>
 
       <!-- Curated Choice Nodes Tray -->
@@ -175,8 +193,8 @@
 
       <!-- Annotations -->
       <text x="14" y="115" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Decision latency: ~200 ms</text>
-      <text x="14" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #526176)">Low cognitive scan load</text>
-      <text x="14" y="149" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success, #16A34A)">✓ Rapid selection &amp; conversion</text>
+      <text x="14" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" style="fill: var(--diagram-slate-label-2)">Low cognitive scan load</text>
+      <text x="14" y="149" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-green-label)">✓ Rapid selection &amp; conversion</text>
     </g>
 
     <!-- Sub-card B: 15 Choices (Slow) -->
@@ -185,7 +203,7 @@
       <g transform="translate(12, 10)">
         <circle cx="8" cy="8" r="8" fill="var(--diagram-danger, #DC2626)"/>
         <path d="M 5.5 5.5 L 10.5 10.5 M 10.5 5.5 L 5.5 10.5" fill="none" stroke="var(--badge-danger-text, #FFFFFF)" stroke-width="1.8" stroke-linecap="round"/>
-        <text x="22" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-danger, #DC2626)">15 CHOICES • SLOW</text>
+        <text x="22" y="12" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" style="fill: var(--diagram-red-label)">15 CHOICES • SLOW</text>
       </g>
 
       <!-- Dense 15 Dots Choice Tray (scan-line stays cleanly inside y=42..86) -->
@@ -203,7 +221,7 @@
       <!-- Annotations -->
       <text x="14" y="115" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Decision latency: &gt; 1,400 ms</text>
       <text x="14" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted, #526176)">Analysis paralysis &amp; fatigue</text>
-      <text x="14" y="149" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-danger, #DC2626)">⚠ High checkout bounce rate</text>
+      <text x="14" y="149" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-red-label)">⚠ High checkout bounce rate</text>
     </g>
 
     <!-- Outer Card Border Brought to Front -->
@@ -225,7 +243,7 @@
     <g transform="translate(596, 136)">
       <!-- Sweet Spot Highlight Zone (3-5 choices) -->
       <rect x="68" y="12" width="54" height="122" rx="4" fill="var(--diagram-success-surface, #F0FDF4)" stroke="var(--diagram-success-border, #BBF7D0)" stroke-width="1"/>
-      <text x="95" y="25" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-success, #16A34A)" text-anchor="middle">3–5 IDEAL</text>
+      <text x="95" y="25" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-green-label)">3–5 IDEAL</text>
 
       <!-- Axes -->
       <line x1="42" y1="12" x2="42" y2="134" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
@@ -239,7 +257,7 @@
 
       <!-- Plotted Point 1: 3 choices -->
       <circle cx="92" cy="83" r="5" fill="var(--diagram-success, #16A34A)" stroke="var(--diagram-surface, #FFFFFF)" stroke-width="1.5"/>
-      <text x="128" y="86" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success, #16A34A)">n = 3 (~200 ms)</text>
+      <text x="128" y="86" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-green-label)">n = 3 (~200 ms)</text>
 
       <!-- Plotted Point 2: 15 choices -->
       <circle cx="284" cy="34" r="5" fill="var(--diagram-danger, #DC2626)" stroke="var(--diagram-surface, #FFFFFF)" stroke-width="1.5"/>
@@ -247,7 +265,7 @@
 
       <!-- X-axis ticks & label -->
       <text x="42" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">0</text>
-      <text x="95" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success, #16A34A)" text-anchor="middle">3–5</text>
+      <text x="95" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-green-label)">3–5</text>
       <text x="192" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">10</text>
       <text x="284" y="148" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-danger, #DC2626)" text-anchor="middle">15</text>
       <text x="176" y="164" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Number of Available Choices (n)</text>
@@ -265,8 +283,8 @@
       <tspan x="122" font-weight="500" fill="var(--diagram-text, #1E293B)">Break multi-step flows into wizards, use progressive disclosure for rare controls, and group mega-menus.</tspan>
     </text>
     <text x="16" y="37" font-family="Inter,Arial,sans-serif" font-size="10.5">
-      <tspan font-weight="750" fill="var(--diagram-accent, #EA580C)">Best Practice:</tspan>
-      <tspan x="122" font-weight="600" fill="var(--diagram-accent, #EA580C)">Limit top-level navigation items and pricing tiers to 3–5 curated choices with one recommended default.</tspan>
+      <tspan font-weight="750" style="fill: var(--diagram-orange-label)">Best Practice:</tspan>
+      <tspan x="122" font-weight="600" style="fill: var(--diagram-orange-label)">Limit top-level navigation items and pricing tiers to 3–5 curated choices with one recommended default.</tspan>
     </text>
   </g>
 </svg>

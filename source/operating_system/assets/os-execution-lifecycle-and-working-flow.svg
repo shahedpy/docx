@@ -126,6 +126,24 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #A8B6C8;
+        }
+      }
     </style>
 
     <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -197,7 +215,7 @@
     <line x1="0" y1="26" x2="176" y2="26" stroke="var(--s2-border)" stroke-width="1"/>
     <text x="8" y="17" font-size="8.8" font-weight="800" fill="var(--s2-text)">2. SYSTEM CALL</text>
     <rect x="130" y="5" width="38" height="15" rx="3" fill="var(--s2-accent)"/>
-    <text x="149" y="16" font-size="8" font-weight="750" fill="var(--badge-s2-text)" text-anchor="middle">TRAP</text>
+    <text x="149" y="16" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">TRAP</text>
 
     <!-- Sub-content -->
     <g transform="translate(10, 36)">
@@ -220,7 +238,7 @@
 
     <g transform="translate(10, 160)">
       <rect width="156" height="64" rx="4" fill="var(--s2-surface)"/>
-      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s2-accent)">Mode Transition</text>
+      <text x="8" y="14" font-size="8" font-weight="800" style="fill: var(--diagram-amber-label)">Mode Transition</text>
       <text x="8" y="28" font-size="7.5" font-weight="700" fill="var(--s2-text)">Mode Bit: 1 → 0</text>
       <text x="8" y="42" font-size="7.5" fill="var(--s2-text)">CPU enters Ring 0</text>
       <text x="8" y="54" font-size="7" fill="var(--diagram-text-muted)">Privileged trap vector lookup</text>
@@ -322,7 +340,7 @@
     <line x1="0" y1="26" x2="176" y2="26" stroke="var(--s5-border)" stroke-width="1"/>
     <text x="8" y="17" font-size="8.8" font-weight="800" fill="var(--s5-text)">5. RESPONSE</text>
     <rect x="124" y="5" width="44" height="15" rx="3" fill="var(--s5-accent)"/>
-    <text x="146" y="16" font-size="8" font-weight="750" fill="var(--badge-s5-text)" text-anchor="middle">OUTPUT</text>
+    <text x="146" y="16" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">OUTPUT</text>
 
     <!-- Sub-content -->
     <g transform="translate(10, 36)">
@@ -337,7 +355,7 @@
       <rect width="156" height="66" rx="4" fill="var(--diagram-surface-subtle)"/>
       <text x="8" y="14" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Return from Trap</text>
       <text x="8" y="27" font-size="7.5" fill="var(--diagram-text)">CPU flips Mode Bit:</text>
-      <text x="8" y="40" font-size="7.5" font-weight="700" fill="var(--s5-accent)">• Mode Bit: 0 → 1 (User)</text>
+      <text x="8" y="40" font-size="7.5" font-weight="700" style="fill: var(--diagram-emerald-label)">• Mode Bit: 0 → 1 (User)</text>
       <text x="8" y="51" font-size="7.5" fill="var(--diagram-text-muted)">• Restores registers &amp; PC</text>
       <text x="8" y="62" font-size="7.5" fill="var(--diagram-text-muted)">• Process state: Ready</text>
       <rect width="156" height="66" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -345,10 +363,10 @@
 
     <g transform="translate(10, 160)">
       <rect width="156" height="64" rx="4" fill="var(--s5-surface)"/>
-      <text x="8" y="14" font-size="8" font-weight="800" fill="var(--s5-accent)">User Output Received</text>
+      <text x="8" y="14" font-size="8" font-weight="800" style="fill: var(--diagram-emerald-label)">User Output Received</text>
       <text x="8" y="28" font-size="7.5" font-weight="700" fill="var(--s5-text)">Application resumes</text>
       <text x="8" y="42" font-size="7.5" fill="var(--s5-text)">Renders webpage, writes</text>
-      <text x="8" y="54" font-size="7" fill="var(--diagram-text-muted)">text, or confirms completion.</text>
+      <text x="8" y="54" font-size="7" style="fill: var(--diagram-sky-label)">text, or confirms completion.</text>
       <rect width="156" height="64" rx="4" fill="none" stroke="var(--s5-border)" stroke-width="1"/>
     </g>
 

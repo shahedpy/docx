@@ -147,6 +147,20 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #A8B6C8;
+        }
+      }
     </style>
 
     <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
@@ -169,7 +183,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <!-- Category Eyebrow Pill -->
-    <rect x="50" y="24" width="280" height="26" rx="13" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <rect x="50" y="24" width="302" height="26" rx="13" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <circle cx="64" cy="37" r="4" fill="var(--diagram-accent, #2563EB)"/>
     <text x="76" y="41" font-size="11" font-weight="700" letter-spacing="0.8" fill="var(--diagram-text-muted, #526176)">NETWORKING · ADDRESSING &amp; ROUTING</text>
 
@@ -199,10 +213,10 @@
     <text x="798" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #526176)">PRIVATE (RFC 1918)</text>
 
     <rect x="868" y="141" width="128" height="22" rx="4" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
-    <text x="932" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">NAT TRANSLATION</text>
+    <text x="932" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" style="fill: var(--diagram-blue-label)">NAT TRANSLATION</text>
 
     <rect x="1004" y="141" width="128" height="22" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-    <text x="1068" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)">PUBLIC INTERNET</text>
+    <text x="1068" y="155.5" text-anchor="middle" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">PUBLIC INTERNET</text>
 
     <!-- ==================== 1. ZONE 1: PRIVATE LAN ==================== -->
     <g id="zone-private-lan">
@@ -215,7 +229,7 @@
       <!-- Row 1: Outbound Request (Original) -->
       <rect x="80" y="224" width="225" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.3"/>
       <rect x="80" y="224" width="225" height="20" rx="8" fill="var(--diagram-accent-surface, #EFF6FF)"/>
-      <text x="192" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">OUTBOUND REQUEST (ORIGINAL)</text>
+      <text x="192" y="238" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-blue-label)">OUTBOUND REQUEST (ORIGINAL)</text>
       <text x="92" y="263" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Src: 192.168.1.10:54321</text>
       <text x="92" y="284" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #526176)" class="mono">Dst: 198.51.100.20:443</text>
       <text x="92" y="302" font-size="8.5" font-weight="600" fill="var(--diagram-accent, #2563EB)">L3 Source: Local Private IP</text>
@@ -240,10 +254,10 @@
 
       <!-- Row 3: Inbound Response (Restored) -->
       <rect x="80" y="496" width="225" height="100" rx="8" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.3"/>
-      <text x="192" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">INBOUND RESPONSE (RESTORED)</text>
+      <text x="192" y="515" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">INBOUND RESPONSE (RESTORED)</text>
       <text x="192" y="536" text-anchor="middle" font-size="10.5" font-weight="750" fill="var(--diagram-title, #0F172A)" class="mono">Dst: 192.168.1.10:54321</text>
-      <text x="192" y="555" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">NAT maps WAN port back to host</text>
-      <text x="192" y="572" text-anchor="middle" font-size="9" font-weight="600" fill="var(--diagram-success, #059669)">Application receives HTTP 200</text>
+      <text x="192" y="555" text-anchor="middle" font-size="9" style="fill: var(--diagram-slate-label)">NAT maps WAN port back to host</text>
+      <text x="192" y="572" text-anchor="middle" font-size="9" font-weight="600" style="fill: var(--diagram-emerald-label)">Application receives HTTP 200</text>
 
       <!-- Border Rendered Last -->
       <rect x="70" y="184" width="245" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
@@ -255,15 +269,15 @@
       <rect x="335" y="184" width="255" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="347" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">2. Stateful NAT Gateway</text>
       <rect x="525" y="190" width="56" height="18" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
-      <text x="553" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">PAT / NAPT</text>
+      <text x="553" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" style="fill: var(--diagram-blue-label)">PAT / NAPT</text>
 
       <!-- Row 1: Outbound Request (Translated) -->
       <rect x="345" y="224" width="235" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.3"/>
       <rect x="345" y="224" width="235" height="20" rx="8" fill="var(--diagram-success-surface, #ECFDF5)"/>
-      <text x="462" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">OUTBOUND REQUEST (TRANSLATED)</text>
-      <text x="357" y="263" font-size="10" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">Src: 203.0.113.10:41002</text>
+      <text x="462" y="238" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">OUTBOUND REQUEST (TRANSLATED)</text>
+      <text x="357" y="263" font-size="10" font-weight="700" class="mono" style="fill: var(--diagram-emerald-label)">Src: 203.0.113.10:41002</text>
       <text x="357" y="284" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #526176)" class="mono">Dst: 198.51.100.20:443</text>
-      <text x="357" y="302" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">L3 Source: Public Gateway WAN IP</text>
+      <text x="357" y="302" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">L3 Source: Public Gateway WAN IP</text>
 
       <!-- Row 2: Dual Interfaces & State Table -->
       <rect x="345" y="326" width="235" height="160" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.2"/>
@@ -271,7 +285,7 @@
       <!-- Dual Interfaces strip -->
       <rect x="353" y="334" width="219" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
       <text x="361" y="348" font-size="9" font-weight="700" fill="var(--diagram-accent, #2563EB)" class="mono">eth0 (LAN): 192.168.1.1</text>
-      <text x="361" y="361" font-size="9" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">eth1 (WAN): 203.0.113.10</text>
+      <text x="361" y="361" font-size="9" font-weight="700" class="mono" style="fill: var(--diagram-emerald-label)">eth1 (WAN): 203.0.113.10</text>
 
       <!-- State Table -->
       <text x="462" y="383" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">STATEFUL TRANSLATION TABLE</text>
@@ -279,7 +293,7 @@
       <rect x="353" y="390" width="219" height="24" rx="4" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="357" y="405" font-size="8.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">192.168.1.10:54321</text>
       <text x="462" y="406" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-accent, #2563EB)">⇄</text>
-      <text x="473" y="405" font-size="8.5" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">203.0.113.10:41002</text>
+      <text x="473" y="405" font-size="8.5" font-weight="700" class="mono" style="fill: var(--diagram-emerald-label)">203.0.113.10:41002</text>
 
       <text x="462" y="430" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Rewrites source IP &amp; ephemeral port</text>
       <text x="462" y="445" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted, #526176)">Maintains bidirectional TCP socket state</text>
@@ -302,7 +316,7 @@
       <rect x="610" y="184" width="275" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="622" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">3. Public Internet Core Routing</text>
       <rect x="822" y="190" width="56" height="18" rx="3" fill="var(--diagram-accent-surface, #EFF6FF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1"/>
-      <text x="850" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">BGP / FIB</text>
+      <text x="850" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" style="fill: var(--diagram-blue-label)">BGP / FIB</text>
 
       <!-- Row 1: Hop-by-Hop Outbound Forwarding -->
       <rect x="620" y="224" width="255" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.3"/>
@@ -331,10 +345,10 @@
 
       <!-- Row 3: Return Internet Routing Box -->
       <rect x="620" y="496" width="255" height="100" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.3"/>
-      <text x="747" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">INTERNET RETURN ROUTING</text>
+      <text x="747" y="515" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">INTERNET RETURN ROUTING</text>
       <text x="747" y="534" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Dst: 203.0.113.10 (NAT WAN)</text>
       <text x="747" y="553" text-anchor="middle" font-size="9" fill="var(--diagram-text-muted, #526176)">Routed hop-by-hop by public destination</text>
-      <text x="747" y="572" text-anchor="middle" font-size="9" font-weight="600" fill="var(--diagram-success, #059669)">Arrives at NAT gateway WAN interface</text>
+      <text x="747" y="572" text-anchor="middle" font-size="9" font-weight="600" style="fill: var(--diagram-emerald-label)">Arrives at NAT gateway WAN interface</text>
 
       <!-- Border Rendered Last -->
       <rect x="610" y="184" width="275" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
@@ -346,13 +360,13 @@
       <rect x="905" y="184" width="225" height="30" rx="10" fill="var(--diagram-surface-strong, #EFF6FF)"/>
       <text x="917" y="204" font-size="12" font-weight="750" fill="var(--diagram-title, #0F172A)">4. Target Public Host</text>
       <rect x="1064" y="190" width="56" height="18" rx="3" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
-      <text x="1092" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-success, #059669)">PUBLIC IP</text>
+      <text x="1092" y="202.5" text-anchor="middle" font-size="8.5" font-weight="700" style="fill: var(--diagram-emerald-label)">PUBLIC IP</text>
 
       <!-- Row 1: Received Request Box -->
       <rect x="915" y="224" width="205" height="92" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-accent-border, #BFDBFE)" stroke-width="1.3"/>
       <rect x="915" y="224" width="205" height="20" rx="8" fill="var(--diagram-accent-surface, #EFF6FF)"/>
-      <text x="1017" y="238" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-accent, #2563EB)">RECEIVED AT DESTINATION</text>
-      <text x="927" y="263" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">Src: 203.0.113.10:41002</text>
+      <text x="1017" y="238" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-blue-label)">RECEIVED AT DESTINATION</text>
+      <text x="927" y="263" font-size="9.5" font-weight="700" class="mono" style="fill: var(--diagram-emerald-label)">Src: 203.0.113.10:41002</text>
       <text x="927" y="284" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Dst: 198.51.100.20:443</text>
       <text x="927" y="302" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #526176)">Server sees only NAT WAN IP</text>
 
@@ -366,7 +380,7 @@
 
       <text x="1017" y="374" text-anchor="middle" font-size="15" font-weight="800" fill="var(--diagram-title, #0F172A)" class="mono">198.51.100.20</text>
       <text x="1017" y="394" text-anchor="middle" font-size="9.5" fill="var(--diagram-text-muted, #526176)" class="mono">Prefix: 198.51.100.0/24</text>
-      <text x="1017" y="412" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-success, #059669)">Port 443 (HTTPS)</text>
+      <text x="1017" y="412" text-anchor="middle" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Port 443 (HTTPS)</text>
 
       <rect x="927" y="426" width="181" height="22" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
       <text x="1017" y="440.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted, #526176)">RFC 5737 Test-Net-2</text>
@@ -376,10 +390,10 @@
 
       <!-- Row 3: Response Generation Box -->
       <rect x="915" y="496" width="205" height="100" rx="8" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.3"/>
-      <text x="1017" y="515" text-anchor="middle" font-size="9" font-weight="750" fill="var(--diagram-success, #059669)">RESPONSE GENERATION</text>
+      <text x="1017" y="515" text-anchor="middle" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">RESPONSE GENERATION</text>
       <text x="927" y="535" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" class="mono">Src: 198.51.100.20:443</text>
-      <text x="927" y="555" font-size="9.5" font-weight="700" fill="var(--diagram-success, #059669)" class="mono">Dst: 203.0.113.10:41002</text>
-      <text x="1017" y="575" text-anchor="middle" font-size="8.5" font-weight="600" fill="var(--diagram-success, #059669)">Routed back to NAT public IP</text>
+      <text x="927" y="555" font-size="9.5" font-weight="700" class="mono" style="fill: var(--diagram-emerald-label)">Dst: 203.0.113.10:41002</text>
+      <text x="1017" y="575" text-anchor="middle" font-size="8.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Routed back to NAT public IP</text>
 
       <!-- Border Rendered Last -->
       <rect x="905" y="184" width="225" height="422" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
