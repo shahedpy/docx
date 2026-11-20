@@ -82,6 +82,20 @@
       .mono {
         font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #475569;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #A8B6C8;
+        }
+      }
     </style>
 
     <marker id="term-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -146,7 +160,7 @@
     <g transform="translate(10, 210)">
       <rect width="286" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
       <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p1-accent)">Task &amp; Context Switching</text>
-      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Schedulable unit of CPU execution allocated via preemptive timers;</text>
+      <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">CPU work scheduled via preemptive timers;</text>
       <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">OS saves/restores state via PCB/TCB hardware registers.</text>
       <rect width="286" height="50" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
     </g>
@@ -228,13 +242,13 @@
     <line x1="0" y1="24" x2="306" y2="24" stroke="var(--p3-border)" stroke-width="1"/>
     <text x="12" y="16" font-size="9" font-weight="800" fill="var(--p3-text)">STORAGE &amp; MEMORY</text>
     <rect x="136" y="4" width="72" height="15" rx="3" fill="var(--p3-accent)"/>
-    <text x="172" y="15" font-size="8" font-weight="750" fill="var(--badge-p3-text)" text-anchor="middle">STRUCTURES</text>
+    <text x="172" y="15" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">STRUCTURES</text>
     <text x="294" y="15.5" font-size="7.5" font-weight="650" fill="var(--p3-text)" text-anchor="end">Disks &amp; Pages</text>
 
     <!-- Term 1: File -->
     <g transform="translate(10, 32)">
       <rect width="286" height="48" rx="4" fill="var(--diagram-surface-subtle)"/>
-      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">File (Named Byte Stream)</text>
+      <text x="10" y="15" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">File (Named Byte Stream)</text>
       <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Logical collection of related persistent bytes stored on storage;</text>
       <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">accessed via uniform file descriptors (e.g. notes.txt, db.sqlite).</text>
       <rect width="286" height="48" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -243,7 +257,7 @@
     <!-- Term 2: Directory -->
     <g transform="translate(10, 86)">
       <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
-      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">Directory (Container Table)</text>
+      <text x="10" y="15" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">Directory (Container Table)</text>
       <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Namespace mapping human paths to storage inode addresses;</text>
       <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">organizes hierarchical parent-child directory trees.</text>
       <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">e.g. /home/user/docs, C:\Program Files, /var/log/syslog</text>
@@ -253,7 +267,7 @@
     <!-- Term 3: File System -->
     <g transform="translate(10, 148)">
       <rect width="286" height="56" rx="4" fill="var(--diagram-surface-subtle)"/>
-      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">File System (Storage Format)</text>
+      <text x="10" y="15" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">File System (Storage Format)</text>
       <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Software mechanism controlling how data is structured, indexed,</text>
       <text x="10" y="41" font-size="8.2" fill="var(--diagram-text)">and retrieved on physical media (e.g. ext4, XFS, NTFS, APFS).</text>
       <text x="10" y="52" font-size="7.5" fill="var(--diagram-text-muted)">Controls inodes, directory entries, journaling &amp; block allocation.</text>
@@ -263,7 +277,7 @@
     <!-- Term 4: Memory & Virtual RAM -->
     <g transform="translate(10, 210)">
       <rect width="286" height="50" rx="4" fill="var(--diagram-surface-subtle)"/>
-      <text x="10" y="15" font-size="9" font-weight="750" fill="var(--p3-accent)">RAM &amp; Virtual Memory</text>
+      <text x="10" y="15" font-size="9" font-weight="750" style="fill: var(--diagram-emerald-label)">RAM &amp; Virtual Memory</text>
       <text x="10" y="29" font-size="8.2" fill="var(--diagram-text)">Physical memory space mapped via hardware MMU page tables;</text>
       <text x="10" y="41" font-size="7.8" fill="var(--diagram-text-muted)">enables virtual isolation, on-demand paging &amp; disk swap space.</text>
       <rect width="286" height="50" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -273,7 +287,7 @@
     <g transform="translate(10, 266)">
       <rect width="286" height="38" rx="4" fill="var(--p3-surface)"/>
       <text x="10" y="15" font-size="8.5" font-weight="750" fill="var(--p3-text)">I/O Spooling &amp; Buffering</text>
-      <text x="10" y="28" font-size="7.8" fill="var(--diagram-text-muted)">Buffers asynchronous device transfers (printers, NICs, disks).</text>
+      <text x="10" y="28" font-size="7.8" style="fill: var(--diagram-sky-label)">Buffers asynchronous device transfers (printers, NICs, disks).</text>
       <rect width="286" height="38" rx="4" fill="none" stroke="var(--p3-border)" stroke-width="1"/>
     </g>
 

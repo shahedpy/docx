@@ -143,6 +143,24 @@
       .mono {
         font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label-on-light: #172033;
+        --diagram-sky-label: #000000;
+        --diagram-rose-label-on-light: #0F172A;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label-on-light-2: #26364D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-sky-label: #082F49;
+          --diagram-rose-label-on-light: #4C0519;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label-on-light-2: #022C22;
+        }
+      }
     </style>
 
     <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
@@ -181,7 +199,7 @@
       <text x="12" y="20" font-size="11.5" font-weight="700" fill="var(--p-long-text, #B45309)">Long CPU-Bound Process: P_heavy</text>
       <text x="12" y="37" font-size="10" fill="var(--diagram-text-muted, #475569)">Remaining Burst: 30 ms (Waits indefinitely in Ready Queue)</text>
       <rect x="310" y="12" width="85" height="24" rx="4" fill="var(--p-long-border, #D97706)"/>
-      <text x="352.5" y="28" font-size="10" font-weight="700" fill="var(--p-long-pill-text, #FFFFFF)" text-anchor="middle">Rem: 30 ms</text>
+      <text x="352.5" y="28" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">Rem: 30 ms</text>
     </g>
 
     <!-- Continuous Influx of Short Jobs -->
@@ -193,7 +211,7 @@
         <rect width="130" height="32" rx="5" fill="var(--p-short-bg, #E0F2FE)" stroke="var(--p-short-border, #0284C7)" stroke-width="1"/>
         <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text, #0369A1)">P_s1 (2 ms)</text>
         <rect x="75" y="6" width="48" height="20" rx="3" fill="var(--p-short-border, #0284C7)"/>
-        <text x="99" y="20" font-size="9.5" font-weight="700" fill="var(--p-short-pill-text, #FFFFFF)" text-anchor="middle">RUNS</text>
+        <text x="99" y="20" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label); fill-opacity: 1">RUNS</text>
       </g>
 
       <!-- Short Task Row 2 -->
@@ -201,7 +219,7 @@
         <rect width="130" height="32" rx="5" fill="var(--p-short-bg, #E0F2FE)" stroke="var(--p-short-border, #0284C7)" stroke-width="1"/>
         <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text, #0369A1)">P_s2 (3 ms)</text>
         <rect x="75" y="6" width="48" height="20" rx="3" fill="var(--p-short-border, #0284C7)"/>
-        <text x="99" y="20" font-size="9.5" font-weight="700" fill="var(--p-short-pill-text, #FFFFFF)" text-anchor="middle">RUNS</text>
+        <text x="99" y="20" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label); fill-opacity: 1">RUNS</text>
       </g>
 
       <!-- Short Task Row 3 -->
@@ -209,7 +227,7 @@
         <rect width="131" height="32" rx="5" fill="var(--p-short-bg, #E0F2FE)" stroke="var(--p-short-border, #0284C7)" stroke-width="1"/>
         <text x="10" y="20" font-size="10.5" font-weight="700" fill="var(--p-short-text, #0369A1)">P_s3 (1 ms)</text>
         <rect x="76" y="6" width="48" height="20" rx="3" fill="var(--p-short-border, #0284C7)"/>
-        <text x="100" y="20" font-size="9.5" font-weight="700" fill="var(--p-short-pill-text, #FFFFFF)" text-anchor="middle">RUNS</text>
+        <text x="100" y="20" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label); fill-opacity: 1">RUNS</text>
       </g>
     </g>
 
@@ -217,7 +235,7 @@
     <g transform="translate(14, 180)">
       <rect width="407" height="74" rx="6" fill="var(--hazard-bg, #FFF1F2)" stroke="var(--hazard-border, #F43F5E)" stroke-width="1.2"/>
       <circle cx="22" cy="22" r="9" fill="var(--hazard-border, #F43F5E)"/>
-      <text x="22" y="26" font-size="12" font-weight="800" fill="var(--badge-rose-text, #FFFFFF)" text-anchor="middle">✕</text>
+      <text x="22" y="26" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-rose-label-on-light)">✕</text>
       <text x="38" y="22" font-size="11" font-weight="700" fill="var(--hazard-text, #BE123C)">Severe Latency Inequity</text>
       <text x="14" y="44" font-size="10" fill="var(--diagram-text, #1E293B)">• Because Rem(Short) &lt; 30 ms, P_heavy is perpetually bypassed.</text>
       <text x="14" y="60" font-size="10" fill="var(--diagram-text, #1E293B)">• Waiting time WT grows without bound → unbounded latency.</text>
@@ -233,7 +251,7 @@
     <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <text x="14" y="23" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Solution: Priority Aging Mechanism</text>
     <rect x="330" y="8" width="92" height="20" rx="10" fill="var(--badge-green-bg, #059669)"/>
-    <text x="376" y="22" font-size="10" font-weight="600" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">SRTF + AGING</text>
+    <text x="376" y="22" font-size="10" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">SRTF + AGING</text>
 
     <!-- Aging Formula Box -->
     <g transform="translate(14, 48)">
@@ -273,7 +291,7 @@
         <text x="88" y="16" font-size="10" font-weight="600" fill="var(--sol-text, #047857)">Wait: 29 ms</text>
         <text x="175" y="16" font-size="10" font-weight="700" fill="var(--sol-text, #047857)">Score: 30 - 29 = 1</text>
         <rect x="298" y="3" width="98" height="18" rx="4" fill="var(--sol-border, #10B981)"/>
-        <text x="347" y="15" font-size="9" font-weight="800" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">DISPATCHED!</text>
+        <text x="347" y="15" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light-2)">DISPATCHED!</text>
       </g>
     </g>
 
@@ -281,7 +299,7 @@
     <g transform="translate(14, 214)">
       <rect width="407" height="44" rx="6" fill="var(--sol-bg, #ECFDF5)" stroke="var(--sol-border, #10B981)" stroke-width="1"/>
       <circle cx="20" cy="22" r="8" fill="var(--sol-border, #10B981)"/>
-      <text x="20" y="26" font-size="10" font-weight="800" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">✓</text>
+      <text x="20" y="26" font-size="10" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light-2)">✓</text>
       <text x="36" y="18" font-size="10.5" font-weight="700" fill="var(--sol-text, #047857)">Bounded Wait Guarantee</text>
       <text x="36" y="32" font-size="9.5" fill="var(--diagram-text, #1E293B)">Aging guarantees that every process eventually executes.</text>
     </g>

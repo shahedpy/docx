@@ -143,22 +143,41 @@
       .mono {
         font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
       }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label-on-light: #172033;
+        --diagram-rose-label: #BE123C;
+        --diagram-emerald-label: #047857;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label-on-light: #451A03;
+          --diagram-rose-label: #FB7185;
+          --diagram-emerald-label: #34D399;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
 
     <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
     </filter>
 
-    <marker id="arr-flow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--edge-flow, #64748B)"/>
     </marker>
-    <marker id="arr-yes" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-yes" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--edge-yes, #059669)"/>
     </marker>
-    <marker id="arr-no" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--edge-no, #D97706)"/>
     </marker>
-    <marker id="arr-preempt" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arr-preempt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--edge-preempt, #E11D48)"/>
     </marker>
   </defs>
@@ -175,7 +194,7 @@
     <!-- Top-Right Badge -->
     <g transform="translate(670, 0)">
       <rect width="230" height="26" rx="13" fill="var(--badge-amber-bg, #D97706)"/>
-      <text x="115" y="17" font-size="11" font-weight="700" fill="var(--badge-amber-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">SCHEDULER STATE MACHINE</text>
+      <text x="115" y="17" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-orange-label-on-light)">SCHEDULER STATE MACHINE</text>
     </g>
   </g>
 
@@ -201,10 +220,18 @@
     <text x="217.5" y="147" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">Rem(P_active)?</text>
 
     <!-- YES Branch -->
-    <path d="M 148 138 L 108 138 L 108 210" fill="none" stroke="var(--edge-preempt, #E11D48)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-preempt)"/>
+    <path d="M 148 138 H 114 Q 108 138 108 144 V 210" fill="none" stroke="var(--edge-preempt, #E11D48)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-preempt)"/>
+    <circle r="3.5" fill="var(--edge-flow, #64748B)" class="flow-packet" opacity="0">
+      <animateMotion path="M 217.5 70 V 100" dur="3s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;1;1" repeatCount="indefinite"/>
+      <animate attributeName="opacity" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" values="1;0;0" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.5" fill="var(--edge-preempt, #E11D48)" class="flow-packet" opacity="0">
+      <animateMotion path="M 148 138 H 114 Q 108 138 108 144 V 210" dur="3s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;0;1" repeatCount="indefinite"/>
+      <animate attributeName="opacity" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" values="0;1;0" repeatCount="indefinite"/>
+    </circle>
 
     <!-- NO Branch -->
-    <path d="M 287 138 L 327 138 L 327 210" fill="none" stroke="var(--edge-no, #D97706)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-no)"/>
+    <path d="M 287 138 H 321 Q 327 138 327 144 V 210" fill="none" stroke="var(--edge-no, #D97706)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-no)"/>
 
     <!-- Left YES Badge -->
     <g transform="translate(126, 138)">
@@ -215,16 +242,16 @@
     <!-- Right NO Badge -->
     <g transform="translate(309, 138)">
       <rect x="-14" y="-9" width="28" height="18" rx="9" fill="var(--badge-amber-bg, #D97706)"/>
-      <text x="0" y="3.5" font-size="9" font-weight="800" fill="var(--badge-amber-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">NO</text>
+      <text x="0" y="3.5" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-orange-label-on-light)">NO</text>
     </g>
 
     <!-- Target Card Left: Preempt & Context Switch -->
     <g transform="translate(10, 212)">
       <rect width="196" height="84" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--edge-preempt, #E11D48)" stroke-width="1.5"/>
-      <text x="10" y="19" font-size="10.5" font-weight="700" fill="var(--edge-preempt, #E11D48)">Preempt &amp; Context Switch</text>
+      <text x="10" y="19" font-size="10.5" font-weight="700" style="fill: var(--diagram-rose-label)">Preempt &amp; Context Switch</text>
       <text x="10" y="36" font-size="9.5" fill="var(--diagram-text, #1E293B)">1. Interrupt active job</text>
       <text x="10" y="51" font-size="9.5" fill="var(--diagram-text, #1E293B)">2. Save PCB → Re-queue</text>
-      <text x="10" y="68" font-size="9.5" font-weight="700" fill="var(--edge-yes, #059669)">3. Dispatch P_new to CPU</text>
+      <text x="10" y="68" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">3. Dispatch P_new to CPU</text>
     </g>
 
     <!-- Target Card Right: Enqueue in Min-Heap -->
@@ -246,7 +273,7 @@
     <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
     <text x="14" y="23" font-size="12" font-weight="700" fill="var(--diagram-title, #0F172A)">Event B: Process Completion (Remaining = 0)</text>
     <rect x="330" y="8" width="92" height="20" rx="10" fill="var(--badge-green-bg, #059669)"/>
-    <text x="376" y="22" font-size="10" font-weight="600" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">TERMINATION</text>
+    <text x="376" y="22" font-size="10" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">TERMINATION</text>
 
     <!-- Trigger Capsule -->
     <rect x="117.5" y="44" width="200" height="26" rx="6" fill="var(--term-bg, #ECFDF5)" stroke="var(--term-border, #10B981)" stroke-width="1.5"/>
@@ -261,21 +288,29 @@
     <text x="217.5" y="147" font-size="10" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">Empty?</text>
 
     <!-- YES Branch -->
-    <path d="M 148 138 L 108 138 L 108 210" fill="none" stroke="var(--edge-no, #D97706)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-no)"/>
+    <path d="M 148 138 H 114 Q 108 138 108 144 V 210" fill="none" stroke="var(--edge-no, #D97706)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-no)"/>
 
     <!-- NO Branch -->
-    <path d="M 287 138 L 327 138 L 327 210" fill="none" stroke="var(--edge-yes, #059669)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-yes)"/>
+    <path d="M 287 138 H 321 Q 327 138 327 144 V 210" fill="none" stroke="var(--edge-yes, #059669)" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr-yes)"/>
+    <circle r="3.5" fill="var(--edge-flow, #64748B)" class="flow-packet" opacity="0">
+      <animateMotion path="M 217.5 70 V 100" dur="3s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;1;1" repeatCount="indefinite"/>
+      <animate attributeName="opacity" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" values="1;0;0" repeatCount="indefinite"/>
+    </circle>
+    <circle r="3.5" fill="var(--edge-yes, #059669)" class="flow-packet" opacity="0">
+      <animateMotion path="M 287 138 H 321 Q 327 138 327 144 V 210" dur="3s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;0;1" repeatCount="indefinite"/>
+      <animate attributeName="opacity" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" values="0;1;0" repeatCount="indefinite"/>
+    </circle>
 
     <!-- Left YES Badge -->
     <g transform="translate(126, 138)">
       <rect x="-15" y="-9" width="30" height="18" rx="9" fill="var(--badge-amber-bg, #D97706)"/>
-      <text x="0" y="3.5" font-size="9" font-weight="800" fill="var(--badge-amber-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">YES</text>
+      <text x="0" y="3.5" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-orange-label-on-light)">YES</text>
     </g>
 
     <!-- Right NO Badge -->
     <g transform="translate(309, 138)">
       <rect x="-14" y="-9" width="28" height="18" rx="9" fill="var(--badge-green-bg, #059669)"/>
-      <text x="0" y="3.5" font-size="9" font-weight="800" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle" letter-spacing="0.5">NO</text>
+      <text x="0" y="3.5" font-size="9" font-weight="800" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-emerald-label-on-light)">NO</text>
     </g>
 
     <!-- Target Card Left: CPU Transitions to IDLE -->
@@ -290,7 +325,7 @@
     <!-- Target Card Right: Dispatch Next Shortest -->
     <g transform="translate(229, 212)">
       <rect width="196" height="84" rx="7" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--edge-yes, #059669)" stroke-width="1.5"/>
-      <text x="10" y="19" font-size="10.5" font-weight="700" fill="var(--edge-yes, #059669)">Dispatch Next Shortest</text>
+      <text x="10" y="19" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Dispatch Next Shortest</text>
       <text x="10" y="36" font-size="9.5" fill="var(--diagram-text, #1E293B)">1. Extract root: O(log n)</text>
       <text x="10" y="51" font-size="9.5" fill="var(--diagram-text, #1E293B)">2. Load PCB register state</text>
       <text x="10" y="68" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)">3. Switch core to user mode</text>

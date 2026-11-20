@@ -91,6 +91,18 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-rose-label: #BE123C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-rose-label: #FB7185;
+        }
+      }
     </style>
 
     <marker id="arrow-rtos" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -105,7 +117,7 @@
   <!-- Top Title Bar -->
   <g transform="translate(40, 24)">
     <rect x="0" y="0" width="138" height="20" rx="4" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
-    <text x="69" y="14" font-size="9" font-weight="700" fill="var(--rtos-accent)" text-anchor="middle" letter-spacing="0.8">REAL-TIME DETERMINISM</text>
+    <text x="69" y="14" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.8" style="fill: var(--diagram-amber-label)">REAL-TIME OS</text>
     <text x="150" y="15" font-size="16" font-weight="800" fill="var(--diagram-title)">Real-Time Operating System (RTOS) Architecture</text>
     <text x="960" y="14" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Deterministic Latency, Preemptive Scheduling &amp; Deadlines</text>
   </g>
@@ -115,7 +127,7 @@
     <rect width="580" height="340" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 572 0 Q 580 0 580 8 L 580 30 L 0 30 Z" fill="var(--rtos-surface)"/>
     <line x1="0" y1="30" x2="580" y2="30" stroke="var(--rtos-border)" stroke-width="1"/>
-    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--rtos-accent)">DETERMINISTIC EVENT-TO-ACTION CONTROL PIPELINE</text>
+    <text x="16" y="20" font-size="11" font-weight="800" style="fill: var(--diagram-amber-label)">DETERMINISTIC EVENT-TO-ACTION CONTROL PIPELINE</text>
 
     <!-- Sub-Column 1: Event Ingestion (Sensors / IRQ) -->
     <g transform="translate(16, 42)">
@@ -130,7 +142,7 @@
 
       <g transform="translate(8, 76)">
         <rect width="124" height="42" rx="4" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
-        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--rtos-accent)">Motor Telemetry</text>
+        <text x="8" y="16" font-size="8.5" font-weight="750" style="fill: var(--diagram-amber-label)">Motor Telemetry</text>
         <text x="8" y="30" font-size="7.5" fill="var(--diagram-text-muted)">Prio: Level 3 (Medium)</text>
       </g>
 
@@ -187,7 +199,7 @@
 
       <g transform="translate(8, 76)">
         <rect width="114" height="42" rx="4" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
-        <text x="8" y="16" font-size="8.5" font-weight="750" fill="var(--rtos-accent)">Motor Pulse</text>
+        <text x="8" y="16" font-size="8.5" font-weight="750" style="fill: var(--diagram-amber-label)">Motor Pulse</text>
         <text x="8" y="30" font-size="7" fill="var(--diagram-text-muted)">PWM cycle locked</text>
       </g>
 
@@ -218,7 +230,7 @@
 
         <!-- Priority Task Dispatched -->
         <rect x="246" y="0" width="180" height="22" rx="3" fill="var(--rtos-surface)" stroke="var(--rtos-border)" stroke-width="1"/>
-        <text x="336" y="15" font-size="8" font-weight="750" fill="var(--rtos-accent)" text-anchor="middle">High-Priority Task Executing</text>
+        <text x="336" y="15" font-size="8" font-weight="750" text-anchor="middle" style="fill: var(--diagram-amber-label)">High-Priority Task Executing</text>
 
         <!-- Deadline Line -->
         <line x1="432" y1="-4" x2="432" y2="28" stroke="var(--hard-accent)" stroke-width="2"/>
@@ -226,7 +238,7 @@
 
         <!-- Safe Slack -->
         <rect x="438" y="0" width="76" height="22" rx="3" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-        <text x="476" y="15" font-size="7.5" font-weight="750" fill="#059669" text-anchor="middle">Safe Slack Margin</text>
+        <text x="476" y="15" font-size="7.5" font-weight="750" text-anchor="middle" style="fill: #047857">Slack margin</text>
       </g>
       <text x="12" y="74" font-size="8" fill="var(--diagram-text-muted)">Temporal correctness guarantee: Worst-Case Execution Time (WCET) + Latency ≤ Deadline.</text>
     </g>
@@ -240,7 +252,7 @@
     <rect width="365" height="340" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 357 0 Q 365 0 365 8 L 365 30 L 0 30 Z" fill="var(--rtos-surface)"/>
     <line x1="0" y1="30" x2="365" y2="30" stroke="var(--rtos-border)" stroke-width="1"/>
-    <text x="16" y="20" font-size="11" font-weight="800" fill="var(--rtos-accent)">HARD VS. SOFT REAL-TIME DEADLINES</text>
+    <text x="16" y="20" font-size="11" font-weight="800" style="fill: var(--diagram-amber-label)">HARD VS. SOFT REAL-TIME DEADLINES</text>
 
     <!-- Utility Graph Box -->
     <g transform="translate(16, 42)">
@@ -252,7 +264,7 @@
       <line x1="40" y1="30" x2="40" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.5"/>
       <text x="25" y="40" font-size="7" fill="var(--diagram-text-muted)">100%</text>
       <text x="25" y="120" font-size="7" fill="var(--diagram-text-muted)">0%</text>
-      <text x="30" y="132" font-size="7" fill="var(--hard-accent)">-∞</text>
+      <text x="30" y="132" font-size="7" style="fill: var(--diagram-rose-label)">-∞</text>
       <text x="300" y="132" font-size="7" fill="var(--diagram-text-muted)">Time</text>
 
       <!-- Deadline D vertical dotted line -->
@@ -262,7 +274,7 @@
       <!-- Hard RTOS Utility Curve: constant 100% until D, then vertical cliff drop to negative! -->
       <polyline points="40,40 160,40 160,135" fill="none" stroke="var(--hard-accent)" stroke-width="2.5"/>
       <circle cx="160" cy="40" r="3.5" fill="var(--hard-accent)"/>
-      <text x="90" y="32" font-size="7.5" font-weight="800" fill="var(--hard-accent)">Hard RTOS (Catastrophic Drop)</text>
+      <text x="90" y="32" font-size="7.5" font-weight="800" style="fill: var(--diagram-rose-label)">Hard RTOS (Catastrophic Drop)</text>
 
       <!-- Soft RTOS Curve: constant 100% until D, then gentle curve down -->
       <path d="M 40 55 L 160 55 Q 210 58 290 115" fill="none" stroke="var(--soft-accent)" stroke-width="2" stroke-dasharray="4 2"/>
@@ -296,7 +308,7 @@
     <rect width="960" height="72" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
 
     <g transform="translate(20, 14)">
-      <text x="0" y="14" font-size="10.5" font-weight="800" fill="var(--rtos-accent)">DETERMINISM VS. THROUGHPUT</text>
+      <text x="0" y="14" font-size="10.5" font-weight="800" style="fill: var(--diagram-amber-label)">DETERMINISM VS. THROUGHPUT</text>
       <text x="0" y="28" font-size="8.5" fill="var(--diagram-text-muted)">
         <tspan x="0" dy="0">Optimizes bounded predictability</tspan>
         <tspan x="0" dy="12">over raw throughput volume.</tspan>
