@@ -28,10 +28,44 @@ When adding, editing, reorganizing, or reviewing documentation, always prioritiz
 8. Maintaining visual consistency without making every page identical
 9. Verifying rendered output instead of trusting source code alone
 10. Improving the existing knowledge base instead of unnecessarily expanding it
+11. Practical learning, conceptual understanding, and real-world application over exam or interview preparation
 
 Do not create a new page, section, infographic, or duplicate explanation before checking whether the topic already exists elsewhere in the documentation.
 
 The documentation should remain useful independently of the original conversation, screenshot, social-media post, or prompt that caused a topic to be added.
+
+---
+
+## Educational Focus and Practical Learning Standards
+
+The primary goal of DOCX is **practical learning, conceptual understanding, and real-world application**, not preparing for interviews, exams, or test-taking.
+
+All agents must strictly uphold these rules when adding, editing, reorganizing, or reviewing documentation:
+
+### 1. Prohibition of Interview and Exam Framing
+
+- **No Interview or Exam Terminology:** Never frame documentation, sections, guides, roadmaps, cheatsheets, or checklists around interviews, exams, interview preparation, exam preparation, or mock candidate evaluations.
+- **No Question-Style Titles:** Avoid question-style headings (e.g., *"What is an API?"*, *"Question 4: How does Kafka partition data?"*, *"Top 10 Docker Interview Questions"*, *"Common Candidate Mistakes"*). Instead, use clear, declarative, professional topic headings (e.g., *"API Definition and Contract Principles"*, *"Kafka Partitioning and Consumer Group Architecture"*, *"Docker Architecture and Container Lifecycle"*, *"Common Architectural Pitfalls"*).
+- **No Test-Taking Tricks:** Frame technical scenarios as architectural deep dives, real-world failure analyses, production scenarios, operational checklists, or practical engineering trade-offs, never as interview questions or exam traps.
+
+### 2. File and Asset Naming Rules
+
+- **Zero "Interview" or "Exam" Filenames:** Never include `interview`, `exam`, `exam_prep`, or similar terms in filenames, directory names, or SVG asset names across the repository.
+- Use topic-based, descriptive filenames in lowercase `snake_case` (e.g., `api_architecture.rst`, `llm_foundations.rst`, `administration_fundamentals.rst`, `backend_and_system_design_topics.rst`, `test_scenarios.rst`).
+
+### 3. Progressive Learning Structure
+
+- Organize content to support progressive learning from foundational concepts to advanced production engineering:
+  **Introduction & Fundamentals → Core Architecture → Practical Application → Production Scenarios & Edge Cases → Architectural Pitfalls & Best Practices**.
+- Preserve deep technical details, mechanics, and trade-offs while presenting them in a clear, educational, and structured manner.
+
+### 4. Differentiating Business Domain Models from Test Preparation
+
+- Distinguish between prohibited interview/exam preparation framing and legitimate real-world software domain models or established engineering methodologies:
+  - **Recruitment & HR Software Domain Models:** Entity models, schemas, and status workflows in ATS, job portal platforms, or HRMS applications (such as candidate pipeline stages `APPLIED → SCREENING → INTERVIEW → OFFER → HIRED`, interview scheduling modules, or candidate scorecards) represent authentic software features and must be preserved.
+  - **Academic ERP Software Domain Models:** Database models and workflows in School Management or Campus ERP systems (such as examination masters, continuous assessments, gradebooks, and report card generation) represent authentic business application features and must be preserved.
+  - **Requirements Engineering:** Stakeholder interviews in Software Requirements Specifications (SRS) are standard elicitation techniques and are fully appropriate.
+  - **External Proper Nouns & Citations:** Direct citations or links to third-party tools, books (e.g., Alex Xu's system design books), or external GitHub repositories whose canonical titles contain these terms are permitted, but their contextual descriptions in DOCX should emphasize technical problem-solving and software design.
 
 ---
 
@@ -265,6 +299,7 @@ Follow these rules when adding, moving, or reorganizing documentation topics:
 ### 4. Directory and File Naming
 
 - Always use lowercase `snake_case` for canonical RST filenames and directories (e.g., `rest_api_design_patterns.rst`).
+- Never include `interview`, `exam`, or `exam_prep` in filenames, directory names, or SVG asset names across the repository (e.g., use `api_architecture.rst`, `llm_foundations.rst`, `administration_fundamentals.rst`).
 - Keep single-page topics directly beside their section `index.rst`.
 - Create a dedicated subdirectory with `index.rst` only when a topic requires multiple sub-pages or its own local `assets/` directory.
 
