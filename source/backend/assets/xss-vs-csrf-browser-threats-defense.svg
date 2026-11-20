@@ -181,7 +181,8 @@
         --flow-node-bg: #ffffff;
         --flow-node-border: #cbd5e1;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; fill: var(--diagram-text, #0f172a); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text, #0f172a); }
       .muted { fill: var(--diagram-muted, #475569); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -197,6 +198,18 @@
       .success-text { fill: var(--diagram-success, #059669) !important; }
       .danger-text { fill: var(--diagram-danger, #dc2626) !important; }
       .accent-text { fill: var(--diagram-accent, #0f6cbd) !important; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
     <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
       <path d="M 0 1.5 L 10 5 L 0 8.5 L 2.5 5 Z" fill="var(--diagram-line, #64748b)"/>
@@ -258,7 +271,7 @@
     <text x="58" y="248" font-size="9" class="muted">(renders unescaped input into HTML sinks or uses innerHTML).</text>
 
     <!-- Section: Helps prevent -->
-    <text x="58" y="273" font-size="11" class="bold success-text">Helps prevent</text>
+    <text x="58" y="273" font-size="11" class="bold" style="fill: var(--diagram-emerald-label)">Helps prevent</text>
 
     <!-- Checkmark 1 -->
     <circle cx="66" cy="289" r="6" fill="var(--diagram-success, #059669)"/>
@@ -338,7 +351,7 @@
     <text x="528" y="248" font-size="9" class="muted">(attached on cross-origin requests triggered by external sites).</text>
 
     <!-- Section: Helps prevent -->
-    <text x="528" y="273" font-size="11" class="bold success-text">Helps prevent</text>
+    <text x="528" y="273" font-size="11" class="bold" style="fill: var(--diagram-emerald-label)">Helps prevent</text>
 
     <!-- Checkmark 1 -->
     <circle cx="536" cy="289" r="6" fill="var(--diagram-success, #059669)"/>
@@ -399,7 +412,7 @@
     <text x="174" y="495.5" font-size="10.5">
       <tspan class="bold">HttpOnly cookies</tspan>
       <tspan> protect session cookies from direct JavaScript access, but do </tspan>
-      <tspan class="bold danger-text">not</tspan>
+      <tspan class="bold" style="fill: var(--diagram-red-label)">not</tspan>
       <tspan> stop in-session XSS actions or CSRF risks on their own.</tspan>
     </text>
 

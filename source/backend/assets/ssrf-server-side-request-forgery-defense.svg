@@ -18,7 +18,7 @@
         --diagram-success: #059669;
         --diagram-success-bg: #ecfdf5;
         --diagram-success-border: #6ee7b7;
-        --badge-success-text: #ffffff;
+        --badge-success-text: #000000;
         --diagram-accent: #0f6cbd;
         --diagram-accent-bg: #eff6ff;
         --diagram-accent-border: #bfdbfe;
@@ -86,14 +86,15 @@
         --diagram-success: #059669;
         --diagram-success-bg: #ecfdf5;
         --diagram-success-border: #6ee7b7;
-        --badge-success-text: #ffffff;
+        --badge-success-text: #000000;
         --diagram-accent: #0f6cbd;
         --diagram-accent-bg: #eff6ff;
         --diagram-accent-border: #bfdbfe;
         --diagram-code-bg: #0f172a;
         --diagram-code-text: #38bdf8;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -111,6 +112,20 @@
       @media (prefers-reduced-motion: reduce) {
         .stream-secure, .stream-danger { animation: none !important; stroke-dasharray: none; }
         .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #0369A1;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #7DD3FC;
+          --diagram-red-label: #F87171;
+        }
       }
     </style>
     <marker id="ssrf-arr-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
@@ -167,17 +182,17 @@
 
     <!-- Normal Request Pill -->
     <rect x="42" y="116" width="130" height="52" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="50" y="132" font-size="9" class="bold" fill="var(--diagram-success)">Valid Request:</text>
-    <text x="50" y="146" font-size="8" class="mono" fill="var(--diagram-code-text)">url: "https://</text>
-    <text x="50" y="158" font-size="8" class="mono" fill="var(--diagram-code-text)">example.com/pic"</text>
+    <text x="50" y="132" font-size="9" class="bold" style="fill: var(--diagram-emerald-label)">Valid Request:</text>
+    <text x="50" y="146" font-size="8" class="mono" style="fill: var(--diagram-sky-label)">url: "https://</text>
+    <text x="50" y="158" font-size="8" class="mono" style="fill: var(--diagram-sky-label)">example.com/pic"</text>
 
     <!-- Malicious SSRF Request Pill -->
     <rect x="42" y="184" width="130" height="82" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-    <text x="50" y="200" font-size="9" class="bold" fill="var(--diagram-danger)">SSRF Exploit Payloads:</text>
-    <text x="50" y="216" font-size="7.5" class="mono" fill="#f87171">1. http://10.0.0.5:5432</text>
-    <text x="50" y="230" font-size="7.5" class="mono" fill="#f87171">2. http://169.254.169.254</text>
-    <text x="50" y="244" font-size="7.5" class="mono" fill="#f87171">   /latest/meta-data/</text>
-    <text x="50" y="258" font-size="7.5" class="mono" fill="#f87171">3. http://localhost:8080</text>
+    <text x="50" y="200" font-size="9" class="bold" style="fill: var(--diagram-red-label)">SSRF Exploit Payloads:</text>
+    <text x="50" y="216" font-size="7.5" class="mono" style="fill: var(--diagram-red-label)">1. http://10.0.0.5:5432</text>
+    <text x="50" y="230" font-size="7.5" class="mono" style="fill: var(--diagram-red-label)">2. http://169.254.169.254</text>
+    <text x="50" y="244" font-size="7.5" class="mono" style="fill: var(--diagram-red-label)">   /latest/meta-data/</text>
+    <text x="50" y="258" font-size="7.5" class="mono" style="fill: var(--diagram-red-label)">3. http://localhost:8080</text>
 
     <text x="107" y="296" font-size="8.5" class="muted" text-anchor="middle">Endpoints: URL preview,</text>
     <text x="107" y="309" font-size="8.5" class="muted" text-anchor="middle">webhooks, file import</text>
@@ -194,20 +209,23 @@
     <!-- Inspection Layer 1: Protocol & Scheme -->
     <rect x="254" y="118" width="264" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="264" y="134" font-size="9.5" class="bold">1. Protocol &amp; Scheme Allowlist</text>
-    <text x="264" y="148" font-size="8.5" class="muted">Strictly allow http:// and https://. Disallow file://, gopher://, dict://</text>
+    <text x="264" y="145" font-size="8.5" class="muted">
+      <tspan x="264" dy="0">Strictly allow http:// and https://.</tspan>
+      <tspan x="264" dy="10">Disallow file://, gopher://, dict://</tspan>
+    </text>
 
     <!-- Inspection Layer 2: DNS Resolution -->
     <rect x="254" y="170" width="264" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="264" y="186" font-size="9.5" class="bold">2. Pre-Flight DNS Resolution</text>
-    <text x="264" y="200" font-size="8.5" class="muted">Resolve domain name to IP addresses before initiating socket.</text>
+    <text x="264" y="200" font-size="8.5" class="muted">Resolve the domain to IPs before connecting.</text>
     <text x="264" y="211" font-size="8" class="mono" fill="var(--diagram-accent)">getaddrinfo(hostname) → [IP1, IP2]</text>
 
     <!-- Inspection Layer 3: IP Range Blocklist -->
     <rect x="254" y="228" width="264" height="66" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-    <text x="264" y="244" font-size="9.5" class="bold" fill="var(--diagram-danger)">3. Private CIDR &amp; Metadata Filter</text>
+    <text x="264" y="244" font-size="9.5" class="bold" style="fill: var(--diagram-red-label)">3. Private CIDR &amp; Metadata Filter</text>
     <text x="264" y="258" font-size="8.5" class="muted">Drop packets targeting non-routable / internal addresses:</text>
-    <text x="264" y="271" font-size="8" class="mono" fill="var(--diagram-danger)">• 127.0.0.1 (Loopback) • 169.254.169.254 (Meta)</text>
-    <text x="264" y="284" font-size="8" class="mono" fill="var(--diagram-danger)">• 10.0.0.0/8 • 172.16.0.0/12 • 192.168.0.0/16</text>
+    <text x="264" y="271" font-size="8" class="mono" style="fill: var(--diagram-red-label)">• 127.0.0.1 (Loopback) • 169.254.169.254 (Meta)</text>
+    <text x="264" y="284" font-size="8" class="mono" style="fill: var(--diagram-red-label)">• 10.0.0.0/8 • 172.16.0.0/12 • 192.168.0.0/16</text>
 
     <!-- Inspection Layer 4: Redirect Policy -->
     <rect x="254" y="304" width="264" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -222,7 +240,7 @@
     <rect x="600" y="80" width="328" height="120" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 600 90 A 10 10 0 0 1 610 80 H 918 A 10 10 0 0 1 928 90 V 104 H 600 Z" fill="var(--diagram-success-bg)"/>
     <line x1="600" y1="104" x2="928" y2="104" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="614" y="96" font-size="10.5" class="bold" fill="var(--diagram-success)">PUBLIC NETWORK (ALLOWED)</text>
+    <text x="614" y="96" font-size="10.5" class="bold" style="fill: var(--diagram-emerald-label)">PUBLIC NETWORK (ALLOWED)</text>
     <rect x="852" y="86" width="66" height="15" rx="3" fill="var(--diagram-success)"/>
     <text x="885" y="97.5" font-size="8" class="bold badge-success-text" text-anchor="middle">ROUTABLE</text>
 
@@ -233,9 +251,9 @@
       <line x1="2" y1="16" x2="30" y2="16" stroke="var(--diagram-success)" stroke-width="1"/>
     </g>
     <text x="656" y="132" font-size="11" class="bold">Approved External Website</text>
-    <text x="656" y="146" font-size="9" class="mono" fill="var(--diagram-code-text)">https://example.com/image.png</text>
+    <text x="656" y="146" font-size="9" class="mono" style="fill: var(--diagram-sky-label)">https://example.com/image.png</text>
     <text x="656" y="162" font-size="9" class="muted">Public routable IPv4/IPv6 verified.</text>
-    <text x="656" y="176" font-size="9" class="bold" fill="var(--diagram-success)">&#10003; 200 OK — Fetch payload sanitized and returned</text>
+    <text x="656" y="176" font-size="9" class="bold" style="fill: var(--diagram-emerald-label)">&#10003; 200 OK — Fetch payload sanitized and returned</text>
     <rect x="600" y="80" width="328" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 
@@ -244,7 +262,7 @@
     <rect x="600" y="214" width="328" height="146" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 600 224 A 10 10 0 0 1 610 214 H 918 A 10 10 0 0 1 928 224 V 238 H 600 Z" fill="var(--diagram-danger-bg)"/>
     <line x1="600" y1="238" x2="928" y2="238" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-    <text x="614" y="230" font-size="10.5" class="bold" fill="var(--diagram-danger)">INTERNAL NETWORK (BLOCKED)</text>
+    <text x="614" y="230" font-size="10.5" class="bold" style="fill: var(--diagram-red-label)">INTERNAL NETWORK (BLOCKED)</text>
     <rect x="852" y="220" width="66" height="15" rx="3" fill="var(--diagram-danger)"/>
     <text x="885" y="231.5" font-size="8" class="bold badge-danger-text" text-anchor="middle">ISOLATED</text>
 
@@ -252,21 +270,21 @@
     <!-- Item 1: Internal DB -->
     <rect x="612" y="248" width="94" height="42" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
     <text x="659" y="263" font-size="8.5" class="bold" text-anchor="middle">Internal DB</text>
-    <text x="659" y="277" font-size="7.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">10.0.0.5:5432</text>
+    <text x="659" y="277" font-size="7.5" class="mono" text-anchor="middle" style="fill: var(--diagram-red-label)">10.0.0.5:5432</text>
 
     <!-- Item 2: Admin Service -->
     <rect x="716" y="248" width="94" height="42" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
     <text x="763" y="263" font-size="8.5" class="bold" text-anchor="middle">Admin Service</text>
-    <text x="763" y="277" font-size="7.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">10.0.0.10:8080</text>
+    <text x="763" y="277" font-size="7.5" class="mono" text-anchor="middle" style="fill: var(--diagram-red-label)">10.0.0.10:8080</text>
 
     <!-- Item 3: Cloud Metadata -->
     <rect x="820" y="248" width="98" height="42" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
     <text x="869" y="263" font-size="8.5" class="bold" text-anchor="middle">Cloud Metadata</text>
-    <text x="869" y="277" font-size="7.5" class="mono" fill="var(--diagram-danger)" text-anchor="middle">169.254.169.254</text>
+    <text x="869" y="277" font-size="7.5" class="mono" text-anchor="middle" style="fill: var(--diagram-red-label)">169.254.169.254</text>
 
     <text x="614" y="310" font-size="9" class="bold" fill="var(--diagram-danger)">&#9888; SSRF Risk: Credentials, VPC topology, &amp; IAM tokens leaked</text>
     <text x="614" y="325" font-size="8.5" class="muted">Egress guard aborts request before connection is established.</text>
-    <text x="614" y="340" font-size="8.5" class="bold" fill="var(--diagram-success)">&#10003; Result: Internal services remain invisible and unreachable</text>
+    <text x="614" y="340" font-size="8.5" class="bold" style="fill: var(--diagram-emerald-label)">&#10003; Result: Internal services remain invisible and unreachable</text>
     <rect x="600" y="214" width="328" height="146" rx="10" fill="none" stroke="var(--diagram-danger-border)" stroke-width="1.5"/>
   </g>
 

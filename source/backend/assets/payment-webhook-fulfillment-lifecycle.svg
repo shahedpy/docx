@@ -85,7 +85,8 @@
         --diagram-code-bg: #0f172a;
         --diagram-code-text: #38bdf8;
       }
-      text { font-family: Inter, Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -95,6 +96,20 @@
       @keyframes flow-loop { to { stroke-dashoffset: -40; } }
       @media (prefers-reduced-motion: reduce) {
         .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #818CF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
       }
     </style>
     <marker id="arrow-stripe" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
@@ -139,7 +154,7 @@
   <g>
     <rect x="648" y="96" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
     <path d="M648 108 Q648 96 660 96 H896 Q908 96 908 108 V128 H648 Z" fill="var(--diagram-stripe-bg)"/>
-    <text x="662" y="118" font-size="13" class="bold" style="fill:var(--diagram-stripe);" data-safe-width="230" data-safe-height="16">2. Stripe Gateway Event</text>
+    <text x="662" y="118" font-size="13" class="bold" style="fill: var(--diagram-indigo-label)" data-safe-width="230" data-safe-height="16">2. Stripe Gateway Event</text>
     <text x="662" y="150" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">checkout.session.completed</text>
     <text x="662" y="172" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Stripe-Signature header built</text>
     <text x="662" y="192" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Asynchronous event dispatched</text>
@@ -154,8 +169,8 @@
   <g>
     <rect x="648" y="260" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
     <path d="M648 272 Q648 260 660 260 H896 Q908 260 908 272 V292 H648 Z" fill="var(--diagram-success-bg)"/>
-    <text x="662" y="282" font-size="13" class="bold" style="fill:var(--diagram-success);" data-safe-width="230" data-safe-height="16">3. Webhook Fulfillment</text>
-    <text x="662" y="314" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">Verify <tspan class="mono" style="fill:var(--diagram-success);">whsec_...</tspan> Secret</text>
+    <text x="662" y="282" font-size="13" class="bold" style="fill: var(--diagram-emerald-label)" data-safe-width="230" data-safe-height="16">3. Webhook Fulfillment</text>
+    <text x="662" y="314" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">Verify <tspan class="mono" style="fill: var(--diagram-emerald-label)">whsec_...</tspan> Secret</text>
     <text x="662" y="336" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Idempotent database write</text>
     <text x="662" y="356" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Account access unlocked</text>
     <rect x="648" y="260" width="260" height="114" rx="12" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
@@ -171,7 +186,7 @@
   <g>
     <rect x="52" y="260" width="260" height="114" rx="12" fill="var(--diagram-surface)"/>
     <path d="M52 272 Q52 260 64 260 H300 Q312 260 312 272 V292 H52 Z" fill="var(--diagram-warning-bg)"/>
-    <text x="66" y="282" font-size="13" class="bold" style="fill:var(--diagram-warning);" data-safe-width="230" data-safe-height="16">4. Clean Refund Drill</text>
+    <text x="66" y="282" font-size="13" class="bold" style="fill: var(--diagram-amber-label)" data-safe-width="230" data-safe-height="16">4. Clean Refund Drill</text>
     <text x="66" y="314" font-size="12" class="bold" data-safe-width="230" data-safe-height="16">Issue Immediate Refund</text>
     <text x="66" y="336" font-size="11.5" class="muted" data-safe-width="230" data-safe-height="15">Zero net cost incurred</text>
     <text x="66" y="356" font-size="11" class="muted" data-safe-width="230" data-safe-height="14">Confirms charge.refunded event</text>
@@ -192,6 +207,6 @@
   </g>
 
   <!-- Bottom Verification Footer -->
-  <text x="480" y="399" text-anchor="middle" font-size="12" class="bold" style="fill:var(--diagram-success);" data-safe-width="860" data-safe-height="16">Gate Cleared: Real card processed, webhook decrypted, database unlocked, and refund reconciled</text>
+  <text x="480" y="399" text-anchor="middle" font-size="12" class="bold" style="fill: var(--diagram-emerald-label)" data-safe-width="860" data-safe-height="16">Gate Cleared: Real card processed, webhook decrypted, database unlocked, and refund reconciled</text>
 </svg>
 

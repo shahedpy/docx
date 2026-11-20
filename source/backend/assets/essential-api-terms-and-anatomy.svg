@@ -189,6 +189,22 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
 
     <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
@@ -209,7 +225,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="40" y="24" width="220" height="24" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent, #4F46E5)" stroke-width="1" />
-    <text x="52" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent, #4F46E5)" letter-spacing="0.6">BACKEND / API ARCHITECTURE</text>
+    <text x="52" y="40" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-indigo-label)">BACKEND / API ARCHITECTURE</text>
 
     <text x="40" y="74" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="var(--diagram-title, #0F172A)">Essential API Architecture: The Five Core Concepts</text>
     <text x="40" y="98" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="400" fill="var(--diagram-text-muted, #526176)">How Endpoint, HTTP Method, Headers, REST principles, and JSON payloads integrate across a client-server transaction.</text>
@@ -231,10 +247,10 @@
     <g transform="translate(260, 116)">
       <rect width="204" height="66" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#card-shadow)" />
       <rect x="10" y="10" width="22" height="22" rx="5" fill="var(--diagram-get, #059669)" />
-      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">2</text>
+      <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">2</text>
       <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">HTTP Methods</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Operational intent verbs</text>
-      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-get, #059669)">GET, POST, PUT, DELETE</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" style="fill: var(--diagram-emerald-label)">GET, POST, PUT, DELETE</text>
     </g>
 
     <!-- Pillar 3: Headers -->
@@ -264,7 +280,7 @@
       <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-put-text, #451A03)" text-anchor="middle">5</text>
       <text x="38" y="25" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">JSON</text>
       <text x="12" y="44" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text-muted, #526176)">Serialization data format</text>
-      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-put, #D97706)">Lightweight key-value payload</text>
+      <text x="12" y="57" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" style="fill: var(--diagram-amber-label)">Lightweight key-value payload</text>
     </g>
   </g>
 
@@ -299,8 +315,8 @@
     <line x1="0" y1="38" x2="230" y2="38" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
 
     <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">Client Application</text>
-    <rect x="156" y="8" width="62" height="20" rx="4" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1" />
-    <text x="187" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #4F46E5)" text-anchor="middle">CONSUMER</text>
+    <rect x="146" y="8" width="82" height="20" rx="4" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1" />
+    <text x="187" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-indigo-label)">CONSUMER</text>
 
     <!-- Client Content -->
     <g transform="translate(16, 52)">
@@ -339,7 +355,7 @@
     <!-- Incoming response processing box -->
     <g transform="translate(16, 280)">
       <rect width="198" height="88" rx="6" fill="var(--diagram-get-surface, #ECFDF5)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
-      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-get, #059669)">Response Ingestion:</text>
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" style="fill: var(--diagram-emerald-label)">Response Ingestion:</text>
       <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• Reads 2xx/4xx status code</text>
       <text x="12" y="54" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• Inspects caching &amp; limits</text>
       <text x="12" y="70" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• Deserializes JSON to models</text>
@@ -419,7 +435,7 @@
 
     <!-- Status pill -->
     <rect x="12" y="8" width="94" height="22" rx="4" fill="var(--diagram-get, #059669)" />
-    <text x="59" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">201 CREATED</text>
+    <text x="59" y="23" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">201 CREATED</text>
 
     <!-- REST Resource URI pill [4] -->
     <rect x="114" y="8" width="246" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
@@ -427,7 +443,7 @@
 
     <!-- Label pill -->
     <rect x="390" y="8" width="138" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
-    <text x="459" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-get, #059669)" text-anchor="middle">HTTP RESPONSE FLOW</text>
+    <text x="459" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">HTTP RESPONSE FLOW</text>
 
     <!-- Response Body Grid (Left: Response Headers [3], Right: JSON Response [5]) -->
     <!-- Headers Block [3] -->
@@ -478,12 +494,12 @@
 
     <text x="16" y="24" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="750" fill="var(--diagram-title, #0F172A)">API Server &amp; Gateway</text>
     <rect x="156" y="8" width="62" height="20" rx="4" fill="var(--diagram-get-surface, #ECFDF5)" stroke="var(--diagram-get-border, #A7F3D0)" stroke-width="1" />
-    <text x="187" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-get, #059669)" text-anchor="middle">PROVIDER</text>
+    <text x="187" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">PROVIDER</text>
 
     <!-- REST Constraint Box [4] -->
     <g transform="translate(16, 52)">
       <rect width="198" height="98" rx="6" fill="var(--diagram-accent-surface, #EEF2FF)" stroke="var(--diagram-accent-border, #C7D2FE)" stroke-width="1" />
-      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-accent, #4F46E5)">[4] REST Architectural Style:</text>
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" style="fill: var(--diagram-indigo-label)">[4] REST Architectural Style:</text>
       <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Stateless:</tspan> No session in memory</text>
       <text x="12" y="54" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Uniform Interface:</tspan> Standard verbs</text>
       <text x="12" y="70" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text, #1E293B)">• <tspan font-weight="700">Resource Model:</tspan> Noun paths</text>
@@ -518,7 +534,7 @@
       <!-- Stage 4: Database / Persistence -->
       <rect x="0" y="150" width="198" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
       <rect x="8" y="158" width="18" height="18" rx="3" fill="var(--diagram-get, #059669)" />
-      <text x="17" y="171" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--badge-get-text, #FFFFFF)" text-anchor="middle">DB</text>
+      <text x="17" y="171" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">DB</text>
       <text x="34" y="165" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Database Transaction</text>
       <text x="34" y="177" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted, #526176)">Inserts order &amp; commits record</text>
     </g>

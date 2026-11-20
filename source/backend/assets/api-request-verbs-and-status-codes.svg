@@ -163,13 +163,29 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-stream, .flow-stream-reverse {
           animation: none !important;
-        .flow-packet {
-          display: none !important;
         }
+        .flow-packet { display: none !important; }
       }
-        animate, animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-indigo-label: #4F46E5;
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-red-label: #F87171;
+          --diagram-amber-label-2: #FBBF24;
         }
       }
     </style>
@@ -196,7 +212,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="50" y="24" width="230" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
-    <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">BACKEND / REST API DESIGN</text>
+    <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-indigo-label)">BACKEND / REST API DESIGN</text>
 
     <text x="50" y="76" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title)">API Requests, Verbs, and Status Codes</text>
     <text x="50" y="102" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="400" fill="var(--diagram-text-muted)">The three core pillars of client-server communication: message exchanges, operational verbs, and execution outcomes.</text>
@@ -216,7 +232,7 @@
     <text x="74" y="146" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">1</text>
     <text x="96" y="147" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">The app asks, the server replies with data</text>
     <rect x="940" y="131" width="195" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="1037" y="146" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Request &amp; Response Cycle</text>
+    <text x="1037" y="146" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-indigo-label)">Request &amp; Response Cycle</text>
 
     <!-- Client Box (Left) -->
     <g id="p1-client">
@@ -258,7 +274,7 @@
         <rect width="170" height="30" rx="7" fill="var(--diagram-post-surface)" stroke="var(--diagram-post-border)" stroke-width="1.5" filter="url(#shadow)" />
         <rect x="6" y="5" width="42" height="20" rx="4" fill="var(--diagram-post)" />
         <text x="27" y="19" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="11.5" font-weight="800" fill="var(--badge-post-text, #FFFFFF)" letter-spacing="0.04em" text-anchor="middle">GET</text>
-        <text x="56" y="20" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-post)">/listings</text>
+        <text x="56" y="20" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" style="fill: var(--diagram-blue-label)">/listings</text>
       </g>
 
       <!-- 2. Response Track (Bottom) -->
@@ -274,8 +290,8 @@
       <g transform="translate(480, 277)">
         <rect width="250" height="30" rx="7" fill="var(--diagram-get-surface)" stroke="var(--diagram-get-border)" stroke-width="1.5" filter="url(#shadow)" />
         <rect x="6" y="5" width="60" height="20" rx="4" fill="var(--diagram-get)" />
-        <text x="36" y="19" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" letter-spacing="0.04em" text-anchor="middle">200 OK</text>
-        <text x="74" y="20" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="700" fill="var(--diagram-get)">+ 20 listings payload</text>
+        <text x="36" y="19" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="11" font-weight="800" letter-spacing="0.04em" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">200 OK</text>
+        <text x="74" y="20" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">+ 20 listings payload</text>
       </g>
     </g>
 
@@ -321,13 +337,13 @@
     <text x="74" y="388" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">2</text>
     <text x="96" y="389" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">The verb says what to do with the data</text>
     <rect x="940" y="373" width="195" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="1037" y="388" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Standard HTTP Methods</text>
+    <text x="1037" y="388" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-indigo-label)">Standard HTTP Methods</text>
 
     <!-- Verb Row 1: GET -->
     <g id="row-get">
       <rect x="75" y="416" width="1050" height="46" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
       <rect x="85" y="423" width="76" height="32" rx="6" fill="var(--diagram-get)" />
-      <text x="123" y="443" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="13" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" letter-spacing="0.05em" text-anchor="middle">GET</text>
+      <text x="123" y="443" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="13" font-weight="800" letter-spacing="0.05em" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">GET</text>
 
       <rect x="175" y="425" width="145" height="28" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="187" y="443" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-text)">/listings</text>
@@ -336,7 +352,7 @@
       <text x="495" y="444" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Fetch and display available catalog items from the database</text>
 
       <rect x="970" y="426" width="140" height="26" rx="5" fill="var(--diagram-get-surface)" stroke="var(--diagram-get-border)" stroke-width="1" />
-      <text x="1040" y="443" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-get)" text-anchor="middle">Safe &amp; Idempotent</text>
+      <text x="1040" y="443" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Safe &amp; Idempotent</text>
     </g>
 
     <!-- Verb Row 2: POST -->
@@ -352,7 +368,7 @@
       <text x="495" y="496" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Submit request body to create and store a brand-new listing</text>
 
       <rect x="970" y="478" width="140" height="26" rx="5" fill="var(--diagram-post-surface)" stroke="var(--diagram-post-border)" stroke-width="1" />
-      <text x="1040" y="495" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-post)" text-anchor="middle">Creates Resource</text>
+      <text x="1040" y="495" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-blue-label)">Creates Resource</text>
     </g>
 
     <!-- Verb Row 3: PUT -->
@@ -368,7 +384,7 @@
       <text x="495" y="548" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Update or overwrite the existing bike record #42 in full</text>
 
       <rect x="970" y="530" width="140" height="26" rx="5" fill="var(--diagram-put-surface)" stroke="var(--diagram-put-border)" stroke-width="1" />
-      <text x="1040" y="547" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-put)" text-anchor="middle">Idempotent Update</text>
+      <text x="1040" y="547" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-amber-label)">Idempotent Update</text>
     </g>
 
     <!-- Verb Row 4: DELETE -->
@@ -384,7 +400,7 @@
       <text x="495" y="600" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Remove bike record #42 from active listings catalog</text>
 
       <rect x="970" y="582" width="140" height="26" rx="5" fill="var(--diagram-delete-surface)" stroke="var(--diagram-delete-border)" stroke-width="1" />
-      <text x="1040" y="599" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-delete)" text-anchor="middle">Idempotent Removal</text>
+      <text x="1040" y="599" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-red-label)">Idempotent Removal</text>
     </g>
   </g>
 
@@ -402,7 +418,7 @@
     <text x="74" y="676" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">3</text>
     <text x="96" y="677" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">The reply says if it worked: 200, 404, 500</text>
     <rect x="940" y="661" width="195" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="1037" y="676" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">HTTP Outcome Codes</text>
+    <text x="1037" y="676" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-indigo-label)">HTTP Outcome Codes</text>
 
     <!-- Sub-Panel Left: Interaction Demo (404 Scenario) -->
     <g id="p3-demo">
@@ -438,7 +454,7 @@
       <!-- Request Badge -->
       <g transform="translate(230, 734)">
         <rect width="170" height="22" rx="4" fill="var(--diagram-post-surface)" stroke="var(--diagram-post-border)" stroke-width="1" />
-        <text x="85" y="15" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-post)" text-anchor="middle">GET /listings/42</text>
+        <text x="85" y="15" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">GET /listings/42</text>
       </g>
 
       <!-- Flow Track 2: 404 Response -->
@@ -451,7 +467,7 @@
       <!-- 404 Response Badge -->
       <g transform="translate(240, 774)">
         <rect width="150" height="22" rx="4" fill="var(--diagram-put-surface)" stroke="var(--diagram-put-border)" stroke-width="1" />
-        <text x="75" y="15" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" fill="var(--diagram-put)" text-anchor="middle">404 Not Found</text>
+        <text x="75" y="15" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">404 Not Found</text>
       </g>
 
       <!-- Explanatory note -->
@@ -466,9 +482,9 @@
       <g id="status-200">
         <rect x="585" y="706" width="540" height="60" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
         <rect x="597" y="718" width="86" height="36" rx="6" fill="var(--diagram-get)" />
-        <text x="640" y="741" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" fill="var(--badge-get-text, #FFFFFF)" letter-spacing="0.04em" text-anchor="middle">200</text>
+        <text x="640" y="741" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" letter-spacing="0.04em" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">200</text>
 
-        <text x="698" y="731" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-get)">It worked (Success)</text>
+        <text x="698" y="731" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" style="fill: var(--diagram-emerald-label)">It worked (Success)</text>
         <text x="698" y="750" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The request was received, understood, and successfully processed.</text>
       </g>
 
@@ -478,7 +494,7 @@
         <rect x="597" y="788" width="86" height="36" rx="6" fill="var(--diagram-put)" />
         <text x="640" y="811" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" fill="var(--badge-put-text, #FFFFFF)" letter-spacing="0.04em" text-anchor="middle">404</text>
 
-        <text x="698" y="801" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-put)">Not found (Client Error)</text>
+        <text x="698" y="801" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" style="fill: var(--diagram-amber-label-2)">Not found (Client Error)</text>
         <text x="698" y="820" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The requested resource identifier does not exist on the origin server.</text>
       </g>
 
@@ -488,7 +504,7 @@
         <rect x="597" y="858" width="86" height="36" rx="6" fill="var(--diagram-delete)" />
         <text x="640" y="881" font-family="Inter,system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" fill="var(--badge-delete-text, #FFFFFF)" letter-spacing="0.04em" text-anchor="middle">500</text>
 
-        <text x="698" y="871" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-delete)">The server broke (Internal Error)</text>
+        <text x="698" y="871" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" style="fill: var(--diagram-red-label)">The server broke (Internal Error)</text>
         <text x="698" y="890" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">The server encountered an unexpected exception or database failure.</text>
       </g>
     </g>

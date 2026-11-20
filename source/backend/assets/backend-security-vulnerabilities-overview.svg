@@ -105,7 +105,8 @@
         --diagram-purple-border: #ddd6fe;
         --badge-purple-text: #ffffff;
       }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -123,6 +124,18 @@
       @media (prefers-reduced-motion: reduce) {
         .stream-secure, .stream-danger { animation: none !important; stroke-dasharray: none; }
         .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-red-label: #B91C1C;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-red-label: #F87171;
+          --diagram-emerald-label: #34D399;
+        }
       }
     </style>
     <marker id="arr-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
@@ -174,7 +187,7 @@
   <!-- Attacker Block Pill -->
   <g id="blocked-indicator">
     <rect x="238" y="218" width="82" height="24" rx="12" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2"/>
-    <text x="279" y="234" font-size="10.5" class="bold" fill="var(--diagram-danger)" text-anchor="middle">&#10005; BLOCKED</text>
+    <text x="279" y="234" font-size="10.5" class="bold" text-anchor="middle" style="fill: var(--diagram-red-label)">&#10005; BLOCKED</text>
   </g>
 
   <!-- NODES & CARDS (DOM Order 2) -->
@@ -184,7 +197,7 @@
     <rect x="32" y="180" width="140" height="100" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 32 190 A 10 10 0 0 1 42 180 H 162 A 10 10 0 0 1 172 190 V 204 H 32 Z" fill="var(--diagram-danger-bg)"/>
     <line x1="32" y1="204" x2="172" y2="204" stroke="var(--diagram-danger-border)" stroke-width="1"/>
-    <text x="102" y="196" font-size="10.5" class="bold" fill="var(--diagram-danger)" text-anchor="middle">UNTRUSTED CLIENT</text>
+    <text x="102" y="196" font-size="10.5" class="bold" text-anchor="middle" style="fill: var(--diagram-red-label)">UNTRUSTED CLIENT</text>
     <!-- Hacker / Request Icon -->
     <circle cx="102" cy="226" r="14" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
     <path d="M 96 226 C 96 220 108 220 108 226 Z M 93 236 C 93 230 111 230 111 236 Z" fill="var(--diagram-danger)"/>
@@ -232,7 +245,7 @@
     </g>
     <text x="198" y="125" font-size="10.5" class="bold">SQL Injection Defense</text>
     <text x="198" y="139" font-size="9" class="muted">Parameterized binding</text>
-    <text x="198" y="152" font-size="8.5" class="mono" fill="var(--diagram-success)">WHERE email = ?</text>
+    <text x="198" y="152" font-size="8.5" class="mono" style="fill: var(--diagram-emerald-label)">WHERE email = ?</text>
     <rect x="160" y="85" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
 
@@ -250,7 +263,7 @@
     </g>
     <text x="420" y="125" font-size="10.5" class="bold">SSRF Protection</text>
     <text x="420" y="139" font-size="9" class="muted">Destination URL allowlists</text>
-    <text x="420" y="152" font-size="8" class="mono" fill="var(--diagram-success)">Block RFC1918 &amp; Metadata</text>
+    <text x="420" y="152" font-size="8" class="mono" style="fill: var(--diagram-emerald-label)">Block RFC1918 &amp; Metadata</text>
     <rect x="382" y="85" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
 
@@ -267,7 +280,7 @@
     </g>
     <text x="643" y="125" font-size="10.5" class="bold">Broken Auth Defense</text>
     <text x="643" y="139" font-size="9" class="muted">MFA, rotation &amp; limits</text>
-    <text x="643" y="152" font-size="8" class="mono" fill="var(--diagram-success)">HttpOnly; Secure; SameSite</text>
+    <text x="643" y="152" font-size="8" class="mono" style="fill: var(--diagram-emerald-label)">HttpOnly; Secure; SameSite</text>
     <rect x="605" y="85" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
 
@@ -287,7 +300,7 @@
     </g>
     <text x="198" y="345" font-size="10.5" class="bold">IDOR / BOLA Defense</text>
     <text x="198" y="359" font-size="9" class="muted">Verify object ownership</text>
-    <text x="198" y="372" font-size="8" class="mono" fill="var(--diagram-success)">user_id = session.user_id</text>
+    <text x="198" y="372" font-size="8" class="mono" style="fill: var(--diagram-emerald-label)">user_id = session.user_id</text>
     <rect x="160" y="305" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
 
@@ -306,7 +319,7 @@
     </g>
     <text x="420" y="345" font-size="10.5" class="bold">Mass Assignment Guard</text>
     <text x="420" y="359" font-size="9" class="muted">Strict DTO allowlists</text>
-    <text x="420" y="372" font-size="8" class="mono" fill="var(--diagram-success)">Drop undeclared 'role'</text>
+    <text x="420" y="372" font-size="8" class="mono" style="fill: var(--diagram-emerald-label)">Drop undeclared 'role'</text>
     <rect x="382" y="305" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
 
@@ -323,7 +336,7 @@
     </g>
     <text x="643" y="345" font-size="10.5" class="bold">Safe Deserialization</text>
     <text x="643" y="359" font-size="9" class="muted">Strict typed DTO schemas</text>
-    <text x="643" y="372" font-size="8" class="mono" fill="var(--diagram-success)">readValue(UserDTO.class)</text>
+    <text x="643" y="372" font-size="8" class="mono" style="fill: var(--diagram-emerald-label)">readValue(UserDTO.class)</text>
     <rect x="605" y="305" width="195" height="78" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
   </g>
 
@@ -332,7 +345,7 @@
     <rect x="810" y="180" width="124" height="100" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 810 190 A 10 10 0 0 1 820 180 H 924 A 10 10 0 0 1 934 190 V 204 H 810 Z" fill="var(--diagram-success-bg)"/>
     <line x1="810" y1="204" x2="934" y2="204" stroke="var(--diagram-success-border)" stroke-width="1"/>
-    <text x="872" y="196" font-size="10" class="bold" fill="var(--diagram-success)" text-anchor="middle">7. DATA PROTECTION</text>
+    <text x="872" y="196" font-size="10" class="bold" text-anchor="middle" style="fill: var(--diagram-emerald-label)">7. DATA PROTECTION</text>
 
     <!-- Lock/Key Icon -->
     <g transform="translate(862, 212)">
@@ -341,7 +354,7 @@
     </g>
     <text x="872" y="243" font-size="10" class="bold" text-anchor="middle">Logs &amp; Storage</text>
     <text x="872" y="256" font-size="8.5" class="muted" text-anchor="middle">Redact Secrets</text>
-    <text x="872" y="269" font-size="8" class="mono" fill="var(--diagram-success)" text-anchor="middle">AES-256 / TLS 1.3</text>
+    <text x="872" y="269" font-size="8" class="mono" text-anchor="middle" style="fill: var(--diagram-emerald-label)">AES-256 / TLS 1.3</text>
     <rect x="810" y="180" width="124" height="100" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 

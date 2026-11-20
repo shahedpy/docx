@@ -73,7 +73,8 @@
         --diagram-info-bg: #f0f9ff;
         --diagram-line: #64748b;
       }
-      text { font-family: Inter, Arial, sans-serif; fill: var(--diagram-text); }
+      text { font-family: Inter, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
       .muted { fill: var(--diagram-muted); }
       .bold { font-weight: 700; }
       .semi { font-weight: 600; }
@@ -82,6 +83,20 @@
       @keyframes flow { to { stroke-dashoffset: -40; } }
       @media (prefers-reduced-motion: reduce) {
         .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-sky-label: #38BDF8;
+        }
       }
     </style>
     <marker id="arrow-gate" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
@@ -127,7 +142,7 @@
   <g>
     <rect x="260" y="92" width="212" height="250" rx="12" fill="var(--diagram-surface)"/>
     <path d="M260 104 Q260 92 272 92 H460 Q472 92 472 104 V132 H260 Z" fill="var(--diagram-warning-bg)"/>
-    <text x="272" y="118" font-size="14" class="bold" style="fill:var(--diagram-warning);" data-safe-width="188" data-safe-height="18">2. Cost &amp; Quotas</text>
+    <text x="272" y="118" font-size="14" class="bold" style="fill: var(--diagram-amber-label)" data-safe-width="188" data-safe-height="18">2. Cost &amp; Quotas</text>
 
     <circle cx="278" cy="158" r="4" fill="var(--diagram-warning)"/>
     <text x="290" y="162" font-size="13" class="bold" data-safe-width="170" data-safe-height="16">API Spending Caps</text>
@@ -152,7 +167,7 @@
   <g>
     <rect x="488" y="92" width="212" height="250" rx="12" fill="var(--diagram-surface)"/>
     <path d="M488 104 Q488 92 500 92 H688 Q700 92 700 104 V132 H488 Z" fill="var(--diagram-success-bg)"/>
-    <text x="500" y="118" font-size="14" class="bold" style="fill:var(--diagram-success);" data-safe-width="188" data-safe-height="18">3. Integrations</text>
+    <text x="500" y="118" font-size="14" class="bold" style="fill: var(--diagram-emerald-label)" data-safe-width="188" data-safe-height="18">3. Integrations</text>
 
     <circle cx="506" cy="158" r="4" fill="var(--diagram-success)"/>
     <text x="518" y="162" font-size="13" class="bold" data-safe-width="170" data-safe-height="16">Real Payment Drill</text>
@@ -177,7 +192,7 @@
   <g>
     <rect x="716" y="92" width="212" height="250" rx="12" fill="var(--diagram-surface)"/>
     <path d="M716 104 Q716 92 728 92 H916 Q928 92 928 104 V132 H716 Z" fill="var(--diagram-info-bg)"/>
-    <text x="728" y="118" font-size="14" class="bold" style="fill:var(--diagram-info);" data-safe-width="188" data-safe-height="18">4. Quality &amp; Recovery</text>
+    <text x="728" y="118" font-size="14" class="bold" style="fill: var(--diagram-sky-label)" data-safe-width="188" data-safe-height="18">4. Quality &amp; Recovery</text>
 
     <circle cx="734" cy="158" r="4" fill="var(--diagram-info)"/>
     <text x="746" y="162" font-size="13" class="bold" data-safe-width="170" data-safe-height="16">Mobile Device Flow</text>
@@ -222,7 +237,7 @@
 
     <!-- Production Box -->
     <rect x="748" y="366" width="180" height="66" rx="10" fill="var(--diagram-success-bg)"/>
-    <text x="768" y="393" font-size="14" class="bold" style="fill:var(--diagram-success);" data-safe-width="144" data-safe-height="18">Live Production</text>
+    <text x="768" y="393" font-size="14" class="bold" style="fill: var(--diagram-emerald-label)" data-safe-width="144" data-safe-height="18">Live Production</text>
     <text x="768" y="415" font-size="12" class="muted" data-safe-width="144" data-safe-height="16">Ready for real users</text>
     <rect x="748" y="366" width="180" height="66" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.5"/>
   </g>
