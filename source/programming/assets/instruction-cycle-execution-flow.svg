@@ -185,6 +185,24 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #FFFFFF;
+        --diagram-slate-label-2: #FFFFFF;
+        --diagram-rose-label: #BE123C;
+        --diagram-slate-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #26364D;
+          --diagram-slate-label-2: #172033;
+          --diagram-rose-label: #FB7185;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -278,7 +296,7 @@
 
     <!-- 4. Inner content -->
     <circle cx="21" cy="21" r="10" fill="var(--fetch-accent)" />
-    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">1</text>
     <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--fetch-text)">FETCH</text>
     <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--fetch-text)">Mem → IR (Bus Interface)</text>
 
@@ -322,7 +340,7 @@
 
     <!-- 4. Inner content -->
     <circle cx="21" cy="21" r="10" fill="var(--decode-accent)" />
-    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">2</text>
     <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--decode-text)">DECODE</text>
     <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--decode-text)">Control Unit (CU Logic)</text>
 
@@ -366,13 +384,13 @@
 
     <!-- 4. Inner content -->
     <circle cx="21" cy="21" r="10" fill="var(--execute-accent)" />
-    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">3</text>
     <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--execute-text)">EXECUTE</text>
     <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--execute-text)">ALU &amp; Logic Circuits</text>
 
     <!-- Target Hardware Block -->
     <rect x="12" y="52" width="178" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--execute-accent)">ALU · Flags (NZCV) · Shifter</text>
+    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" style="fill: var(--diagram-rose-label)">ALU · Flags (NZCV) · Shifter</text>
     <text x="20" y="80" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">High-Speed Compute Circuit</text>
 
     <!-- Step Micro-operations -->
@@ -410,13 +428,13 @@
 
     <!-- 4. Inner content -->
     <circle cx="21" cy="21" r="10" fill="var(--store-accent)" />
-    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text x="21" y="25" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">4</text>
     <text x="38" y="19" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--store-text)">STORE</text>
     <text x="38" y="33" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--store-text)">Writeback &amp; Commit</text>
 
     <!-- Target Hardware Block -->
     <rect x="12" y="52" width="178" height="36" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" fill="var(--store-accent)">ACC · Reg File · MDR · RAM</text>
+    <text x="20" y="66" font-family="'SF Mono',Menlo,Monaco,Consolas,monospace" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">ACC · Reg File · MDR · RAM</text>
     <text x="20" y="80" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)">Architectural State Commit</text>
 
     <!-- Step Micro-operations -->

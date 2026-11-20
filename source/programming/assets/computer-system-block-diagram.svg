@@ -207,6 +207,22 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-rose-label: #BE123C;
+        --diagram-blue-label: #2563EB;
+        --diagram-pink-label: #BE185D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-rose-label: #FB7185;
+          --diagram-blue-label: #38BDF8;
+          --diagram-pink-label: #F472B6;
+        }
+      }
     </style>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -254,7 +270,7 @@
     <!-- Conversion badge -->
     <rect x="76" y="352" width="168" height="42" rx="6" fill="var(--input-surface)" stroke="var(--input-border)" stroke-width="1"/>
     <text x="160" y="370" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--input-text)" text-anchor="middle">Data &amp; Instructions</text>
-    <text x="160" y="386" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" fill="var(--input-accent)" text-anchor="middle">Converts to Binary (0s/1s)</text>
+    <text x="160" y="386" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Converts to Binary (0s/1s)</text>
 
     <!-- Outer border brought to front -->
     <rect x="60" y="180" width="200" height="230" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
@@ -285,7 +301,7 @@
       <path d="M 355 208 A 10 10 0 0 1 365 198 H 555 A 10 10 0 0 1 565 208 V 228 H 355 Z" fill="var(--alu-surface)"/>
       <line x1="355" y1="228" x2="565" y2="228" stroke="var(--alu-border)" stroke-width="1"/>
       <text x="460" y="218" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--alu-text)" text-anchor="middle">ALU</text>
-      <text x="460" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--alu-accent)" text-anchor="middle">(Arithmetic Logic Unit)</text>
+      <text x="460" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-rose-label)">(Arithmetic Logic Unit)</text>
 
       <text x="370" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Arithmetic Operations:</text>
       <text x="385" y="286" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="500" fill="var(--diagram-text)">Add, Sub, Mul, Div</text>
@@ -300,7 +316,7 @@
       <path d="M 635 208 A 10 10 0 0 1 645 198 H 835 A 10 10 0 0 1 845 208 V 228 H 635 Z" fill="var(--cu-surface)"/>
       <line x1="635" y1="228" x2="845" y2="228" stroke="var(--cu-border)" stroke-width="1"/>
       <text x="740" y="218" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--cu-text)" text-anchor="middle">Control Unit (CU)</text>
-      <text x="740" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" fill="var(--cu-accent)" text-anchor="middle">(Supervisor &amp; Conductor)</text>
+      <text x="740" y="244" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-blue-label)">(Supervisor &amp; Conductor)</text>
 
       <text x="648" y="270" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-title)">• Instruction Cycle:</text>
       <text x="662" y="286" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text)">Fetch, Decode, Sequence</text>
@@ -365,7 +381,7 @@
     <!-- Conversion badge -->
     <rect x="956" y="352" width="168" height="42" rx="6" fill="var(--output-surface)" stroke="var(--output-border)" stroke-width="1"/>
     <text x="1040" y="370" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="700" fill="var(--output-text)" text-anchor="middle">Processed Result</text>
-    <text x="1040" y="386" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" fill="var(--output-accent)" text-anchor="middle">Converts to Human-Readable</text>
+    <text x="1040" y="386" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="10.5" font-weight="500" text-anchor="middle" style="fill: var(--diagram-pink-label)">Converts to Human-Readable</text>
 
     <!-- Outer border brought to front -->
     <rect x="940" y="180" width="200" height="230" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
@@ -518,7 +534,7 @@
     <text x="818" y="811" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--output-text)">6. Output Unit</text>
     <text x="806" y="839" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Delivers processed information to the human user.</text>
     <text x="806" y="857" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text)">• Devices: Display monitor, Printer, Speakers, Projector.</text>
-    <text x="806" y="875" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--output-text)">• Decodes internal binary states into human-readable media.</text>
+    <text x="806" y="875" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11.5" font-weight="600" fill="var(--output-text)">• Converts binary states into human-readable media.</text>
     <rect x="790" y="792" width="350" height="120" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
   </g>
 </svg>
