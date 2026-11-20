@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%" role="img" aria-labelledby="mcp-title mcp-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="mcp-title">Model Context Protocol (MCP) and Tool Calling Architecture</title>
+  <desc id="mcp-desc">Comparison of the fragmented M times N tool integration bottleneck versus the standardized M plus N Model Context Protocol (10 apps times 100 tools = 1,000 integrations versus 10 plus 100 = 110), alongside the deterministic tool execution loop.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-soft: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0D9488;
+        --diagram-accent-bg: #F0FDFA;
+        --diagram-accent-border: #99F6E4;
+        --red-accent: #E11D48;
+        --red-bg: #FFE4E6;
+        --red-border: #FECDD3;
+        --green-accent: #059669;
+        --green-bg: #ECFDF5;
+        --green-border: #A7F3D0;
+        --purple-accent: #7C3AED;
+        --purple-bg: #F5F3FF;
+        --purple-border: #DDD6FE;
+        --blue-accent: #0284C7;
+        --blue-bg: #F0F9FF;
+        --blue-border: #BAE6FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B132B;
+          --diagram-surface: #111C38;
+          --diagram-surface-soft: #17254A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #23355E;
+          --diagram-accent: #14B8A6;
+          --diagram-accent-bg: #042F2E;
+          --diagram-accent-border: #115E59;
+          --red-accent: #FB7185;
+          --red-bg: #4C0519;
+          --red-border: #9F1239;
+          --green-accent: #10B981;
+          --green-bg: #064E3B;
+          --green-border: #047857;
+          --purple-accent: #A78BFA;
+          --purple-bg: #2E1065;
+          --purple-border: #5B21B6;
+          --blue-accent: #38BDF8;
+          --blue-bg: #0C4A6E;
+          --blue-border: #0369A1;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B132B;
+        --diagram-surface: #111C38;
+        --diagram-surface-soft: #17254A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #23355E;
+        --diagram-accent: #14B8A6;
+        --diagram-accent-bg: #042F2E;
+        --diagram-accent-border: #115E59;
+        --red-accent: #FB7185;
+        --red-bg: #4C0519;
+        --red-border: #9F1239;
+        --green-accent: #10B981;
+        --green-bg: #064E3B;
+        --green-border: #047857;
+        --purple-accent: #A78BFA;
+        --purple-bg: #2E1065;
+        --purple-border: #5B21B6;
+        --blue-accent: #38BDF8;
+        --blue-bg: #0C4A6E;
+        --blue-border: #0369A1;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes dash-move {
+        to { stroke-dashoffset: -16; }
+      }
+      .signal-dash {
+        stroke-dasharray: 4 4;
+        animation: dash-move 2s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .signal-dash { animation: none; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="mcp-arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--green-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="16" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 22)">
+    <rect x="0" y="0" width="190" height="22" rx="11" fill="var(--purple-bg)" stroke="var(--purple-border)" stroke-width="1"/>
+    <text class="font-sans" x="95" y="15" font-size="9.5" font-weight="700" fill="var(--purple-accent)" text-anchor="middle" letter-spacing="0.8">PROTOCOL STANDARDIZATION</text>
+    <text class="font-sans" x="0" y="44" font-size="17" font-weight="800" fill="var(--diagram-title)">Model Context Protocol (MCP) &amp; Deterministic Tool Calling</text>
+    <text class="font-sans" x="0" y="62" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">Solving the M × N integration dilemma: decoupling AI clients from server tools via standardized JSON-RPC 2.0.</text>
+  </g>
+
+  <!-- Left Card: WITHOUT MCP (M x N Problem) -->
+  <g transform="translate(30, 88)">
+    <rect x="0" y="0" width="436" height="206" rx="10" fill="var(--diagram-surface)" stroke="var(--red-border)" stroke-width="1.5"/>
+
+    <!-- Header Badge -->
+    <rect x="14" y="12" width="112" height="20" rx="4" fill="var(--red-accent)"/>
+    <text class="font-sans" x="70" y="25" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WITHOUT MCP</text>
+    <text class="font-sans" x="134" y="26" font-size="11" font-weight="700" fill="var(--diagram-title)">M × N Integration Chaos</text>
+
+    <!-- Formula Capsule -->
+    <rect x="14" y="38" width="408" height="24" rx="6" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="1"/>
+    <text class="font-sans" x="218" y="54" font-size="10" font-weight="700" fill="var(--red-accent)" text-anchor="middle">10 AI Applications × 100 Tools = 1,000 Custom Integrations</text>
+
+    <!-- Visual Spaghetti Illustration -->
+    <!-- 3 Apps on left -->
+    <g transform="translate(18, 74)">
+      <rect x="0" y="0" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="16" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Web Chat App</text>
+
+      <rect x="0" y="36" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="52" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">IDE Assistant</text>
+
+      <rect x="0" y="72" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="88" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">CLI Subagent</text>
+    </g>
+
+    <!-- Spaghetti lines -->
+    <g stroke="var(--red-accent)" stroke-width="1" opacity="0.6">
+      <line x1="106" y1="87" x2="330" y2="87"/>
+      <line x1="106" y1="87" x2="330" y2="123"/>
+      <line x1="106" y1="87" x2="330" y2="159"/>
+
+      <line x1="106" y1="123" x2="330" y2="87"/>
+      <line x1="106" y1="123" x2="330" y2="123"/>
+      <line x1="106" y1="123" x2="330" y2="159"/>
+
+      <line x1="106" y1="159" x2="330" y2="87"/>
+      <line x1="106" y1="159" x2="330" y2="123"/>
+      <line x1="106" y1="159" x2="330" y2="159"/>
+    </g>
+
+    <!-- 3 Tools on right -->
+    <g transform="translate(330, 74)">
+      <rect x="0" y="0" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="16" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">PostgreSQL DB</text>
+
+      <rect x="0" y="36" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="52" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">GitHub API</text>
+
+      <rect x="0" y="72" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="88" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Local Filesystem</text>
+    </g>
+
+    <text class="font-sans" x="218" y="194" font-size="8.5" font-weight="600" fill="var(--red-accent)" text-anchor="middle">Every application writes custom bespoke drivers for every tool.</text>
+  </g>
+
+  <!-- Right Card: WITH MCP (M + N Solution) -->
+  <g transform="translate(494, 88)">
+    <rect x="0" y="0" width="436" height="206" rx="10" fill="var(--diagram-surface)" stroke="var(--green-border)" stroke-width="1.5"/>
+
+    <!-- Header Badge -->
+    <rect x="14" y="12" width="94" height="20" rx="4" fill="var(--green-accent)"/>
+    <text class="font-sans" x="61" y="25" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">WITH MCP</text>
+    <text class="font-sans" x="116" y="26" font-size="11" font-weight="700" fill="var(--diagram-title)">M + N Standard Protocol</text>
+
+    <!-- Formula Capsule -->
+    <rect x="14" y="38" width="408" height="24" rx="6" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1"/>
+    <text class="font-sans" x="218" y="54" font-size="10" font-weight="700" fill="var(--green-accent)" text-anchor="middle">10 AI Applications + 100 Tools = 110 Clean Connections</text>
+
+    <!-- Clean Hub Illustration -->
+    <!-- 3 Apps on left -->
+    <g transform="translate(18, 74)">
+      <rect x="0" y="0" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="16" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Web Chat App</text>
+
+      <rect x="0" y="36" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="52" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">IDE Assistant</text>
+
+      <rect x="0" y="72" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="88" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">CLI Subagent</text>
+    </g>
+
+    <!-- Clean Lines to Hub -->
+    <line x1="106" y1="87" x2="164" y2="123" stroke="var(--green-accent)" stroke-width="1.5" class="signal-dash"/>
+    <line x1="106" y1="123" x2="164" y2="123" stroke="var(--green-accent)" stroke-width="1.5" class="signal-dash"/>
+    <line x1="106" y1="159" x2="164" y2="123" stroke="var(--green-accent)" stroke-width="1.5" class="signal-dash"/>
+
+    <!-- Central MCP Bus -->
+    <rect x="164" y="86" width="108" height="74" rx="8" fill="var(--purple-bg)" stroke="var(--purple-border)" stroke-width="1.5"/>
+    <text class="font-sans" x="218" y="104" font-size="9.5" font-weight="800" fill="var(--purple-accent)" text-anchor="middle">MCP CLIENT</text>
+    <rect x="172" y="112" width="92" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--purple-border)" stroke-width="1"/>
+    <text class="font-mono" x="218" y="124" font-size="8" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">JSON-RPC 2.0</text>
+    <text class="font-sans" x="218" y="148" font-size="7.8" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Tools • Resources</text>
+
+    <!-- Clean Lines from Hub to Servers -->
+    <line x1="272" y1="123" x2="330" y2="87" stroke="var(--green-accent)" stroke-width="1.5" marker-end="url(#mcp-arr)" class="signal-dash"/>
+    <line x1="272" y1="123" x2="330" y2="123" stroke="var(--green-accent)" stroke-width="1.5" marker-end="url(#mcp-arr)" class="signal-dash"/>
+    <line x1="272" y1="123" x2="330" y2="159" stroke="var(--green-accent)" stroke-width="1.5" marker-end="url(#mcp-arr)" class="signal-dash"/>
+
+    <!-- 3 Tools on right (MCP Servers) -->
+    <g transform="translate(330, 74)">
+      <rect x="0" y="0" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="16" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">PostgreSQL Svr</text>
+
+      <rect x="0" y="36" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="52" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">GitHub Svr</text>
+
+      <rect x="0" y="72" width="88" height="26" rx="5" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="font-sans" x="44" y="88" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Filesystem Svr</text>
+    </g>
+
+    <text class="font-sans" x="218" y="194" font-size="8.5" font-weight="600" fill="var(--green-accent)" text-anchor="middle">Each client and server implements MCP once; instantly interoperable.</text>
+  </g>
+
+  <!-- Bottom Banner: The Deterministic Tool Calling Lifecycle -->
+  <g transform="translate(30, 304)">
+    <rect x="0" y="0" width="900" height="78" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    <text class="font-sans" x="18" y="22" font-size="10.5" font-weight="800" fill="var(--diagram-title)">The Deterministic Tool Calling Lifecycle:</text>
+    <text class="font-sans" x="245" y="22" font-size="9.5" font-weight="600" fill="var(--diagram-accent)">"A tool call is a request, not a result — the answer only arrives after your code executes it."</text>
+
+    <!-- 4 Flow Capsules -->
+    <g transform="translate(14, 34)">
+      <!-- Step 1 -->
+      <rect x="0" y="0" width="206" height="34" rx="6" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="1"/>
+      <circle cx="14" cy="17" r="7" fill="var(--blue-accent)"/>
+      <text class="font-sans" x="14" y="20" font-size="8" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text class="font-sans" x="28" y="15" font-size="8.5" font-weight="700" fill="var(--blue-accent)">Model Emits Schema Request</text>
+      <text class="font-sans" x="28" y="26" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)">{name: "query_sql", args: {...}}</text>
+
+      <!-- Step 2 -->
+      <rect x="222" y="0" width="206" height="34" rx="6" fill="var(--purple-bg)" stroke="var(--purple-border)" stroke-width="1"/>
+      <circle cx="236" cy="17" r="7" fill="var(--purple-accent)"/>
+      <text class="font-sans" x="236" y="20" font-size="8" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text class="font-sans" x="250" y="15" font-size="8.5" font-weight="700" fill="var(--purple-accent)">Host Validates Arguments</text>
+      <text class="font-sans" x="250" y="26" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)">Pydantic schema type check</text>
+
+      <!-- Step 3 -->
+      <rect x="444" y="0" width="206" height="34" rx="6" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <circle cx="458" cy="17" r="7" fill="var(--diagram-accent)"/>
+      <text class="font-sans" x="458" y="20" font-size="8" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text class="font-sans" x="472" y="15" font-size="8.5" font-weight="700" fill="var(--diagram-accent)">Host Executes in Sandbox</text>
+      <text class="font-sans" x="472" y="26" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)">Runs DB query / subprocess</text>
+
+      <!-- Step 4 -->
+      <rect x="666" y="0" width="206" height="34" rx="6" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1"/>
+      <circle cx="680" cy="17" r="7" fill="var(--green-accent)"/>
+      <text class="font-sans" x="680" y="20" font-size="8" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text class="font-sans" x="694" y="15" font-size="8.5" font-weight="700" fill="var(--green-accent)">Result Injected into Context</text>
+      <text class="font-sans" x="694" y="26" font-size="7.5" font-weight="500" fill="var(--diagram-text-muted)">role: "tool", content: "[rows...]"</text>
+    </g>
+  </g>
+</svg>

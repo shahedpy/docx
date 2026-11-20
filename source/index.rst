@@ -42,7 +42,7 @@ alongside the sequential :doc:`AI Learning Path <ai/index>`,
 language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`,
 :doc:`agentic RAG <ai/agentic_rag>`, and
-:doc:`Generative AI interview preparation <ai/interview_questions>`.
+:doc:`Generative AI and LLM foundations interview preparation <ai/interview_questions>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best

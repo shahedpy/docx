@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%" role="img" aria-labelledby="inf-pipeline-title inf-pipeline-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="inf-pipeline-title">LLM Inference: 5-Stage Output Pipeline and Temperature Decoding</title>
+  <desc id="inf-pipeline-desc">Visual breakdown of the five sequential stages of language model output generation—Tokenize, ID Mapping, Embedding, Transformer Layers, and Autoregressive Prediction—plus the function of temperature in scaling logit sharpness.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-soft: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0D9488;
+        --diagram-accent-bg: #F0FDFA;
+        --diagram-accent-border: #99F6E4;
+        --stage-blue: #0284C7;
+        --stage-blue-bg: #F0F9FF;
+        --stage-blue-border: #BAE6FD;
+        --stage-purple: #7C3AED;
+        --stage-purple-bg: #F5F3FF;
+        --stage-purple-border: #DDD6FE;
+        --stage-amber: #D97706;
+        --stage-amber-bg: #FEF3C7;
+        --stage-amber-border: #FDE68A;
+        --stage-emerald: #059669;
+        --stage-emerald-bg: #ECFDF5;
+        --stage-emerald-border: #A7F3D0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B132B;
+          --diagram-surface: #111C38;
+          --diagram-surface-soft: #17254A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #23355E;
+          --diagram-accent: #14B8A6;
+          --diagram-accent-bg: #042F2E;
+          --diagram-accent-border: #115E59;
+          --stage-blue: #38BDF8;
+          --stage-blue-bg: #0C4A6E;
+          --stage-blue-border: #0369A1;
+          --stage-purple: #A78BFA;
+          --stage-purple-bg: #2E1065;
+          --stage-purple-border: #5B21B6;
+          --stage-amber: #FBBF24;
+          --stage-amber-bg: #451A03;
+          --stage-amber-border: #78350F;
+          --stage-emerald: #10B981;
+          --stage-emerald-bg: #064E3B;
+          --stage-emerald-border: #047857;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B132B;
+        --diagram-surface: #111C38;
+        --diagram-surface-soft: #17254A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #23355E;
+        --diagram-accent: #14B8A6;
+        --diagram-accent-bg: #042F2E;
+        --diagram-accent-border: #115E59;
+        --stage-blue: #38BDF8;
+        --stage-blue-bg: #0C4A6E;
+        --stage-blue-border: #0369A1;
+        --stage-purple: #A78BFA;
+        --stage-purple-bg: #2E1065;
+        --stage-purple-border: #5B21B6;
+        --stage-amber: #FBBF24;
+        --stage-amber-bg: #451A03;
+        --stage-amber-border: #78350F;
+        --stage-emerald: #10B981;
+        --stage-emerald-bg: #064E3B;
+        --stage-emerald-border: #047857;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes flow-dash {
+        to { stroke-dashoffset: -20; }
+      }
+      .flow-line {
+        stroke-dasharray: 5 5;
+        animation: flow-dash 1.5s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-line { animation: none; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--stage-amber)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="16" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <g transform="translate(30, 22)">
+    <rect x="0" y="0" width="180" height="22" rx="11" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text class="font-sans" x="90" y="15" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.8">INFERENCE MECHANICS</text>
+    <text class="font-sans" x="0" y="44" font-size="17" font-weight="800" fill="var(--diagram-title)">The 5-Stage Output Pipeline &amp; Temperature Decoding</text>
+    <text class="font-sans" x="0" y="62" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">The model never fetches an answer—it autoregressively writes one, token by token, guided by temperature.</text>
+  </g>
+
+  <!-- 5 Pipeline Stages Horizontal Row -->
+  <g transform="translate(30, 96)">
+    <!-- Stage 1: Tokenize -->
+    <rect x="0" y="0" width="164" height="136" rx="10" fill="var(--diagram-surface)" stroke="var(--stage-emerald-border)" stroke-width="1.5"/>
+    <rect x="10" y="10" width="24" height="24" rx="12" fill="var(--stage-emerald)"/>
+    <text class="font-sans" x="22" y="26" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text class="font-sans" x="42" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Tokenize</text>
+    <text class="font-sans" x="42" y="37" font-size="8.5" font-weight="600" fill="var(--stage-emerald)">Subword Split</text>
+    <rect x="10" y="48" width="144" height="30" rx="6" fill="var(--stage-emerald-bg)" stroke="var(--stage-emerald-border)" stroke-width="1"/>
+    <text class="font-mono" x="18" y="67" font-size="8.5" font-weight="600" fill="var(--stage-emerald)">"strawberry"</text>
+    <text class="font-sans" x="10" y="93" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="10" dy="0">Split into BPE subwords:</tspan>
+      <tspan x="10" dy="12">["str", "aw", "berry"]</tspan>
+      <tspan x="10" dy="12">Preserves whitespaces.</tspan>
+    </text>
+
+    <!-- Connector 1 -> 2 -->
+    <line x1="166" y1="68" x2="182" y2="68" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arr-teal)" class="flow-line"/>
+
+    <!-- Stage 2: Turn to IDs -->
+    <rect x="184" y="0" width="164" height="136" rx="10" fill="var(--diagram-surface)" stroke="var(--stage-blue-border)" stroke-width="1.5"/>
+    <rect x="194" y="10" width="24" height="24" rx="12" fill="var(--stage-blue)"/>
+    <text class="font-sans" x="206" y="26" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text class="font-sans" x="226" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Token IDs</text>
+    <text class="font-sans" x="226" y="37" font-size="8.5" font-weight="600" fill="var(--stage-blue)">Vocabulary Index</text>
+    <rect x="194" y="48" width="144" height="30" rx="6" fill="var(--stage-blue-bg)" stroke="var(--stage-blue-border)" stroke-width="1"/>
+    <text class="font-mono" x="202" y="67" font-size="8.5" font-weight="600" fill="var(--stage-blue)">[4821, 1024, 7592]</text>
+    <text class="font-sans" x="194" y="93" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="194" dy="0">Discrete integer indices</tspan>
+      <tspan x="194" dy="12">in fixed 32k-128k vocab;</tspan>
+      <tspan x="194" dy="12">model only sees numbers.</tspan>
+    </text>
+
+    <!-- Connector 2 -> 3 -->
+    <line x1="350" y1="68" x2="366" y2="68" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arr-teal)" class="flow-line"/>
+
+    <!-- Stage 3: Embed -->
+    <rect x="368" y="0" width="164" height="136" rx="10" fill="var(--diagram-surface)" stroke="var(--stage-purple-border)" stroke-width="1.5"/>
+    <rect x="378" y="10" width="24" height="24" rx="12" fill="var(--stage-purple)"/>
+    <text class="font-sans" x="390" y="26" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text class="font-sans" x="410" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Embeddings</text>
+    <text class="font-sans" x="410" y="37" font-size="8.5" font-weight="600" fill="var(--stage-purple)">Vector + RoPE</text>
+    <rect x="378" y="48" width="144" height="30" rx="6" fill="var(--stage-purple-bg)" stroke="var(--stage-purple-border)" stroke-width="1"/>
+    <text class="font-mono" x="386" y="67" font-size="8" font-weight="600" fill="var(--stage-purple)">[0.42, -0.19, ..., 0.81]</text>
+    <text class="font-sans" x="378" y="93" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="378" dy="0">High-dimensional space</tspan>
+      <tspan x="378" dy="12">(d=4096). Semantic math</tspan>
+      <tspan x="378" dy="12">+ Rotary Position (RoPE).</tspan>
+    </text>
+
+    <!-- Connector 3 -> 4 -->
+    <line x1="534" y1="68" x2="550" y2="68" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arr-teal)" class="flow-line"/>
+
+    <!-- Stage 4: Transform -->
+    <rect x="552" y="0" width="164" height="136" rx="10" fill="var(--diagram-surface)" stroke="var(--stage-amber-border)" stroke-width="1.5"/>
+    <rect x="562" y="10" width="24" height="24" rx="12" fill="var(--stage-amber)"/>
+    <text class="font-sans" x="574" y="26" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+    <text class="font-sans" x="594" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Transformers</text>
+    <text class="font-sans" x="594" y="37" font-size="8.5" font-weight="600" fill="var(--stage-amber)">Self-Attention + KV</text>
+    <rect x="562" y="48" width="144" height="30" rx="6" fill="var(--stage-amber-bg)" stroke="var(--stage-amber-border)" stroke-width="1"/>
+    <text class="font-mono" x="570" y="67" font-size="8" font-weight="600" fill="var(--stage-amber)">Softmax(QK^T / √d) V</text>
+    <text class="font-sans" x="562" y="93" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="562" dy="0">Every token weighs other</tspan>
+      <tspan x="562" dy="12">tokens in context. Past K,V</tspan>
+      <tspan x="562" dy="12">cached in GPU VRAM.</tspan>
+    </text>
+
+    <!-- Connector 4 -> 5 -->
+    <line x1="718" y1="68" x2="734" y2="68" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arr-teal)" class="flow-line"/>
+
+    <!-- Stage 5: Predict Next Token -->
+    <rect x="736" y="0" width="164" height="136" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+    <rect x="746" y="10" width="24" height="24" rx="12" fill="var(--diagram-accent)"/>
+    <text class="font-sans" x="758" y="26" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+    <text class="font-sans" x="778" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Predict Token</text>
+    <text class="font-sans" x="778" y="37" font-size="8.5" font-weight="600" fill="var(--diagram-accent)">Autoregressive</text>
+    <rect x="746" y="48" width="144" height="30" rx="6" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text class="font-mono" x="754" y="67" font-size="8.5" font-weight="600" fill="var(--diagram-accent)">Next: " delicious"</text>
+    <text class="font-sans" x="746" y="93" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="746" dy="0">Sample 1 token from logits,</tspan>
+      <tspan x="746" dy="12">append to sequence,</tspan>
+      <tspan x="746" dy="12">repeat until &lt;|endoftext|&gt;.</tspan>
+    </text>
+  </g>
+
+  <!-- Autoregressive Feedback Loop Path -->
+  <path d="M 818 234 L 818 252 L 82 252 L 82 234" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arr-teal)"/>
+  <rect x="360" y="244" width="240" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+  <text class="font-sans" x="480" y="256" font-size="8.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Autoregressive Loop: Append Token &amp; Re-run</text>
+
+  <!-- Bottom Comparison Card: Temperature is a Decoding Setting, Not a Stage -->
+  <g transform="translate(30, 276)">
+    <rect x="0" y="0" width="900" height="106" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Left Header Box -->
+    <rect x="14" y="14" width="220" height="78" rx="8" fill="var(--diagram-surface-soft)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text class="font-sans" x="26" y="32" font-size="11" font-weight="800" fill="var(--diagram-title)">Temperature: Decoding Setting</text>
+    <text class="font-sans" x="26" y="48" font-size="8.5" font-weight="600" fill="var(--stage-amber)">NOT an inference stage</text>
+    <text class="font-sans" x="26" y="64" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="26" dy="0">Tunes logit scaling: z_i / T</tspan>
+      <tspan x="26" dy="12">Controls how bold each pick is.</tspan>
+    </text>
+
+    <!-- Center Card: Low Temp -->
+    <rect x="246" y="14" width="314" height="78" rx="8" fill="var(--stage-blue-bg)" stroke="var(--stage-blue-border)" stroke-width="1"/>
+    <rect x="258" y="22" width="88" height="18" rx="4" fill="var(--stage-blue)"/>
+    <text class="font-sans" x="302" y="34" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">T &#8594; 0 (Greedy / Cold)</text>
+    <text class="font-sans" x="356" y="35" font-size="9.5" font-weight="700" fill="var(--stage-blue)">Deterministic &amp; Sharp</text>
+    <text class="font-sans" x="258" y="54" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="258" dy="0">Collapses probabilities to peak argmax. Zero risk</tspan>
+      <tspan x="258" dy="12">of exploratory tokens. Ideal for code, SQL, JSON</tspan>
+      <tspan x="258" dy="12">schemas, math formulas, and fact classification.</tspan>
+    </text>
+
+    <!-- Right Card: High Temp -->
+    <rect x="572" y="14" width="314" height="78" rx="8" fill="var(--stage-amber-bg)" stroke="var(--stage-amber-border)" stroke-width="1"/>
+    <rect x="584" y="22" width="88" height="18" rx="4" fill="var(--stage-amber)"/>
+    <text class="font-sans" x="628" y="34" font-size="8.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">T &gt; 0.7 (Stochastic)</text>
+    <text class="font-sans" x="682" y="35" font-size="9.5" font-weight="700" fill="var(--stage-amber)">Exploratory &amp; Flat</text>
+    <text class="font-sans" x="584" y="54" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="584" dy="0">Flattens logit distribution; lower-ranked tokens</tspan>
+      <tspan x="584" dy="12">become viable. Increases lexical diversity, but</tspan>
+      <tspan x="584" dy="12">elevates risk of fluent hallucination in facts.</tspan>
+    </text>
+  </g>
+</svg>

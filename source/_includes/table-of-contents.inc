@@ -166,8 +166,8 @@ Reference and further reading
 
 - :doc:`Artificial Intelligence Curriculum <ai/index>`:
   a progressive curriculum from software foundations to token unit economics, grounded RAG with evaluation, and cloud deployment.
-- :doc:`Generative AI Interview Preparation <ai/interview_questions>`:
-  core engineering pillars from LLM mechanics and hybrid RAG to autonomous agents, evaluation benchmarks, and production deployment.
+- :doc:`Generative AI and LLM Foundations Interview Preparation <ai/interview_questions>`:
+  13 foundational questions (tokens, context window, embeddings, transformers, 5-stage inference, MCP, agents, guardrails) alongside senior architectural pillars and production triage.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`system design core concepts <system_analysis_and_design/system_design_concepts>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
   end-to-end curriculum, architectural matrix, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:

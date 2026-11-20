@@ -79,7 +79,9 @@ Follow this structured sequence to build hands-on mastery:
 
 14. **Interview Preparation and System Design:**
     Prepare for technical interviews and system design challenges in
-    :doc:`Generative AI Interview Preparation <interview_questions>`.
+    :doc:`Generative AI and LLM Foundations Interview Guide <interview_questions>`,
+    covering the :ref:`13 Core LLM Foundations Questions <llm-foundations-13-questions>`
+    (from token mechanics to MCP and agents) alongside senior architectural pillars and production triage.
 
 .. toctree::
    :maxdepth: 2

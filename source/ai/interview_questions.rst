@@ -1,13 +1,15 @@
 .. _genai-interview-questions:
+.. _llm-foundations-interview-questions:
 
-=====================================
-Generative AI Interview Preparation
-=====================================
+=====================================================
+Generative AI and LLM Foundations Interview Guide
+=====================================================
 
 This guide provides a comprehensive, production-grounded reference for technical
 interviews in Generative AI engineering, foundation model architecture, and LLM
-systems design. It synthesizes core engineering pillars from foundational token
-mechanics to enterprise-scale deployment.
+systems design. It progresses from foundational mental models (the 13 core LLM
+questions) through the autoregressive inference pipeline to senior architectural
+deep dives across enterprise scaling, evaluation, and security.
 
 .. figure:: assets/genai-interview-preparation-core-pillars.svg
    :alt: Generative AI interview preparation architecture covering six core pillars: LLM Fundamentals, RAG Architecture, Autonomous Agents, Model Evaluation, Fine-Tuning and Alignment, and Production Deployment.
@@ -21,37 +23,545 @@ mechanics to enterprise-scale deployment.
    :depth: 2
    :local:
 
-Overview of the 6 Core Pillars
-------------------------------
+---
 
-Technical interviews for Generative AI roles evaluate whether candidates can bridge
-the gap between prototype prompts and robust, cost-effective, and safe production
-systems. The questions consistently cluster across six core technical domains:
+.. _llm-foundations-13-questions:
 
-1. :ref:`genai-pillar-llm-fundamentals`: Tokenization mechanics, embedding spaces,
-   self-attention, KV cache memory footprint, and sampling dynamics.
-2. :ref:`genai-pillar-rag`: Data chunking, vector indexing (HNSW/IVF), parallel hybrid
-   search (dense + BM25 with Reciprocal Rank Fusion), and cross-encoder reranking.
-3. :ref:`genai-pillar-agents`: Autonomous ReAct reasoning cycles, deterministic tool
-   calling schemas, short-term and episodic memory architectures, and Model Context
-   Protocol (MCP) integration.
-4. :ref:`genai-pillar-evals`: Golden dataset curation, LLM-as-a-judge bias mitigation,
-   and quantitative RAG Triad metrics (Faithfulness, Context Precision, Context Recall).
-5. :ref:`genai-pillar-fine-tuning`: Strategic RAG versus fine-tuning trade-offs, Supervised
-   Fine-Tuning (SFT), LoRA/QLoRA adapter mathematics, and Direct Preference Optimization (DPO).
-6. :ref:`genai-pillar-production`: Time-to-First-Token (TTFT) optimization, SSE streaming,
-   prompt prefix and semantic caching, intelligent model routing, and dual-perimeter safety guardrails.
+Part I: 13 Core LLM Foundations Interview Questions
+====================================================
+
+In AI engineering interviews, interviewers evaluate whether candidates have solid,
+first-principles mental models of how language models actually work before testing
+advanced systems design. The 13 foundational questions span three progressive tiers
+and map directly to the four stages of the LLM inference pipeline: **Tokenize → Embed → Transform → Predict**.
+
+.. figure:: assets/llm-foundations-interview-pipeline.svg
+   :alt: 13 LLM foundations interview progression roadmap mapping basic, intermediate, and advanced questions across the four stages of the LLM pipeline: Tokenize, Embed, Transform, and Predict.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Curriculum progression: 13 foundational questions across 3 tiers and the 4 LLM pipeline stages.
+
+---
+
+Tier 1: Basic Foundations & Token Mechanics
+-------------------------------------------
+
+The basic tier establishes the fundamental mechanics of how textual inputs enter
+the neural network, how memory is structured, and how attention replaced sequential recurrence.
+
+Question 1: What is a token?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   The smallest piece of text the model reads — a word, part of a word, or a single
+   character. The model never sees words the way you do; it only sees **token IDs**,
+   numbers the tokenizer assigned. Tokens are also the bill: you pay for every token
+   that goes in (prefill prompt) and every token that comes out (decoding generation),
+   so long prompts and long answers both cost you.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Models do not process raw ASCII or Unicode strings directly. An upstream **tokenizer**
+splits text into discrete subword chunks using algorithms like Byte-Pair Encoding (BPE)
+or WordPiece. Each unique subword maps to an integer index within a fixed vocabulary
+matrix :math:`V` (typically 32,000 to 128,000 tokens in modern LLMs such as Llama 3 or GPT-4o).
+
+.. code-block:: python
+
+   # Conceptual Tokenization Mapping
+   text = "strawberry"
+   tokens = ["str", "aw", "berry"]  # Subword chunks
+   token_ids = [4821, 1024, 7592]    # Indices into vocabulary matrix
+
+Tokens preserve whitespace, leading spaces, and capitalization (e.g., ``" Apple"`` and
+``"Apple"`` map to different token IDs). 
+
+Why This Matters in Interviews:
+  - **The Character Blindness Trap:** Interviewers frequently ask why LLMs fail at questions like
+    *"How many 'r's are in 'strawberry'?"* or struggle with reversing words. Because the self-attention
+    heads compute interactions between token IDs (``["str", "aw", "berry"]``) rather than character-level
+    arrays, the model lacks direct visibility into character composition.
+  - **Unit Economics Currency:** Production LLM APIs charge per million tokens. Cost and latency
+    scale directly with prompt length and completion length. System prompt optimization and prompt
+    prefix caching are mandatory engineering skills to control unit costs.
+
+---
+
+Question 2: What is a context window?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   The model's working memory for one call — every token it can see at once: your
+   question, the conversation history, and anything retrieved. The model is **stateless**,
+   so nothing is remembered between calls; the history must be re-sent every time.
+   A bigger window holds more, but every token in it costs you, and stuffing it full
+   does not make the model smarter.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Foundation models possess zero persistent internal memory between HTTP requests. The context
+window represents the maximum sequence length :math:`N` (e.g., 8k, 128k, or 1M tokens) that
+the model's positional embeddings (e.g., Rotary Position Embedding / RoPE) and attention matrices
+can process in a single forward pass.
+
+To simulate a continuous multi-turn dialogue, the client application must serialize and re-transmit
+the entire conversational history (system prompt + user messages + assistant replies + tool outputs)
+with every new prompt.
+
+Why This Matters in Interviews:
+  - **"Lost in the Middle" Attention Degradation:** Large context windows (128k+) allow dumping hundreds
+    of pages into the prompt, but LLM retrieval accuracy degrades significantly for tokens positioned
+    in the middle 60% of the context window.
+  - **KV Cache VRAM Footprint:** Serving long contexts consumes immense GPU VRAM. As context length
+    grows, storing the Key and Value attention matrices for each token scales linearly (:math:`O(N)`),
+    introducing prefill latency and throughput bottlenecks. Clean, dense context retrieved via RAG
+    consistently outperforms bloated prompt stuffing.
+
+---
+
+Question 3: What is an embedding, and what is a vector database?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   An embedding turns text into a list of numbers that captures its meaning, so
+   texts with similar meaning sit close together in that number space. A vector database
+   stores those numbers and searches by **meaning**, not by keywords — it finds the
+   closest matches by distance between numbers. That is what makes search by idea
+   possible, instead of search by exact word.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+An embedding model (such as ``text-embedding-3-small`` or ``bge-large``) transforms variable-length
+text into a fixed-length dense vector :math:`\mathbf{v} \in \mathbb{R}^d` (e.g., :math:`d = 768` or :math:`1536`).
+The model maps semantic concepts into geometric space: queries and documents sharing topical intent
+produce vectors with high cosine similarity:
+
+.. math::
+
+   \text{Cosine Similarity}(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\| \|\mathbf{v}\|}
+
+A **vector database** (e.g., Milvus, Qdrant, Pinecone, pgvector) indexes millions of high-dimensional
+vectors using Approximate Nearest Neighbor (ANN) graph algorithms (such as Hierarchical Navigable
+Small World / HNSW or Inverted File Index / IVF). It executes sub-10ms nearest-neighbor searches
+by traversing proximity graphs rather than performing exhaustive :math:`O(N)` brute-force scans.
+
+Why This Matters in Interviews:
+  - **Dense Semantic Matching vs Sparse Lexical Matching:** Vector search captures conceptual synonyms
+    (e.g., searching "heart attack" retrieves "myocardial infarction"). However, pure vector search
+    fails on exact SKU identifiers, serial numbers, and syntax symbols, requiring hybrid search
+    fused with BM25.
+
+---
+
+Question 4: What is a transformer, and why does 2017 matter?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   The architecture behind every modern LLM, introduced in the 2017 paper *"Attention Is
+   All You Need"*. Before it, models read text one word at a time and forgot the start by
+   the end; the transformer reads the whole input at once, and its attention mechanism lets
+   every word weigh which other words matter to it. That one change made long context and
+   large models possible.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Prior to 2017, natural language processing relied on sequential recurrent architectures:
+Recurrent Neural Networks (RNNs), Long Short-Term Memory networks (LSTMs), and Gated Recurrent
+Units (GRUs). These models suffered from two fundamental limitations:
+
+1. **Sequential Compute Bottleneck:** Processing token :math:`t` strictly required the hidden
+   state :math:`h_{t-1}` from the previous step. This prevented parallel training across GPUs.
+2. **Vanishing Gradients and Forgetting:** Information had to be squashed through a recurrent
+   vector bottleneck, causing the network to forget earlier tokens across long sentences.
+
+Vaswani et al. (2017) discarded recurrence entirely and introduced **Scaled Dot-Product Self-Attention**:
+
+.. math::
+
+   \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
+
+Because attention calculates token interactions across all positions simultaneously, entire
+documents can be ingested in parallel during pretraining. This enabled massive GPU parallelization,
+unlocked power-law neural scaling laws, and gave birth to GPT, Llama, and modern generative AI.
+
+---
+
+Tier 2: Intermediate Generation, Grounding & Tool Calling
+---------------------------------------------------------
+
+The intermediate tier focuses on how models synthesize text, why they produce plausible errors,
+how retrieval grounds answers in factual truth, and how function calls bridge text to code execution.
+
+Question 5: How does an LLM actually produce an answer?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/llm-inference-five-stages-and-sampling.svg
+   :alt: The 5-stage LLM output generation pipeline showing Tokenize, Token ID mapping, Embedding projection with RoPE, Transformer self-attention layers with KV cache, and Autoregressive Prediction with temperature decoding.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The 5-stage inference pipeline: autoregressive next-token prediction and temperature decoding.
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   In five stages: split the text into tokens, turn tokens into IDs, embed them into numbers,
+   run them through the transformer layers, then predict the next token — **one token at a time**,
+   until it stops. Temperature is not a stage; it is a decoding setting that tunes how bold each
+   pick is. The model never fetches an answer — it writes one, token by token.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Generating a completion involves five discrete pipeline stages:
+
+1. **Tokenize:** The raw text prompt is partitioned into subword tokens by the tokenizer.
+2. **Turn Tokens into IDs:** Subwords are looked up in the vocabulary table and mapped to integer IDs.
+3. **Embed:** Token IDs index a weight matrix to yield continuous dense embedding vectors :math:`e_i`,
+   augmented with Rotary Positional Embeddings (RoPE) to encode token ordering.
+4. **Transform Layers:** The vectors pass through 32 to 128 stacked transformer layers. Each layer
+   performs Multi-Head Self-Attention (or Grouped-Query Attention) and Feed-Forward Network (FFN)
+   projections, computing cross-token contextual relevance.
+5. **Predict Next Token (Autoregressive Loop):** The final layer projects hidden states through an
+   unembedding matrix to produce raw vocabulary logits :math:`z \in \mathbb{R}^{|V|}`. Softmax converts
+   logits into a probability distribution over all possible next tokens:
+
+   .. math::
+
+      P(w_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
+
+   A single token is sampled from this distribution, appended to the prompt, and fed back into
+   the model to generate the subsequent token. This loop repeats until the model emits an
+   end-of-sequence token (e.g., ``<|endoftext|>``) or reaches the max token limit.
+
+Decoding Dynamics: Temperature is a Setting, Not a Stage
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+- **Greedy Decoding (:math:`T \to 0`):** Always chooses the token with the absolute highest logit
+  (:math:`\arg\max`). Sharp, peaky probability distribution. Highly deterministic; ideal for code,
+  SQL generation, mathematical logic, and structured JSON.
+- **Higher Temperature (:math:`T > 0.7`):** Divides logits by :math:`T`, flattening the distribution
+  curve. Gives lower-probability tokens a higher chance of selection, increasing lexical variety and
+  exploratory output, but elevating the probability of fluent hallucination.
+
+---
+
+Question 6: What is hallucination?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   A fluent, confident answer that is wrong. The model predicts the most likely next text — it
+   does not recall facts from a database — so it can invent names, dates, and quotes that sound
+   completely real. It happens most when the question is outside what the model was trained on,
+   and no amount of confidence in the tone means it is right.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Because language models are trained via cross-entropy loss to minimize next-token prediction error
+on text corpora, they optimize for **grammatical plausibility and stylistic coherence**, not factual
+verification against an underlying relational truth database.
+
+When prompted on topics outside their training distribution, ambiguous prompts, or complex multi-hop
+reasoning, the attention heads select tokens that sound syntactically natural within that semantic
+context. This produces confident citations of non-existent legal cases, fabricated Python library
+methods, or plausible historical dates. Confidence in LLM text generation is purely stylistic,
+not an indicator of truth.
+
+---
+
+Question 7: What is grounding?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   Giving the model real sources to answer from, instead of letting it guess from memory.
+   A grounded answer can be checked against its source; an ungrounded one can only be believed.
+   This matters because of the **knowledge cutoff** — the date the model's training stops — after
+   which it knows nothing new unless you give it fresh information. Retrieval is the usual fix:
+   the model reads the passage first, then answers from it, and the source travels with the answer.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Grounding converts an open-ended generative task into a **reading comprehension and extraction task**.
+Instead of relying on the model's static parametric memory, the application injects verified factual
+evidence directly into the prompt context alongside strict negative conditioning:
+
+.. code-block:: text
+
+   You are an assistant. Answer the user query strictly using the provided source context below.
+   If the answer is not directly stated in the context, respond: "I cannot find this information in the sources."
+   Do not extrapolate or assume facts outside the text.
+
+   [SOURCE CONTEXT]:
+   ... verified passages with document IDs and page numbers ...
+
+   [USER QUESTION]: ...
+
+Grounding establishes verifiable provenance: answers can cite specific paragraph anchors, and
+hallucination rates drop dramatically because the model's attention is constrained to explicit tokens.
+
+---
+
+Question 8: What is RAG, and when do you need it?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   **Retrieval-Augmented Generation**: instead of asking the model from memory, you search
+   your own documents first and hand it the relevant passages, so it answers from your data.
+   Use it whenever the answer lives in your documents and not in the model's training — company
+   docs, your notes, anything the model was never trained on. The retrieved passages also make
+   the answer checkable, because the source is right there.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RAG decouples external knowledge storage from model parameter weights:
+
+1. **Ingestion & Indexing:** Enterprise documents (PDFs, Confluence, databases) are split into
+   chunks and indexed in a hybrid store (vector embeddings + BM25 sparse index).
+2. **Retrieval:** When a user asks a question, the retrieval engine fetches the top-:math:`K` most
+   relevant chunks.
+3. **Generation:** The retrieved chunks are formatted into the LLM prompt, and the model synthesizes
+   a response grounded in the provided evidence.
+
+When to Use RAG vs Fine-Tuning:
+  - **Use RAG when:** Information is private, updates frequently (daily inventory, news), requires
+    page-level citations, or must comply with strict role-based access control (RBAC).
+  - **Use Fine-Tuning when:** Teaching the model a specialized output syntax (e.g., custom DSL,
+    strict JSON schema), adopting a niche brand tone, or improving instruction-following efficiency.
+
+---
+
+Question 9: What is a tool call?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   The model asking your code to run a function, with arguments — instead of answering in words.
+   The model decides which tool to use and what to pass, from the tool's name, description, and
+   argument schema; your application runs it and feeds the result back. A tool call is a **request,
+   not a result** — the answer only comes after your code executes it.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Models cannot execute bash commands, execute SQL queries, or browse the web natively. In tool
+calling (function calling), the host application provides the LLM with JSON Schema definitions
+describing available functions.
+
+When a query requires external action, the model pauses text generation and outputs a structured
+JSON payload:
+
+.. code-block:: json
+
+   {
+     "name": "lookup_customer_order",
+     "arguments": {
+       "order_id": "ORD-94812",
+       "include_tracking": true
+     }
+   }
+
+The host application intercepts this request, validates the parameters against a Pydantic model,
+executes the function in a sandboxed runtime, and appends the result to the context window with
+``role: "tool"``. The model then reads this result and generates the final user-facing response.
+
+---
+
+Tier 3: Advanced Systems Architecture, Protocols & Governance
+-------------------------------------------------------------
+
+The advanced tier transitions from isolated prompts to interconnected agentic systems, open
+protocols (MCP), enterprise application design, and real-time safety guardrails.
+
+Question 10: What is an agent?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   A model plus tools, working in a loop toward a goal. The model decides what to do next,
+   your code runs the tools, and the results come back to the model until the goal is done or
+   a limit is hit. An agent is not a smarter model — **it is a model with hands**, and the
+   loop, the tools, and the stop condition are what make it an agent.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+An autonomous agent wraps a foundation model inside an iterative execution loop (such as the
+ReAct pattern: Reasoning + Acting):
+
+.. code-block:: text
+
+   User Goal ──► [Thought: analyze state] ──► [Action: call tool] ──► [Observation: inspect output]
+                       ▲                                                      │
+                       └─────────────────── [Goal Satisfied?] ◄───────────────┘
+                                                  │ (Yes)
+                                                  ▼
+                                            Final Output
+
+Key Architectural Subsystems:
+  1. **The Reasoning Loop:** Evaluates current environment state against the target objective.
+  2. **Tool Execution Layer:** Deterministic sandboxed execution of APIs, databases, and code interpreters.
+  3. **Memory Subsystems:** Working context memory (active scratchpad) + episodic long-term memory (vector DB).
+  4. **Stop Conditions & Circuit Breakers:** Deterministic termination criteria (:math:`\text{max\_steps} \le 10`,
+     token budgets, repeated action hash detection) to prevent infinite loops and runaway compute costs.
+
+---
+
+Question 11: What is MCP?
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/mcp-connectivity-paradigm.svg
+   :alt: Model Context Protocol architecture showing the M times N integration problem without MCP (10 apps times 100 tools = 1,000 integrations) versus M plus N with MCP (10 apps plus 100 tools = 110 clean connections) and the deterministic tool calling lifecycle.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Model Context Protocol (MCP): solving the M × N integration fragmentation with standardized JSON-RPC 2.0.
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   The **Model Context Protocol** — one standard way for AI applications to call tools.
+   Without it, every application wires every tool by hand: **10 apps × 100 tools = 1,000 integrations**.
+   With it, each app and each tool connects once: **10 + 100 = 110**. The protocol defines
+   how tools are listed, described, and called, so any app can use any server's tools without custom code.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Before MCP, every AI framework (LangChain, LlamaIndex, Semantic Kernel) and every AI client
+(Cursor, Claude Desktop, Antigravity) required bespoke integration code for every external tool
+or database.
+
+Anthropic open-sourced the Model Context Protocol (MCP) as a vendor-neutral standard built
+on JSON-RPC 2.0. MCP decouples clients from servers:
+- **MCP Clients:** Host applications that orchestrate models (IDEs, agent runtimes, web apps).
+- **MCP Servers:** Lightweight services that expose three standardized primitives:
+
+  1. **Tools:** Executable routines with side effects (e.g., executing SQL, writing files).
+  2. **Resources:** Read-only data endpoints (e.g., database schemas, system logs).
+  3. **Prompts:** Parameterized, reusable prompt templates designed by the tool author.
+
+- **Transports:** Operates over standard input/output (``stdio``) for local tools or Server-Sent
+  Events (``SSE``) for remote cloud tools.
+
+---
+
+Question 12: What is the difference between a model and an application?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/model-vs-application-architecture.svg
+   :alt: Model vs Application architecture showing the bare text-predicting model kernel wrapped by the production application stack, including hybrid RAG, context memory, tool runtimes, dual-perimeter guardrails, and systematic evaluation loops.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Model vs. application boundary: the bare prediction kernel wrapped by production infrastructure and guardrails.
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   The model predicts text — that is all it does. The application is everything around it:
+   the retrieval, the tools, the memory, the interface, the guardrails. You never ship a bare
+   model; you ship an application, and most of what users judge — **speed, accuracy, safety** —
+   lives in the application, not the model.
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+In senior system design interviews, interviewers look for candidates who understand that the model
+is merely a stateless mathematical compute kernel:
+
+.. list-table:: Architectural Boundary: Model vs Application
+   :header-rows: 1
+   :widths: 25 35 40
+
+   * - Dimension
+     - The Bare Foundation Model
+     - The Production AI Application
+   * - Primary Function
+     - Autoregressive next-token prediction
+     - Goal achievement, user experience, and business logic
+   * - State & Memory
+     - Stateless; zero memory between calls
+     - Session state, episodic vector memory, user preferences
+   * - Knowledge Boundary
+     - Frozen at pretraining knowledge cutoff
+     - Real-time enterprise data via hybrid RAG retrieval
+   * - Real-World Action
+     - Emits textual function request tokens
+     - Sandboxed tool execution, API calls, and DB transactions
+   * - Quality & Safety
+     - Prone to hallucination and prompt injection
+     - Dual-perimeter guardrails, Pydantic schema validation, evals
+   * - User Perception
+     - Raw latency (prefill + decoding)
+     - Streaming SSE tokens, semantic caching, responsive UI
+
+---
+
+Question 13: What are guardrails and evaluation?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. admonition:: Core Intuitive Answer
+   :class: tip
+
+   **Guardrails** are checks that keep the model safe and on-topic — filtering what goes in
+   and what comes out, and blocking actions that should need a human. **Evaluation** measures
+   answers against expected ones on a test set, so you know whether the system actually works
+   instead of guessing from a few good-looking replies. **Guardrails protect users; evaluation
+   protects you from shipping a system that only looked good in a demo.**
+
+Technical & Architectural Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dual-Perimeter Guardrails (Real-Time Protection)
+  - **Input Perimeter:** Evaluates user prompts before they reach the model. Detects adversarial
+    prompt injections (jailbreaks), redacts Personally Identifiable Information (PII/tokens),
+    and enforces tenant rate limits and topic boundaries.
+  - **Output Perimeter:** Intercepts model generation before it is rendered to the user. Validates
+    structured JSON against Pydantic schemas, runs factual consistency checks against retrieved
+    context (hallucination blocking), filters toxic language, and halts dangerous state actions
+    requiring Human-in-the-Loop (HITL) approval.
+
+Systematic Model Evaluation (Offline & Continuous Benchmarking)
+  - **Golden Test Sets:** 200–500 curated input-output test pairs covering happy paths, multi-hop
+    reasoning, out-of-domain edge cases, and adversarial attacks.
+  - **The RAG Triad Metrics:**
+    - *Faithfulness (Groundedness):* Are all generated atomic claims substantiated by retrieved context?
+    - *Context Relevance / Precision:* Are the retrieved passages focused on the query without distracting noise?
+    - *Answer Relevance:* Does the completion directly address the user's intent?
+  - **LLM-as-a-Judge Bias Mitigation:** Automates rubric scoring using frontier models while actively
+    countering position bias (swapping A/B choices), verbosity bias, and self-enhancement bias.
+
+---
+
+Part II: Senior Architectural Pillars & Mathematical Deep Dives
+===============================================================
+
+Once foundational mechanics are established, senior technical interviews probe
+quantitative architecture: KV cache memory footprint, high-dimensional rotary embeddings,
+hybrid rank fusion math, parameter-efficient fine-tuning (LoRA/QLoRA), alignment (DPO),
+and production serving infrastructure.
 
 ---
 
 .. _genai-pillar-llm-fundamentals:
 
-Pillar 1: LLM Fundamentals
---------------------------
-
-Foundational interviews test your understanding of how raw textual tokens are transformed
-into high-dimensional representations, routed through transformer attention heads, and
-decoded autoregressively.
+Pillar 1: Advanced LLM Fundamentals & GPU VRAM Mechanics
+--------------------------------------------------------
 
 .. figure:: assets/genai-interview-llm-fundamentals.svg
    :alt: LLM inference mechanics illustrating subword tokenization, continuous embeddings, self-attention with KV cache memory reuse, and temperature top-p sampling dynamics.
@@ -64,14 +574,7 @@ decoded autoregressively.
 Core Architectural Mechanics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **Subword Tokenization (BPE & WordPiece):**
-   Models do not read words; they process discrete token IDs from a fixed vocabulary
-   (typically 32,000 to 128,000 tokens in modern LLMs like Llama 3). Byte-Pair Encoding
-   (BPE) iteratively merges the most frequent byte pairs in the training corpus.
-   Tokens preserve whitespace and capitalization, which explains why character manipulation,
-   string reversal, and digit-level arithmetic frequently fail at the token boundary.
-
-2. **Continuous Embeddings & Positional Encodings:**
+1. **Continuous Embeddings & Rotary Position Embeddings (RoPE):**
    Token IDs index a weight matrix to produce dense vectors :math:`e_i \in \mathbb{R}^d`
    (e.g., :math:`d = 4096`). Modern models replace absolute positional encodings with
    **Rotary Position Embedding (RoPE)**, which rotates query and key vectors in complex 2D
@@ -84,7 +587,7 @@ Core Architectural Mechanics
    RoPE encodes relative token distance rather than absolute position, providing superior
    context-window length extrapolation.
 
-3. **Self-Attention and Key-Value (KV) Cache:**
+2. **Self-Attention and Key-Value (KV) Cache:**
    Scaled dot-product attention computes interactions across all tokens:
 
    .. math::
@@ -106,21 +609,10 @@ Core Architectural Mechanics
    To reduce this footprint, modern architectures transition from Multi-Head Attention (MHA)
    to **Grouped-Query Attention (GQA)**, sharing key-value heads across multiple query heads.
 
-4. **Decoding & Sampling Dynamics:**
-   Raw model logits :math:`z_i` are scaled by **Temperature** :math:`T`:
+Key Senior Interview Questions & Answers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-   .. math::
-
-      P(w_i) = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}
-
-   - :math:`T \to 0`: Greedy argmax selection (deterministic, peaky distribution; ideal for code, SQL, and factual classification).
-   - :math:`T > 0.7`: Flattens distribution, increasing lexical diversity and exploratory answers.
-   - **Top-p (Nucleus Sampling):** Sorts logits descending and samples only from the smallest set of tokens whose cumulative probability exceeds :math:`p` (typically :math:`0.90`), dynamically trimming low-probability hallucination tails.
-
-Key Interview Questions & Answers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-**Q1: How do you calculate the VRAM required to store the KV cache for a 70B model with a 128k context window?**
+**Q: How do you calculate the VRAM required to store the KV cache for a 70B model with a 128k context window?**
 
   *Answer:*
   Using Llama 3 70B as the benchmark: :math:`n_{\text{layers}} = 80`, :math:`n_{\text{kv\_heads}} = 8` (using GQA with 8 KV heads instead of 64 query heads), :math:`d_{\text{head}} = 128`, 16-bit precision (2 bytes per parameter), batch size = 1, context length = 131,072 tokens:
@@ -131,26 +623,12 @@ Key Interview Questions & Answers
 
   Even with GQA, serving a single sequence at 128k context requires ~43 GB of VRAM solely for the KV cache, excluding model weights (~140 GB in FP16). In production, this necessitates multi-GPU tensor parallelism and memory paging systems like vLLM PagedAttention.
 
-**Q2: Why does an LLM fail when asked how many 'r's are in 'strawberry'?**
-
-  *Answer:*
-  Because the tokenizer does not see characters; it maps "strawberry" into subword chunks (e.g., `["str", "aw", "berry"]`). The self-attention layers compute token interactions rather than character-level spelling. To solve this, one must use character-level prompting, tool calling (running a Python regex), or a model trained with explicit scratchpad/thinking tokens.
-
-Common Interview Traps
-~~~~~~~~~~~~~~~~~~~~~~
-
-- **Confusing Top-k and Top-p:** Top-k truncates to a fixed number of tokens :math:`k` regardless of probability distribution shape; Top-p dynamically expands and contracts the candidate pool based on model confidence.
-- **Ignoring KV Cache Eviction:** Assuming KV cache is static. Candidates must mention modern eviction and compression strategies (streaming LLM sink tokens, sliding window attention, and FP8 KV cache quantization).
-
 ---
 
 .. _genai-pillar-rag:
 
-Pillar 2: Retrieval-Augmented Generation (RAG)
-----------------------------------------------
-
-RAG systems ground foundation models on private enterprise data. Interviews focus on
-multi-stage retrieval architectures, chunking strategies, and hybrid fusion.
+Pillar 2: Retrieval-Augmented Generation (RAG) Systems
+------------------------------------------------------
 
 .. figure:: assets/genai-interview-rag-pipeline.svg
    :alt: RAG pipeline architecture showing document chunking, parallel dense vector and BM25 sparse retrieval, Reciprocal Rank Fusion, and cross-encoder reranking.
@@ -195,19 +673,10 @@ Core Architectural Mechanics
    In a production two-stage pipeline, fast bi-encoder/hybrid search fetches the top 50 candidates,
    and a cross-encoder (e.g., Cohere Rerank, BGE-Reranker) rescores and extracts the top 3–5 chunks.
 
-Key Interview Questions & Answers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Key Senior Interview Questions & Answers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Q1: How do you address the "Lost in the Middle" phenomenon in long-context RAG?**
-
-  *Answer:*
-  Research shows LLMs attend most strongly to tokens placed at the very beginning and very end of their input context, with significant recall degradation for tokens located in the middle 60%.
-  Mitigations:
-  1. Use cross-encoder rerankers to aggressively prune retrieval down to only the top 3–5 highest-confidence chunks rather than dumping 20 chunks into the prompt.
-  2. Implement an alternating context placement strategy: place the most relevant chunk first, the second most relevant chunk last, and lower-ranked chunks in between.
-  3. Enforce page citations and metadata anchors at the beginning of each retrieved chunk.
-
-**Q2: When should you use Reciprocal Rank Fusion over a weighted linear score combination?**
+**Q: When should you use Reciprocal Rank Fusion over a weighted linear score combination?**
 
   *Answer:*
   Dense vector similarity (cosine distance bounded :math:`[-1, 1]`) and BM25 scores (unbounded positive floats dependent on document length and term frequency) have non-comparable distributions. Linear weighting (:math:`\alpha \cdot S_{\text{dense}} + (1-\alpha) \cdot S_{\text{sparse}}`) requires calibrated min-max normalization that drifts as corpus distribution shifts. RRF relies purely on ordinal rank positions, making it robust, distribution-agnostic, and parameter-free.
@@ -216,11 +685,8 @@ Key Interview Questions & Answers
 
 .. _genai-pillar-agents:
 
-Pillar 3: Autonomous AI Agents
-------------------------------
-
-Agents extend LLMs from static text predictors into autonomous systems capable of reasoning,
-calling external tools, persisting state across sessions, and self-correcting errors.
+Pillar 3: Autonomous AI Agents & Protocol Contracts
+---------------------------------------------------
 
 .. figure:: assets/genai-interview-autonomous-agents.svg
    :alt: Autonomous agent architecture showing the ReAct reasoning loop, tool execution layer, memory subsystems, and Model Context Protocol integration.
@@ -230,45 +696,10 @@ calling external tools, persisting state across sessions, and self-correcting er
 
    Autonomous agent architecture: ReAct cycle, deterministic tool calling, memory, and MCP.
 
-Core Architectural Mechanics
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Key Senior Interview Questions & Answers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **The ReAct Reasoning Loop:**
-   The ReAct (Reasoning + Acting) pattern decomposes multi-step goals into an interleaved sequence:
-
-   .. code-block:: text
-
-      User Goal -> [Think: analyze current state]
-                -> [Act: select tool and dispatch JSON parameters]
-                -> [Observe: receive tool execution result from environment]
-                -> [Think: evaluate if goal is satisfied or next action needed]
-                -> [Final Answer]
-
-2. **Deterministic Tool Calling & Schema Contracts:**
-   Models are conditioned with standard JSON Schema specifications describing available tools
-   (names, docstrings, typed properties, required arguments).
-   The agent runtime intercepts tool call requests, validates parameters against Pydantic
-   models, executes the action in a sandboxed runtime, and returns the result with
-   `role: "tool"` to the conversation context.
-
-3. **Memory Architectures:**
-   - **Working / Short-Term Memory:** The active in-context conversation history, system instructions, and scratchpad reasoning trace within the current context window.
-   - **Episodic / Long-Term Memory:** External databases (vector store for semantic retrieval of past user interactions, relational database for entity profiles, key-value for session metadata).
-   - **Context Compaction:** Rolling window summarization, entity extraction, and hierarchical memory pruning (e.g., MemGPT architecture) when working memory approaches context window limits.
-
-4. **Model Context Protocol (MCP):**
-   An open standard developed by Anthropic that decouples agent clients from tools. Instead of
-   authoring custom N×M API connectors, an MCP Client communicates with MCP Servers over
-   standardized JSON-RPC 2.0 (stdio or Server-Sent Events).
-   Servers expose three primitives:
-   - **Tools:** Executable routines with side-effects (e.g., running SQL, issuing git commands).
-   - **Resources:** Passive data feeds that can be read (e.g., local files, database records).
-   - **Prompts:** Parameterized, reusable workflow prompt templates.
-
-Key Interview Questions & Answers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-**Q1: How do you prevent an autonomous agent from entering an infinite reasoning loop?**
+**Q: How do you prevent an autonomous agent from entering an infinite reasoning loop?**
 
   *Answer:*
   1. **Strict Circuit Breakers:** Enforce maximum step limits (e.g., `max_iterations = 10`) and cumulative token budgets per task.
@@ -279,11 +710,8 @@ Key Interview Questions & Answers
 
 .. _genai-pillar-evals:
 
-Pillar 4: Model Evaluation (Evals)
-----------------------------------
-
-Without automated evaluation, changes to prompts, chunking, or model versions cannot be
-safely deployed. Interviews evaluate your understanding of golden benchmarks and LLM judges.
+Pillar 4: Model Evaluation (Evals) & RAG Triad
+----------------------------------------------
 
 .. figure:: assets/genai-interview-evaluation-and-metrics.svg
    :alt: LLM evaluation pipeline illustrating golden dataset curation, LLM-as-a-judge scoring rubrics, and the RAG Triad metrics of Faithfulness, Context Precision, and Context Recall.
@@ -296,22 +724,15 @@ safely deployed. Interviews evaluate your understanding of golden benchmarks and
 Core Architectural Mechanics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **Golden Dataset Benchmark Design:**
-   A production evaluation suite requires 200–500 curated test cases representing:
-   - Typical user inquiries with known ground-truth answers.
-   - Complex multi-hop reasoning questions.
-   - Edge cases, ambiguous requests, and out-of-domain prompts where the model should refuse.
-   - Adversarial prompts testing jailbreak resistance and input guardrails.
-
-2. **LLM-as-a-Judge & Bias Mitigation:**
+1. **LLM-as-a-Judge & Systematic Bias Mitigation:**
    Frontier models (GPT-4o, Claude 3.5 Sonnet) evaluate system outputs against explicit rubrics.
    To make LLM judges reliable, you must mitigate three systematic biases:
    - **Position Bias:** Judges favor option A over option B in pairwise evaluations. *Fix:* Run pairwise evaluations twice with swapped positions (A/B then B/A); score as a tie if outcomes contradict.
    - **Verbosity Bias:** Models favor longer, wordy answers regardless of accuracy. *Fix:* Explicitly instruct the rubric to penalize filler text and reward concise factual density.
    - **Self-Enhancement Bias:** Models score outputs from their own model family higher. *Fix:* Use cross-family judges (e.g., use Claude to grade GPT outputs, and vice versa).
 
-3. **The RAG Triad Metrics (Ragas / TruLens):**
-   - **Faithfulness (Groundedness):** Measures factual consistency against retrieved context. Deconstructs the generated answer into atomic propositions and checks what percentage are directly substantiated by the context. Hallucination occurs when Faithfulness < 1.0:
+2. **The RAG Triad Mathematical Definitions:**
+   - **Faithfulness (Groundedness):** Measures factual consistency against retrieved context:
 
      .. math::
 
@@ -323,18 +744,14 @@ Core Architectural Mechanics
 
         \text{Context Recall} = \frac{|\text{Ground Truth Claims Retrieved}|}{|\text{Total Ground Truth Claims}|}
 
-   - **Context Precision:** Measures the signal-to-noise ratio in retrieval ranking. Computes whether the relevant chunks are concentrated at the highest ranks (e.g., Mean Reciprocal Rank / NDCG).
-   - **Answer Relevance:** Evaluates whether the response directly answers the user prompt, computed via semantic embedding cosine similarity between the query and generated response.
+   - **Context Precision:** Measures the signal-to-noise ratio in retrieval ranking (NDCG or MRR of relevant chunks).
 
 ---
 
 .. _genai-pillar-fine-tuning:
 
-Pillar 5: Fine-Tuning and Alignment
------------------------------------
-
-Interviews probe when to fine-tune versus when to use RAG, parameter-efficient fine-tuning
-mechanics (LoRA/QLoRA), and preference alignment algorithms.
+Pillar 5: Fine-Tuning, LoRA & Alignment
+---------------------------------------
 
 .. figure:: assets/genai-interview-fine-tuning-and-alignment.svg
    :alt: Fine-tuning and alignment architecture showing the RAG vs fine-tuning decision matrix, LoRA adapter decomposition, and preference alignment via DPO.
@@ -347,12 +764,7 @@ mechanics (LoRA/QLoRA), and preference alignment algorithms.
 Core Architectural Mechanics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **The RAG vs Fine-Tuning Decision Framework:**
-   - **Needs Knowledge :math:`\to` RAG:** Dynamic information, private organizational documents, real-time data, source citations, zero-training auditability.
-   - **Needs Behavior / Style / Dialect :math:`\to` Fine-Tuning:** Enforcing structured JSON/SQL formats, internalizing enterprise persona, mastering niche domain jargon (e.g., healthcare coding), reducing token costs by omitting long few-shot examples from prompts.
-   - **Optimal Architecture:** Fine-tune for deterministic syntax and tool execution + RAG for grounding real-time facts.
-
-2. **Low-Rank Adaptation (LoRA & QLoRA):**
+1. **Low-Rank Adaptation (LoRA & QLoRA):**
    Full parameter fine-tuning modifies all weights :math:`W_0 \in \mathbb{R}^{d \times k}`, requiring massive GPU VRAM
    for optimizer states (Adam stores 8 bytes per parameter).
    **LoRA** freezes :math:`W_0` and decomposes weight updates into two low-rank matrices:
@@ -369,28 +781,25 @@ Core Architectural Mechanics
 
    where :math:`r` is the rank (typically :math:`8` or :math:`16`) and :math:`\alpha` is a scaling constant.
    This trains less than 1% of the model parameters.
-   **QLoRA** quantizes base weights :math:`W_0` to 4-bit NormalFloat (NF4), adds double quantization to reduce
-   quantization constant memory, and uses paged optimizers, allowing 70B models to be fine-tuned on a single 48GB GPU.
+   **QLoRA** quantizes base weights :math:`W_0` to 4-bit NormalFloat (NF4), adds double quantization, and uses
+   paged optimizers, allowing 70B models to be fine-tuned on a single 48GB GPU.
 
-3. **Preference Alignment: DPO vs RLHF:**
+2. **Preference Alignment: DPO vs RLHF:**
    - **RLHF (Reinforcement Learning from Human Feedback):** Trains a separate reward model on human pairwise preferences (:math:`y_w \succ y_l`), then optimizes the policy model using Proximal Policy Optimization (PPO) with a KL-divergence penalty. Known for training instability and high compute overhead.
-   - **DPO (Direct Preference Optimization):** Mathematically proves the reward function can be expressed directly in terms of the optimal policy:
+   - **DPO (Direct Preference Optimization):** Directly expresses the reward function in terms of the optimal policy:
 
      .. math::
 
         \mathcal{L}_{\text{DPO}}(\pi_\theta; \pi_{\text{ref}}) = -\mathbb{E}_{(x, y_w, y_l)} \left[ \log \sigma \left( \beta \log \frac{\pi_\theta(y_w | x)}{\pi_{\text{ref}}(y_w | x)} - \beta \log \frac{\pi_\theta(y_l | x)}{\pi_{\text{ref}}(y_l | x)} \right) \right]
 
-     DPO bypasses the reward model and reinforcement learning loop entirely, optimizing preferences via a stable binary cross-entropy loss directly on prompt-response pairs.
+     DPO bypasses the reward model and RL loop entirely, optimizing preferences via a stable binary cross-entropy loss directly on prompt-response pairs.
 
 ---
 
 .. _genai-pillar-production:
 
-Pillar 6: Production Engineering and Serving
---------------------------------------------
-
-The final hurdle in senior interviews is operationalizing models at scale: minimizing latency,
-slashing inference costs, and enforcing security boundaries.
+Pillar 6: Production Engineering, Streaming & Caching
+-----------------------------------------------------
 
 .. figure:: assets/genai-interview-production-engineering.svg
    :alt: Production GenAI serving architecture showing Server-Sent Events streaming, prompt prefix and semantic caching, model routing triage, and safety guardrails.
@@ -403,29 +812,19 @@ slashing inference costs, and enforcing security boundaries.
 Core Architectural Mechanics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **Latency Profiling & Streaming:**
+1. **Latency Profiling (TTFT vs TPOT):**
    - **Time to First Token (TTFT):** The time taken to process the input prompt (prefill phase). Prefill is compute-bound and executed in parallel across all prompt tokens.
-   - **Inter-Token Latency (Time per Output Token - TPOT):** The time taken to generate each subsequent token (decoding phase). Decoding is memory-bandwidth bound.
+   - **Time per Output Token (TPOT):** The time taken to generate each subsequent token (decoding phase). Decoding is memory-bandwidth bound.
    - **Server-Sent Events (SSE):** Streaming tokens over chunked HTTP connections delivers perceived latency in the 200–300ms range, even if complete generation takes 5 seconds.
 
 2. **Dual-Layer Caching (Semantic & Prompt Caching):**
    - **Semantic Caching:** Hashes query embeddings and performs similarity lookup against a vector store (e.g., Redis). If cosine similarity exceeds :math:`0.96`, returns the cached completion instantly (0ms LLM computation, 100% cost reduction).
    - **Prompt Prefix Caching:** Modern LLM runtimes (vLLM, Anthropic, OpenAI) cache the KV states of identical prompt prefixes across requests (system prompts, tool definitions, few-shot examples). Subsequent requests sharing that prefix skip the prefill computation, reducing TTFT by up to 80% and slashing prompt token cost.
 
-3. **Cascading / Tiered Model Routing:**
-   Frontier reasoning models ($5.00/1M tokens) are overkill for simple extraction and classification tasks.
-   A fast classifier (or small model like Llama 3 8B or Gemini 1.5 Flash at $0.05/1M tokens) triages requests:
-   - 70–80% of routine traffic is served by small models.
-   - Complex reasoning, multi-step code synthesis, and architectural decisions are escalated to frontier models.
-
-4. **Dual-Perimeter Safety Guardrails:**
-   - **Input Perimeter:** Prompt injection classification, PII redaction, token length quotas, and toxic content filters.
-   - **Output Perimeter:** Pydantic schema validation (retry if invalid JSON), hallucination factual consistency checks, and secret token leakage scanners.
-
 ---
 
-Interview Scenario Matrix: Architecture & Triage
-------------------------------------------------
+Part III: Scenario-Based System Design & Production Triage Matrix
+=================================================================
 
 The following table summarizes common scenario-based system design questions asked in senior
 GenAI engineering interviews:

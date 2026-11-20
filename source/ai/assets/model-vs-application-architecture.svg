@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="100%" height="100%" role="img" aria-labelledby="mod-app-title mod-app-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="mod-app-title">Model vs Application Architecture and Guardrail Defense System</title>
+  <desc id="mod-app-desc">Architectural boundary showing the bare text-predicting model kernel wrapped by the production application stack: hybrid RAG retrieval, context memory, tool runtimes, dual-perimeter guardrails, and systematic evaluation loops.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-soft: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #E2E8F0;
+        --diagram-accent: #0D9488;
+        --diagram-accent-bg: #F0FDFA;
+        --diagram-accent-border: #99F6E4;
+        --guard-input: #D97706;
+        --guard-input-bg: #FEF3C7;
+        --guard-input-border: #FDE68A;
+        --guard-output: #059669;
+        --guard-output-bg: #ECFDF5;
+        --guard-output-border: #A7F3D0;
+        --core-model: #7C3AED;
+        --core-model-bg: #F5F3FF;
+        --core-model-border: #DDD6FE;
+        --app-stack: #0284C7;
+        --app-stack-bg: #F0F9FF;
+        --app-stack-border: #BAE6FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B132B;
+          --diagram-surface: #111C38;
+          --diagram-surface-soft: #17254A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #23355E;
+          --diagram-accent: #14B8A6;
+          --diagram-accent-bg: #042F2E;
+          --diagram-accent-border: #115E59;
+          --guard-input: #FBBF24;
+          --guard-input-bg: #451A03;
+          --guard-input-border: #78350F;
+          --guard-output: #10B981;
+          --guard-output-bg: #064E3B;
+          --guard-output-border: #047857;
+          --core-model: #A78BFA;
+          --core-model-bg: #2E1065;
+          --core-model-border: #5B21B6;
+          --app-stack: #38BDF8;
+          --app-stack-bg: #0C4A6E;
+          --app-stack-border: #0369A1;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B132B;
+        --diagram-surface: #111C38;
+        --diagram-surface-soft: #17254A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #23355E;
+        --diagram-accent: #14B8A6;
+        --diagram-accent-bg: #042F2E;
+        --diagram-accent-border: #115E59;
+        --guard-input: #FBBF24;
+        --guard-input-bg: #451A03;
+        --guard-input-border: #78350F;
+        --guard-output: #10B981;
+        --guard-output-bg: #064E3B;
+        --guard-output-border: #047857;
+        --core-model: #A78BFA;
+        --core-model-bg: #2E1065;
+        --core-model-border: #5B21B6;
+        --app-stack: #38BDF8;
+        --app-stack-bg: #0C4A6E;
+        --app-stack-border: #0369A1;
+      }
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes pulse-ring {
+        0%, 100% { stroke-opacity: 0.8; }
+        50% { stroke-opacity: 0.3; }
+      }
+      .pulse-line {
+        animation: pulse-ring 2.5s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-line { animation: none; stroke-opacity: 0.8; }
+      }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--app-stack)"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="16" fill="var(--diagram-bg)"/>
+  <rect x="1" y="1" width="958" height="398" rx="15" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 22)">
+    <rect x="0" y="0" width="220" height="22" rx="11" fill="var(--app-stack-bg)" stroke="var(--app-stack-border)" stroke-width="1"/>
+    <text class="font-sans" x="110" y="15" font-size="9.5" font-weight="700" fill="var(--app-stack)" text-anchor="middle" letter-spacing="0.8">SYSTEM ARCHITECTURE</text>
+    <text class="font-sans" x="0" y="44" font-size="17" font-weight="800" fill="var(--diagram-title)">Model vs. Application Architecture &amp; Dual Guardrails</text>
+    <text class="font-sans" x="0" y="62" font-size="11" font-weight="500" fill="var(--diagram-text-muted)">"You never ship a bare model; you ship an application. Most of what users judge lives in the application."</text>
+  </g>
+
+  <!-- Main Architecture Tableau (y = 88, height = 206) -->
+  <g transform="translate(30, 88)">
+    <!-- Outer Envelope: THE APPLICATION -->
+    <rect x="0" y="0" width="900" height="206" rx="12" fill="var(--diagram-surface)" stroke="var(--app-stack-border)" stroke-width="2"/>
+    <rect x="18" y="14" width="180" height="20" rx="10" fill="var(--app-stack)"/>
+    <text class="font-sans" x="108" y="27" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">THE PRODUCTION APPLICATION</text>
+    <text class="font-sans" x="208" y="28" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)">State, Tools, Retrieval, Streaming, Guardrails</text>
+
+    <!-- Left Shield: Input Guardrail -->
+    <g transform="translate(20, 46)">
+      <rect x="0" y="0" width="190" height="144" rx="8" fill="var(--guard-input-bg)" stroke="var(--guard-input-border)" stroke-width="1.5"/>
+      <rect x="10" y="10" width="170" height="20" rx="4" fill="var(--guard-input)"/>
+      <text class="font-sans" x="95" y="23" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">INPUT GUARDRAILS</text>
+      <text class="font-sans" x="10" y="48" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Filters What Goes In</text>
+      <text class="font-sans" x="10" y="64" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• Prompt injection classification</tspan>
+        <tspan x="10" dy="13">• PII / Secret data redaction</tspan>
+        <tspan x="10" dy="13">• Topic boundary confinement</tspan>
+        <tspan x="10" dy="13">• Context token budget quotas</tspan>
+        <tspan x="10" dy="13">• Jailbreak pattern detection</tspan>
+      </text>
+      <rect x="10" y="118" width="170" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--guard-input-border)" stroke-width="1"/>
+      <text class="font-sans" x="95" y="130" font-size="8" font-weight="700" fill="var(--guard-input)" text-anchor="middle">Blocks malicious inputs</text>
+    </g>
+
+    <!-- Connector Left -> Core -->
+    <line x1="212" y1="118" x2="236" y2="118" stroke="var(--app-stack)" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+    <!-- Center Box: THE CORE MODEL KERNEL -->
+    <g transform="translate(238, 46)">
+      <rect x="0" y="0" width="424" height="144" rx="10" fill="var(--core-model-bg)" stroke="var(--core-model-border)" stroke-width="2"/>
+      <rect x="14" y="10" width="130" height="20" rx="4" fill="var(--core-model)"/>
+      <text class="font-sans" x="79" y="23" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">THE BARE MODEL</text>
+      <text class="font-sans" x="154" y="24" font-size="10.5" font-weight="700" fill="var(--core-model)">Stateless Text Predictor</text>
+
+      <!-- Model Inner Capabilities -->
+      <g transform="translate(14, 38)">
+        <!-- Box 1: What the Model Does -->
+        <rect x="0" y="0" width="190" height="44" rx="6" fill="var(--diagram-surface)" stroke="var(--core-model-border)" stroke-width="1"/>
+        <text class="font-sans" x="12" y="17" font-size="9" font-weight="700" fill="var(--diagram-title)">What the Model Does:</text>
+        <text class="font-sans" x="12" y="31" font-size="8.3" font-weight="500" fill="var(--core-model)">Predicts next token likelihood.</text>
+
+        <!-- Box 2: What the Model Lacks -->
+        <rect x="202" y="0" width="194" height="44" rx="6" fill="var(--diagram-surface)" stroke="var(--core-model-border)" stroke-width="1"/>
+        <text class="font-sans" x="214" y="17" font-size="9" font-weight="700" fill="var(--diagram-title)">What the Model Lacks:</text>
+        <text class="font-sans" x="214" y="31" font-size="8.3" font-weight="500" fill="var(--diagram-text-muted)">Zero state, memory, or tools.</text>
+      </g>
+
+      <!-- Application Subsystems wrapped directly around model -->
+      <g transform="translate(14, 88)">
+        <rect x="0" y="0" width="396" height="46" rx="6" fill="var(--diagram-surface)" stroke="var(--app-stack-border)" stroke-width="1"/>
+        <text class="font-sans" x="12" y="16" font-size="8.5" font-weight="800" fill="var(--app-stack)">Application Subsystems Providing Context &amp; Actions:</text>
+        <text class="font-sans" x="12" y="32" font-size="8" font-weight="600" fill="var(--diagram-text-muted)">
+          <tspan fill="var(--app-stack)">• RAG Retrieval (Grounding)</tspan> |
+          <tspan fill="var(--diagram-accent)">• MCP Tools</tspan> |
+          <tspan fill="var(--core-model)">• Working Memory</tspan> |
+          <tspan fill="var(--guard-input)">• SSE Streaming</tspan>
+        </text>
+      </g>
+    </g>
+
+    <!-- Connector Core -> Right -->
+    <line x1="664" y1="118" x2="688" y2="118" stroke="var(--app-stack)" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+    <!-- Right Shield: Output Guardrail -->
+    <g transform="translate(690, 46)">
+      <rect x="0" y="0" width="190" height="144" rx="8" fill="var(--guard-output-bg)" stroke="var(--guard-output-border)" stroke-width="1.5"/>
+      <rect x="10" y="10" width="170" height="20" rx="4" fill="var(--guard-output)"/>
+      <text class="font-sans" x="95" y="23" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">OUTPUT GUARDRAILS</text>
+      <text class="font-sans" x="10" y="48" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Filters What Comes Out</text>
+      <text class="font-sans" x="10" y="64" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• JSON / Pydantic schema check</tspan>
+        <tspan x="10" dy="13">• Hallucination &amp; citation verify</tspan>
+        <tspan x="10" dy="13">• Toxicity / Harm filtering</tspan>
+        <tspan x="10" dy="13">• Secret &amp; token leak scanner</tspan>
+        <tspan x="10" dy="13">• High-risk action blocking (HITL)</tspan>
+      </text>
+      <rect x="10" y="118" width="170" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--guard-output-border)" stroke-width="1"/>
+      <text class="font-sans" x="95" y="130" font-size="8" font-weight="700" fill="var(--guard-output)" text-anchor="middle">Protects end users from errors</text>
+    </g>
+  </g>
+
+  <!-- Bottom Evaluation Banner (y = 306, height = 76) -->
+  <g transform="translate(30, 306)">
+    <rect x="0" y="0" width="900" height="74" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    <rect x="16" y="12" width="148" height="20" rx="4" fill="var(--core-model)"/>
+    <text class="font-sans" x="90" y="25" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">SYSTEM EVALUATION</text>
+    <text class="font-sans" x="174" y="26" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Automated Benchmarking on Curated Golden Test Sets</text>
+    <text class="font-sans" x="16" y="48" font-size="8.5" font-weight="500" fill="var(--diagram-text-muted)">
+      <tspan x="16" dy="0">"Guardrails protect users in real-time; evaluation protects engineering from shipping a system that only looked good in a demo."</tspan>
+      <tspan x="16" dy="13">Quantitative metrics: RAG Triad (Faithfulness, Context Precision, Context Recall) + LLM-as-a-judge rubrics over 200+ golden test cases.</tspan>
+    </text>
+  </g>
+</svg>
