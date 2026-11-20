@@ -131,14 +131,38 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet { display: none; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-pink-label: #9D174D;
+        --diagram-slate-label: #526176;
+        --diagram-teal-label: #0F766E;
+        --diagram-violet-label: #6D28D9;
+        --diagram-rose-label: #BE123C;
+        --diagram-amber-label: #A04B0D;
+        --diagram-amber-label-2: #B45309;
+        --diagram-pink-label-2: #9D174D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-pink-label: #F472B6;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-teal-label: #2DD4BF;
+          --diagram-violet-label: #C084FC;
+          --diagram-rose-label: #FB7185;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+          --diagram-pink-label-2: #F9A8D4;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
     </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
     </marker>
   </defs>
@@ -148,27 +172,27 @@
   <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
   <!-- Flow Paths Layer (Rendered underneath nodes) -->
-  <path id="path-booking-to-scheduler" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
-  <path id="path-scheduler-to-split" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
-  <path id="path-scheduler-to-pos" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
-  <path id="path-pos-to-commission" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
-  <path id="path-scheduler-to-infra" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+  <path id="path-booking-to-scheduler" class="flow-path" d="M 370 215 H 395" marker-end="url(#arrow-accent)"/>
+  <path id="path-scheduler-to-split" class="flow-path" d="M 600 302 V 320" marker-end="url(#arrow-accent)"/>
+  <path id="path-scheduler-to-pos" class="flow-path" d="M 805 220 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-pos-to-commission" class="flow-path" d="M 805 370 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-scheduler-to-infra" class="flow-path" d="M 600 504 V 520" marker-end="url(#arrow)"/>
 
   <!-- Animated flow packets -->
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 H 395"/>
     <set attributeName="opacity" to="1" begin="0.1s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 600 302 V 320"/>
     <set attributeName="opacity" to="1" begin="0.4s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 805 220 H 830"/>
     <set attributeName="opacity" to="1" begin="0.8s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 805 370 H 830"/>
     <set attributeName="opacity" to="1" begin="1.2s"/>
   </circle>
 
@@ -225,7 +249,7 @@
     <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
     <text class="col-header" x="16" y="22">1. Client Portal &amp; Self-Booking</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">WEB_PORTAL</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-pink-label)">WEB_PORTAL</text>
 
     <!-- Card 1A: Public Interactive Booking Widget -->
     <g transform="translate(0, 44)">
@@ -239,7 +263,7 @@
       <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
       <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">SLOT_RESERVATION: TTL</text>
       <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
-      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">DEPOSIT_GATEWAY</text>
+      <text class="badge-text" x="168" y="142" style="fill: var(--diagram-slate-label)">DEPOSIT_GATEWAY</text>
     </g>
 
     <!-- Card 1B: Client Beauty Dossier & Formulas -->
@@ -252,7 +276,7 @@
       <text class="card-item" x="16" y="90">&#8226; Before &amp; After Photo Gallery Linked to Visit</text>
       <text class="card-item" x="16" y="110">&#8226; Client Lifetime Value (LTV) &amp; Visit Frequency</text>
       <rect x="16" y="122" width="144" height="18" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
-      <text class="badge-text" x="24" y="134" fill="var(--diagram-teal)">FORMULA_CARD_VAULT</text>
+      <text class="badge-text" x="24" y="134" style="fill: var(--diagram-teal-label)">FORMULA_CARD_VAULT</text>
     </g>
   </g>
 
@@ -264,11 +288,11 @@
     <rect width="410" height="34" rx="6" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)"/>
     <text class="col-header" x="16" y="22">2. Multi-Resource Scheduling Engine</text>
     <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-purple)" opacity="0.15"/>
-    <text class="badge-text" x="314" y="20" fill="var(--diagram-purple)">SCHEDULER</text>
+    <text class="badge-text" x="314" y="20" style="fill: var(--diagram-violet-label)">SCHEDULER</text>
 
     <!-- Card 2A: Tri-Resource Constraint Matcher -->
     <g transform="translate(0, 44)">
-      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect width="410" height="122" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-purple)"/>
       <text class="card-title" x="26" y="25">Tri-Resource Constraint Resolver</text>
       <text class="card-item" x="16" y="48">&#8226; Coordinates 3 Required Assets: Service + Stylist + Station</text>
@@ -281,8 +305,8 @@
     </g>
 
     <!-- Card 2B: Split-Phase Scheduling & Processing -->
-    <g transform="translate(0, 180)">
-      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    <g transform="translate(0, 184)">
+      <rect width="410" height="184" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-rose)"/>
       <text class="card-title" x="26" y="25">Split-Phase Processing &amp; Double-Booking</text>
       <text class="card-item" x="16" y="50">&#8226; Phase 1 (Apply): 30m Active &#8594; Phase 2: 45m Wait</text>
@@ -291,9 +315,9 @@
       <text class="card-item" x="16" y="110">&#8226; Calendar Column Matrix: Stylist vs. Room Grid Visualization</text>
       <text class="card-item" x="16" y="130">&#8226; Automated SMS &amp; WhatsApp Reminders (24h &amp; 2h Prior)</text>
       <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-rose-surface)" stroke="var(--diagram-rose-border)"/>
-      <text class="badge-text" x="24" y="164" fill="var(--diagram-rose)">SPLIT_PHASE_PARSER</text>
+      <text class="badge-text" x="24" y="164" style="fill: var(--diagram-rose-label)">SPLIT_PHASE_PARSER</text>
       <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)"/>
-      <text class="badge-text" x="176" y="164" fill="var(--diagram-teal)">AUTO_SMS_DISPATCH</text>
+      <text class="badge-text" x="176" y="164" style="fill: var(--diagram-teal-label)">AUTO_SMS_DISPATCH</text>
     </g>
   </g>
 
@@ -305,7 +329,7 @@
     <rect width="330" height="34" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
     <text class="col-header" x="16" y="22">3. Retail POS, Staff Pay &amp; Stock</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-amber)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-amber)">CHECKOUT</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-amber-label)">CHECKOUT</text>
 
     <!-- Card 3A: Salon POS & Gratuity -->
     <g transform="translate(0, 44)">
@@ -316,7 +340,7 @@
       <text class="card-item" x="16" y="68">&#8226; Direct Stylist Tip Distribution (Card &amp; Cash)</text>
       <text class="card-item" x="16" y="88">&#8226; Gift Vouchers, Package Bundles &amp; Loyalty Points</text>
       <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-      <text class="badge-text" x="22" y="110" fill="var(--diagram-amber)">COMBINED_CHECKOUT</text>
+      <text class="badge-text" x="22" y="110" style="fill: var(--diagram-amber-label-2)">COMBINED_CHECKOUT</text>
     </g>
 
     <!-- Card 3B: Stylist Commission & Booth Rental -->
@@ -348,7 +372,7 @@
     <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="20" y="21">Platform Backbone: Real-Time Calendar Locks, Multi-Channel SMS/Email &amp; Formula Vault</text>
     <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">MULTI_RESOURCE</text>
+    <text class="badge-text" x="998" y="19" style="fill: var(--diagram-pink-label-2)">MULTI_RESOURCE</text>
 
     <!-- Block 1: Redis Distributed Calendar Lock -->
     <g transform="translate(20, 44)">

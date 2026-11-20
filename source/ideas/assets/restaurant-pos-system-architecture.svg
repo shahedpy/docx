@@ -135,14 +135,40 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet { display: none; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-orange-label: #9A3412;
+        --diagram-orange-label-2: #C2410C;
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label: #065F46;
+        --diagram-emerald-label-2: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #075985;
+        --diagram-sky-label-2: #0369A1;
+        --diagram-orange-label-3: #9A3412;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-orange-label: #FB923C;
+          --diagram-orange-label-2: #FB923C;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-emerald-label: #6EE7B7;
+          --diagram-emerald-label-2: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+          --diagram-sky-label-2: #38BDF8;
+          --diagram-orange-label-3: #FDBA74;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-arrow)"/>
     </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/>
     </marker>
   </defs>
@@ -152,27 +178,27 @@
   <rect width="100%" height="100%" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
 
   <!-- Flow Paths Layer (Rendered underneath nodes) -->
-  <path id="path-pos-to-kot" class="flow-path" d="M 370 215 L 400 215" marker-end="url(#arrow-accent)"/>
-  <path id="path-table-to-routing" class="flow-path" d="M 605 275 L 605 310" marker-end="url(#arrow-accent)"/>
-  <path id="path-routing-to-billing" class="flow-path" d="M 810 220 L 830 220" marker-end="url(#arrow-accent)"/>
-  <path id="path-routing-to-deplete" class="flow-path" d="M 810 370 L 830 370" marker-end="url(#arrow-accent)"/>
-  <path id="path-kds-to-bus" class="flow-path" d="M 605 440 L 605 520" marker-end="url(#arrow)"/>
+  <path id="path-pos-to-kot" class="flow-path" d="M 370 215 H 395" marker-end="url(#arrow-accent)"/>
+  <path id="path-table-to-routing" class="flow-path" d="M 600 302 V 320" marker-end="url(#arrow-accent)"/>
+  <path id="path-routing-to-billing" class="flow-path" d="M 805 220 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-routing-to-deplete" class="flow-path" d="M 805 370 H 830" marker-end="url(#arrow-accent)"/>
+  <path id="path-kds-to-bus" class="flow-path" d="M 600 504 V 520" marker-end="url(#arrow)"/>
 
   <!-- Animated flow packets -->
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 L 400 215"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.1s" path="M 370 215 H 395"/>
     <set attributeName="opacity" to="1" begin="0.1s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 605 275 L 605 310"/>
+    <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 600 302 V 320"/>
     <set attributeName="opacity" to="1" begin="0.4s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 810 220 L 830 220"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 805 220 H 830"/>
     <set attributeName="opacity" to="1" begin="0.8s"/>
   </circle>
   <circle r="3" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 810 370 L 830 370"/>
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 805 370 H 830"/>
     <set attributeName="opacity" to="1" begin="1.2s"/>
   </circle>
 
@@ -227,9 +253,9 @@
   <g id="col-foh" transform="translate(40, 136)">
     <!-- Column Header -->
     <rect width="330" height="34" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-    <text class="col-header" x="16" y="22">1. Front-of-House Order Register</text>
+    <text class="col-header" x="16" y="22">1. Front-of-House Register</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-accent)">TOUCH_UI</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-orange-label)">TOUCH_UI</text>
 
     <!-- Card 1A: Touchscreen Order Entry -->
     <g transform="translate(0, 44)">
@@ -241,9 +267,9 @@
       <text class="card-item" x="16" y="90">&#8226; Nested Item Modifiers (Spice, Add-ons, Size)</text>
       <text class="card-item" x="16" y="110">&#8226; Walk-in Customers vs. Loyalty Account Linking</text>
       <rect x="16" y="128" width="134" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-      <text class="badge-text" x="24" y="142" fill="var(--diagram-accent)">QUICK_INVOICE_POS</text>
+      <text class="badge-text" x="24" y="142" style="fill: var(--diagram-orange-label-2)">QUICK_INVOICE_POS</text>
       <rect x="160" y="128" width="108" height="20" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)"/>
-      <text class="badge-text" x="168" y="142" fill="var(--diagram-text-muted)">ORDER_DRAFTING</text>
+      <text class="badge-text" x="168" y="142" style="fill: var(--diagram-slate-label)">ORDER_DRAFTING</text>
     </g>
 
     <!-- Card 1B: Floor Plan & Table Management -->
@@ -266,27 +292,27 @@
   <g id="col-kds" transform="translate(395, 136)">
     <!-- Column Header -->
     <rect width="410" height="34" rx="6" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
-    <text class="col-header" x="16" y="22">2. Kitchen Order Ticket (KOT) &amp; KDS Engine</text>
+    <text class="col-header" x="16" y="22">2. Kitchen Tickets &amp; KDS</text>
     <rect x="306" y="8" width="88" height="18" rx="4" fill="var(--diagram-green)" opacity="0.15"/>
-    <text class="badge-text" x="314" y="20" fill="var(--diagram-green)">DISPATCH_KDS</text>
+    <text class="badge-text" x="314" y="20" style="fill: var(--diagram-emerald-label)">DISPATCH_KDS</text>
 
     <!-- Card 2A: Station-Based Item Routing -->
     <g transform="translate(0, 44)">
-      <rect width="410" height="126" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+      <rect width="410" height="122" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-green)"/>
       <text class="card-title" x="26" y="25">Station-Based KOT Routing Rules</text>
       <text class="card-item" x="16" y="48">&#8226; Split Ticket Parsing: Bar, Hot Grill, Fryer, Salad Pantry</text>
       <text class="card-item" x="16" y="68">&#8226; Thermal ESC/POS Network Printing &amp; Reprints</text>
       <text class="card-item" x="16" y="88">&#8226; Allergy Warnings &amp; Kitchen Special Prep Instructions</text>
       <rect x="16" y="98" width="128" height="18" rx="4" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
-      <text class="badge-text" x="24" y="110" fill="var(--diagram-green)">STATION_FIRE_QUEUE</text>
+      <text class="badge-text" x="24" y="110" style="fill: var(--diagram-emerald-label-2)">STATION_FIRE_QUEUE</text>
       <rect x="154" y="98" width="134" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-      <text class="badge-text" x="162" y="110" fill="var(--diagram-accent)">KOT_SERIAL_COUNTER</text>
+      <text class="badge-text" x="162" y="110" style="fill: var(--diagram-orange-label-2)">KOT_SERIAL_COUNTER</text>
     </g>
 
     <!-- Card 2B: Real-Time Kitchen Display System (KDS) -->
-    <g transform="translate(0, 180)">
-      <rect width="410" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
+    <g transform="translate(0, 184)">
+      <rect width="410" height="184" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" filter="url(#card-shadow)"/>
       <rect x="12" y="12" width="6" height="16" rx="2" fill="var(--diagram-orange)"/>
       <text class="card-title" x="26" y="25">Kitchen Display System (KDS) &amp; Order Pipeline</text>
       <text class="card-item" x="16" y="50">&#8226; Live Prep Queue: Color-Coded Timers (Green/Red)</text>
@@ -295,9 +321,9 @@
       <text class="card-item" x="16" y="110">&#8226; Real-Time "86" List: Instant Out-of-Stock Sync</text>
       <text class="card-item" x="16" y="130">&#8226; Prep Metrics: Average Cook Times, Station Bottlenecks</text>
       <rect x="16" y="148" width="144" height="24" rx="4" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)"/>
-      <text class="badge-text" x="24" y="164" fill="var(--diagram-green)">EXPO_BUMP_DISPATCH</text>
+      <text class="badge-text" x="24" y="164" style="fill: var(--diagram-emerald-label-2)">EXPO_BUMP_DISPATCH</text>
       <rect x="168" y="148" width="142" height="24" rx="4" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)"/>
-      <text class="badge-text" x="176" y="164" fill="var(--diagram-amber)">86_OUT_OF_STOCK_SYNC</text>
+      <text class="badge-text" x="176" y="164" style="fill: var(--diagram-amber-label)">86_OUT_OF_STOCK_SYNC</text>
     </g>
   </g>
 
@@ -309,7 +335,7 @@
     <rect width="330" height="34" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
     <text class="col-header" x="16" y="22">3. Billing, Recipe Stock &amp; Sync</text>
     <rect x="238" y="8" width="76" height="18" rx="4" fill="var(--diagram-blue)" opacity="0.15"/>
-    <text class="badge-text" x="246" y="20" fill="var(--diagram-blue)">SETTLEMENT</text>
+    <text class="badge-text" x="246" y="20" style="fill: var(--diagram-sky-label)">SETTLEMENT</text>
 
     <!-- Card 3A: Split Billing & Multi-Tender -->
     <g transform="translate(0, 44)">
@@ -320,7 +346,7 @@
       <text class="card-item" x="16" y="68">&#8226; Multi-Tender: Cash, Credit Card, Gift &amp; Tips</text>
       <text class="card-item" x="16" y="88">&#8226; Tax Matrices: VAT, GST &amp; Service Charge Calc</text>
       <rect x="16" y="98" width="144" height="18" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)"/>
-      <text class="badge-text" x="22" y="110" fill="var(--diagram-blue)">SPLIT_BILL_RESOLVER</text>
+      <text class="badge-text" x="22" y="110" style="fill: var(--diagram-sky-label-2)">SPLIT_BILL_RESOLVER</text>
     </g>
 
     <!-- Card 3B: Recipe Inventory Depletion -->
@@ -352,7 +378,7 @@
     <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="20" y="21">POS Platform Backbone: Real-Time Event Bus, Table Locks, Offline Sync &amp; Relational Store</text>
     <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">EDGE_RESILIENT</text>
+    <text class="badge-text" x="998" y="19" style="fill: var(--diagram-orange-label-3)">EDGE_RESILIENT</text>
 
     <!-- Block 1: Event-Driven WebSocket & MQTT Bus -->
     <g transform="translate(20, 44)">

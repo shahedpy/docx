@@ -129,6 +129,20 @@
       @media (prefers-reduced-motion: reduce) {
         .animated-flow { stroke-dasharray: none !important; animation: none !important; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-teal-label: #0F766E;
+        --diagram-blue-label-2: #1D4ED8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-teal-label: #2DD4BF;
+          --diagram-blue-label-2: #7DD3FC;
+        }
+      }
     </style>
 
 
@@ -136,13 +150,13 @@
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
     </filter>
 
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-arrow)"/>
     </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-accent)"/>
     </marker>
-    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--diagram-purple)"/>
     </marker>
   </defs>
@@ -155,7 +169,7 @@
   <!-- ======================================================== -->
   <g transform="translate(40, 24)">
     <rect x="0" y="0" width="180" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
-    <text class="badge-text" x="8" y="14" fill="var(--diagram-accent)">FINTECH &amp; DIGITAL WALLET</text>
+    <text class="badge-text" x="8" y="14" style="fill: var(--diagram-blue-label)">FINTECH &amp; DIGITAL WALLET</text>
     <text class="heading-title" x="0" y="44">Digital Wallet &amp; P2P Payment Platform Architecture</text>
     <text class="heading-subtitle" x="0" y="62">Double-Entry Ledger, Idempotency Protocol, Multi-Currency FX, Card Vault &amp; AML Risk Engine</text>
   </g>
@@ -217,7 +231,7 @@
     <path d="M 880 405 L 910 405" stroke="var(--diagram-teal)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
 
     <!-- App Services -> Bottom Operations -->
-    <path d="M 715 490 L 715 520" stroke="var(--diagram-arrow)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
+    <path d="M 715 493 V 510" stroke="var(--diagram-arrow)" stroke-width="1.8" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
   </g>
 
   <!-- ======================================================== -->
@@ -228,9 +242,9 @@
     
     <!-- Col Header -->
     <rect x="0" y="0" width="220" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
-    <text class="col-header" x="14" y="21">User Touchpoints</text>
-    <rect x="156" y="7" width="50" height="18" rx="4" fill="var(--diagram-blue-surface)"/>
-    <text class="badge-text" x="163" y="19" fill="var(--diagram-blue)">PORTALS</text>
+    <text class="col-header" x="14" y="21">Wallet Apps</text>
+    <rect x="124" y="7" width="82" height="18" rx="4" fill="var(--diagram-blue-surface)"/>
+    <text class="badge-text" x="140" y="19" fill="var(--diagram-blue)">PORTALS</text>
 
     <!-- Card 1: Consumer Web & App -->
     <g transform="translate(12, 42)">
@@ -275,7 +289,7 @@
     <rect x="0" y="0" width="230" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="14" y="21">Gateway &amp; Ingestion</text>
     <rect x="160" y="7" width="56" height="18" rx="4" fill="var(--diagram-accent-surface)"/>
-    <text class="badge-text" x="168" y="19" fill="var(--diagram-accent)">INGRESS</text>
+    <text class="badge-text" x="168" y="19" style="fill: var(--diagram-blue-label)">INGRESS</text>
 
     <!-- Card 1: API Gateway -->
     <g transform="translate(12, 42)">
@@ -319,8 +333,8 @@
     <!-- Col Header -->
     <rect x="0" y="0" width="330" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="14" y="21">Core Domain Services</text>
-    <rect x="238" y="7" width="78" height="18" rx="4" fill="var(--diagram-purple-surface)"/>
-    <text class="badge-text" x="246" y="19" fill="var(--diagram-purple)">MICROSERVICES</text>
+    <rect x="188" y="7" width="128" height="18" rx="4" fill="var(--diagram-purple-surface)"/>
+    <text class="badge-text" x="204" y="19" fill="var(--diagram-purple)">MICROSERVICES</text>
 
     <!-- Card 1: P2P Transfer & Request -->
     <g transform="translate(12, 42)">
@@ -365,7 +379,7 @@
     <rect x="0" y="0" width="250" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="14" y="21">State &amp; Storage Tier</text>
     <rect x="176" y="7" width="60" height="18" rx="4" fill="var(--diagram-teal-surface)"/>
-    <text class="badge-text" x="184" y="19" fill="var(--diagram-teal)">STORAGE</text>
+    <text class="badge-text" x="184" y="19" style="fill: var(--diagram-teal-label)">STORAGE</text>
 
     <!-- Card 1: Relational Ledger -->
     <g transform="translate(12, 42)">
@@ -410,7 +424,7 @@
     <rect x="0" y="0" width="1120" height="32" rx="10" fill="var(--diagram-surface-strong)"/>
     <text class="col-header" x="20" y="21">Mission-Critical Financial Flows: Double-Entry P2P Transfer, Idempotency Guard &amp; Risk Scoring</text>
     <rect x="990" y="7" width="114" height="18" rx="4" fill="var(--diagram-accent)" opacity="0.15"/>
-    <text class="badge-text" x="998" y="19" fill="var(--diagram-accent)">DATA_FLOW</text>
+    <text class="badge-text" x="998" y="19" style="fill: var(--diagram-blue-label-2)">DATA_FLOW</text>
 
     <!-- Block 1: Double-Entry P2P Transfer Flow -->
     <g transform="translate(20, 44)">
