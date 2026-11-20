@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Redis Replication, Sentinel, and Cluster</title>
+  <desc id="desc">Sentinel monitors a primary and replicas and can promote a replica for a non-clustered Redis deployment. Redis Cluster divides the keyspace across primary shards and uses replicas for failover.</desc>
+  <defs>
+    <style>
+      :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --line:#94a3b8; --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#93c5fd; --teal:#0f766e; --teal-bg:#f0fdfa; --teal-border:#5eead4; --amber:#b45309; --amber-bg:#fffbeb; --amber-border:#fcd34d; --red:#b91c1c; --red-bg:#fef2f2; --border:#cbd5e1; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#111827; --surface:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --line:#64748b; --blue:#93c5fd; --blue-bg:#172554; --blue-border:#1d4ed8; --teal:#5eead4; --teal-bg:#042f2e; --teal-border:#0f766e; --amber:#fcd34d; --amber-bg:#451a03; --amber-border:#92400e; --red:#fca5a5; --red-bg:#450a0a; --border:#475569; } }
+      text { font-family:Inter,Arial,sans-serif; fill:var(--text, #0f172a); } .muted { fill:var(--muted, #475569); } .bold { font-weight:700; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line, #94a3b8)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="418" rx="18" fill="var(--bg, #f8fafc)" stroke="var(--border, #cbd5e1)"/>
+  <text x="32" y="42" font-size="12" font-weight="700" fill="var(--blue, #2563eb)">REDIS AVAILABILITY</text>
+  <text x="32" y="78" font-size="27" class="bold">Replica copies, failover, and sharding</text>
+  <text x="928" y="42" text-anchor="end" font-size="12" class="muted">Sentinel adds HA · Cluster adds horizontal partitioning</text>
+  <path d="M480 108V355" stroke="var(--border, #cbd5e1)" stroke-width="1.5" stroke-dasharray="5 7"/>
+
+  <!-- Sentinel: one keyspace, monitored replicas. -->
+  <text x="42" y="124" font-size="15" class="bold" fill="var(--blue, #2563eb)">SENTINEL · NON-CLUSTERED HA</text>
+  <rect x="44" y="166" width="100" height="46" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="94" y="194" text-anchor="middle" font-size="11" class="bold">Clients</text>
+  <path d="M144 189H193" stroke="var(--line, #94a3b8)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="151" width="130" height="58" rx="12" fill="var(--surface, #ffffff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="265" y="176" text-anchor="middle" font-size="12" class="bold">Primary</text>
+  <text x="265" y="195" text-anchor="middle" font-size="10" class="muted">accepts writes</text>
+  <path d="M265 209V256" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="200" y="264" width="130" height="50" rx="12" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <text x="265" y="286" text-anchor="middle" font-size="11" class="bold">Replica</text>
+  <text x="265" y="303" text-anchor="middle" font-size="9.5" class="muted">async copy</text>
+  <rect x="354" y="222" width="92" height="56" rx="28" fill="var(--amber-bg, #fffbeb)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="400" y="246" text-anchor="middle" font-size="10" class="bold">Sentinel</text>
+  <text x="400" y="262" text-anchor="middle" font-size="9" class="muted">watch + failover</text>
+  <path d="M354 234L329 199M354 266L330 286" fill="none" stroke="var(--amber, #b45309)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="42" y="342" font-size="10.5" class="muted">One dataset · client discovers the promoted primary.</text>
+
+  <!-- Cluster: independent slot ranges across primaries with replicas. -->
+  <text x="510" y="124" font-size="15" class="bold" fill="var(--teal, #0f766e)">CLUSTER · SHARDED KEYSPACE + HA</text>
+  <text x="510" y="151" font-size="10" class="muted">16,384 slots are distributed across primary shards.</text>
+  <path d="M526 176H920" stroke="var(--line, #94a3b8)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="520" y="187" width="119" height="53" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <rect x="650" y="187" width="119" height="53" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <rect x="780" y="187" width="119" height="53" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="579" y="208" text-anchor="middle" font-size="10" class="bold">Primary A</text>
+  <text x="579" y="227" text-anchor="middle" font-size="9" class="mono muted">slots 0–5,460</text>
+  <text x="709" y="208" text-anchor="middle" font-size="10" class="bold">Primary B</text>
+  <text x="709" y="227" text-anchor="middle" font-size="9" class="mono muted">5,461–10,922</text>
+  <text x="839" y="208" text-anchor="middle" font-size="10" class="bold">Primary C</text>
+  <text x="839" y="227" text-anchor="middle" font-size="9" class="mono muted">10,923–16,383</text>
+  <path d="M579 240V274" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M709 240V274" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M839 240V274" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="520" y="282" width="119" height="40" rx="9" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <rect x="650" y="282" width="119" height="40" rx="9" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <rect x="780" y="282" width="119" height="40" rx="9" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <text x="579" y="307" text-anchor="middle" font-size="10" class="bold">Replica A</text>
+  <text x="709" y="307" text-anchor="middle" font-size="10" class="bold">Replica B</text>
+  <text x="839" y="307" text-anchor="middle" font-size="10" class="bold">Replica C</text>
+  <text x="510" y="348" font-size="10.5" class="muted">Shard routing · multi-key ops need the same slot.</text>
+
+  <rect x="42" y="368" width="876" height="32" rx="8" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-opacity=".45"/>
+  <text x="480" y="389" text-anchor="middle" font-size="10.5" class="bold" fill="var(--red, #b91c1c)">Default async replication can lose a recent acknowledged write during failover.</text>
+</svg>

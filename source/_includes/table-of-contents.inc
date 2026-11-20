@@ -175,7 +175,8 @@ Reference and further reading
 - :doc:`System design practice <system_analysis_and_design/interview_questions>`:
   realistic architecture scenarios and trade-off analyses.
 - :doc:`Redis architecture and data structures <system_analysis_and_design/redis>`:
-  in-memory engine, strings, hashes, lists, sets, sorted sets, streams, and geospatial indexes.
+  data structures, cache-aside, expiry and eviction, messaging, transactions, persistence,
+  availability, and security.
 - :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
   and :doc:`FastAPI <backend/fastapi/index>`: framework-specific implementation guides.
 - :doc:`Organizing Django Applications Using an apps/ Directory <backend/django/application_directory>`:

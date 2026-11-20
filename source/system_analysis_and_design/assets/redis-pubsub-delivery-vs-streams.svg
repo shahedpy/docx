@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Redis Pub/Sub Delivery Compared with Streams</title>
+  <desc id="desc">Pub/Sub broadcasts a message to subscribers connected at publish time, with no storage or replay. Streams retain entries and support consumer groups with acknowledgments and recovery.</desc>
+  <defs>
+    <style>
+      :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --line:#94a3b8; --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#93c5fd; --teal:#0f766e; --teal-bg:#f0fdfa; --teal-border:#5eead4; --red:#b91c1c; --red-bg:#fef2f2; --border:#cbd5e1; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#111827; --surface:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --line:#64748b; --blue:#93c5fd; --blue-bg:#172554; --blue-border:#1d4ed8; --teal:#5eead4; --teal-bg:#042f2e; --teal-border:#0f766e; --red:#fca5a5; --red-bg:#450a0a; --border:#475569; } }
+      text { font-family:Inter,Arial,sans-serif; fill:var(--text, #0f172a); }
+      .muted { fill:var(--muted, #475569); } .bold { font-weight:700; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+      .packet { fill:var(--blue, #2563eb); }
+      @media (prefers-reduced-motion:reduce) { .packet { display:none; } }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line, #94a3b8)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="398" rx="18" fill="var(--bg, #f8fafc)" stroke="var(--border, #cbd5e1)"/>
+  <text x="32" y="42" font-size="12" font-weight="700" fill="var(--blue, #2563eb)">REDIS MESSAGING</text>
+  <text x="32" y="78" font-size="27" class="bold">Live broadcast or retained log?</text>
+  <text x="928" y="42" text-anchor="end" font-size="12" class="muted">Choose by delivery and recovery needs</text>
+
+  <path d="M480 105V365" stroke="var(--border, #cbd5e1)" stroke-width="1.5" stroke-dasharray="5 7"/>
+  <text x="42" y="122" font-size="15" class="bold" fill="var(--blue, #2563eb)">PUB/SUB · LIVE FAN-OUT</text>
+  <text x="510" y="122" font-size="15" class="bold" fill="var(--teal, #0f766e)">STREAM · RETAINED ENTRIES</text>
+
+  <!-- Pub/Sub topology -->
+  <rect x="42" y="174" width="126" height="56" rx="12" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="105" y="198" text-anchor="middle" font-size="12" class="bold">Publisher</text>
+  <text x="105" y="216" text-anchor="middle" font-size="10" class="mono muted">PUBLISH</text>
+  <rect x="218" y="174" width="130" height="56" rx="28" fill="var(--surface, #ffffff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="283" y="198" text-anchor="middle" font-size="12" class="bold">Channel</text>
+  <text x="283" y="216" text-anchor="middle" font-size="10" class="mono muted">notifications</text>
+  <path d="M168 202H214" fill="none" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M348 202H398Q414 202 414 184V164H437" fill="none" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M348 202H437" fill="none" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M348 202H398Q414 202 414 220V240H437" fill="none" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <circle class="packet" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M168 202H214"/></circle>
+  <circle class="packet" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M348 202H398Q414 202 414 184V164H437"/></circle>
+  <circle class="packet" r="4"><animateMotion dur="2.6s" begin=".8s" repeatCount="indefinite" path="M348 202H437"/></circle>
+  <rect x="440" y="146" width="24" height="36" rx="6" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <rect x="440" y="184" width="24" height="36" rx="6" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <rect x="440" y="222" width="24" height="36" rx="6" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-dasharray="3 2"/>
+  <text x="452" y="169" text-anchor="middle" font-size="11" class="bold">A</text>
+  <text x="452" y="207" text-anchor="middle" font-size="11" class="bold">B</text>
+  <text x="452" y="245" text-anchor="middle" font-size="11" class="bold" fill="var(--red, #b91c1c)">C</text>
+  <text x="42" y="290" font-size="12" class="bold">Connected subscribers get the event.</text>
+  <text x="42" y="312" font-size="11" class="muted">Offline C misses it; Redis keeps no message to replay.</text>
+  <rect x="42" y="334" width="394" height="34" rx="8" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-opacity=".45"/>
+  <text x="239" y="356" text-anchor="middle" font-size="11" class="bold" fill="var(--red, #b91c1c)">At-most-once · no acknowledgment or retry</text>
+
+  <!-- Stream topology -->
+  <rect x="520" y="154" width="254" height="96" rx="12" fill="var(--surface, #ffffff)" stroke="var(--teal-border, #5eead4)" stroke-width="1.5"/>
+  <text x="538" y="178" font-size="12" class="bold" fill="var(--teal, #0f766e)">Append-only stream</text>
+  <path d="M538 194H756" stroke="var(--border, #cbd5e1)"/>
+  <rect x="538" y="204" width="62" height="28" rx="6" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <rect x="612" y="204" width="62" height="28" rx="6" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <rect x="686" y="204" width="70" height="28" rx="6" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <text x="569" y="222" text-anchor="middle" font-size="9" class="mono">id-1</text>
+  <text x="643" y="222" text-anchor="middle" font-size="9" class="mono">id-2</text>
+  <text x="721" y="222" text-anchor="middle" font-size="9" class="mono">id-3</text>
+  <path d="M774 202H818" fill="none" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="824" y="154" width="96" height="44" rx="10" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <rect x="824" y="208" width="96" height="44" rx="10" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <text x="872" y="181" text-anchor="middle" font-size="11" class="bold">Worker A</text>
+  <text x="872" y="235" text-anchor="middle" font-size="11" class="bold">Worker B</text>
+  <text x="520" y="290" font-size="12" class="bold">Consumers can read retained entries.</text>
+  <text x="520" y="312" font-size="11" class="muted">Groups share work; pending entries can be reclaimed.</text>
+  <rect x="520" y="334" width="400" height="34" rx="8" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <text x="720" y="356" text-anchor="middle" font-size="11" class="bold" fill="var(--teal, #0f766e)">Replay · consumer groups · XACK</text>
+</svg>

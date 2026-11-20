@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Redis Persistence: RDB Snapshots and AOF Logs</title>
+  <desc id="desc">The in-memory Redis dataset can be persisted as periodic RDB snapshots, append-only AOF logs, or both. RDB restores a point in time; AOF replays writes, with a recovery window controlled by fsync settings.</desc>
+  <defs>
+    <style>
+      :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --line:#94a3b8; --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#93c5fd; --teal:#0f766e; --teal-bg:#f0fdfa; --teal-border:#5eead4; --amber:#b45309; --amber-bg:#fffbeb; --amber-border:#fcd34d; --border:#cbd5e1; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#111827; --surface:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --line:#64748b; --blue:#93c5fd; --blue-bg:#172554; --blue-border:#1d4ed8; --teal:#5eead4; --teal-bg:#042f2e; --teal-border:#0f766e; --amber:#fcd34d; --amber-bg:#451a03; --amber-border:#92400e; --border:#475569; } }
+      text { font-family:Inter,Arial,sans-serif; fill:var(--text, #0f172a); } .muted { fill:var(--muted, #475569); } .bold { font-weight:700; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+      .pulse { fill:var(--blue, #2563eb); }
+      @media (prefers-reduced-motion:reduce) { .pulse { display:none; } }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line, #94a3b8)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="398" rx="18" fill="var(--bg, #f8fafc)" stroke="var(--border, #cbd5e1)"/>
+  <text x="32" y="42" font-size="12" font-weight="700" fill="var(--blue, #2563eb)">REDIS DURABILITY</text>
+  <text x="32" y="78" font-size="27" class="bold">Memory stays live; persistence defines recovery</text>
+  <text x="928" y="42" text-anchor="end" font-size="12" class="muted">Optional disk state · choose a recovery window</text>
+
+  <!-- Dataset and write stream -->
+  <ellipse cx="164" cy="166" rx="82" ry="19" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <path d="M82 166V240C82 251 119 260 164 260S246 251 246 240V166" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <path d="M82 190C82 201 119 210 164 210S246 201 246 190M82 215C82 226 119 235 164 235S246 226 246 215" fill="none" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="164" y="193" text-anchor="middle" font-size="14" class="bold">Redis RAM</text>
+  <text x="164" y="221" text-anchor="middle" font-size="10" class="mono muted">active dataset</text>
+  <path d="M246 202H349" fill="none" stroke="var(--blue, #2563eb)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <circle class="pulse" r="4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M246 202H349"/></circle>
+  <text x="298" y="188" text-anchor="middle" font-size="10" class="bold" fill="var(--blue, #2563eb)">writes</text>
+  <path d="M356 202V138H430" fill="none" stroke="var(--amber, #b45309)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M356 202V266H430" fill="none" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- RDB snapshot lane -->
+  <rect x="438" y="106" width="250" height="90" rx="13" fill="var(--amber-bg, #fffbeb)" stroke="var(--amber-border, #fcd34d)" stroke-width="1.5"/>
+  <text x="458" y="132" font-size="13" class="bold" fill="var(--amber, #b45309)">RDB · point-in-time image</text>
+  <path d="M462 150H504M462 160H504M462 170H493" stroke="var(--amber, #b45309)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M512 147H536V174H512Z" fill="var(--surface, #ffffff)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="559" y="158" font-size="10" class="muted">Periodic snapshot file</text>
+  <text x="559" y="176" font-size="10" class="bold">Compact restore point</text>
+
+  <!-- AOF log lane -->
+  <rect x="438" y="222" width="250" height="90" rx="13" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)" stroke-width="1.5"/>
+  <text x="458" y="248" font-size="13" class="bold" fill="var(--teal, #0f766e)">AOF · append write operations</text>
+  <path d="M461 266H496M461 277H514M461 288H487" stroke="var(--teal, #0f766e)" stroke-width="2" stroke-linecap="round"/>
+  <text x="533" y="270" font-size="10" class="mono">SET · HSET · INCR</text>
+  <text x="533" y="291" font-size="10" class="bold">fsync sets recovery window</text>
+
+  <!-- Recovery path -->
+  <path d="M688 151H730V190H751" fill="none" stroke="var(--amber, #b45309)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M688 267H730V230H751" fill="none" stroke="var(--teal, #0f766e)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="758" y="171" width="164" height="78" rx="12" fill="var(--surface, #ffffff)" stroke="var(--border, #cbd5e1)" stroke-width="1.5"/>
+  <text x="840" y="196" text-anchor="middle" font-size="12" class="bold">Restart</text>
+  <text x="840" y="216" text-anchor="middle" font-size="10" class="muted">load snapshot, then</text>
+  <text x="840" y="232" text-anchor="middle" font-size="10" class="muted">replay available log</text>
+  <path d="M840 249V295" stroke="var(--line, #94a3b8)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="758" y="302" width="164" height="40" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="840" y="327" text-anchor="middle" font-size="11" class="bold">Recovered RAM state</text>
+
+  <rect x="42" y="306" width="360" height="48" rx="10" fill="var(--surface, #ffffff)" stroke="var(--border, #cbd5e1)"/>
+  <text x="62" y="326" font-size="10.5" class="bold">No persistence</text>
+  <text x="62" y="343" font-size="10" class="muted">Useful for disposable caches; restart starts empty.</text>
+  <text x="928" y="376" text-anchor="end" font-size="10" class="muted">Persistence helps recovery; keep independent, tested backups.</text>
+</svg>

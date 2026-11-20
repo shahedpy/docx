@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Redis Key Expiration and Memory Eviction</title>
+  <desc id="desc">Expiration removes a key when its own deadline passes. Eviction is triggered by maxmemory pressure and chooses candidates according to allkeys, volatile, or noeviction policy.</desc>
+  <defs>
+    <style>
+      :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#93c5fd; --amber:#b45309; --amber-bg:#fffbeb; --amber-border:#fcd34d; --red:#b91c1c; --red-bg:#fef2f2; --green:#047857; --green-bg:#ecfdf5; --green-border:#6ee7b7; --border:#cbd5e1; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#111827; --surface:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --blue:#93c5fd; --blue-bg:#172554; --blue-border:#1d4ed8; --amber:#fcd34d; --amber-bg:#451a03; --amber-border:#92400e; --red:#fca5a5; --red-bg:#450a0a; --green:#6ee7b7; --green-bg:#022c22; --green-border:#065f46; --border:#475569; } }
+      text { font-family:Inter,Arial,sans-serif; fill:var(--text, #0f172a); } .muted { fill:var(--muted, #475569); } .bold { font-weight:700; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="398" rx="18" fill="var(--bg, #f8fafc)" stroke="var(--border, #cbd5e1)"/>
+  <text x="32" y="42" font-size="12" font-weight="700" fill="var(--blue, #2563eb)">REDIS KEY LIFECYCLE</text>
+  <text x="32" y="78" font-size="27" class="bold">A deadline is different from memory pressure</text>
+  <text x="928" y="42" text-anchor="end" font-size="12" class="muted">TTL is per-key · eviction is dataset-wide</text>
+
+  <!-- TTL expiration lane -->
+  <text x="42" y="126" font-size="14" class="bold" fill="var(--blue, #2563eb)">1 · EXPIRATION</text>
+  <rect x="42" y="152" width="184" height="58" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="134" y="176" text-anchor="middle" font-size="11" class="mono bold">SET otp:42 ... EX 300</text>
+  <text x="134" y="195" text-anchor="middle" font-size="10" class="muted">key + its own TTL</text>
+  <path d="M226 181H292" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="300" y="152" width="228" height="58" rx="29" fill="var(--surface, #ffffff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <circle cx="326" cy="181" r="15" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <path d="M326 171V181L334 186" fill="none" stroke="var(--blue, #2563eb)" stroke-width="2" stroke-linecap="round"/>
+  <text x="435" y="176" text-anchor="middle" font-size="12" class="bold">Deadline reaches zero</text>
+  <text x="435" y="195" text-anchor="middle" font-size="10" class="muted">passive + active expiry</text>
+  <path d="M528 181H594" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="602" y="152" width="154" height="58" rx="10" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-opacity=".55"/>
+  <text x="679" y="176" text-anchor="middle" font-size="12" class="bold" fill="var(--red, #b91c1c)">Key is absent</text>
+  <text x="679" y="195" text-anchor="middle" font-size="10" class="muted">on the next read</text>
+  <text x="784" y="174" font-size="10" class="muted">Even if cleanup is later,</text>
+  <text x="784" y="191" font-size="10" class="muted">expired keys return as missing.</text>
+
+  <path d="M42 235H918" stroke="var(--border, #cbd5e1)" stroke-width="1.5"/>
+
+  <!-- Memory pressure lane -->
+  <text x="42" y="270" font-size="14" class="bold" fill="var(--amber, #b45309)">2 · EVICTION WHEN MAXMEMORY IS REACHED</text>
+  <rect x="42" y="292" width="164" height="54" rx="10" fill="var(--amber-bg, #fffbeb)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="124" y="314" text-anchor="middle" font-size="11" class="bold">Memory usage</text>
+  <rect x="61" y="324" width="126" height="8" rx="4" fill="var(--surface, #ffffff)" stroke="var(--amber-border, #fcd34d)"/>
+  <rect x="61" y="324" width="126" height="8" rx="4" fill="var(--amber, #b45309)"/>
+  <text x="124" y="341" text-anchor="middle" font-size="9" class="mono muted">maxmemory</text>
+  <path d="M206 319H270" stroke="var(--amber, #b45309)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M278 319L301 294L324 319L301 344Z" fill="var(--surface, #ffffff)" stroke="var(--amber-border, #fcd34d)" stroke-width="1.5"/>
+  <text x="301" y="322" text-anchor="middle" font-size="9" class="bold">policy</text>
+  <path d="M324 319H362V294H394" fill="none" stroke="var(--amber, #b45309)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M324 319H394" stroke="var(--amber, #b45309)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M324 319H362V366H394" fill="none" stroke="var(--amber, #b45309)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="400" y="280" width="184" height="28" rx="8" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="492" y="299" text-anchor="middle" font-size="10" class="bold mono">allkeys-lru / lfu</text>
+  <rect x="400" y="316" width="184" height="28" rx="8" fill="var(--green-bg, #ecfdf5)" stroke="var(--green-border, #6ee7b7)"/>
+  <text x="492" y="335" text-anchor="middle" font-size="10" class="bold mono">volatile-lru / ttl</text>
+  <rect x="400" y="352" width="184" height="28" rx="8" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-opacity=".55"/>
+  <text x="492" y="371" text-anchor="middle" font-size="10" class="bold mono" fill="var(--red, #b91c1c)">noeviction</text>
+  <path d="M584 294H626" stroke="var(--blue, #2563eb)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M584 330H626" stroke="var(--green, #047857)" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M584 366H626" stroke="var(--red, #b91c1c)" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="640" y="298" font-size="10" class="bold">Any key can be selected</text>
+  <text x="640" y="334" font-size="10" class="bold">Only keys with TTL are eligible</text>
+  <text x="640" y="370" font-size="10" class="bold">Reject data-growing writes</text>
+  <text x="928" y="379" text-anchor="end" font-size="10" class="muted">Eviction can beat TTL.</text>
+</svg>

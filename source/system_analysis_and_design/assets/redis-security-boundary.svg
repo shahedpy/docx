@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Redis Security Boundary</title>
+  <desc id="desc">Trusted application services reach Redis over a private network. Network rules, TLS, least-privilege ACL users, and protected secrets reduce exposure; public clients are blocked from the Redis port.</desc>
+  <defs>
+    <style>
+      :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --line:#94a3b8; --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#93c5fd; --teal:#0f766e; --teal-bg:#f0fdfa; --teal-border:#5eead4; --amber:#b45309; --amber-bg:#fffbeb; --amber-border:#fcd34d; --red:#b91c1c; --red-bg:#fef2f2; --border:#cbd5e1; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#111827; --surface:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --line:#64748b; --blue:#93c5fd; --blue-bg:#172554; --blue-border:#1d4ed8; --teal:#5eead4; --teal-bg:#042f2e; --teal-border:#0f766e; --amber:#fcd34d; --amber-bg:#451a03; --amber-border:#92400e; --red:#fca5a5; --red-bg:#450a0a; --border:#475569; } }
+      text { font-family:Inter,Arial,sans-serif; fill:var(--text, #0f172a); } .muted { fill:var(--muted, #475569); } .bold { font-weight:700; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line, #94a3b8)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="378" rx="18" fill="var(--bg, #f8fafc)" stroke="var(--border, #cbd5e1)"/>
+  <text x="32" y="42" font-size="12" font-weight="700" fill="var(--blue, #2563eb)">REDIS SECURITY</text>
+  <text x="32" y="78" font-size="27" class="bold">Keep Redis inside a trusted boundary</text>
+  <text x="928" y="42" text-anchor="end" font-size="12" class="muted">Private access · encrypted traffic · least privilege</text>
+
+  <!-- Public boundary and blocked traffic -->
+  <rect x="42" y="136" width="142" height="78" rx="12" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-opacity=".6"/>
+  <text x="113" y="165" text-anchor="middle" font-size="12" class="bold" fill="var(--red, #b91c1c)">Public network</text>
+  <text x="113" y="187" text-anchor="middle" font-size="10" class="muted">untrusted clients</text>
+  <path d="M184 175H242" stroke="var(--red, #b91c1c)" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M246 161V189M238 161H254M238 189H254" stroke="var(--red, #b91c1c)" stroke-width="3"/>
+  <text x="216" y="205" text-anchor="middle" font-size="9" class="bold" fill="var(--red, #b91c1c)">blocked</text>
+
+  <!-- Private network boundary -->
+  <rect x="278" y="116" width="640" height="192" rx="18" fill="var(--blue-bg, #eff6ff)" fill-opacity=".55" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="298" y="141" font-size="11" class="bold" fill="var(--blue, #2563eb)">PRIVATE SERVICE NETWORK</text>
+  <rect x="304" y="170" width="156" height="76" rx="12" fill="var(--surface, #ffffff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="382" y="198" text-anchor="middle" font-size="12" class="bold">Trusted app</text>
+  <text x="382" y="219" text-anchor="middle" font-size="10" class="muted">service identity</text>
+  <path d="M460 208H611" stroke="var(--teal, #0f766e)" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="470" y="174" width="104" height="28" rx="14" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)"/>
+  <text x="522" y="193" text-anchor="middle" font-size="9.5" class="bold">TLS + ACL user</text>
+  <ellipse cx="682" cy="174" rx="70" ry="18" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)" stroke-width="1.5"/>
+  <path d="M612 174V237C612 247 643 256 682 256S752 247 752 237V174" fill="var(--teal-bg, #f0fdfa)" stroke="var(--teal-border, #5eead4)" stroke-width="1.5"/>
+  <path d="M612 197C612 207 643 216 682 216S752 207 752 197M612 219C612 229 643 238 682 238S752 229 752 219" fill="none" stroke="var(--teal-border, #5eead4)"/>
+  <text x="682" y="204" text-anchor="middle" font-size="13" class="bold">Redis</text>
+  <text x="682" y="228" text-anchor="middle" font-size="9.5" class="muted">private endpoint</text>
+  <rect x="786" y="166" width="104" height="86" rx="11" fill="var(--surface, #ffffff)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="838" y="191" text-anchor="middle" font-size="10" class="bold" fill="var(--amber, #b45309)">ACL scope</text>
+  <text x="838" y="211" text-anchor="middle" font-size="9" class="mono">~cache:*</text>
+  <text x="838" y="229" text-anchor="middle" font-size="9" class="mono">+get +set</text>
+  <path d="M752 208H786" stroke="var(--line, #94a3b8)" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+  <!-- Credential handling -->
+  <path d="M382 246V278H442" fill="none" stroke="var(--amber, #b45309)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="442" y="261" width="246" height="34" rx="9" fill="var(--amber-bg, #fffbeb)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="565" y="283" text-anchor="middle" font-size="10.5" class="bold" fill="var(--amber, #b45309)">Secret manager · runtime only · rotate</text>
+  <text x="42" y="344" font-size="11" class="bold">Protected mode is a guardrail; it does not replace firewalls, ACLs, or TLS.</text>
+  <text x="904" y="344" text-anchor="end" font-size="10" class="muted">Never commit credentials or expose port 6379.</text>
+</svg>

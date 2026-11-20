@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc">
+  <title id="title">Redis Transactions and Pipelining</title>
+  <desc id="desc">Redis transactions queue commands and execute them as one isolated sequence. Pipelining batches request and response traffic to reduce round trips but does not provide transaction isolation.</desc>
+  <defs>
+    <style>
+      :root { --bg:#f8fafc; --surface:#fff; --text:#0f172a; --muted:#475569; --line:#94a3b8; --blue:#2563eb; --blue-bg:#eff6ff; --blue-border:#93c5fd; --amber:#b45309; --amber-bg:#fffbeb; --amber-border:#fcd34d; --red:#b91c1c; --red-bg:#fef2f2; --border:#cbd5e1; }
+      @media (prefers-color-scheme:dark) { :root { --bg:#111827; --surface:#1f2937; --text:#f8fafc; --muted:#cbd5e1; --line:#64748b; --blue:#93c5fd; --blue-bg:#172554; --blue-border:#1d4ed8; --amber:#fcd34d; --amber-bg:#451a03; --amber-border:#92400e; --red:#fca5a5; --red-bg:#450a0a; --border:#475569; } }
+      text { font-family:Inter,Arial,sans-serif; fill:var(--text, #0f172a); }
+      .muted { fill:var(--muted, #475569); } .bold { font-weight:700; } .mono { font-family:ui-monospace,Menlo,Consolas,monospace; }
+      .packet { fill:var(--blue, #2563eb); }
+      @media (prefers-reduced-motion:reduce) { .packet { display:none; } }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--line, #94a3b8)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="398" rx="18" fill="var(--bg, #f8fafc)" stroke="var(--border, #cbd5e1)"/>
+  <text x="32" y="42" font-size="12" font-weight="700" fill="var(--blue, #2563eb)">REDIS COMMAND GROUPS</text>
+  <text x="32" y="78" font-size="27" class="bold">Isolation or fewer network trips?</text>
+  <text x="928" y="42" text-anchor="end" font-size="12" class="muted">Two tools with different guarantees</text>
+  <path d="M480 104V360" stroke="var(--border, #cbd5e1)" stroke-width="1.5" stroke-dasharray="5 7"/>
+
+  <!-- Transaction: queued commands become one isolated execution block. -->
+  <text x="42" y="122" font-size="15" class="bold" fill="var(--blue, #2563eb)">MULTI / EXEC · ISOLATION</text>
+  <rect x="42" y="158" width="96" height="48" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="90" y="187" text-anchor="middle" font-size="12" class="bold mono">MULTI</text>
+  <path d="M138 182H170" stroke="var(--line, #94a3b8)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="176" y="148" width="170" height="68" rx="10" fill="var(--surface, #ffffff)" stroke="var(--blue-border, #93c5fd)" stroke-width="1.5"/>
+  <text x="261" y="170" text-anchor="middle" font-size="11" class="bold">Command queue</text>
+  <text x="261" y="190" text-anchor="middle" font-size="9.5" class="mono muted">SET · HINCRBY · EXPIRE</text>
+  <text x="261" y="206" text-anchor="middle" font-size="10" fill="var(--blue, #2563eb)">QUEUED</text>
+  <path d="M346 182H379" stroke="var(--line, #94a3b8)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="384" y="158" width="74" height="48" rx="10" fill="var(--blue-bg, #eff6ff)" stroke="var(--blue-border, #93c5fd)"/>
+  <text x="421" y="187" text-anchor="middle" font-size="12" class="bold mono">EXEC</text>
+  <circle class="packet" r="4"><animateMotion dur="2.2s" repeatCount="indefinite" path="M138 182H170"/></circle>
+  <circle class="packet" r="4"><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="M346 182H379"/></circle>
+  <path d="M70 244H430" stroke="var(--blue-border, #93c5fd)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M70 244H430" stroke="var(--blue, #2563eb)" stroke-width="2" stroke-linecap="round"/>
+  <text x="250" y="270" text-anchor="middle" font-size="11" class="bold">Other clients wait until EXEC completes</text>
+  <text x="42" y="305" font-size="11" class="muted">WATCH can abort if a watched key changed.</text>
+  <rect x="42" y="326" width="416" height="38" rx="8" fill="var(--red-bg, #fef2f2)" stroke="var(--red, #b91c1c)" stroke-opacity=".5"/>
+  <text x="250" y="350" text-anchor="middle" font-size="11" class="bold" fill="var(--red, #b91c1c)">Isolated execution · no automatic rollback</text>
+
+  <!-- Pipeline: group several requests into one network flight, but no transaction guarantee. -->
+  <text x="510" y="122" font-size="15" class="bold" fill="var(--amber, #b45309)">PIPELINE · FEWER ROUND TRIPS</text>
+  <rect x="520" y="158" width="112" height="62" rx="10" fill="var(--amber-bg, #fffbeb)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="576" y="182" text-anchor="middle" font-size="11" class="bold">Client</text>
+  <text x="576" y="201" text-anchor="middle" font-size="9.5" class="mono muted">GET · SET · INCR</text>
+  <path d="M632 176H830" stroke="var(--amber, #b45309)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M830 200H632" stroke="var(--line, #94a3b8)" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="834" y="158" width="88" height="62" rx="10" fill="var(--surface, #ffffff)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="878" y="182" text-anchor="middle" font-size="11" class="bold">Redis</text>
+  <text x="878" y="201" text-anchor="middle" font-size="9.5" class="muted">ordered replies</text>
+  <circle class="packet" r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M632 176H830"/></circle>
+  <text x="726" y="158" text-anchor="middle" font-size="10" class="bold" fill="var(--amber, #b45309)">one command batch</text>
+  <text x="726" y="236" text-anchor="middle" font-size="10" class="muted">one response batch</text>
+  <text x="520" y="270" font-size="11" class="bold">Commands run in order, but are not isolated.</text>
+  <text x="520" y="292" font-size="11" class="muted">Use for independent bulk reads or writes.</text>
+  <rect x="520" y="326" width="402" height="38" rx="8" fill="var(--amber-bg, #fffbeb)" stroke="var(--amber-border, #fcd34d)"/>
+  <text x="721" y="350" text-anchor="middle" font-size="11" class="bold" fill="var(--amber, #b45309)">Lower network overhead · bound batch size</text>
+</svg>

@@ -648,9 +648,8 @@ Redis
 ~~~~~
 
 Redis is an open-source, in-memory data store supporting rich data structures, persistence,
-and clustering. For an in-depth architectural guide to the seven native structures, memory
-encodings, streaming consumer groups, and proximity queries, see
-:doc:`Redis Architecture and Data Structures <redis>`.
+and clustering. For an in-depth guide to Redis data structures, caching, key expiry, messaging,
+persistence, and operations, see :doc:`Redis Architecture and Data Structures <redis>`.
 
 **Core Capabilities:**
 
@@ -660,15 +659,12 @@ encodings, streaming consumer groups, and proximity queries, see
   (append-only file log).
 - **High Availability:** Redis Sentinel provides master monitoring and automatic failover;
   Redis Cluster provides automatic sharding across 16,384 hash slots.
-- **Atomic Operations:** Single-threaded event loop processes commands atomically, eliminating
-  race conditions on operations like ``INCR``, ``LPUSH``, and Lua script execution.
+- **Atomic Operations:** Individual commands such as ``INCR`` execute without another command
+  interleaving on the same server. Use transactions or scripts when several operations must be
+  isolated together.
 
-.. figure:: assets/redis-data-structures-and-commands.svg
-   :alt: Visual cheat sheet of the five core Redis data structures—String, Hash, List, Set, and Sorted Set—plus key TTL expiration and single-threaded atomic command execution.
-   :align: center
-   :class: topic-infographic
-
-   Core Redis (*Remote Dictionary Server*) data structures, TTL lifecycle, and atomic commands.
+Use the canonical Redis guide for the :ref:`data structure decision matrix <redis-cheat-sheet>`
+and Redis-specific command examples.
 
 **Common Redis Commands and Use Cases:**
 
@@ -727,7 +723,7 @@ Technology Decision Matrix
      - Native hashes, lists, sets, sorted sets.
      - String key / byte blob values only.
    * - **Multithreading**
-     - Single-threaded command engine (I/O threaded).
+     - Serialized command execution with threaded I/O.
      - Full multi-threaded concurrency.
    * - **Persistence**
      - Configurable RDB snapshots and AOF logs.

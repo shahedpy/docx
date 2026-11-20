@@ -23,8 +23,8 @@ Choosing the right native data structure fundamentally changes how you design ba
 systems:
 
 - Eliminates object serialization and deserialization penalties.
-- Replaces expensive database row locks with single-threaded atomic operations.
-- Delivers predictable sub-millisecond read and write latency at scale.
+- Provides atomic data operations that can replace application-side read-modify-write loops.
+- Can deliver very low in-memory latency when network, workload, and sizing allow.
 - Simplifies backend code by offloading queues, deduplication, rankings, and geofencing directly to memory.
 
 .. _redis-core-architecture:
@@ -39,20 +39,71 @@ that power Redis performance:
    All data resides in physical RAM, delivering sub-millisecond response times. Optional
    persistence is achieved via **RDB** (compact point-in-time snapshots) and **AOF**
    (Append-Only File logging every write command with configurable ``fsync`` policies).
-2. **Single-Threaded Event Loop (I/O Multiplexing):**
-   Redis executes client commands on a single thread using an event loop backed by non-blocking
-   I/O multiplexers (such as ``epoll`` on Linux or ``kqueue`` on macOS/BSD). Because commands
-   execute sequentially on one thread, operations like ``INCR``, ``LPUSH``, and Lua scripts
-   are **strictly atomic** without thread locking overhead or race conditions.
+2. **Serialized Command Execution:**
+   Each Redis command runs without another command interleaving on the same server. This makes
+   a single command such as ``INCR`` atomic relative to other clients. Redis can use threads for
+   I/O and background work, so this guarantee describes command execution, not every part of the
+   server or a multi-command application workflow.
 3. **Internal Encodings (Memory Optimization):**
    Redis transparently selects optimal low-level C data structures based on element count
    and payload size. Small collections use contiguous memory arrays (like ``listpack``
    and ``intset``) that maximize CPU L1/L2 cache locality and reduce memory pointers,
    automatically upgrading to hash tables or skip lists as collections grow.
 4. **High Availability and Horizontal Partitioning:**
-   **Redis Sentinel** provides automated master-replica monitoring, health checks, and
-   failover. **Redis Cluster** provides horizontal scalability by sharding keys across
-   16,384 hash slots using CRC16 hashing.
+   **Redis Sentinel** provides automated master-replica monitoring and failover for a
+   non-clustered deployment. **Redis Cluster** partitions keys across 16,384 hash slots and can
+   also promote replicas after failures. Both use asynchronous replication by default, so a
+   failover can lose recent acknowledged writes.
+
+Persistence: What Survives a Restart
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Redis keeps the active dataset in memory. Persistence settings determine which recent state can
+be reconstructed after a process or host restart; they do not replace off-host backups.
+
+.. figure:: assets/redis-persistence-options.svg
+   :alt: Redis writes in-memory changes to optional RDB snapshots and AOF logs. A snapshot restores a point-in-time dataset, while an append-only log replays writes; the recovery point depends on save and fsync settings.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   RDB snapshots and AOF logs preserve different views of Redis state for restart recovery.
+
+- **RDB snapshots** save a compact point-in-time image. Recovery starts from the last completed
+  snapshot, so writes since then may be missing after an unexpected failure.
+- **AOF persistence** records write operations and replays them at startup. Its potential data
+  loss depends on the configured ``appendfsync`` policy; ``everysec`` usually trades a small
+  recovery window for lower write overhead than syncing every write.
+- **Both enabled** provides both recovery options; Redis uses the AOF data when loading if it is
+  available. Choose settings based on the data-loss window the application can tolerate.
+
+For a backup, copy and retain recovery files outside the Redis host, and regularly test a restore.
+
+Replication, Sentinel, and Cluster
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Replication copies a primary's write stream to one or more replicas. Replication is asynchronous
+by default: the primary can acknowledge a write before replicas have applied it.
+
+.. figure:: assets/redis-availability-and-cluster.svg
+   :alt: A comparison of Redis Sentinel and Redis Cluster. Sentinel monitors one primary and its replicas and can promote a replica; Cluster distributes hash slots across primary nodes with replicas for failover.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Sentinel adds monitoring and failover; Cluster adds data sharding as well as replica failover.
+
+- **Replication** provides read replicas and a copy of primary data, but replication alone does
+  not automatically redirect clients after a failure.
+- **Sentinel** monitors a non-clustered primary and its replicas. A quorum can authorize failover,
+  promote a replica, and tell clients how to find the current primary.
+- **Cluster** divides the key space into 16,384 hash slots and assigns slot ranges to primary
+  nodes. Replicas can take over a primary's slots, but clients and multi-key operations must
+  account for the cluster's slot routing rules.
+
+Neither replication nor automatic failover makes Redis strongly consistent. If acknowledged
+writes must never be lost, define that durability requirement separately and choose a system and
+recovery design that can meet it.
 
 ---
 
@@ -70,7 +121,7 @@ the string length explicitly. This enables :math:`O(1)` length lookups and preve
 overflow vulnerabilities common in standard C strings.
 
 .. figure:: assets/redis-strings-caching-and-counters.svg
-   :alt: Illustrates the simplest Redis structure showing scalar key-value storage with TTL expiration for API responses and single-threaded atomic counter increments without concurrency races.
+   :alt: Illustrates Redis string storage with TTL expiration for API responses and atomic counter increments without concurrency races.
    :align: center
    :width: 100%
    :class: topic-infographic
@@ -452,6 +503,72 @@ Redis in Action: Streams
 
 **Complexity:** :math:`O(1)` for appending events (``XADD``) and acknowledging (``XACK``); :math:`O(\log N + M)` for reading range slices (``XRANGE``).
 
+Redis Pub/Sub: Live Fan-Out Without Replay
+------------------------------------------
+
+Redis Pub/Sub sends a published message to clients that are subscribed to a channel at that
+moment. Redis does not store the message for disconnected subscribers, and delivery is
+**at-most-once**: a subscriber that is offline or cannot process a message will not receive a
+retry.
+
+.. figure:: assets/redis-pubsub-delivery-vs-streams.svg
+   :alt: A Redis Pub/Sub publisher sends a live message to every connected channel subscriber, while a disconnected subscriber misses it. A Redis Stream retains entries for later reads and supports consumer-group acknowledgments.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Choose Pub/Sub for live broadcasts; use Streams when consumers need retained entries or acknowledgment.
+
+.. code-block:: text
+
+   # Subscriber connection
+   SUBSCRIBE notifications
+
+   # Publisher connection
+   PUBLISH notifications "New message received"
+
+Pub/Sub channels are independent of Redis keys and logical database numbers. Prefix channel
+names with an environment or application name when isolation between deployments is needed.
+Use Pub/Sub for transient signals such as live UI updates or cache invalidation hints. Use
+:ref:`Redis Streams <redis-streams>` when consumers need replay, pending-entry recovery, or
+consumer groups.
+
+Transactions and Pipelining
+---------------------------
+
+Transactions and pipelines both send groups of commands, but they solve different problems.
+``MULTI`` and ``EXEC`` run queued commands as one isolated sequence. A pipeline reduces network
+round trips by sending multiple commands before reading their replies; it does not make them an
+isolated transaction.
+
+.. figure:: assets/redis-transactions-and-pipelining.svg
+   :alt: A comparison showing MULTI and EXEC queueing commands for one isolated execution block, while a pipeline batches commands and replies to reduce network round trips without isolation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Use a transaction for isolation and a pipeline for fewer request-response round trips.
+
+.. code-block:: text
+
+   # Queue commands; EXEC runs the sequence without another client's command in the middle
+   MULTI
+   SET cart:{42}:item:7 2
+   HINCRBY cart:{42}:totals items 1
+   EXEC
+
+   # WATCH adds optimistic concurrency control; a changed watched key aborts EXEC
+   WATCH inventory:42
+   GET inventory:42
+   MULTI
+   DECR inventory:42
+   EXEC
+
+Redis transactions do not roll back commands that fail during execution. Validate assumptions
+before queuing work, and use ``WATCH`` when the transaction must abort if a key changed since it
+was read. Pipelines are useful for independent bulk operations; keep batches bounded because the
+server holds queued replies until the client reads them.
+
 ---
 
 .. _redis-geospatial:
@@ -580,12 +697,99 @@ Use these rapid selection triggers when architecting features:
 - **Need radius proximity searches on physical coordinates?** → Choose **Geospatial** (``GEOADD`` / ``GEOSEARCH``).
 - **Need simple key-value lookups or atomic integer counters?** → Choose **String** (``SET ... EX`` / ``INCR``).
 
+Key Expiration and Memory Eviction
+----------------------------------
+
+Expiration and eviction both remove keys, but they have different triggers. An expiration is a
+per-key deadline. Eviction is a memory-pressure policy that runs when the configured ``maxmemory``
+limit is reached; it can remove a key before its TTL ends.
+
+.. figure:: assets/redis-key-expiration-and-eviction.svg
+   :alt: Two Redis key-removal paths: a key expires when its TTL deadline passes, while memory pressure at maxmemory invokes an allkeys or volatile eviction policy, or rejects data-growing writes under noeviction.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   TTL controls a key's lifetime; maxmemory eviction responds to memory pressure.
+
+.. code-block:: text
+
+   # Set an expiring key and inspect its remaining lifetime
+   SET otp:login:42 781204 EX 300
+   TTL otp:login:42
+
+   # Example cache policy in redis.conf
+   maxmemory 256mb
+   maxmemory-policy allkeys-lru
+
+``TTL`` returns ``-2`` when a key is missing or expired and ``-1`` when it has no expiration.
+``EXPIRE`` and ``PEXPIRE`` set a deadline; ``PERSIST`` removes that deadline. Redis removes
+expired keys lazily when accessed and also samples keys in the background, so an expired key is
+treated as absent even if physical memory reclamation has not happened yet.
+
+Common ``maxmemory-policy`` choices include:
+
+- **``allkeys-lru`` / ``allkeys-lfu``:** Choose candidates across the full keyspace. These fit
+  cache-only datasets where any key may be recomputed.
+- **``volatile-lru`` / ``volatile-lfu`` / ``volatile-ttl``:** Choose only keys that have an
+  expiration set. If no keys have a TTL, these policies act like ``noeviction``.
+- **``noeviction``:** Preserve existing keys and reject commands that would add data when the
+  limit is reached. Applications must handle those write errors.
+
+Pick a policy based on which keys can safely be recomputed or removed. Keep durable records out
+of an evicting cache workload when possible, and monitor memory, expired-key, and eviction
+counters with ``INFO``.
+
+Redis as an Application Cache
+-----------------------------
+
+Redis provides the fast shared store; the application still owns cache population and freshness
+rules. In a cache-aside read, check Redis first, load the authoritative database on a miss, then
+write the value with a finite TTL. For the full pattern, invalidation trade-offs, and stampede
+protection, see :ref:`Cache-Aside <caching-cache-aside>` and :doc:`Caching <caching>`.
+
+.. code-block:: text
+
+   GET cache:product:42
+   # On a miss, the application reads product 42 from the database, then:
+   SET cache:product:42 '{"id":42,"available":true}' EX 300
+
+For updates, write the database first and delete the corresponding cache key next. A finite TTL
+limits how long a missed invalidation can leave stale data. Add jitter to groups of similar TTLs
+to reduce synchronized expiration spikes.
+
 ---
 
 .. _redis-production-best-practices:
 
 Production Best Practices and Anti-Patterns
 -------------------------------------------
+
+Security Boundaries
+~~~~~~~~~~~~~~~~~~~
+
+Redis should be reachable only by trusted application services. Bind it to a private interface,
+restrict access with network rules, and do not expose the Redis port directly to the public
+internet.
+
+.. figure:: assets/redis-security-boundary.svg
+   :alt: A Redis security boundary places the server on a private network reachable by trusted applications, with TLS for connections, ACL rules for users, key patterns and commands, and secrets stored outside source code.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Protect Redis with a private network boundary, encrypted connections, and least-privilege ACLs.
+
+- Create named ACL users with only the commands and key patterns each service needs; avoid
+  sharing an unrestricted account across applications.
+- Use TLS when traffic crosses networks that are not fully trusted. Redis authentication alone
+  does not encrypt credentials or data in transit.
+- Keep credentials in a secret manager or protected runtime configuration, rotate them, and
+  never commit them to application code or logs.
+- Treat protected mode as a safety guard, not a replacement for network isolation, ACLs, or TLS.
+
+See the :doc:`backend security guide <../backend/web_security_threats>` for broader application
+security practices.
 
 Key Naming Conventions
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -606,8 +810,8 @@ Production Anti-Patterns to Avoid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. **Never Run ``KEYS *`` in Production:**
-   ``KEYS`` scans the entire key space synchronously, freezing the single-threaded event loop
-   for seconds or minutes. Always use cursor-based non-blocking iteration with ``SCAN``,
+   ``KEYS`` scans the entire key space synchronously, blocking Redis command execution for
+   seconds or minutes. Always use cursor-based iteration with ``SCAN``,
    ``HSCAN``, ``SSCAN``, or ``ZSCAN``.
 2. **Prevent Giant Keys (Unbounded Collections):**
    Avoid letting a single list, set, or hash grow beyond 10,000 elements. Very large collections
@@ -630,3 +834,17 @@ Related Topics
 - :doc:`event_driven_systems` covers messaging architectures, Kafka, RabbitMQ, and consumer groups.
 - :doc:`../backend/rest_api_design_patterns` covers HTTP caching headers and API contracts.
 - :doc:`../system_analysis_and_design/system_design` covers end-to-end distributed systems architecture.
+
+Official Redis Documentation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- `Redis data types <https://redis.io/docs/latest/develop/data-types/>`_
+- `Pub/Sub <https://redis.io/docs/latest/develop/pubsub/>`_
+- `Transactions <https://redis.io/docs/latest/develop/using-commands/transactions/>`_
+- `Pipelining <https://redis.io/docs/latest/manual/pipelining/>`_
+- `Key eviction <https://redis.io/docs/latest/reference/eviction/>`_
+- `Persistence <https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/>`_
+- `Replication <https://redis.io/docs/latest/operate/oss_and_stack/management/replication/>`_
+- `Sentinel <https://redis.io/docs/latest/management/sentinel/>`_ and
+  `Cluster scaling <https://redis.io/docs/latest/management/scaling/>`_
+- `Security <https://redis.io/docs/latest/manual/security/>`_
