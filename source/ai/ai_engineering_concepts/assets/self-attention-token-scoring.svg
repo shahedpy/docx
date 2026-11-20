@@ -178,6 +178,18 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #A04B0D;
+        --diagram-green-label: #15803D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-green-label: #34D399;
+        }
+      }
     </style>
     <filter id="box-shadow" x="-5%" y="-5%" width="110%" height="114%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -217,7 +229,7 @@
     <!-- Query Q -->
     <g transform="translate(14, 102)">
       <rect width="226" height="48" rx="6" fill="var(--q-bg)" stroke="var(--q-border)" stroke-width="1" />
-      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--q-color)">Query (Q) = X · W_Q</text>
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" style="fill: var(--diagram-amber-label)">Query (Q) = X · W_Q</text>
       <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text)">"What am I looking for?"</text>
     </g>
 
@@ -255,7 +267,7 @@
       <text x="134" y="18" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">SCALED DOT-PRODUCT ATTENTION</text>
       <text x="134" y="38" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Attention(Q, K, V) =</text>
       <text x="134" y="55" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">
-        softmax( <tspan fill="var(--q-color)">Q</tspan>·<tspan fill="var(--k-color)">K</tspan>ᵀ / √dₖ ) · <tspan fill="var(--v-color)">V</tspan>
+        softmax( <tspan style="fill: var(--diagram-amber-label)">Q</tspan>·<tspan fill="var(--k-color)">K</tspan>ᵀ / √dₖ ) · <tspan fill="var(--v-color)">V</tspan>
       </text>
     </g>
 
@@ -284,7 +296,7 @@
       <g transform="translate(0, 96)">
         <rect width="268" height="52" rx="6" fill="var(--heat-high-bg)" stroke="var(--heat-high-border)" stroke-width="1" />
         <circle cx="16" cy="26" r="8" fill="var(--heat-high-border)" />
-        <text x="16" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+        <text x="16" y="30" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" text-anchor="middle" style="fill: #26364D">C</text>
         <text x="32" y="17" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="700" fill="var(--heat-high-text)">Softmax Normalization</text>
         <text x="32" y="31" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Normalizes scores to probabilities</text>
         <text x="32" y="44" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="var(--heat-high-text)">All weights sum strictly to 1.0 (100%)</text>
@@ -321,10 +333,10 @@
 
       <!-- Token: bank (Self-reference) -->
       <g transform="translate(10, 44)">
-        <text x="0" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--q-color)" font-weight="700">Key: "bank"</text>
+        <text x="0" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label)">Key: "bank"</text>
         <rect x="74" y="2" width="100" height="12" rx="3" fill="var(--diagram-border-subtle)" />
         <rect x="74" y="2" width="32" height="12" rx="3" fill="var(--q-color)" />
-        <text x="182" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" fill="var(--q-color)" font-weight="700">0.07</text>
+        <text x="182" y="12" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label)">0.07</text>
       </g>
 
       <!-- Token: of -->
@@ -354,7 +366,7 @@
       </text>
       <text x="12" y="52" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">These example weights combine</text>
       <text x="12" y="66" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">value vectors; they are not percentages of meaning.</text>
-      <text x="12" y="82" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--out-accent)">Output includes information from other tokens.</text>
+      <text x="12" y="82" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" style="fill: var(--diagram-green-label)">Output includes information from other tokens.</text>
     </g>
 
     <!-- Outer border -->
