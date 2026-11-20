@@ -103,6 +103,16 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #A8B6C8;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/></filter>
     <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent, #007C83)"/></marker>
@@ -118,8 +128,8 @@
   <text x="80" y="312" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="20" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="270" data-safe-height="262"><tspan x="80" dy="0">reports/</tspan><tspan x="80" dy="26">daily.csv</tspan><tspan x="80" dy="26">weekly.csv</tspan><tspan x="80" dy="26">notes.txt</tspan></text>
   <rect x="670" y="210" width="470" height="360" rx="22" fill="var(--diagram-surface-strong, #ECFEFF)" stroke="var(--diagram-accent, #007C83)" stroke-width="1.5"/>
   <text x="695" y="259" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="25" font-weight="700" fill="var(--diagram-text, #172033)" text-anchor="start" data-safe-width="420" data-safe-height="32"><tspan x="695" dy="0">S3 BUCKET</tspan></text>
-  <text x="695" y="315" font-family="Menlo,monospace" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="420" data-safe-height="90"><tspan x="695" dy="0">reports/daily.csv</tspan><tspan x="695" dy="30">reports/weekly.csv</tspan><tspan x="695" dy="30">reports/notes.txt</tspan></text>
-  <text x="695" y="491" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="420" data-safe-height="29"><tspan x="695" dy="0">Prefix: reports/</tspan></text>
+  <text x="695" y="315" font-family="Menlo,monospace" font-size="23" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="420" data-safe-height="90"><tspan x="695" dy="0" style="fill: var(--diagram-slate-label)">reports/daily.csv</tspan><tspan x="695" dy="30" style="fill: var(--diagram-slate-label)">reports/weekly.csv</tspan><tspan x="695" dy="30" style="fill: var(--diagram-slate-label)">reports/notes.txt</tspan></text>
+  <text x="695" y="491" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="22" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="start" data-safe-width="420" data-safe-height="29"><tspan x="695" dy="0" style="fill: var(--diagram-slate-label)">Prefix: reports/</tspan></text>
   <!-- Copy or sync uploads selected local data -->
   <path d="M370 330H670" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0.9" aria-hidden="true" focusable="false">
@@ -127,7 +137,7 @@
   <text x="520" y="305" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="230" data-safe-height="23"><tspan x="520" dy="0">copy / sync</tspan></text>
   <!-- Copy can download selected object data -->
   <path d="M670 440H370" fill="none" stroke="var(--diagram-accent, #007C83)" stroke-width="3.5" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" opacity="0.9" aria-hidden="true" focusable="false">
+  <circle class="flow-packet" r="4" fill="var(--diagram-accent, #007C83)" aria-hidden="true" focusable="false" opacity="0">
     <set attributeName="opacity" to="1" begin="0.55s" /><animateMotion dur="2.8s" begin="0.55s" calcMode="linear" repeatCount="indefinite" path="M670 440H370" /></circle>
   <text x="520" y="415" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="18" font-weight="700" fill="var(--diagram-accent, #007C83)" text-anchor="middle" data-safe-width="230" data-safe-height="23"><tspan x="520" dy="0">copy to local</tspan></text>
   <path d="M60 630H1140" fill="none" stroke="var(--diagram-border, #D8E2EC)" stroke-width="1" stroke-linejoin="round"/>
