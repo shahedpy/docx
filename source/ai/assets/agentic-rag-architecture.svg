@@ -189,48 +189,6 @@
     <text x="36" y="82" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="400" fill="var(--diagram-text-muted)">Aggregator agent decomposing queries, routing subtasks to specialized agents across MCP, web, and cloud engines.</text>
   </g>
 
-  <!-- FLOW PATHS (Declared before nodes so they glide underneath cleanly) -->
-  <!-- User Query Outbound Flow: Straight horizontal line from User Query (132, 249) to Aggregator Card (176, 249) -->
-  <path id="path-ag-query" d="M 132 249 L 176 249" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
-  <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.2s" />
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.2s" path="M 132 249 L 176 249" />
-  </circle>
-
-  <!-- Clean Straight Horizontal Return Flow: Aggregator Card (176, 328) to User Output (132, 328) -->
-  <path id="path-ag-final-return" d="M 176 328 L 132 328" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
-  <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
-    <set attributeName="opacity" to="1" begin="1.8s" />
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s" path="M 176 328 L 132 328" />
-  </circle>
-
-  <!-- Subtask Delegation: Separate Non-Overlapping Channels for Agent 1, Agent 2, Agent 3 -->
-  <!-- Agent 1 (Blue): Starts at y=233, turns UP at x=518 to y=165, enters Agent 1 at (530, 165) -->
-  <path id="path-del-agent1" d="M 494 233 L 518 233 L 518 165 L 530 165" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-accent)" />
-  <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.6s" />
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.6s" path="M 494 233 L 518 233 L 518 165 L 530 165" />
-  </circle>
-
-  <!-- Agent 2 (Green): Straight horizontal channel across open space at y=249 to Agent 2 at (530, 249) -->
-  <path id="path-del-agent2" d="M 494 249 L 530 249" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success)" />
-  <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s" />
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 494 249 L 530 249" />
-  </circle>
-
-  <!-- Agent 3 (Yellow): Starts at y=265, turns DOWN at x=518 to y=328, enters Agent 3 at (530, 328) -->
-  <path id="path-del-agent3" d="M 494 265 L 518 265 L 518 328 L 530 328" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-warning)" />
-  <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
-    <set attributeName="opacity" to="1" begin="1.0s" />
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.0s" path="M 494 265 L 518 265 L 518 328 L 530 328" />
-  </circle>
-
-  <!-- Subagents to Engines -->
-  <path id="path-ag1-mcp" d="M 675 165 L 700 165" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
-  <path id="path-ag2-search" d="M 675 249 L 700 249" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
-  <path id="path-ag3-cloud" d="M 675 328 L 700 328" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
-
   <!-- COLUMN 1: Client / User Node (width=96, generous 44px gap to next card) -->
   <g id="ag-node-user" filter="url(#shadow)">
     <rect x="36" y="98" width="96" height="268" rx="10" fill="var(--diagram-surface)" />
@@ -419,6 +377,67 @@
 
     <!-- Card Border in Front -->
     <rect x="700" y="98" width="224" height="268" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- FLOW PATHS (Rendered across columns directly connecting inner component cards) -->
+  <g id="flow-paths">
+    <!-- User Query Outbound Flow: Straight horizontal line from User Query button (124, 249) to Aggregator Agent Brain (188, 249) -->
+    <path id="path-ag-query" d="M 124 249 L 188 249" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.2s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.2s" path="M 124 249 L 188 249" />
+    </circle>
+
+    <!-- Clean Straight Horizontal Return Flow: Generative Model (188, 328) to User Output button (124, 328) -->
+    <path id="path-ag-final-return" d="M 188 328 L 124 328" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+    <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s" path="M 188 328 L 124 328" />
+    </circle>
+
+    <!-- Subtask Delegation: Separate Non-Overlapping Channels connecting Aggregator Brain directly to Specialized Subagent Cards -->
+    <!-- Agent 1 (Blue): Starts at Aggregator Brain (494, 233), smoothly rounds UP at x=518 to y=165, enters Local Agent inner card at (540, 165) -->
+    <path id="path-del-agent1" d="M 494 233 L 510 233 Q 518 233 518 225 L 518 173 Q 518 165 526 165 L 540 165" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.6s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.6s" path="M 494 233 L 510 233 Q 518 233 518 225 L 518 173 Q 518 165 526 165 L 540 165" />
+    </circle>
+
+    <!-- Agent 2 (Green): Straight horizontal channel from Aggregator Brain (494, 249) into Search Agent inner card at (540, 249) -->
+    <path id="path-del-agent2" d="M 494 249 L 540 249" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-success)" />
+    <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 494 249 L 540 249" />
+    </circle>
+
+    <!-- Agent 3 (Yellow): Starts at Aggregator Brain (494, 265), smoothly rounds DOWN at x=518 to y=328, enters Cloud Agent inner card at (540, 328) -->
+    <path id="path-del-agent3" d="M 494 265 L 510 265 Q 518 265 518 273 L 518 320 Q 518 328 526 328 L 540 328" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.0s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.0s" path="M 494 265 L 510 265 Q 518 265 518 273 L 518 320 Q 518 328 526 328 L 540 328" />
+    </circle>
+
+    <!-- Subagents to Engines: Directly connecting Subagent inner cards to Resource Engine inner cards -->
+    <!-- Local Agent (665, 165) -> MCP Server (712, 165) -->
+    <path id="path-ag1-mcp" d="M 665 165 L 712 165" fill="none" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+    <circle r="4" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.2s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 665 165 L 712 165" />
+    </circle>
+
+    <!-- Search Agent (665, 249) -> Search APIs (712, 249) -->
+    <path id="path-ag2-search" d="M 665 249 L 712 249" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+    <circle r="4" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.4s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.4s" path="M 665 249 L 712 249" />
+    </circle>
+
+    <!-- Cloud Agent (665, 328) -> Cloud SDK (712, 328) -->
+    <path id="path-ag3-cloud" d="M 665 328 L 712 328" fill="none" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
+    <circle r="4" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.6s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.6s" path="M 665 328 L 712 328" />
+    </circle>
   </g>
 
   <!-- Bottom Takeaway Banner (Dual-line formatted, explicit column alignment) -->

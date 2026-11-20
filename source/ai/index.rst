@@ -77,10 +77,10 @@ Follow this structured sequence to build hands-on mastery:
 13. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
-14. **Interview Preparation and System Design:**
-    Prepare for technical interviews and system design challenges in
-    :doc:`Generative AI and LLM Foundations Interview Guide <interview_questions>`,
-    covering the :ref:`13 Core LLM Foundations Questions <llm-foundations-13-questions>`
+14. **Foundations and Systems Architecture:**
+    Master language model mechanics and enterprise system design in
+    :doc:`Generative AI and LLM Foundations Guide <llm_foundations>`,
+    covering the :ref:`13 Core LLM Foundations Topics <llm-foundations-13-questions>`
     (from token mechanics to MCP and agents) alongside senior architectural pillars and production triage.
 
 .. toctree::
@@ -99,5 +99,5 @@ Follow this structured sequence to build hands-on mastery:
    evaluation_and_observability
    production_deployment
    ollama
-   interview_questions
+   llm_foundations
    resources

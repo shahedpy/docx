@@ -1,23 +1,23 @@
-.. _genai-interview-questions:
-.. _llm-foundations-interview-questions:
+.. _genai-foundations:
+.. _llm-foundations:
 
-=====================================================
-Generative AI and LLM Foundations Interview Guide
-=====================================================
+========================================
+Generative AI and LLM Foundations Guide
+========================================
 
-This guide provides a comprehensive, production-grounded reference for technical
-interviews in Generative AI engineering, foundation model architecture, and LLM
+This guide provides a comprehensive, production-grounded reference for
+Generative AI engineering, foundation model architecture, and LLM
 systems design. It progresses from foundational mental models (the 13 core LLM
-questions) through the autoregressive inference pipeline to senior architectural
+architectural principles) through the autoregressive inference pipeline to senior architectural
 deep dives across enterprise scaling, evaluation, and security.
 
-.. figure:: assets/genai-interview-preparation-core-pillars.svg
-   :alt: Generative AI interview preparation architecture covering six core pillars: LLM Fundamentals, RAG Architecture, Autonomous Agents, Model Evaluation, Fine-Tuning and Alignment, and Production Deployment.
+.. figure:: assets/genai-architecture-core-pillars.svg
+   :alt: Generative AI systems architecture covering six core pillars: LLM Fundamentals, RAG Architecture, Autonomous Agents, Model Evaluation, Fine-Tuning and Alignment, and Production Deployment.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   The six core engineering pillars of Generative AI technical interviews.
+   The six core engineering pillars of Generative AI systems architecture.
 
 .. contents:: Table of Contents
    :depth: 2
@@ -27,21 +27,21 @@ deep dives across enterprise scaling, evaluation, and security.
 
 .. _llm-foundations-13-questions:
 
-Part I: 13 Core LLM Foundations Interview Questions
-====================================================
+Part I: 13 Core LLM Foundations and Architectural Principles
+============================================================
 
-In AI engineering interviews, interviewers evaluate whether candidates have solid,
-first-principles mental models of how language models actually work before testing
-advanced systems design. The 13 foundational questions span three progressive tiers
+In AI systems engineering, developers and architects must have solid,
+first-principles mental models of how language models actually work before designing
+advanced systems. These 13 foundational topics span three progressive tiers
 and map directly to the four stages of the LLM inference pipeline: **Tokenize → Embed → Transform → Predict**.
 
-.. figure:: assets/llm-foundations-interview-pipeline.svg
-   :alt: 13 LLM foundations interview progression roadmap mapping basic, intermediate, and advanced questions across the four stages of the LLM pipeline: Tokenize, Embed, Transform, and Predict.
+.. figure:: assets/llm-foundations-inference-pipeline.svg
+   :alt: 13 LLM foundations architectural roadmap mapping basic, intermediate, and advanced concepts across the four stages of the LLM pipeline: Tokenize, Embed, Transform, and Predict.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Curriculum progression: 13 foundational questions across 3 tiers and the 4 LLM pipeline stages.
+   Curriculum progression: 13 foundational principles across 3 tiers and the 4 LLM pipeline stages.
 
 ---
 
@@ -51,8 +51,8 @@ Tier 1: Basic Foundations & Token Mechanics
 The basic tier establishes the fundamental mechanics of how textual inputs enter
 the neural network, how memory is structured, and how attention replaced sequential recurrence.
 
-Question 1: What is a token?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Token Representation and Mechanics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -80,8 +80,8 @@ matrix :math:`V` (typically 32,000 to 128,000 tokens in modern LLMs such as Llam
 Tokens preserve whitespace, leading spaces, and capitalization (e.g., ``" Apple"`` and
 ``"Apple"`` map to different token IDs). 
 
-Why This Matters in Interviews:
-  - **The Character Blindness Trap:** Interviewers frequently ask why LLMs fail at questions like
+Why This Matters in Practice:
+  - **The Character Blindness Trap:** Engineers frequently encounter failures when asking LLMs questions like
     *"How many 'r's are in 'strawberry'?"* or struggle with reversing words. Because the self-attention
     heads compute interactions between token IDs (``["str", "aw", "berry"]``) rather than character-level
     arrays, the model lacks direct visibility into character composition.
@@ -91,8 +91,8 @@ Why This Matters in Interviews:
 
 ---
 
-Question 2: What is a context window?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2. Context Windows and Attention Limits
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -114,7 +114,7 @@ To simulate a continuous multi-turn dialogue, the client application must serial
 the entire conversational history (system prompt + user messages + assistant replies + tool outputs)
 with every new prompt.
 
-Why This Matters in Interviews:
+Why This Matters in Practice:
   - **"Lost in the Middle" Attention Degradation:** Large context windows (128k+) allow dumping hundreds
     of pages into the prompt, but LLM retrieval accuracy degrades significantly for tokens positioned
     in the middle 60% of the context window.
@@ -125,8 +125,8 @@ Why This Matters in Interviews:
 
 ---
 
-Question 3: What is an embedding, and what is a vector database?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3. Vector Embeddings and Vector Databases
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -153,7 +153,7 @@ vectors using Approximate Nearest Neighbor (ANN) graph algorithms (such as Hiera
 Small World / HNSW or Inverted File Index / IVF). It executes sub-10ms nearest-neighbor searches
 by traversing proximity graphs rather than performing exhaustive :math:`O(N)` brute-force scans.
 
-Why This Matters in Interviews:
+Why This Matters in Practice:
   - **Dense Semantic Matching vs Sparse Lexical Matching:** Vector search captures conceptual synonyms
     (e.g., searching "heart attack" retrieves "myocardial infarction"). However, pure vector search
     fails on exact SKU identifiers, serial numbers, and syntax symbols, requiring hybrid search
@@ -161,8 +161,8 @@ Why This Matters in Interviews:
 
 ---
 
-Question 4: What is a transformer, and why does 2017 matter?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+4. Transformer Architecture and Self-Attention
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -202,8 +202,8 @@ Tier 2: Intermediate Generation, Grounding & Tool Calling
 The intermediate tier focuses on how models synthesize text, why they produce plausible errors,
 how retrieval grounds answers in factual truth, and how function calls bridge text to code execution.
 
-Question 5: How does an LLM actually produce an answer?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+5. Autoregressive Generation and Sampling Dynamics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/llm-inference-five-stages-and-sampling.svg
    :alt: The 5-stage LLM output generation pipeline showing Tokenize, Token ID mapping, Embedding projection with RoPE, Transformer self-attention layers with KV cache, and Autoregressive Prediction with temperature decoding.
@@ -255,8 +255,8 @@ Decoding Dynamics: Temperature is a Setting, Not a Stage
 
 ---
 
-Question 6: What is hallucination?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+6. Hallucination Causes and Mitigation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -280,8 +280,8 @@ not an indicator of truth.
 
 ---
 
-Question 7: What is grounding?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+7. Contextual Grounding and Attribution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -314,8 +314,8 @@ hallucination rates drop dramatically because the model's attention is constrain
 
 ---
 
-Question 8: What is RAG, and when do you need it?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8. Retrieval-Augmented Generation (RAG) Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -345,8 +345,8 @@ When to Use RAG vs Fine-Tuning:
 
 ---
 
-Question 9: What is a tool call?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+9. Tool Calling and Function Calling Schemas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -387,8 +387,8 @@ Tier 3: Advanced Systems Architecture, Protocols & Governance
 The advanced tier transitions from isolated prompts to interconnected agentic systems, open
 protocols (MCP), enterprise application design, and real-time safety guardrails.
 
-Question 10: What is an agent?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+10. Autonomous Agents and Decision Loops
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -421,8 +421,8 @@ Key Architectural Subsystems:
 
 ---
 
-Question 11: What is MCP?
-~~~~~~~~~~~~~~~~~~~~~~~~~
+11. Model Context Protocol (MCP)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/mcp-connectivity-paradigm.svg
    :alt: Model Context Protocol architecture showing the M times N integration problem without MCP (10 apps times 100 tools = 1,000 integrations) versus M plus N with MCP (10 apps plus 100 tools = 110 clean connections) and the deterministic tool calling lifecycle.
@@ -460,8 +460,8 @@ on JSON-RPC 2.0. MCP decouples clients from servers:
 
 ---
 
-Question 12: What is the difference between a model and an application?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+12. Foundation Models vs. Production AI Applications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. figure:: assets/model-vs-application-architecture.svg
    :alt: Model vs Application architecture showing the bare text-predicting model kernel wrapped by the production application stack, including hybrid RAG, context memory, tool runtimes, dual-perimeter guardrails, and systematic evaluation loops.
@@ -481,7 +481,7 @@ Question 12: What is the difference between a model and an application?
 
 Technical & Architectural Mechanics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In senior system design interviews, interviewers look for candidates who understand that the model
+In enterprise system design, architects must recognize that the model
 is merely a stateless mathematical compute kernel:
 
 .. list-table:: Architectural Boundary: Model vs Application
@@ -512,8 +512,8 @@ is merely a stateless mathematical compute kernel:
 
 ---
 
-Question 13: What are guardrails and evaluation?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+13. Guardrails, Safety, and Systematic Evaluation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. admonition:: Core Intuitive Answer
    :class: tip
@@ -551,7 +551,7 @@ Systematic Model Evaluation (Offline & Continuous Benchmarking)
 Part II: Senior Architectural Pillars & Mathematical Deep Dives
 ===============================================================
 
-Once foundational mechanics are established, senior technical interviews probe
+Once foundational mechanics are established, production systems engineering requires deep mastery of
 quantitative architecture: KV cache memory footprint, high-dimensional rotary embeddings,
 hybrid rank fusion math, parameter-efficient fine-tuning (LoRA/QLoRA), alignment (DPO),
 and production serving infrastructure.
@@ -563,7 +563,7 @@ and production serving infrastructure.
 Pillar 1: Advanced LLM Fundamentals & GPU VRAM Mechanics
 --------------------------------------------------------
 
-.. figure:: assets/genai-interview-llm-fundamentals.svg
+.. figure:: assets/genai-llm-fundamentals.svg
    :alt: LLM inference mechanics illustrating subword tokenization, continuous embeddings, self-attention with KV cache memory reuse, and temperature top-p sampling dynamics.
    :align: center
    :width: 100%
@@ -609,12 +609,12 @@ Core Architectural Mechanics
    To reduce this footprint, modern architectures transition from Multi-Head Attention (MHA)
    to **Grouped-Query Attention (GQA)**, sharing key-value heads across multiple query heads.
 
-Key Senior Interview Questions & Answers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Architectural Principles & Production Scenarios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Q: How do you calculate the VRAM required to store the KV cache for a 70B model with a 128k context window?**
+**Practical Scenario: KV Cache VRAM Calculation for 70B Model at 128k Context**
 
-  *Answer:*
+  *Analysis:*
   Using Llama 3 70B as the benchmark: :math:`n_{\text{layers}} = 80`, :math:`n_{\text{kv\_heads}} = 8` (using GQA with 8 KV heads instead of 64 query heads), :math:`d_{\text{head}} = 128`, 16-bit precision (2 bytes per parameter), batch size = 1, context length = 131,072 tokens:
 
   .. math::
@@ -630,7 +630,7 @@ Key Senior Interview Questions & Answers
 Pillar 2: Retrieval-Augmented Generation (RAG) Systems
 ------------------------------------------------------
 
-.. figure:: assets/genai-interview-rag-pipeline.svg
+.. figure:: assets/genai-rag-pipeline.svg
    :alt: RAG pipeline architecture showing document chunking, parallel dense vector and BM25 sparse retrieval, Reciprocal Rank Fusion, and cross-encoder reranking.
    :align: center
    :width: 100%
@@ -673,12 +673,12 @@ Core Architectural Mechanics
    In a production two-stage pipeline, fast bi-encoder/hybrid search fetches the top 50 candidates,
    and a cross-encoder (e.g., Cohere Rerank, BGE-Reranker) rescores and extracts the top 3–5 chunks.
 
-Key Senior Interview Questions & Answers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Architectural Principles & Production Scenarios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Q: When should you use Reciprocal Rank Fusion over a weighted linear score combination?**
+**Practical Scenario: Reciprocal Rank Fusion vs. Weighted Linear Score Combination**
 
-  *Answer:*
+  *Analysis:*
   Dense vector similarity (cosine distance bounded :math:`[-1, 1]`) and BM25 scores (unbounded positive floats dependent on document length and term frequency) have non-comparable distributions. Linear weighting (:math:`\alpha \cdot S_{\text{dense}} + (1-\alpha) \cdot S_{\text{sparse}}`) requires calibrated min-max normalization that drifts as corpus distribution shifts. RRF relies purely on ordinal rank positions, making it robust, distribution-agnostic, and parameter-free.
 
 ---
@@ -688,7 +688,7 @@ Key Senior Interview Questions & Answers
 Pillar 3: Autonomous AI Agents & Protocol Contracts
 ---------------------------------------------------
 
-.. figure:: assets/genai-interview-autonomous-agents.svg
+.. figure:: assets/genai-autonomous-agents.svg
    :alt: Autonomous agent architecture showing the ReAct reasoning loop, tool execution layer, memory subsystems, and Model Context Protocol integration.
    :align: center
    :width: 100%
@@ -696,12 +696,12 @@ Pillar 3: Autonomous AI Agents & Protocol Contracts
 
    Autonomous agent architecture: ReAct cycle, deterministic tool calling, memory, and MCP.
 
-Key Senior Interview Questions & Answers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Architectural Principles & Production Scenarios
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Q: How do you prevent an autonomous agent from entering an infinite reasoning loop?**
+**Practical Scenario: Preventing Infinite Reasoning Loops in Autonomous Agents**
 
-  *Answer:*
+  *Analysis:*
   1. **Strict Circuit Breakers:** Enforce maximum step limits (e.g., `max_iterations = 10`) and cumulative token budgets per task.
   2. **Loop Detection State Machine:** Track state hash fingerprints of `(tool_name, tool_arguments)`. If an agent invokes the identical tool with identical parameters twice consecutively, trigger a synthetic user injection prompting the agent to explain why it is repeating the action or to try an alternative strategy.
   3. **Human-in-the-Loop (HITL) Escalation:** Route execution to human supervisors when confidence falls below a threshold or when executing high-risk state changes (e.g., deleting records, sending emails).
@@ -713,7 +713,7 @@ Key Senior Interview Questions & Answers
 Pillar 4: Model Evaluation (Evals) & RAG Triad
 ----------------------------------------------
 
-.. figure:: assets/genai-interview-evaluation-and-metrics.svg
+.. figure:: assets/genai-evaluation-and-metrics.svg
    :alt: LLM evaluation pipeline illustrating golden dataset curation, LLM-as-a-judge scoring rubrics, and the RAG Triad metrics of Faithfulness, Context Precision, and Context Recall.
    :align: center
    :width: 100%
@@ -753,7 +753,7 @@ Core Architectural Mechanics
 Pillar 5: Fine-Tuning, LoRA & Alignment
 ---------------------------------------
 
-.. figure:: assets/genai-interview-fine-tuning-and-alignment.svg
+.. figure:: assets/genai-fine-tuning-and-alignment.svg
    :alt: Fine-tuning and alignment architecture showing the RAG vs fine-tuning decision matrix, LoRA adapter decomposition, and preference alignment via DPO.
    :align: center
    :width: 100%
@@ -801,7 +801,7 @@ Core Architectural Mechanics
 Pillar 6: Production Engineering, Streaming & Caching
 -----------------------------------------------------
 
-.. figure:: assets/genai-interview-production-engineering.svg
+.. figure:: assets/genai-production-engineering.svg
    :alt: Production GenAI serving architecture showing Server-Sent Events streaming, prompt prefix and semantic caching, model routing triage, and safety guardrails.
    :align: center
    :width: 100%
@@ -826,8 +826,8 @@ Core Architectural Mechanics
 Part III: Scenario-Based System Design & Production Triage Matrix
 =================================================================
 
-The following table summarizes common scenario-based system design questions asked in senior
-GenAI engineering interviews:
+The following table summarizes common scenario-based system design challenges and production triage solutions in enterprise
+GenAI engineering:
 
 .. list-table:: Scenario-based GenAI System Design & Triage Matrix
    :header-rows: 1
