@@ -148,6 +148,30 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-slate-label: #FFFFFF;
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-slate-label-2: #FFFFFF;
+        --diagram-slate-label-on-light: #172033;
+        --diagram-amber-label: #B45309;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-slate-label: #26364D;
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-slate-label-2: #172033;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-amber-label: #FBBF24;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-5%" y="-8%" width="110%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -169,7 +193,7 @@
   <!-- ==================== HEADER ZONE ==================== -->
   <g id="header-group">
     <rect x="50" y="24" width="315" height="24" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
-    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent)" letter-spacing="0.6">DATABASES / ARCHITECTURAL PARADIGMS</text>
+    <text x="64" y="40" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.6" style="fill: var(--diagram-blue-label)">DATABASES / ARCHITECTURAL PARADIGMS</text>
 
     <text x="50" y="76" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800" fill="var(--diagram-title)">SQL and NoSQL: Models, Transactions, and Distribution</text>
     <text x="50" y="102" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="400" fill="var(--diagram-text-muted)">Relational links, transaction boundaries, and one way to distribute data.</text>
@@ -186,16 +210,16 @@
 
     <!-- Step 1 badge and title -->
     <circle cx="74" cy="142" r="11" fill="var(--diagram-accent)" />
-    <text x="74" y="146" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+    <text x="74" y="146" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">1</text>
     <text x="96" y="147" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">SQL: rows in tables, linked by id</text>
     <rect x="915" y="131" width="220" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="1025" y="146" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Relational Schema &amp; Foreign Keys</text>
+    <text x="1025" y="146" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-blue-label)">Relational Schema &amp; Foreign Keys</text>
 
     <!-- Table 1: Users (Left) -->
     <g id="table-users" transform="translate(80, 178)">
       <rect width="260" height="136" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <path d="M 0 8 A 8 8 0 0 1 8 0 H 252 A 8 8 0 0 1 260 8 V 32 H 0 Z" fill="var(--diagram-accent-surface)" />
-      <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">Users Table</text>
+      <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" style="fill: var(--diagram-blue-label)">Users Table</text>
       
       <!-- Columns header -->
       <line x1="0" y1="32" x2="260" y2="32" stroke="var(--diagram-border)" stroke-width="1" />
@@ -207,7 +231,7 @@
 
       <!-- Row 1: Maximus -->
       <rect id="user-pk-1" x="2" y="62" width="71" height="34" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
-      <text x="37" y="83" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">1</text>
+      <text x="37" y="83" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">1</text>
       <text x="90" y="83" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text)">Maximus</text>
       <line x1="0" y1="98" x2="260" y2="98" stroke="var(--diagram-border-subtle)" stroke-width="1" />
 
@@ -220,7 +244,7 @@
     <g id="table-listings" transform="translate(410, 178)">
       <rect width="360" height="136" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <path d="M 0 8 A 8 8 0 0 1 8 0 H 352 A 8 8 0 0 1 360 8 V 32 H 0 Z" fill="var(--diagram-accent-surface)" />
-      <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">Listings Table</text>
+      <text x="14" y="21" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="700" style="fill: var(--diagram-blue-label)">Listings Table</text>
 
       <!-- Columns header -->
       <line x1="0" y1="32" x2="360" y2="32" stroke="var(--diagram-border)" stroke-width="1" />
@@ -236,7 +260,7 @@
       <text x="14" y="83" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="600" fill="var(--diagram-text)">Bike</text>
       <text x="134" y="83" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="600" fill="var(--diagram-text)">$250</text>
       <rect id="listing-fk-1" x="227" y="62" width="131" height="34" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
-      <text x="292" y="83" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">1 (Maximus)</text>
+      <text x="292" y="83" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">1 (Maximus)</text>
       <line x1="0" y1="98" x2="360" y2="98" stroke="var(--diagram-border-subtle)" stroke-width="1" />
 
       <!-- Row 2: Sofa -->
@@ -302,10 +326,10 @@
 
     <!-- Step 2 badge and title -->
     <circle cx="74" cy="424" r="11" fill="var(--diagram-accent)" />
-    <text x="74" y="428" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+    <text x="74" y="428" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">2</text>
     <text x="96" y="429" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">Transaction: both steps commit, or neither</text>
     <rect x="915" y="413" width="220" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="1025" y="428" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">ACID Transaction &amp; Rollback</text>
+    <text x="1025" y="428" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-blue-label)">ACID Transaction &amp; Rollback</text>
 
     <!-- Context actor: Thor buys the bike (Left) -->
     <g id="thor-actor" transform="translate(80, 458)">
@@ -345,9 +369,9 @@
         <g transform="translate(218, 8)">
           <rect width="215" height="36" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
           <!-- Checkmark crossed into X -->
-          <text x="12" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="var(--diagram-success)">✓</text>
-          <text x="26" y="23" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="900" fill="var(--diagram-danger)">✕</text>
-          <text x="44" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">Undone too (Rolled back)</text>
+          <text x="12" y="23" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" style="fill: var(--diagram-emerald-label)">✓</text>
+          <text x="26" y="23" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="900" style="fill: var(--diagram-red-label)">✕</text>
+          <text x="44" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" style="fill: var(--diagram-red-label)">Undone too (Rolled back)</text>
         </g>
       </g>
 
@@ -361,8 +385,8 @@
         <!-- Status: Crash! -->
         <g transform="translate(218, 8)">
           <rect width="215" height="36" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
-          <text x="12" y="23" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="900" fill="var(--diagram-danger)">✕</text>
-          <text x="32" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-danger)">System Crash / Error</text>
+          <text x="12" y="23" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="900" style="fill: var(--diagram-red-label)">✕</text>
+          <text x="32" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" style="fill: var(--diagram-red-label)">System Crash / Error</text>
         </g>
       </g>
 
@@ -370,8 +394,8 @@
       <path d="M 451 110 C 490 110, 490 44, 454 44" fill="none" stroke="var(--diagram-danger)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-danger)" />
       
       <!-- Rollback Tag (Centered outside the badges on the curve apex) -->
-      <rect x="460" y="67" width="56" height="20" rx="4" fill="var(--diagram-danger)" filter="url(#shadow)" />
-      <text x="488" y="81" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">ROLLBACK</text>
+      <rect x="448" y="67" width="68" height="20" rx="4" fill="var(--diagram-danger)" filter="url(#shadow)" />
+      <text x="482" y="81" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">ROLLBACK</text>
 
       <!-- Bottom Summary Banner -->
       <rect x="18" y="152" width="484" height="32" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
@@ -384,7 +408,7 @@
       <rect width="300" height="196" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       
       <rect x="16" y="16" width="130" height="22" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="81" y="31" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">ACID ATOMICITY</text>
+      <text x="81" y="31" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">ACID ATOMICITY</text>
 
       <text x="16" y="62" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title)">All-or-Nothing Guarantee</text>
       
@@ -394,7 +418,7 @@
       <text x="16" y="144" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">• Prevents charging without shipping.</text>
 
       <line x1="16" y1="156" x2="284" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1" />
-      <text x="16" y="174" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-danger)">ROLLBACK ON FAILURE</text>
+      <text x="16" y="174" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-red-label)">ROLLBACK ON FAILURE</text>
     </g>
 
     <!-- Topmost Card Border (Mandatory) -->
@@ -412,10 +436,10 @@
 
     <!-- Step 3 badge and title -->
     <circle cx="74" cy="708" r="11" fill="var(--diagram-nosql)" />
-    <text x="74" y="712" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+    <text x="74" y="712" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">3</text>
     <text x="96" y="713" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">NoSQL example: documents partitioned by key</text>
     <rect x="900" y="697" width="235" height="22" rx="5" fill="var(--diagram-nosql-surface)" stroke="var(--diagram-nosql-border)" stroke-width="1" />
-    <text x="1017" y="712" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-nosql)" text-anchor="middle">Example: hash partitioning</text>
+    <text x="1017" y="712" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-amber-label)">Example: hash partitioning</text>
 
     <!-- Left: Unstructured / JSON Documents -->
     <g id="nosql-docs" transform="translate(80, 742)">
@@ -423,7 +447,7 @@
       <g transform="translate(0, 8)">
         <rect width="345" height="58" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
         <rect x="10" y="8" width="56" height="20" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-        <text x="38" y="22" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-accent)" text-anchor="middle">key: u1</text>
+        <text x="38" y="22" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">key: u1</text>
         <text x="14" y="45" font-family="Courier,monospace,sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-text)">{ userId: "u1", item: "bike" }</text>
       </g>
 
@@ -431,7 +455,7 @@
       <g transform="translate(0, 94)">
         <rect width="345" height="58" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
         <rect x="10" y="8" width="56" height="20" rx="4" fill="var(--diagram-nosql-surface)" stroke="var(--diagram-nosql-border)" stroke-width="1" />
-        <text x="38" y="22" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" fill="var(--diagram-nosql)" text-anchor="middle">key: u2</text>
+        <text x="38" y="22" font-family="Courier,monospace,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">key: u2</text>
         <text x="14" y="45" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">{ userId: "u2", item: "sofa", colour: "red" }</text>
       </g>
 
@@ -442,7 +466,7 @@
     <g id="hash-router" transform="translate(470, 785)">
       <rect width="170" height="74" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-nosql)" stroke-width="2" filter="url(#shadow)" />
       <rect x="8" y="8" width="154" height="22" rx="4" fill="var(--diagram-nosql-surface)" />
-      <text x="85" y="23" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-nosql)" text-anchor="middle">hash(userId)</text>
+      <text x="85" y="23" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">hash(userId)</text>
       <text x="85" y="48" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Partition Router</text>
       <text x="85" y="62" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Determines target node</text>
     </g>
@@ -484,13 +508,13 @@
     <!-- Pill for u1 -> Machine 1 centered at y=766: height=22 -> box_y = 766 - 11 = 755 -->
     <g transform="translate(695, 755)">
       <rect width="40" height="22" rx="4" fill="var(--diagram-accent)" filter="url(#shadow)" />
-      <text x="20" y="15" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">u1</text>
+      <text x="20" y="15" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">u1</text>
     </g>
 
     <!-- Pill for u2 -> Machine 3 centered at y=878: height=22 -> box_y = 878 - 11 = 867 -->
     <g transform="translate(695, 867)">
       <rect width="40" height="22" rx="4" fill="var(--diagram-nosql)" filter="url(#shadow)" />
-      <text x="20" y="15" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">u2</text>
+      <text x="20" y="15" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">u2</text>
     </g>
 
     <!-- Right: Machine Rack Cluster (Machine 1, 2, 3) -->
@@ -529,12 +553,12 @@
         <circle cx="17" cy="28" r="2" fill="var(--diagram-success)" />
         <line x1="22" y1="28" x2="33" y2="28" stroke="var(--diagram-border)" stroke-width="1.5" />
         <text x="48" y="22" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-title)">Machine 3 (Node 3)</text>
-        <text x="48" y="38" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="600" fill="var(--diagram-nosql)">Stores record: { userId: "u2" }</text>
+        <text x="48" y="38" font-family="Courier,monospace,sans-serif" font-size="11" font-weight="600" style="fill: var(--diagram-amber-label-2)">Stores record: { userId: "u2" }</text>
       </g>
 
       <!-- Sharding summary tag -->
       <rect x="0" y="166" width="360" height="24" rx="4" fill="var(--diagram-nosql-surface)" stroke="var(--diagram-nosql-border)" stroke-width="1" />
-      <text x="180" y="182" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-nosql)" text-anchor="middle">Scale-out can add capacity; workload limits remain</text>
+      <text x="180" y="182" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-amber-label)">Scale-out can add capacity; workload limits remain</text>
     </g>
 
     <!-- Topmost Card Border (Mandatory) -->

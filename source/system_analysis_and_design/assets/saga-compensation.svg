@@ -7,7 +7,8 @@
     @media (prefers-color-scheme:dark) { .backend-pattern-diagram { --diagram-bg:#0f172a; --diagram-surface:#1e293b; --diagram-text:#edf4ff; --diagram-muted:#b1c0d3; --diagram-border:#61758d; --diagram-accent:#80bcff; --diagram-tint:#203b56; --diagram-recovery:#ff9fbd; } }
     [data-theme="dark"] .backend-pattern-diagram, .backend-pattern-diagram[data-theme="dark"] { --diagram-bg:#0f172a; --diagram-surface:#1e293b; --diagram-text:#edf4ff; --diagram-muted:#b1c0d3; --diagram-border:#61758d; --diagram-accent:#80bcff; --diagram-tint:#203b56; --diagram-recovery:#ff9fbd; }
     [data-theme="light"] .backend-pattern-diagram, .backend-pattern-diagram[data-theme="light"] { --diagram-bg:#f8fafc; --diagram-surface:#fff; --diagram-text:#172033; --diagram-muted:#526176; --diagram-border:#b7c6d8; --diagram-accent:#0f6cbd; --diagram-tint:#eaf4ff; --diagram-recovery:#a82557; }
-    .backend-pattern-diagram text { font-family:Arial,system-ui,sans-serif; fill:var(--diagram-text); }
+    .backend-pattern-diagram text { font-family:Arial,system-ui,sans-serif; }
+      .backend-pattern-diagram text:not(:where([fill])) { fill:var(--diagram-text); }
     .backend-pattern-diagram .bp-muted { fill:var(--diagram-muted); }
     .backend-pattern-diagram .bp-recovery-text { fill:var(--diagram-recovery); }
     .bp-flow { fill:none; stroke:var(--diagram-accent); stroke-width:3; stroke-linejoin:round; }
@@ -23,6 +24,12 @@
     </style>
     <marker id="arrow" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-accent)"/></marker>
     <marker id="undo" viewBox="-2 -2 16 16" refX="12" refY="6" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L12 6L0 11Z" fill="var(--diagram-recovery)"/></marker>
+
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet, :has(> animateMotion) { display: none !important; }
+      }
+    </style>
   </defs>
   <rect x="1" y="1" width="598" height="670" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
   <text x="28" y="44" font-size="27" font-weight="700" text-anchor="start" class="" data-safe-width="544">A saga compensates local commits</text>

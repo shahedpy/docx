@@ -124,6 +124,26 @@
         --diagram-shadow-opacity: .05;
       }
       .font-sans { font-family: Inter, system-ui, -apple-system, sans-serif; }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-blue-label: #2563EB;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-amber-label: #B45309;
+        --diagram-red-label: #B91C1C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-blue-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-amber-label: #FBBF24;
+          --diagram-red-label: #F87171;
+        }
+      }
     </style>
     <filter id="c-shadow" x="-3%" y="-4%" width="106%" height="112%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -145,7 +165,7 @@
   <!-- Header Banner -->
   <g class="font-sans" transform="translate(48, 36)">
     <rect width="180" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="90" y="16" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">DISTRIBUTED DATA</text>
+    <text x="90" y="16" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">DISTRIBUTED DATA</text>
     <text x="0" y="54" font-size="24" font-weight="800" fill="var(--diagram-title)">Consistency Models: Strong vs. Eventual Consistency</text>
     <text x="0" y="78" font-size="14" font-weight="400" fill="var(--diagram-text-muted)">Balancing linearizable immediate visibility against high-availability distributed replication lag.</text>
   </g>
@@ -180,13 +200,13 @@
 
       <!-- Arrow to Reader -->
       <line x1="570" y1="45" x2="730" y2="45" stroke="var(--diagram-success)" stroke-width="2.5" marker-end="url(#arrow-green)"/>
-      <text x="650" y="35" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Immediate Read</text>
+      <text x="650" y="35" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Immediate Read</text>
       <text x="650" y="63" font-size="10" fill="var(--diagram-text-muted)" text-anchor="middle">guaranteed fresh</text>
 
       <!-- Read Node -->
       <rect x="730" y="12" width="230" height="66" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
-      <text x="845" y="38" font-size="14" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">Read(x) → Returns 5</text>
-      <text x="845" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Zero stale data across all nodes</text>
+      <text x="845" y="38" font-size="14" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Read(x) → Returns 5</text>
+      <text x="845" y="58" font-size="11" text-anchor="middle" style="fill: var(--diagram-slate-label)">Zero stale data across all nodes</text>
     </g>
 
     <!-- Trade-off note -->
@@ -208,9 +228,9 @@
 
     <g transform="translate(24, 20)">
       <rect width="180" height="24" rx="12" fill="var(--diagram-success)" />
-      <text x="90" y="16" font-size="11" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle" letter-spacing="0.5">EVENTUAL CONSISTENCY</text>
+      <text x="90" y="16" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-emerald-label-on-light)">EVENTUAL CONSISTENCY</text>
       <text x="194" y="18" font-size="15" font-weight="700" fill="var(--diagram-title)">"Word of Mouth" — Fast Local Writes, Background Propagation</text>
-      <text x="1056" y="18" font-size="12" font-weight="600" fill="var(--diagram-success)" text-anchor="end">Used By: Social Likes, DNS, Amazon Shopping Cart</text>
+      <text x="1056" y="18" font-size="12" font-weight="600" text-anchor="end" style="fill: var(--diagram-emerald-label)">Used By: Social Likes, DNS, Amazon Shopping Cart</text>
     </g>
 
     <!-- Flow Track: Write x=5 -> Stale Read x=4 -> Catch Up -> Fresh Read x=5 -->
@@ -222,30 +242,30 @@
 
       <!-- Async Replicate Arrow (Dashed) -->
       <line x1="180" y1="45" x2="330" y2="45" stroke="var(--diagram-warning)" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-red)"/>
-      <text x="255" y="35" font-size="11" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Async Replication</text>
+      <text x="255" y="35" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Async Replication</text>
       <text x="255" y="63" font-size="10" fill="var(--diagram-text-muted)" text-anchor="middle">in-flight queue lag</text>
 
       <!-- Transient Stale Read Node -->
       <rect x="330" y="12" width="230" height="66" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5"/>
-      <text x="445" y="38" font-size="14" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">Read(x) → Returns 4!</text>
+      <text x="445" y="38" font-size="14" font-weight="800" text-anchor="middle" style="fill: var(--diagram-red-label)">Read(x) → Returns 4!</text>
       <text x="445" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Transient stale read during lag</text>
 
       <!-- Catch-up arrow -->
       <line x1="560" y1="45" x2="710" y2="45" stroke="var(--diagram-success)" stroke-width="2.5" marker-end="url(#arrow-green)"/>
-      <text x="635" y="35" font-size="11" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Nodes Sync Up</text>
+      <text x="635" y="35" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Nodes Sync Up</text>
       <text x="635" y="63" font-size="10" fill="var(--diagram-text-muted)" text-anchor="middle">lag resolved (time t2)</text>
 
       <!-- Converged Read Node -->
       <rect x="710" y="12" width="250" height="66" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
-      <text x="835" y="38" font-size="14" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">Read(x) → Returns 5</text>
-      <text x="835" y="58" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">System reaches eventual consistency</text>
+      <text x="835" y="38" font-size="14" font-weight="800" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Read(x) → Returns 5</text>
+      <text x="835" y="58" font-size="11" text-anchor="middle" style="fill: var(--diagram-slate-label)">System reaches eventual consistency</text>
     </g>
 
     <!-- Trade-off note -->
     <g transform="translate(24, 186)">
       <rect width="1056" height="44" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
       <text x="16" y="19" font-size="11.5" fill="var(--diagram-title)">
-        <tspan font-weight="700" fill="var(--diagram-success)">Trade-off:</tspan>
+        <tspan font-weight="700" style="fill: var(--diagram-emerald-label)">Trade-off:</tspan>
         <tspan dx="4" fill="var(--diagram-text)">Enables massive write concurrency, sub-millisecond responses, and partition survivability;</tspan>
         <tspan x="16" dy="17" fill="var(--diagram-text)">applications must be architected to tolerate transient stale reads (AP model).</tspan>
       </text>
