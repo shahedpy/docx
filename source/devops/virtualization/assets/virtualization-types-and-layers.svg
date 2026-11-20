@@ -135,6 +135,22 @@
         --layer-hw-bg: #F1F5F9;
         --layer-hw-text: #1E293B;
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label-on-dark: #000000;
+        --diagram-slate-label: #526176;
+        --diagram-slate-label-2: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label-on-dark: #F0F9FF;
+          --diagram-slate-label: #A8B6C8;
+          --diagram-slate-label-2: #ECFDF5;
+        }
+      }
     </style>
     <filter id="shadow" x="-15%" y="-20%" width="130%" height="150%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .04)"/>
@@ -144,7 +160,7 @@
   <rect width="1200" height="720" rx="20" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
 
   <text x="50" y="38" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent, #0284C7)" text-anchor="start">
-    <tspan x="50" dy="0">VIRTUALIZATION FUNDAMENTALS / COMPARATIVE EXECUTION MODELS</tspan>
+    <tspan x="50" dy="0" style="fill: var(--diagram-sky-label)">VIRTUALIZATION FUNDAMENTALS / COMPARATIVE EXECUTION MODELS</tspan>
   </text>
   <text x="50" y="78" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="30" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="start">
     <tspan x="50" dy="0">Type 1 Hypervisor vs. Type 2 Hypervisor vs. Containers</tspan>
@@ -160,7 +176,7 @@
   <path d="M 50 159 A 14 14 0 0 1 64 145 H 381 A 14 14 0 0 1 395 159 V 195 H 50 Z" fill="var(--col1-header-bg, #0284C7)"/>
   <line x1="50" y1="195" x2="395" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
   <text x="70" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--col1-header-text, #FFFFFF)">
-    <tspan x="70" dy="0">Type 1: Bare-Metal (KVM / PVE)</tspan>
+    <tspan x="70" dy="0" style="fill: var(--diagram-slate-label-on-dark); fill-opacity: 1">Type 1: Bare-Metal (KVM / PVE)</tspan>
   </text>
 
   <!-- Layers in Type 1 -->
@@ -207,7 +223,7 @@
     <tspan x="222" dy="0">Bare-Metal Hardware</tspan>
   </text>
   <text x="222" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
-    <tspan x="222" dy="0">CPU (VT-x/AMD-V), Memory, Storage, NICs</tspan>
+    <tspan x="222" dy="0" style="fill: var(--diagram-slate-label)">CPU (VT-x/AMD-V), Memory, Storage, NICs</tspan>
   </text>
 
   <!-- Type 1 Attributes -->
@@ -296,7 +312,7 @@
   <path d="M 800 159 A 14 14 0 0 1 814 145 H 1136 A 14 14 0 0 1 1150 159 V 195 H 800 Z" fill="var(--col3-header-bg, #059669)"/>
   <line x1="800" y1="195" x2="1150" y2="195" stroke="var(--diagram-border, #E2E8F0)" stroke-width="1"/>
   <text x="820" y="176" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="17" font-weight="700" fill="var(--col3-header-text, #FFFFFF)">
-    <tspan x="820" dy="0">OS Containers (LXC / CTs)</tspan>
+    <tspan x="820" dy="0" style="fill: var(--diagram-slate-label-2)">OS Containers (LXC / CTs)</tspan>
   </text>
 
   <!-- Layers in Containers -->
@@ -336,7 +352,7 @@
     <tspan x="975" dy="0">Bare-Metal Hardware</tspan>
   </text>
   <text x="975" y="475" font-family="Inter,Arial,ui-sans-serif,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
-    <tspan x="975" dy="0">Same physical host server hardware</tspan>
+    <tspan x="975" dy="0" style="fill: var(--diagram-slate-label)">Same physical host server hardware</tspan>
   </text>
 
   <!-- Container Attributes -->
