@@ -152,6 +152,26 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label-on-light: #172033;
+        --diagram-slate-label-2: #64748B;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-slate-label: #94A3B8;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label-on-light: #334155;
+          --diagram-slate-label-2: #A8B6C8;
+        }
+      }
     </style>
     <filter id="shadow-6" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -167,7 +187,7 @@
   <!-- Header -->
   <g transform="translate(30, 20)">
     <rect x="0" y="0" width="195" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="97.5" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 5: SORTED SETS</text>
+    <text x="97.5" y="12.5" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">DATA STRUCTURE 5: SORTED SETS</text>
     <text x="0" y="38" font-size="18" class="t-title">Sorted Sets (ZSet): Real-Time Rankings and Score-Based Ordering</text>
   </g>
 
@@ -202,7 +222,7 @@
     <!-- Row 1: User 3 -->
     <rect x="15" y="70" width="220" height="34" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
     <circle cx="35" cy="87" r="10" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1"/>
-    <text x="35" y="91" font-size="9.5" font-weight="800" fill="var(--diagram-warning)" text-anchor="middle">1</text>
+    <text x="35" y="91" font-size="9.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-amber-label)">1</text>
     <text x="95" y="91" font-size="10" class="t-mono" fill="var(--diagram-title)">user:3</text>
     <text x="220" y="91" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-title)" text-anchor="end">8,200</text>
 
@@ -217,16 +237,16 @@
     <rect x="15" y="150" width="220" height="34" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
     <circle cx="35" cy="167" r="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="35" y="171" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">3</text>
-    <text x="95" y="171" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-accent)">user:7</text>
-    <text x="220" y="171" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">6,500</text>
+    <text x="95" y="171" font-size="10" class="t-mono" font-weight="700" style="fill: var(--diagram-sky-label)">user:7</text>
+    <text x="220" y="171" font-size="10" class="t-mono" font-weight="700" text-anchor="end" style="fill: var(--diagram-sky-label)">6,500</text>
 
     <!-- Note -->
     <rect x="15" y="200" width="220" height="110" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="25" y="220" font-size="9" class="t-title">Initial State:</text>
-    <text x="25" y="238" font-size="8.5" class="t-muted">user:7 sits at Rank 3 with 6,500 points.</text>
+    <text x="25" y="238" font-size="8.5" class="t-muted" style="fill: var(--diagram-slate-label)">user:7 sits at Rank 3 with 6,500 points.</text>
     <text x="25" y="258" font-size="8.5" class="t-muted">
-      <tspan x="25" dy="0">Elements remain sorted continuously;</tspan>
-      <tspan x="25" dy="13">reads are instant without SQL ORDER BY.</tspan>
+      <tspan x="25" dy="0" style="fill: var(--diagram-slate-label)">Elements remain sorted continuously;</tspan>
+      <tspan x="25" dy="13" style="fill: var(--diagram-slate-label)">reads are instant without SQL ORDER BY.</tspan>
     </text>
 
     <rect x="0" y="0" width="250" height="325" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
@@ -236,14 +256,14 @@
   <g transform="translate(305, 75)" filter="url(#shadow-6)">
     <rect x="0" y="0" width="345" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 335 0 Q 345 0 345 10 L 345 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
-    <text x="14" y="20" font-size="11" font-weight="700" fill="var(--diagram-accent)">Redis Engine: O(log N) Rebalancing</text>
+    <text x="14" y="20" font-size="11" font-weight="700" style="fill: var(--diagram-sky-label)">Redis Engine: O(log N) Rebalancing</text>
     <rect x="235" y="6" width="98" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8"/>
-    <text x="284" y="18" font-size="8.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">Skip List + Dict</text>
+    <text x="284" y="18" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">Skip List + Dict</text>
 
     <!-- Mutation Trigger Box -->
     <g transform="translate(15, 45)">
       <rect x="0" y="0" width="315" height="36" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-      <text x="157" y="16" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Event: user:7 completes game challenge</text>
+      <text x="157" y="16" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">Event: user:7 completes game challenge</text>
       <text x="157" y="30" font-size="9.5" class="t-mono" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Score updated to 9,500</text>
     </g>
 
@@ -257,10 +277,10 @@
     <!-- Secondary Use Case: Rate Limiting -->
     <rect x="15" y="204" width="315" height="106" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="25" y="224" font-size="9.5" class="t-title">Sliding-Window Rate Limiter Pattern:</text>
-    <text x="25" y="242" font-size="8.5" class="t-muted">Stores request Unix epoch timestamps as score and member ID:</text>
-    <text x="25" y="260" font-size="9" class="t-mono" fill="var(--diagram-accent)">ZREMRANGEBYSCORE limit 0 (now - 60)</text>
-    <text x="25" y="278" font-size="9" class="t-mono" fill="var(--diagram-accent)">ZCARD limit</text>
-    <text x="25" y="296" font-size="8.5" class="t-muted">Enforces exact sliding-window quotas without counter-reset spikes.</text>
+    <text x="25" y="242" font-size="8.5" class="t-muted" style="fill: var(--diagram-slate-label)">Stores request Unix epoch timestamps as score and member ID:</text>
+    <text x="25" y="260" font-size="9" class="t-mono" style="fill: var(--diagram-sky-label)">ZREMRANGEBYSCORE limit 0 (now - 60)</text>
+    <text x="25" y="278" font-size="9" class="t-mono" style="fill: var(--diagram-sky-label)">ZCARD limit</text>
+    <text x="25" y="296" font-size="8.5" class="t-muted" style="fill: var(--diagram-slate-label)">Enforces exact sliding-window quotas without counter-reset spikes.</text>
 
     <rect x="0" y="0" width="345" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
   </g>
@@ -269,9 +289,9 @@
   <g transform="translate(680, 75)" filter="url(#shadow-6)">
     <rect x="0" y="0" width="250" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 240 0 Q 250 0 250 10 L 250 30 L 0 30 Z" fill="var(--diagram-success-surface)"/>
-    <text x="14" y="20" font-size="11" font-weight="700" fill="var(--diagram-success)">Leaderboard (After)</text>
+    <text x="14" y="20" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">Leaderboard (After)</text>
     <rect x="175" y="6" width="65" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.8"/>
-    <text x="207" y="18" font-size="8.5" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">Promoted!</text>
+    <text x="207" y="18" font-size="8.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Promoted!</text>
 
     <!-- Table Header -->
     <rect x="15" y="45" width="220" height="22" fill="var(--diagram-surface-subtle)"/>
@@ -282,9 +302,9 @@
     <!-- Row 1: User 7 (Jumped to Rank 1!) -->
     <rect x="15" y="70" width="220" height="34" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
     <circle cx="35" cy="87" r="10" fill="var(--diagram-warning)" stroke="var(--diagram-warning)" stroke-width="1"/>
-    <text x="35" y="91" font-size="9.5" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
-    <text x="95" y="91" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-success)">user:7</text>
-    <text x="220" y="91" font-size="10" class="t-mono" font-weight="800" fill="var(--diagram-success)" text-anchor="end">9,500</text>
+    <text x="35" y="91" font-size="9.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">1</text>
+    <text x="95" y="91" font-size="10" class="t-mono" font-weight="700" style="fill: var(--diagram-emerald-label)">user:7</text>
+    <text x="220" y="91" font-size="10" class="t-mono" font-weight="800" text-anchor="end" style="fill: var(--diagram-emerald-label)">9,500</text>
 
     <!-- Row 2: User 3 -->
     <rect x="15" y="110" width="220" height="34" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
@@ -305,8 +325,8 @@
     <text x="25" y="220" font-size="9" class="t-title" fill="var(--diagram-success)">Automatic Promotion:</text>
     <text x="25" y="238" font-size="8.5" class="t-text">user:7 jumped from Rank 3 to Rank 1 instantly.</text>
     <text x="25" y="258" font-size="8.5" class="t-muted">
-      <tspan x="25" dy="0">Skip lists maintain multi-level pointers</tspan>
-      <tspan x="25" dy="13">for O(log N) insert and rank queries.</tspan>
+      <tspan x="25" dy="0" style="fill: var(--diagram-slate-label-2)">Skip lists maintain multi-level pointers</tspan>
+      <tspan x="25" dy="13" style="fill: var(--diagram-slate-label-2)">for O(log N) insert and rank queries.</tspan>
     </text>
 
     <rect x="0" y="0" width="250" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>

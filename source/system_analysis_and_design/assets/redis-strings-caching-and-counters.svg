@@ -152,6 +152,22 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label: #526176;
+        --diagram-amber-label: #A04B0D;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label: #94A3B8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <filter id="shadow-2" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -168,7 +184,7 @@
   <!-- Header -->
   <g transform="translate(30, 20)">
     <rect x="0" y="0" width="170" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="85" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 1: STRINGS</text>
+    <text x="85" y="12.5" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-sky-label)">DATA STRUCTURE 1: STRINGS</text>
     <text x="0" y="38" font-size="18" class="t-title">Strings: Cached Payloads, Expiration, and Atomic Counters</text>
   </g>
 
@@ -176,22 +192,22 @@
   <g transform="translate(30, 75)" filter="url(#shadow-2)">
     <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-accent-surface)"/>
-    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-accent)">Cache-Aside with TTL Expiration</text>
+    <text x="16" y="20" font-size="11.5" font-weight="700" style="fill: var(--diagram-sky-label)">Cache-Aside with TTL Expiration</text>
     <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="0.8"/>
-    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">TTL Lifecycle</text>
+    <text x="375" y="18" font-size="9" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">TTL Lifecycle</text>
 
     <!-- API Server Node -->
     <rect x="20" y="45" width="110" height="80" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
     <text x="75" y="75" font-size="11" class="t-title" text-anchor="middle">API Server</text>
-    <text x="75" y="93" font-size="9.5" class="t-muted" text-anchor="middle">Application Tier</text>
+    <text x="75" y="93" font-size="9.5" class="t-muted" text-anchor="middle" style="fill: var(--diagram-slate-label)">Application Tier</text>
 
     <!-- Connectors -->
     <!-- Outbound GET -->
     <line x1="130" y1="68" x2="245" y2="68" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-blue-2)"/>
-    <text x="187" y="62" font-size="9" class="t-mono" fill="var(--diagram-accent)" text-anchor="middle">GET product:42</text>
+    <text x="187" y="62" font-size="9" class="t-mono" text-anchor="middle" style="fill: var(--diagram-sky-label)">GET product:42</text>
     <!-- Inbound Return -->
     <line x1="245" y1="102" x2="135" y2="102" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-blue-2)"/>
-    <text x="187" y="117" font-size="9" class="t-mono" fill="var(--diagram-accent)" text-anchor="middle">"In Stock"</text>
+    <text x="187" y="117" font-size="9" class="t-mono" text-anchor="middle" style="fill: var(--diagram-sky-label)">"In Stock"</text>
 
     <!-- Animated Data Packets -->
     <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
@@ -205,11 +221,11 @@
 
     <!-- Redis Store Node -->
     <rect x="250" y="45" width="165" height="85" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
-    <text x="332" y="65" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">Key-Value in Redis</text>
+    <text x="332" y="65" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">Key-Value in Redis</text>
     <rect x="260" y="73" width="145" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
     <text x="332" y="89" font-size="9.5" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">product:42 → "In Stock"</text>
     <rect x="260" y="103" width="145" height="18" rx="3" fill="var(--diagram-surface-subtle)"/>
-    <text x="332" y="116" font-size="9" class="t-mono" fill="var(--diagram-warning)" text-anchor="middle">TTL: 300s (Auto-Expire)</text>
+    <text x="332" y="116" font-size="9" class="t-mono" text-anchor="middle" style="fill: var(--diagram-amber-label)">TTL: 300s (Auto-Expire)</text>
 
     <!-- Code in Action Box -->
     <rect x="20" y="145" width="395" height="100" rx="6" fill="var(--diagram-code-bg)"/>
@@ -225,8 +241,8 @@
       <tspan class="t-text">Caching API responses, JWT session revoking, and tokens.</tspan>
     </text>
     <text x="32" y="289" font-size="9" class="t-muted">
-      <tspan x="32" dy="0"><tspan font-weight="600" fill="var(--diagram-accent)">EX 300</tspan> automatically purges expired keys in background,</tspan>
-      <tspan x="32" dy="13">preventing cache bloat without manual application cleanup.</tspan>
+      <tspan x="32" dy="0" style="fill: var(--diagram-slate-label)"><tspan font-weight="600" style="fill: var(--diagram-sky-label)">EX 300</tspan> automatically purges expired keys in background,</tspan>
+      <tspan x="32" dy="13" style="fill: var(--diagram-slate-label)">preventing cache bloat without manual application cleanup.</tspan>
     </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2"/>
@@ -236,9 +252,9 @@
   <g transform="translate(495, 75)" filter="url(#shadow-2)">
     <rect x="0" y="0" width="435" height="325" rx="10" fill="var(--diagram-surface)"/>
     <path d="M 0 10 Q 0 0 10 0 L 425 0 Q 435 0 435 10 L 435 30 L 0 30 Z" fill="var(--diagram-success-surface)"/>
-    <text x="16" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Single-Threaded Atomic Counters</text>
+    <text x="16" y="20" font-size="11.5" font-weight="700" style="fill: var(--diagram-emerald-label)">Single-Threaded Atomic Counters</text>
     <rect x="330" y="6" width="90" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="0.8"/>
-    <text x="375" y="18" font-size="9" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">Zero Race Hazards</text>
+    <text x="375" y="18" font-size="9" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Zero Race Hazards</text>
 
     <!-- Three Concurrent Threads -->
     <g transform="translate(20, 45)">
@@ -259,7 +275,7 @@
     <!-- Event Loop Execution -->
     <g transform="translate(115, 115)">
       <rect x="0" y="0" width="205" height="26" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
-      <text x="102" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Redis Event Loop (Serialized O(1))</text>
+      <text x="102" y="17" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Redis Event Loop (Serialized O(1))</text>
     </g>
 
     <!-- Code Block -->
@@ -276,8 +292,8 @@
       <tspan class="t-text">API rate limiting, real-time page views, and inventory holds.</tspan>
     </text>
     <text x="32" y="289" font-size="9" class="t-muted">
-      <tspan x="32" dy="0">Eliminates database row contention and guarantees race-free</tspan>
-      <tspan x="32" dy="13">atomic increments at 100K+ QPS across concurrent threads.</tspan>
+      <tspan x="32" dy="0" style="fill: var(--diagram-slate-label)">Eliminates database row contention and guarantees race-free</tspan>
+      <tspan x="32" dy="13" style="fill: var(--diagram-slate-label)">atomic increments at 100K+ QPS across concurrent threads.</tspan>
     </text>
 
     <rect x="0" y="0" width="435" height="325" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2"/>

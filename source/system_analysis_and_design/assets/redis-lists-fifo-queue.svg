@@ -152,6 +152,26 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-slate-label: #526176;
+        --diagram-slate-label-2: #64748B;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label-2: #A04B0D;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-slate-label: #94A3B8;
+          --diagram-slate-label-2: #A8B6C8;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label-2: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow-4" x="-10%" y="-10%" width="120%" height="120%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
@@ -170,7 +190,7 @@
   <!-- Header -->
   <g transform="translate(30, 20)">
     <rect x="0" y="0" width="150" height="18" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
-    <text x="75" y="12.5" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle" letter-spacing="0.5">DATA STRUCTURE 3: LISTS</text>
+    <text x="75" y="12.5" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-amber-label)">DATA STRUCTURE 3: LISTS</text>
     <text x="0" y="38" font-size="18" class="t-title">Lists: FIFO Task Queues and Producer-Consumer Workflows</text>
   </g>
 
@@ -194,7 +214,7 @@
   <g transform="translate(30, 85)" filter="url(#shadow-4)">
     <rect x="0" y="0" width="140" height="120" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 132 0 Q 140 0 140 8 L 140 26 L 0 26 Z" fill="var(--diagram-warning-surface)"/>
-    <text x="70" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">PRODUCER</text>
+    <text x="70" y="17" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">PRODUCER</text>
     <text x="70" y="48" font-size="12" class="t-title" text-anchor="middle">Web / API App</text>
     <text x="70" y="65" font-size="9" class="t-muted" text-anchor="middle">Dispatches Job</text>
     <rect x="12" y="75" width="116" height="32" rx="4" fill="var(--diagram-code-bg)"/>
@@ -211,14 +231,14 @@
     <text x="417" y="17" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Internal: quicklist</text>
 
     <!-- Sub-headers for Queue Ends -->
-    <text x="25" y="44" font-size="9.5" font-weight="700" fill="var(--diagram-warning)">← Left (Head: Newest)</text>
-    <text x="455" y="44" font-size="9.5" font-weight="700" fill="var(--diagram-success)" text-anchor="end">Right (Tail: Oldest) →</text>
+    <text x="25" y="44" font-size="9.5" font-weight="700" style="fill: var(--diagram-amber-label)">← Left (Head: Newest)</text>
+    <text x="455" y="44" font-size="9.5" font-weight="700" text-anchor="end" style="fill: var(--diagram-emerald-label)">Right (Tail: Oldest) →</text>
 
     <!-- Queue Cells -->
     <g transform="translate(20, 52)">
       <!-- Cell 1: Job D (Incoming) -->
       <rect x="0" y="0" width="100" height="48" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1.5" stroke-dasharray="4 2"/>
-      <text x="50" y="22" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Job D (New)</text>
+      <text x="50" y="22" font-size="10" class="t-mono" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Job D (New)</text>
       <text x="50" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">email_101</text>
 
       <text x="106" y="28" font-size="11" fill="var(--diagram-text-muted)">→</text>
@@ -226,21 +246,21 @@
       <!-- Cell 2: Job C -->
       <rect x="114" y="0" width="100" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="164" y="22" font-size="10" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Job C</text>
-      <text x="164" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">invoice_42</text>
+      <text x="164" y="38" font-size="8.5" class="t-mono" text-anchor="middle" style="fill: var(--diagram-slate-label)">invoice_42</text>
 
       <text x="220" y="28" font-size="11" fill="var(--diagram-text-muted)">→</text>
 
       <!-- Cell 3: Job B -->
       <rect x="228" y="0" width="100" height="48" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="278" y="22" font-size="10" class="t-mono" fill="var(--diagram-title)" text-anchor="middle">Job B</text>
-      <text x="278" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">sync_user</text>
+      <text x="278" y="38" font-size="8.5" class="t-mono" text-anchor="middle" style="fill: var(--diagram-slate-label)">sync_user</text>
 
       <text x="334" y="28" font-size="11" fill="var(--diagram-text-muted)">→</text>
 
       <!-- Cell 4: Job A (Next to be consumed) -->
       <rect x="342" y="0" width="98" height="48" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5"/>
-      <text x="391" y="22" font-size="10" class="t-mono" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Job A (Oldest)</text>
-      <text x="391" y="38" font-size="8.5" class="t-mono" fill="var(--diagram-text-muted)" text-anchor="middle">report_09</text>
+      <text x="391" y="22" font-size="10" class="t-mono" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Job A (Oldest)</text>
+      <text x="391" y="38" font-size="8.5" class="t-mono" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">report_09</text>
     </g>
 
     <text x="240" y="125" font-size="9.5" class="t-muted" text-anchor="middle">Push from left (LPUSH) in O(1) time • Consume from right (BRPOP) in O(1) time</text>
@@ -251,7 +271,7 @@
   <g transform="translate(790, 85)" filter="url(#shadow-4)">
     <rect x="0" y="0" width="140" height="120" rx="8" fill="var(--diagram-surface)"/>
     <path d="M 0 8 Q 0 0 8 0 L 132 0 Q 140 0 140 8 L 140 26 L 0 26 Z" fill="var(--diagram-success-surface)"/>
-    <text x="70" y="17" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">WORKER</text>
+    <text x="70" y="17" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">WORKER</text>
     <text x="70" y="48" font-size="12" class="t-title" text-anchor="middle">Background Job</text>
     <text x="70" y="65" font-size="9" class="t-muted" text-anchor="middle">Pulls &amp; Executes</text>
     <rect x="12" y="75" width="116" height="32" rx="4" fill="var(--diagram-code-bg)"/>
@@ -270,11 +290,11 @@
     <g transform="translate(20, 38)">
       <rect x="0" y="0" width="270" height="112" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="14" y="20" font-size="10" font-weight="700" fill="var(--diagram-title)">1. Simple FIFO Queue</text>
-      <text x="14" y="38" font-size="9.5" class="t-mono" fill="var(--diagram-accent)">LPUSH jobs task_id</text>
-      <text x="14" y="56" font-size="9.5" class="t-mono" fill="var(--diagram-success)">BRPOP jobs 0</text>
+      <text x="14" y="38" font-size="9.5" class="t-mono" style="fill: var(--diagram-sky-label)">LPUSH jobs task_id</text>
+      <text x="14" y="56" font-size="9.5" class="t-mono" style="fill: var(--diagram-emerald-label)">BRPOP jobs 0</text>
       <text x="14" y="78" font-size="8.5" class="t-muted">
-        <tspan x="14" dy="0">BRPOP blocks until an element is pushed,</tspan>
-        <tspan x="14" dy="13">avoiding CPU-spinning polling loops.</tspan>
+        <tspan x="14" dy="0" style="fill: var(--diagram-slate-label)">BRPOP blocks until an element is pushed,</tspan>
+        <tspan x="14" dy="13" style="fill: var(--diagram-slate-label)">avoiding CPU-spinning polling loops.</tspan>
       </text>
     </g>
 
@@ -282,11 +302,11 @@
     <g transform="translate(310, 38)">
       <rect x="0" y="0" width="270" height="112" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="14" y="20" font-size="10" font-weight="700" fill="var(--diagram-title)">2. Fixed-Size Activity Feed</text>
-      <text x="14" y="38" font-size="9.5" class="t-mono" fill="var(--diagram-accent)">LPUSH activity:u42 "login"</text>
-      <text x="14" y="56" font-size="9.5" class="t-mono" fill="var(--diagram-warning)">LTRIM activity:u42 0 99</text>
+      <text x="14" y="38" font-size="9.5" class="t-mono" style="fill: var(--diagram-sky-label)">LPUSH activity:u42 "login"</text>
+      <text x="14" y="56" font-size="9.5" class="t-mono" style="fill: var(--diagram-amber-label-2)">LTRIM activity:u42 0 99</text>
       <text x="14" y="78" font-size="8.5" class="t-muted">
-        <tspan x="14" dy="0">Maintains latest 100 events in memory,</tspan>
-        <tspan x="14" dy="13">automatically dropping older elements.</tspan>
+        <tspan x="14" dy="0" style="fill: var(--diagram-slate-label)">Maintains latest 100 events in memory,</tspan>
+        <tspan x="14" dy="13" style="fill: var(--diagram-slate-label)">automatically dropping older elements.</tspan>
       </text>
     </g>
 
@@ -295,10 +315,10 @@
       <rect x="0" y="0" width="280" height="112" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
       <text x="14" y="20" font-size="10" font-weight="700" fill="var(--diagram-title)">3. Reliable Processing Queue</text>
       <text x="14" y="38" font-size="9.5" class="t-mono" fill="var(--diagram-purple)">RPOPLPUSH jobs jobs:active</text>
-      <text x="14" y="56" font-size="9.5" class="t-mono" fill="var(--diagram-accent)">LREM jobs:active 1 task_id</text>
+      <text x="14" y="56" font-size="9.5" class="t-mono" style="fill: var(--diagram-sky-label)">LREM jobs:active 1 task_id</text>
       <text x="14" y="78" font-size="8.5" class="t-muted">
-        <tspan x="14" dy="0">Atomically moves job to active queue; if</tspan>
-        <tspan x="14" dy="13">worker crashes, job is safely re-queued.</tspan>
+        <tspan x="14" dy="0" style="fill: var(--diagram-slate-label)">Atomically moves job to active queue; if</tspan>
+        <tspan x="14" dy="13" style="fill: var(--diagram-slate-label)">worker crashes, job is safely re-queued.</tspan>
       </text>
     </g>
 
