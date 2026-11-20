@@ -42,6 +42,10 @@ that is too small can lose definitions or surrounding qualifications; one
 that is too large can dilute relevance and consume the prompt budget. There is
 no universally best size or overlap.
 
+For the comprehensive guide on text splitting—covering token vs. character traps,
+sliding window overlap, recursive delimiter cascades, semantic breakpoint detection,
+parent document retrieval, and hallucination prevention—see :doc:`chunking_strategies`.
+
 Common approaches include:
 
 .. list-table:: Chunking approaches

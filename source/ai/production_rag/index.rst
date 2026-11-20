@@ -140,7 +140,8 @@ Choose a guide
 --------------
 
 * :doc:`data_cleaning` covers upstream extraction, sanitization, boilerplate removal, structure preservation, deduplication, and quality validation.
-* :doc:`ingestion` covers chunking strategies, dense neural encoding, and vector index lifecycle.
+* :doc:`chunking_strategies` covers text splitting algorithms, token-versus-character traps, sliding window overlap, parent document retrieval, and hallucination prevention.
+* :doc:`ingestion` covers dense neural encoding, vector normalization, and vector index lifecycle.
 * :doc:`retrieval_and_generation` covers two-stage retrieval (bi-encoders and cross-encoders), multi-source request lifecycles, and context assembly.
 * :doc:`llm_gateway` covers telemetry (Count), exact and semantic caching (Cache), model routing (Route), and RAG cost explainability (Explain).
 * :doc:`faiss_example` demonstrates a hands-on local retrieval implementation in Python.
@@ -160,6 +161,7 @@ the :doc:`Artificial Intelligence curriculum <../index>`.
    :maxdepth: 1
 
    data_cleaning
+   chunking_strategies
    ingestion
    retrieval_and_generation
    llm_gateway

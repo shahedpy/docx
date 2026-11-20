@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="cs-tradeoff-title cs-tradeoff-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="cs-tradeoff-title">Chunk Size Architectural Trade-offs and the Three Hallucination Pathways</title>
+  <desc id="cs-tradeoff-desc">Diagram showing chunk size trade-offs across micro, balanced, and macro tokens alongside the three failure modes where bad chunking directly causes LLM hallucinations.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+        --diagram-emerald-label: #34D399;
+        --diagram-red-label: #F87171;
+        --diagram-amber-label: #FBBF24;
+        --diagram-sky-label: #38BDF8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+      }
+    </style>
+    <filter id="shadow-ct" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="480" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="228" height="20" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="46" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.4">TRADE-OFF MATRIX &amp; ERROR MECHANISMS</text>
+
+    <rect x="710" y="14" width="214" height="20" rx="5" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="817" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="750" text-anchor="middle" fill="var(--diagram-amber-label)">Chapter 04 • Questions 04 to 06</text>
+
+    <text x="36" y="54" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="var(--diagram-title)">Chunk Size Spectrum Trade-Offs &amp; Hallucination Vectors</text>
+    <text x="36" y="71" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Balancing retrieval granularity against reasoning context; how bad chunk boundaries quietly induce model hallucinations.</text>
+  </g>
+
+  <!-- TOP SECTION: THE THREE-TIER CHUNK SIZE SPECTRUM (y=84, h=176) -->
+  <g id="size-spectrum" transform="translate(36, 84)">
+    <rect width="888" height="176" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-ct)" />
+
+    <!-- Column 1: Micro Chunks -->
+    <g transform="translate(14, 12)">
+      <rect width="276" height="152" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <rect x="10" y="10" width="124" height="18" rx="4" fill="var(--diagram-warning)" />
+      <text x="72" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-warning-text)">MICRO (&lt; 150 TOKENS)</text>
+      
+      <text x="10" y="42" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Pros: High Vector Focus</text>
+      <text x="10" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">• Sharp matching for specific facts</tspan>
+        <tspan x="18" dy="11">and localized sentence phrases.</tspan>
+        <tspan x="10" dy="13">• Eliminates cross-topic dilution.</tspan>
+      </text>
+
+      <text x="10" y="94" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-red-label)">Cons: Context Fragmentation</text>
+      <text x="10" y="107" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• Loses surrounding definitions;</tspan>
+        <tspan x="18" dy="11">causes 3x–5x index storage bloat.</tspan>
+        <tspan x="10" dy="13">• Fragment cannot support synthesis.</tspan>
+      </text>
+    </g>
+
+    <!-- Column 2: Balanced Production Zone -->
+    <g transform="translate(306, 12)">
+      <rect width="276" height="152" rx="7" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5" />
+      <rect x="10" y="10" width="168" height="18" rx="4" fill="var(--diagram-success)" />
+      <text x="94" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-success-text)">BALANCED (300–800 TOKENS)</text>
+
+      <text x="10" y="42" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-emerald-label)">Production Sweet Spot (10–20% Overlap)</text>
+      <text x="10" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">• Sufficient context for complex</tspan>
+        <tspan x="18" dy="11">reasoning across 2–4 sentences.</tspan>
+        <tspan x="10" dy="13">• Preserves paragraph coherence</tspan>
+        <tspan x="18" dy="11">without cross-topic vector blur.</tspan>
+        <tspan x="10" dy="13">• Controlled prompt token budget:</tspan>
+        <tspan x="18" dy="11">4 chunks ≈ 1,500–2,000 tokens.</tspan>
+      </text>
+
+      <rect x="10" y="126" width="256" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="138" y="138.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" text-anchor="middle" fill="var(--diagram-emerald-label)">Recommended default for docs &amp; manuals</text>
+    </g>
+
+    <!-- Column 3: Macro Chunks -->
+    <g transform="translate(598, 12)">
+      <rect width="276" height="152" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <rect x="10" y="10" width="146" height="18" rx="4" fill="var(--diagram-indigo)" />
+      <text x="83" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-indigo-text)">MACRO (&gt; 1,200 TOKENS)</text>
+
+      <text x="10" y="42" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Pros: Broad Context Window</text>
+      <text x="10" y="55" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">• Retains full chapter discourse</tspan>
+        <tspan x="18" dy="11">and unbroken narrative flow.</tspan>
+        <tspan x="10" dy="13">• Compact index; fewer vectors.</tspan>
+      </text>
+
+      <text x="10" y="94" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-red-label)">Cons: Buried Needle &amp; Spend</text>
+      <text x="10" y="107" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• Key sentence buried in 80%</tspan>
+        <tspan x="18" dy="11">irrelevant text; causes dilution.</tspan>
+        <tspan x="10" dy="13">• Inflated prompt token costs;</tspan>
+        <tspan x="18" dy="11">wastes LLM context budget.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- BOTTOM SECTION: THREE HALLUCINATION PATHWAYS (y=268, h=194) -->
+  <g id="hallucination-pathways" transform="translate(36, 268)">
+    <rect width="888" height="194" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-ct)" />
+
+    <rect x="14" y="10" width="250" height="18" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="20" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-red-label)">THE 3 SILENT HALLUCINATION PATHWAYS (Q6)</text>
+    <text x="280" y="23" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="500" fill="var(--diagram-text-muted)">The system looks grounded and cites a real document, but bad chunking forces the model to invent missing facts.</text>
+
+    <!-- Card 1: Buried Needle -->
+    <g transform="translate(14, 34)">
+      <rect width="276" height="148" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="10" y="10" width="22" height="18" rx="3" fill="var(--diagram-danger)" />
+      <text x="21" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-danger-text)">1</text>
+      <text x="38" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)">BURIED NEEDLE (CHUNKS TOO LARGE)</text>
+
+      <rect x="10" y="34" width="256" height="30" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="45" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-text-muted)">Chunk: [2,000 words background...]</text>
+      <text x="16" y="56" font-family="ui-monospace, monospace" font-size="6.5" font-weight="700" fill="var(--diagram-emerald-label)">Needle: "Policy token: Alpha-99"</text>
+
+      <text x="10" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-red-label)">Failure Mechanism:</text>
+      <text x="10" y="88" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• Needle drowned out by noise.</tspan>
+        <tspan x="10" dy="11">• Model misses fact and fills</tspan>
+        <tspan x="18" dy="11">gap from pretraining weights.</tspan>
+      </text>
+
+      <rect x="10" y="122" width="256" height="18" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="138" y="134.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" text-anchor="middle" fill="var(--diagram-red-label)">Result: Parametric Hallucination</text>
+    </g>
+
+    <!-- Card 2: Separated Conditions -->
+    <g transform="translate(306, 34)">
+      <rect width="276" height="148" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="10" y="10" width="22" height="18" rx="3" fill="var(--diagram-danger)" />
+      <text x="21" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-danger-text)">2</text>
+      <text x="38" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)">ISOLATED FRAGMENTS (TOO SMALL)</text>
+
+      <rect x="10" y="34" width="256" height="30" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="45" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-emerald-label)">Chunk A: "Refunds allowed in 30 days."</text>
+      <text x="16" y="56" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-red-label)">Chunk B: "Damaged reported in 7 days."</text>
+
+      <text x="10" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-red-label)">Failure Mechanism:</text>
+      <text x="10" y="88" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• Retriever fetches Chunk A only.</tspan>
+        <tspan x="10" dy="11">• 7-day exception in Chunk B is</tspan>
+        <tspan x="18" dy="11">omitted from prompt context.</tspan>
+      </text>
+
+      <rect x="10" y="122" width="256" height="18" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="138" y="134.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" text-anchor="middle" fill="var(--diagram-red-label)">Result: Incomplete Rule by Omission</text>
+    </g>
+
+    <!-- Card 3: Broken Mid-Sentence Boundary -->
+    <g transform="translate(598, 34)">
+      <rect width="276" height="148" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <rect x="10" y="10" width="22" height="18" rx="3" fill="var(--diagram-danger)" />
+      <text x="21" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="800" text-anchor="middle" fill="var(--badge-danger-text)">3</text>
+      <text x="38" y="22.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" fill="var(--diagram-title)">BROKEN BOUNDARY (NO OVERLAP)</text>
+
+      <rect x="10" y="34" width="256" height="30" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="45" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-text-muted)">Chunk 1: "Refunds approved if item..."</text>
+      <text x="16" y="56" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-text-muted)">Chunk 2: "...returned in sealed box."</text>
+
+      <text x="10" y="76" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="700" fill="var(--diagram-red-label)">Failure Mechanism:</text>
+      <text x="10" y="88" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="10" dy="0">• Sentence severed mid-syntax.</tspan>
+        <tspan x="10" dy="11">• Model autoregressively guesses</tspan>
+        <tspan x="18" dy="11">plausible sentence ending.</tspan>
+      </text>
+
+      <rect x="10" y="122" width="256" height="18" rx="3" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="138" y="134.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" text-anchor="middle" fill="var(--diagram-red-label)">Result: Synthesized Guessing</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="vec-avg-title vec-avg-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="vec-avg-title">Vector Averaging Dilution and Boundary Loss Prevention with Chunk Overlap</title>
+  <desc id="vec-avg-desc">Visual comparison showing how monolithic document embedding dilutes semantic vectors compared to topic-focused chunks, alongside how sliding chunk overlap prevents split-sentence boundary failures.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+        --diagram-emerald-label: #34D399;
+        --diagram-red-label: #F87171;
+        --diagram-amber-label: #FBBF24;
+        --diagram-sky-label: #38BDF8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+      }
+    </style>
+    <filter id="shadow-va" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="460" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Global Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="220" height="20" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="46" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-indigo)" letter-spacing="0.4">RAG MATHEMATICS &amp; BOUNDARY SAFETY</text>
+
+    <rect x="710" y="14" width="214" height="20" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="817" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="750" text-anchor="middle" fill="var(--diagram-emerald-label)">Chapter 04 • Questions 01 to 03</text>
+
+    <text x="36" y="54" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="var(--diagram-title)">Vector Dilution Averaging &amp; Chunk Overlap Invariants</text>
+    <text x="36" y="71" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Un-split documents average vector semantics into un-retrievable centroids; sliding overlap preserves split sentence logic.</text>
+  </g>
+
+  <!-- PANEL 1: LEFT (The Vector Averaging Trap) -->
+  <g id="panel-vector-averaging" transform="translate(36, 84)">
+    <rect width="436" height="356" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-va)" />
+
+    <!-- Panel Header -->
+    <rect x="14" y="12" width="168" height="18" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="20" y="24.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-red-label)">THE VECTOR AVERAGING TRAP</text>
+    <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Crowd Photograph vs. Sharp Topic Vectors</text>
+
+    <!-- Sub-box A: Monolithic Blob (Crowd) -->
+    <rect x="14" y="56" width="408" height="130" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger-border)" stroke-width="1" stroke-dasharray="4 2" />
+    
+    <rect x="24" y="66" width="138" height="16" rx="3" fill="var(--diagram-danger)" />
+    <text x="93" y="77.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-danger-text)">100-PAGE UN-SPLIT DOC</text>
+
+    <!-- Multi-topic document representation -->
+    <g id="topics-row">
+      <rect x="24" y="88" width="86" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="67" y="101" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="600" text-anchor="middle" fill="var(--diagram-text-muted)">Refund Policy</text>
+
+      <rect x="114" y="88" width="86" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="157" y="101" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="600" text-anchor="middle" fill="var(--diagram-text-muted)">Shipping Rules</text>
+
+      <rect x="204" y="88" width="86" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="247" y="101" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="600" text-anchor="middle" fill="var(--diagram-text-muted)">Privacy Terms</text>
+
+      <rect x="294" y="88" width="86" height="20" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="337" y="101" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="600" text-anchor="middle" fill="var(--diagram-text-muted)">History</text>
+    </g>
+
+    <!-- Connected Bracket and Merging Stem Arrow (Zero gap / fully attached) -->
+    <path d="M 67 108 L 67 115 L 337 115 L 337 108 M 157 108 L 157 115 M 247 108 L 247 115 M 202 115 L 202 127" stroke="var(--diagram-danger)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="202,132 197,125 207,125" fill="var(--diagram-danger)" />
+
+    <!-- Centroid Result Box -->
+    <rect x="24" y="134" width="388" height="42" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="32" y="147" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="700" fill="var(--diagram-red-label)">Embedded as 1 Vector = Semantic Centroid (Blurry Average)</text>
+    <text x="32" y="159" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text-muted)">
+      <tspan x="32" dy="0">Matches nothing specifically; silent truncation discards</tspan>
+      <tspan x="32" dy="10">pages beyond model token limit without error notification.</tspan>
+    </text>
+
+    <!-- Sub-box B: Topic Chunks (Portraits) -->
+    <rect x="14" y="196" width="408" height="146" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success-border)" stroke-width="1" />
+
+    <rect x="24" y="204" width="138" height="16" rx="3" fill="var(--diagram-success)" />
+    <text x="93" y="215.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-success-text)">TOPIC-SPLIT CHUNKS</text>
+
+    <g transform="translate(24, 226)">
+      <!-- Chunk 1 -->
+      <rect x="0" y="0" width="92" height="42" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+      <text x="46" y="14" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--diagram-emerald-label)">Chunk 1</text>
+      <text x="46" y="26" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="600" text-anchor="middle" fill="var(--diagram-text)">Refund Policy</text>
+      <text x="46" y="36" font-family="ui-monospace, monospace" font-size="7" text-anchor="middle" fill="var(--diagram-success)">cos_sim: 0.89</text>
+
+      <!-- Chunk 2 -->
+      <rect x="98" y="0" width="92" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="144" y="14" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--diagram-title)">Chunk 2</text>
+      <text x="144" y="26" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">Shipping Rules</text>
+      <text x="144" y="36" font-family="ui-monospace, monospace" font-size="7" text-anchor="middle" fill="var(--diagram-text-muted)">cos_sim: 0.32</text>
+
+      <!-- Chunk 3 -->
+      <rect x="196" y="0" width="92" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="242" y="14" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--diagram-title)">Chunk 3</text>
+      <text x="242" y="26" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">Privacy Terms</text>
+      <text x="242" y="36" font-family="ui-monospace, monospace" font-size="7" text-anchor="middle" fill="var(--diagram-text-muted)">cos_sim: 0.24</text>
+
+      <!-- Chunk 4 -->
+      <rect x="294" y="0" width="92" height="42" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="340" y="14" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="700" text-anchor="middle" fill="var(--diagram-title)">Chunk 4</text>
+      <text x="340" y="26" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="500" text-anchor="middle" fill="var(--diagram-text-muted)">Company Bio</text>
+      <text x="340" y="36" font-family="ui-monospace, monospace" font-size="7" text-anchor="middle" fill="var(--diagram-text-muted)">cos_sim: 0.18</text>
+    </g>
+
+    <!-- Query Vector Matching Result (Proper 2-line wrap with ample clearance) -->
+    <rect x="24" y="278" width="388" height="52" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="32" y="293" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" fill="var(--diagram-accent)">Query: "What is the refund period?"</text>
+    <text x="32" y="306" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text)">
+      <tspan x="32" dy="0">Lands directly on sharp Chunk 1 vector with high cosine similarity (0.89);</tspan>
+      <tspan x="32" dy="11">zero dilution from unrelated shipping rules or company history.</tspan>
+    </text>
+  </g>
+
+  <!-- PANEL 2: RIGHT (Chunk Overlap Mechanics) -->
+  <g id="panel-chunk-overlap" transform="translate(488, 84)">
+    <rect width="436" height="356" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-va)" />
+
+    <!-- Panel Header -->
+    <rect x="14" y="12" width="180" height="18" rx="4" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="20" y="24.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-indigo)">CHUNK OVERLAP MECHANICS</text>
+    <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Sliding Window vs. Silent Boundary Loss</text>
+
+    <!-- Source Sentence Reference -->
+    <rect x="14" y="56" width="408" height="38" rx="5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="22" y="69" font-family="ui-monospace, monospace" font-size="7" font-weight="700" fill="var(--diagram-text-muted)">TARGET SENTENCE AT BOUNDARY:</text>
+    <text x="22" y="82" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-title)">"Damaged products can be returned within 30 days if original receipt is provided."</text>
+
+    <!-- Sub-panel A: Failure (0% Overlap) -->
+    <rect x="14" y="100" width="408" height="104" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    
+    <rect x="22" y="108" width="154" height="16" rx="3" fill="var(--diagram-danger)" />
+    <text x="99" y="119.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-danger-text)">0% OVERLAP (HARD SPLIT CUT)</text>
+
+    <!-- Chunk A1 & A2 boxes -->
+    <g transform="translate(22, 130)">
+      <rect x="0" y="0" width="186" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="8" y="13" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" fill="var(--diagram-red-label)">Chunk A (Chars 1–500):</text>
+      <text x="8" y="24" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text-muted)">"...returned within 30 days if"</text>
+
+      <!-- Broken cut indicator -->
+      <line x1="190" y1="4" x2="196" y2="28" stroke="var(--diagram-danger)" stroke-width="2" stroke-linecap="round" />
+      <line x1="194" y1="4" x2="200" y2="28" stroke="var(--diagram-danger)" stroke-width="2" stroke-linecap="round" />
+
+      <rect x="204" y="0" width="186" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="212" y="13" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" fill="var(--diagram-red-label)">Chunk B (Chars 501–1000):</text>
+      <text x="212" y="24" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text-muted)">"original receipt is provided..."</text>
+    </g>
+    <text x="22" y="178" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-red-label)">
+      <tspan x="22" dy="0">Silent Failure: Rule severed across boundary. Retrieving either chunk</tspan>
+      <tspan x="22" dy="10">returns an incomplete condition, producing incorrect answers.</tspan>
+    </text>
+
+    <!-- Sub-panel B: Fixed (15% Overlap - Zero Box Collisions) -->
+    <rect x="14" y="212" width="408" height="130" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    
+    <rect x="22" y="220" width="184" height="16" rx="3" fill="var(--diagram-success)" />
+    <text x="114" y="231.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" text-anchor="middle" fill="var(--badge-success-text)">10%–20% OVERLAP (SLIDING WINDOW)</text>
+
+    <!-- Chunk 1 & Chunk 2: Vertically Stacked with Clear Gap & Highlight Bridge -->
+    <g transform="translate(22, 242)">
+      <!-- Chunk 1 Card -->
+      <rect x="0" y="0" width="390" height="22" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="8" y="15" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="750" fill="var(--diagram-emerald-label)">Chunk 1 [1–500]:</text>
+      <text x="88" y="15" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text)">"...returned within 30 days if receipt is provided"</text>
+
+      <!-- Shared Overlap Bridge Indicator -->
+      <rect x="130" y="26" width="180" height="16" rx="3" fill="var(--diagram-success)" />
+      <text x="220" y="37" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="800" text-anchor="middle" fill="var(--badge-success-text)">SHARED 50-CHAR WINDOW (10%)</text>
+      <line x1="220" y1="22" x2="220" y2="26" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <line x1="220" y1="42" x2="220" y2="46" stroke="var(--diagram-success)" stroke-width="1.5" />
+
+      <!-- Chunk 2 Card -->
+      <rect x="0" y="46" width="390" height="22" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <text x="8" y="61" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="750" fill="var(--diagram-indigo)">Chunk 2 [450–950]:</text>
+      <text x="96" y="61" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text)">"30 days if receipt is provided. Refund method..."</text>
+    </g>
+
+    <text x="22" y="328" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-emerald-label)">
+      <tspan x="22" dy="0">Safe Invariant: 50 shared characters preserve complete semantic logic</tspan>
+      <tspan x="22" dy="9.5">across both frames; neither chunk delivers a broken partial rule.</tspan>
+    </text>
+  </g>
+</svg>

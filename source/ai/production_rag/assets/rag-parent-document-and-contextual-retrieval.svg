@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="pdr-ctx-title pdr-ctx-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="pdr-ctx-title">Parent Document Retrieval and Contextual Disambiguation Architectures</title>
+  <desc id="pdr-ctx-desc">Architecture decoupling small 200-token vector search units from 2,000-token parent synthesis context, alongside breadcrumb and contextual LLM disambiguation fixes.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #991B1B;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --badge-indigo-text: #0F172A;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+          --diagram-emerald-label: #34D399;
+          --diagram-red-label: #F87171;
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #991B1B;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --badge-indigo-text: #0F172A;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+        --diagram-emerald-label: #34D399;
+        --diagram-red-label: #F87171;
+        --diagram-amber-label: #FBBF24;
+        --diagram-sky-label: #38BDF8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-emerald-label: #047857;
+        --diagram-red-label: #B91C1C;
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+      }
+    </style>
+    <filter id="shadow-pdr" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="460" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Global Header -->
+  <g id="header-group">
+    <rect x="36" y="14" width="248" height="20" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="46" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-emerald-label)" letter-spacing="0.4">ADVANCED RETRIEVAL ARCHITECTURES</text>
+
+    <rect x="710" y="14" width="214" height="20" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="817" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="9" font-weight="750" text-anchor="middle" fill="var(--diagram-indigo)">Chapter 04 • Questions 13 &amp; 14</text>
+
+    <text x="36" y="54" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="17" font-weight="800" fill="var(--diagram-title)">Small-to-Big Retrieval &amp; Contextual Disambiguation</text>
+    <text x="36" y="71" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Decoupling vector matching units from synthesis context; solving the lost context problem with hierarchical breadcrumbs.</text>
+  </g>
+
+  <!-- LEFT PANEL: SMALL-TO-BIG / PARENT DOCUMENT RETRIEVAL (w=436, h=356) -->
+  <g id="panel-small-to-big" transform="translate(36, 84)">
+    <rect width="436" height="356" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-pdr)" />
+
+    <rect x="14" y="12" width="206" height="18" rx="4" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="20" y="24.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-indigo)">SMALL-TO-BIG RETRIEVAL (Q13)</text>
+    <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Search the Needle, Send the Haystack</text>
+
+    <!-- Visual Architecture: Parent vs Child -->
+    <g transform="translate(14, 56)">
+      <!-- Parent Box -->
+      <rect x="0" y="0" width="408" height="72" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-indigo-border)" stroke-width="1.2" />
+      <rect x="8" y="8" width="154" height="16" rx="3" fill="var(--diagram-indigo)" />
+      <text x="85" y="19.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="750" text-anchor="middle" fill="var(--badge-indigo-text)">PARENT DOC (2,000 TOKENS)</text>
+      <text x="170" y="20" font-family="ui-monospace, monospace" font-size="7" fill="var(--diagram-text-muted)">parent_id: "doc_sec_04"</text>
+
+      <text x="10" y="38" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" fill="var(--diagram-title)">Full section: comprehensive legal terms, clauses, and definitions.</text>
+      <text x="10" y="52" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-indigo)">Stored in Key-Value Document Store (Redis / PostgreSQL / DynamoDB)</text>
+
+      <!-- Splitting arrow down -->
+      <path d="M 204 74 L 204 88" stroke="var(--diagram-indigo)" stroke-width="1.5" stroke-linecap="round" />
+      <polygon points="204,92 200,86 208,86" fill="var(--diagram-indigo)" />
+    </g>
+
+    <!-- Children Chunks Grid -->
+    <g transform="translate(14, 154)">
+      <rect x="0" y="0" width="408" height="66" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <rect x="8" y="8" width="168" height="16" rx="3" fill="var(--diagram-accent)" />
+      <text x="92" y="19.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7.5" font-weight="750" text-anchor="middle" fill="var(--badge-accent-text)">CHILD CHUNKS (200 TOKENS)</text>
+      <text x="184" y="20" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-accent)">Indexed in Vector DB</text>
+
+      <!-- Child 1, 2, 3 -->
+      <g transform="translate(8, 28)">
+        <rect x="0" y="0" width="124" height="30" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+        <text x="6" y="12" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="700" fill="var(--diagram-title)">Child 1 (Hit!)</text>
+        <text x="6" y="23" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-success)">cos_sim: 0.91</text>
+
+        <rect x="132" y="0" width="124" height="30" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="138" y="12" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-text-muted)">Child 2</text>
+        <text x="138" y="23" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-text-muted)">ref: "doc_sec_04"</text>
+
+        <rect x="264" y="0" width="124" height="30" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="270" y="12" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-text-muted)">Child 3</text>
+        <text x="270" y="23" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-text-muted)">ref: "doc_sec_04"</text>
+      </g>
+    </g>
+
+    <!-- Runtime Resolution Box -->
+    <g transform="translate(14, 230)">
+      <rect width="408" height="110" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="12" y="16" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="750" fill="var(--diagram-emerald-label)">Runtime Execution Step:</text>
+      <text x="12" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">1. Query matches 200-token Child 1 with razor-sharp specificity.</tspan>
+        <tspan x="12" dy="12">2. Retriever extracts metadata["parent_id"] -&gt; queries docstore.</tspan>
+        <tspan x="12" dy="12">3. Full 2,000-token parent document is passed to LLM context.</tspan>
+        <tspan x="12" dy="12" font-weight="600" fill="var(--diagram-emerald-label)">Outcome: Pinpoint vector search + deep context reasoning.</tspan>
+        <tspan x="12" dy="12" font-style="italic" fill="var(--diagram-text-muted)">Analogy: Book index entry locates the topic; you read the full page.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- RIGHT PANEL: CONTEXTUAL DISAMBIGUATION (w=436, h=356) -->
+  <g id="panel-contextual" transform="translate(488, 84)">
+    <rect width="436" height="356" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#shadow-pdr)" />
+
+    <rect x="14" y="12" width="224" height="18" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="20" y="24.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-amber-label)">THE LOST CONTEXT PROBLEM (Q14)</text>
+    <text x="14" y="46" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Making Chunks Understandable on Their Own</text>
+
+    <!-- Raw Ambiguous Chunk Danger Box -->
+    <g transform="translate(14, 56)">
+      <rect width="408" height="52" rx="5" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="10" y="15" font-family="ui-monospace, monospace" font-size="7" font-weight="700" fill="var(--diagram-red-label)">RAW AMBIGUOUS PASSAGE RETRIEVED IN ISOLATION:</text>
+      <text x="10" y="28" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-title)">"This must be submitted within 14 days of the request."</text>
+      <text x="10" y="41" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" fill="var(--diagram-red-label)">Lost context: What must? Which request? Document knows; chunk does not!</text>
+    </g>
+
+    <!-- Three Production Fixes -->
+    <g transform="translate(14, 118)">
+      <!-- Fix 1: Breadcrumbs -->
+      <rect x="0" y="0" width="408" height="66" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <rect x="8" y="6" width="168" height="16" rx="3" fill="var(--diagram-indigo)" />
+      <text x="92" y="17.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="750" text-anchor="middle" fill="var(--badge-indigo-text)">1. PREPEND HEADING PATH</text>
+      <text x="184" y="17" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-emerald-label)">Zero LLM Ingest Cost</text>
+
+      <rect x="8" y="26" width="392" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="14" y="40" font-family="ui-monospace, monospace" font-size="7" fill="var(--diagram-title)">[Billing &gt; Enterprise Refunds &gt; RMA Claims]</text>
+      <text x="14" y="51" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="6.5" fill="var(--diagram-text-muted)">Hierarchy grounds chunk domain with zero added LLM inference.</text>
+
+      <!-- Fix 2: Document Summary Prefix -->
+      <rect x="0" y="74" width="408" height="66" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <rect x="8" y="80" width="180" height="16" rx="3" fill="var(--diagram-accent)" />
+      <text x="98" y="91.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="750" text-anchor="middle" fill="var(--badge-accent-text)">2. DOCUMENT SUMMARY PREFIX</text>
+      <text x="196" y="91" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-emerald-label)">One-Time Doc Tagging</text>
+
+      <rect x="8" y="100" width="392" height="32" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="14" y="114" font-family="ui-monospace, monospace" font-size="7" fill="var(--diagram-title)">"From the 2026 Global Customer Refund &amp; RMA Policy:"</text>
+      <text x="14" y="125" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="6.5" fill="var(--diagram-text-muted)">Ensures chunk is self-locating across multi-corpus vector databases.</text>
+
+      <!-- Fix 3: Contextual Retrieval -->
+      <rect x="0" y="148" width="408" height="74" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <rect x="8" y="154" width="194" height="16" rx="3" fill="var(--diagram-success)" />
+      <text x="105" y="165.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="750" text-anchor="middle" fill="var(--badge-success-text)">3. CONTEXTUAL RETRIEVAL (LLM)</text>
+      <text x="210" y="165" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="7" font-weight="600" fill="var(--diagram-accent)">Anthropic Architecture</text>
+
+      <rect x="8" y="174" width="392" height="40" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="14" y="187" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="6.5" font-weight="600" fill="var(--diagram-emerald-label)">Pre-chunk prompt prepends 50-token situational grounding:</text>
+      <text x="14" y="198" font-family="ui-monospace, monospace" font-size="6.5" fill="var(--diagram-text-muted)">
+        <tspan x="14" dy="0">"This chunk specifies RMA submission deadlines for European B2B</tspan>
+        <tspan x="14" dy="9.5"> enterprise refunds under the 2026 Global Customer Agreement..."</tspan>
+      </text>
+    </g>
+  </g>
+</svg>
