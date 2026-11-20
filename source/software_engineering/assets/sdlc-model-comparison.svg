@@ -89,15 +89,21 @@
       }
       @media (prefers-reduced-motion: reduce) {
         .dot-left, .dot-right {
-          display: none !important;
-        .flow-packet {
-          display: none !important;
+          display: none;
         }
       }
-        animate,
-        animateMotion {
-          dur: 0s !important;
-          repeatCount: 0 !important;
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-slate-label: #A8B6C8;
         }
       }
     </style>
@@ -161,7 +167,7 @@
   <!-- RIGHT label: Testing -->
   <text x="820" y="118" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="12" font-weight="700" letter-spacing="0.06em"
-    fill="var(--diagram-success, #059669)" text-anchor="middle">TESTING</text>
+    text-anchor="middle" style="fill: var(--diagram-emerald-label)">TESTING</text>
 
   <!-- ═══════════════════════════════════════════════════
        DASHED HORIZONTAL CORRESPONDENCE ARROWS
@@ -198,17 +204,17 @@
        ═══════════════════════════════════════════════════ -->
 
   <!-- LEFT spine: Requirements → System Design -->
-  <path d="M140 177 L140 210"
+  <path d="M140 177 L140 213"
     fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
     stroke-linecap="round" marker-end="url(#arrow-accent)"/>
 
   <!-- LEFT spine: System Design → Architecture Design -->
-  <path d="M140 265 L140 297"
+  <path d="M140 265 L140 300"
     fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
     stroke-linecap="round" marker-end="url(#arrow-accent)"/>
 
   <!-- LEFT spine: Architecture Design → Module Design -->
-  <path d="M140 352 L140 384"
+  <path d="M140 352 L140 387"
     fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2.5"
     stroke-linecap="round" marker-end="url(#arrow-accent)"/>
 
@@ -223,17 +229,17 @@
     stroke-linecap="round" marker-end="url(#arrow-success)"/>
 
   <!-- RIGHT spine: Unit Testing → Integration Testing -->
-  <path d="M820 384 L820 352"
+  <path d="M820 387 L820 352"
     fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
     stroke-linecap="round" marker-end="url(#arrow-success)"/>
 
   <!-- RIGHT spine: Integration Testing → System Testing -->
-  <path d="M820 297 L820 265"
+  <path d="M820 300 L820 265"
     fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
     stroke-linecap="round" marker-end="url(#arrow-success)"/>
 
   <!-- RIGHT spine: System Testing → Acceptance Testing -->
-  <path d="M820 210 L820 177"
+  <path d="M820 213 L820 177"
     fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2.5"
     stroke-linecap="round" marker-end="url(#arrow-success)"/>
 
@@ -242,19 +248,38 @@
        Dots travel underneath cards and only appear along the arrows
        ═══════════════════════════════════════════════════ -->
 
-  <!-- Dot travelling down left arm -->
-  <circle r="5" fill="var(--diagram-accent, #0F6CBD)" class="dot-left">
-    <animateMotion
-      path="M140 125 L140 177 L140 213 L140 265 L140 300 L140 352 L140 387 L140 439 L330 490"
-      dur="4s" begin="0s" repeatCount="indefinite" calcMode="linear"/>
+  <!-- One packet shows the order across the development and test stages. -->
+  <circle r="3.5" fill="var(--diagram-accent, #0F6CBD)" class="dot-left" opacity="0">
+    <animateMotion path="M140 177 L140 213" dur="6.4s" calcMode="linear" keyTimes="0;0.125;1" keyPoints="0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.125;1" values="1;0;0" repeatCount="indefinite"/>
   </circle>
-
-  <!-- Dot travelling up right arm (staggered by 2s) -->
-  <circle r="5" fill="var(--diagram-success, #059669)" class="dot-right flow-packet" opacity="0">
-    <set attributeName="opacity" to="1" begin="2s" />
-    <animateMotion
-      path="M630 490 L820 439 L820 387 L820 352 L820 300 L820 265 L820 213 L820 177 L820 125"
-      dur="4s" begin="2s" repeatCount="indefinite" calcMode="linear"/>
+  <circle r="3.5" fill="var(--diagram-accent, #0F6CBD)" class="dot-left" opacity="0">
+    <animateMotion path="M140 265 L140 300" dur="6.4s" calcMode="linear" keyTimes="0;0.125;0.25;1" keyPoints="0;0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.125;0.25;1" values="0;1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-accent, #0F6CBD)" class="dot-left" opacity="0">
+    <animateMotion path="M140 352 L140 387" dur="6.4s" calcMode="linear" keyTimes="0;0.25;0.375;1" keyPoints="0;0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.25;0.375;1" values="0;1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-accent, #0F6CBD)" class="dot-left" opacity="0">
+    <animateMotion path="M140 439 L330 490" dur="6.4s" calcMode="linear" keyTimes="0;0.375;0.5;1" keyPoints="0;0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.375;0.5;1" values="0;1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success, #059669)" class="dot-right" opacity="0">
+    <animateMotion path="M630 490 L820 439" dur="6.4s" calcMode="linear" keyTimes="0;0.5;0.625;1" keyPoints="0;0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.5;0.625;1" values="0;1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success, #059669)" class="dot-right" opacity="0">
+    <animateMotion path="M820 387 L820 352" dur="6.4s" calcMode="linear" keyTimes="0;0.625;0.75;1" keyPoints="0;0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.625;0.75;1" values="0;1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success, #059669)" class="dot-right" opacity="0">
+    <animateMotion path="M820 300 L820 265" dur="6.4s" calcMode="linear" keyTimes="0;0.75;0.875;1" keyPoints="0;0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.75;0.875;1" values="0;1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success, #059669)" class="dot-right" opacity="0">
+    <animateMotion path="M820 213 L820 177" dur="6.4s" calcMode="linear" keyTimes="0;0.875;1" keyPoints="0;0;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="6.4s" calcMode="discrete" keyTimes="0;0.875;1" values="0;1;0" repeatCount="indefinite"/>
   </circle>
 
   <!-- ═══════════════════════════════════════════════════
@@ -320,7 +345,7 @@
     filter="url(#shadow)"/>
   <text x="480" y="497" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="15" font-weight="700"
-    fill="var(--diagram-warning, #D97706)" text-anchor="middle">Implementation</text>
+    text-anchor="middle" style="fill: var(--diagram-amber-label)">Implementation</text>
   <text x="480" y="518" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="11" font-weight="400"
     fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Coding &amp; Unit Build</text>
@@ -337,10 +362,10 @@
     filter="url(#shadow)"/>
   <text x="820" y="147" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="14" font-weight="700"
-    fill="var(--diagram-success, #059669)" text-anchor="middle">Acceptance Testing</text>
+    text-anchor="middle" style="fill: var(--diagram-emerald-label)">Acceptance Testing</text>
   <text x="820" y="165" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="11" font-weight="400"
-    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates requirements</text>
+    text-anchor="middle" style="fill: var(--diagram-slate-label)">Validates requirements</text>
 
   <!-- Box: System Testing (matches System Design, y=213) -->
   <rect x="720" y="213" width="200" height="52" rx="10"
@@ -349,10 +374,10 @@
     filter="url(#shadow)"/>
   <text x="820" y="235" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="14" font-weight="700"
-    fill="var(--diagram-success, #059669)" text-anchor="middle">System Testing</text>
+    text-anchor="middle" style="fill: var(--diagram-emerald-label)">System Testing</text>
   <text x="820" y="253" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="11" font-weight="400"
-    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates system design</text>
+    text-anchor="middle" style="fill: var(--diagram-slate-label)">Validates system design</text>
 
   <!-- Box: Integration Testing (matches Architecture, y=300) -->
   <rect x="720" y="300" width="200" height="52" rx="10"
@@ -361,10 +386,10 @@
     filter="url(#shadow)"/>
   <text x="820" y="322" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="14" font-weight="700"
-    fill="var(--diagram-success, #059669)" text-anchor="middle">Integration Testing</text>
+    text-anchor="middle" style="fill: var(--diagram-emerald-label)">Integration Testing</text>
   <text x="820" y="340" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="11" font-weight="400"
-    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates architecture</text>
+    text-anchor="middle" style="fill: var(--diagram-slate-label)">Validates architecture</text>
 
   <!-- Box: Unit Testing (matches Module Design, y=387) -->
   <rect x="720" y="387" width="200" height="52" rx="10"
@@ -373,10 +398,10 @@
     filter="url(#shadow)"/>
   <text x="820" y="409" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="14" font-weight="700"
-    fill="var(--diagram-success, #059669)" text-anchor="middle">Unit Testing</text>
+    text-anchor="middle" style="fill: var(--diagram-emerald-label)">Unit Testing</text>
   <text x="820" y="427" font-family="Inter,Arial,ui-sans-serif,sans-serif"
     font-size="11" font-weight="400"
-    fill="var(--diagram-text-muted, #526176)" text-anchor="middle">Validates module design</text>
+    text-anchor="middle" style="fill: var(--diagram-slate-label)">Validates module design</text>
 
   <!-- ═══════════════════════════════════════════════════
        CAPTION AREA
