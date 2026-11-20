@@ -1068,14 +1068,14 @@ analytical (OLAP) databases, data warehouses, and reporting marts. Pre-joining
 tables into star or snowflake schemas eliminates costly multi-table ``JOIN``
 computations for read-heavy business intelligence dashboards.
 
-.. _sql-interview-core-concepts:
+.. _sql-architecture-core-concepts:
 
 .. legacy-anchor:: core-sql-interview-questions-and-answers-for-analysts-and-engineers
 
 Core SQL Concept Reference
 --------------------------
 
-.. figure:: assets/sql-interview-core-concepts.svg
+.. figure:: assets/sql-architecture-core-concepts.svg
    :alt: Architectural overview of core SQL concepts: Indexes, Constraints, Normalization, Views, and Common Table Expressions (CTEs).
    :align: center
    :width: 100%
@@ -1204,7 +1204,7 @@ Summary Architectural Comparison
      - Across all queries & sessions
      - Heavy reporting aggregates over massive tables.
 
-.. _sql-interview-practical-queries:
+.. _sql-practical-queries:
 
 .. legacy-anchor:: practical-sql-interview-coding-challenges-filtering-aggregation-and-ranking
 

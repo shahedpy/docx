@@ -1,12 +1,12 @@
-API Testing Interview Practice
-==============================
+API Testing Scenarios and Edge Cases
+====================================
 
-These questions focus on test design and failure analysis. For API
-fundamentals, REST constraints, and HTTP method semantics, use
-:doc:`../../backend/api_interview_questions`.
+These practical scenarios focus on test design, contract verification, and failure analysis.
+For API fundamentals, REST constraints, and HTTP method semantics, use
+:doc:`../../backend/api_architecture`.
 
-How would you test a create endpoint?
--------------------------------------
+Testing Resource Creation Endpoints
+-----------------------------------
 
 Start from the published contract. Check a valid request, required and
 optional fields, types and boundaries, duplicate behavior, authentication
@@ -14,38 +14,38 @@ and permissions, response status and schema, and the persisted result. Then
 verify rejected requests do not create partial data and that test data can
 be cleaned up.
 
-Does a 2xx response prove that an API works?
---------------------------------------------
+Verification Beyond 2xx HTTP Status Codes
+-----------------------------------------
 
 No. A 2xx status reports an HTTP outcome, but the test should also verify the
 documented response shape and values, headers, and resulting state. For an
 asynchronous operation, acceptance does not prove the work completed.
 
-How do you test a paginated endpoint?
--------------------------------------
+Testing Paginated Endpoints and Cursor Boundaries
+-------------------------------------------------
 
 Use enough stable data to span multiple pages. Check page size, ordering,
 filters, continuation links or cursors, and the final page. Detect repeated
 or missing records, and test invalid limits and empty results.
 
-What should happen after a POST times out?
-------------------------------------------
+Handling Timeouts and Non-Idempotent Writes
+-------------------------------------------
 
 First determine whether the server might have completed the operation even
 though the client did not receive the response. Do not blindly repeat a
 non-idempotent write. Test the API's documented idempotency or status-check
 mechanism and verify that a retry cannot create a duplicate effect.
 
-How do you test authorization?
-------------------------------
+Verifying Authentication and Role-Based Authorization
+-----------------------------------------------------
 
 Use identities with different roles, scopes, ownership, and tenant
 membership. Attempt both allowed and denied reads and writes, including
 requests with another user's object identifier. Verify that denial does not
 disclose protected data or change state.
 
-How do you investigate an unexpected 5xx response?
---------------------------------------------------
+Investigating Unexpected 5xx Server Errors
+------------------------------------------
 
 Capture the operation, sanitized request details, response status and body,
 request or trace ID, timestamp, and environment. Reproduce with controlled
@@ -85,5 +85,5 @@ Related Topics
 - :doc:`test_design_and_validation` — choose cases and define response and
   state assertions.
 - :doc:`security_and_performance` — access boundaries and load evidence.
-- :doc:`../../backend/api_interview_questions` — API and HTTP interview
-  fundamentals.
+- :doc:`../../backend/api_architecture` — API architecture and HTTP semantics
+  reference.

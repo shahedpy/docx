@@ -50,7 +50,7 @@ Recommended reading order
 6. **Test service interfaces.** Continue with :doc:`api_testing/index` to
    design requests, check API responses and verify resulting state against a
    documented contract. Its focused guides cover tools, security, performance,
-   advanced scenarios, and interview practice.
+   advanced scenarios, and practical edge-case testing.
 7. **Evaluate the complete system.** Use :doc:`system_testing` for
    functional and non-functional tests, smoke and sanity checks, workload
    models, stress, stability, reliability, regression, documentation and

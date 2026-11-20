@@ -20,7 +20,7 @@ data.
    A status code is one part of the evidence; validate the response, effects,
    access rules, and operating limits too.
 
-Use this guide to plan API-specific checks and practice interview scenarios.
+Use this guide to plan API-specific checks and analyze practical edge-case scenarios.
 The neighboring references own the broader concepts: see
 :doc:\`HTTP <../../networking/http>\` for message semantics,
 :doc:\`REST API Design Patterns <../../backend/rest_api_design_patterns>\`
@@ -34,7 +34,7 @@ for resource and method design, and :doc:\`Authentication
    tools_and_automation
    security_and_performance
    advanced_scenarios
-   interview_practice
+   test_scenarios
 
 Suggested reading order
 -----------------------
@@ -47,9 +47,9 @@ Suggested reading order
    data, workload, latency, and failure behavior.
 4. Use :doc:\`advanced_scenarios\` for versioning, pagination, rate limits,
    caching, asynchronous operations, and webhooks.
-5. Review :doc:\`interview_practice\` for API-testing questions and practical
-   exercises. For general API and HTTP interview questions, see
-   :doc:\`API Interview Questions <../../backend/api_interview_questions>\`.
+5. Review :doc:\`test_scenarios\` for API-testing design strategies and practical
+   edge cases. For general API architecture and HTTP semantics, see
+   :doc:\`API Architecture Reference: Fundamentals and HTTP Semantics <../../backend/api_architecture>\`.
 
 Related Topics
 --------------
