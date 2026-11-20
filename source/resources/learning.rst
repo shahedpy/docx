@@ -28,10 +28,24 @@ Coding and Technology
   analytics learning.
 * `DataCamp <https://www.datacamp.com/>`__ — Interactive courses in data
   science, analytics, and programming.
+* `freeCodeCamp <https://www.freecodecamp.org/>`__ — Free curriculum covering
+  web development, Python, algorithms, and data science with interactive coding.
 * `GeeksforGeeks <https://www.geeksforgeeks.org/>`__ — Programming tutorials,
   computer science topics, and coding problems.
 * `LeetCode <https://leetcode.com/>`__ — Coding problems and algorithmic
   challenges.
+* `Exercism <https://exercism.org/>`__ — Practice platform offering mentored
+  coding exercises across more than 70 programming languages.
+* `CS50 <https://cs50.harvard.edu/>`__ — Harvard University's introductory
+  computer science course exploring C, Python, SQL, and algorithms.
+* `Codecademy <https://www.codecademy.com/>`__ — Hands-on, interactive coding
+  courses across popular programming languages and foundations.
+* `Sololearn <https://www.sololearn.com/>`__ — Bite-sized, mobile-friendly
+  interactive coding lessons and community code playgrounds for beginners.
+* `Programiz <https://www.programiz.com/>`__ — Beginner-oriented programming
+  tutorials, reference documentation, and online compilers.
+* `CodeHype <https://codehype.in/>`__ — Programming tutorials, project source
+  codes, and developer learning resources.
 * `Treehouse <https://teamtreehouse.com/>`__ — Guided technology courses and
   learning tracks.
 * `Code.org <https://code.org/>`__ — Introductory computer science lessons
@@ -68,6 +82,10 @@ General Learning
   and personal skills.
 * `Skillshare <https://www.skillshare.com/>`__ — Classes in creative and
   professional skills.
+* `Brilliant <https://brilliant.org/>`__ — Interactive problem-solving in
+  STEM, mathematics, computer science, and logic.
+* `MindTools <https://www.mindtools.com/>`__ — Management, leadership, and
+  personal effectiveness resources for professional development.
 * `LinkedIn Learning <https://www.linkedin.com/learning/>`__ — Career and
   professional development courses.
 * `FutureLearn <https://www.futurelearn.com/>`__ — Online courses from
@@ -96,8 +114,26 @@ are listed in :doc:`Frontend Design and Practice Resources
 Business and Marketing
 ~~~~~~~~~~~~~~~~~~~~~~
 
-* `HubSpot Academy <https://academy.hubspot.com/>`__ — Marketing and business
-  training.
+* `HubSpot <https://www.hubspot.com/>`__ — Inbound marketing, sales CRM,
+  and customer service automation platform.
+* `HubSpot Academy <https://academy.hubspot.com/>`__ — Marketing, sales, and
+  customer service training certifications.
+* `Buffer <https://buffer.com/>`__ — Social media scheduling, publishing,
+  and engagement management platform.
+* `Buffer Resources <https://buffer.com/resources/>`__ — Social media and
+  content marketing guides.
+* `Ubersuggest <https://neilpatel.com/ubersuggest/>`__ — SEO tool providing
+  keyword discovery, search volume metrics, and backlink analysis.
+* `AnswerThePublic <https://answerthepublic.com/>`__ — Search listening tool
+  visualizing search autocomplete queries into consumer questions.
+* `Mailchimp <https://mailchimp.com/>`__ — Email marketing automation platform
+  for newsletters, transactional emails, and campaign segmentation.
+* `Hootsuite <https://www.hootsuite.com/>`__ — Social media management dashboard
+  for scheduling posts, monitoring streams, and measuring brand reach.
+* `BuzzSumo <https://buzzsumo.com/>`__ — Content research tool analyzing trending
+  topics, viral articles, and backlink data.
+* `Google Trends <https://trends.google.com/>`__ — Search interest and volume
+  trends explorer with keyword comparisons and geographic breakdown.
 * `Google Fundamentals of Digital Marketing
   <https://skillshop.exceedlms.com/student/collection/1830706-fundamentals-of-digital-marketing>`__
   — Google's digital marketing course in Skillshop.
@@ -114,14 +150,30 @@ Business and Marketing
 * `Shopify Learn <https://www.shopify.com/learn>`__ — Ecommerce and online
   business education.
 * `Moz Academy <https://academy.moz.com/>`__ — SEO courses and training.
-* `Buffer Resources <https://buffer.com/resources/>`__ — Social media and
-  content marketing guides.
 
 Finance and Productivity
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
 * `Investopedia <https://www.investopedia.com/>`__ — Finance and investing
-  education.
+  education and reference dictionary.
+* `TradingView <https://www.tradingview.com/>`__ — Financial charting platform
+  and technical analysis suite covering global stocks, crypto, and currencies.
+* `Moneycontrol <https://www.moneycontrol.com/>`__ — Financial portal covering
+  equity markets, stock analysis, and business news in South Asia.
+* `YNAB (You Need A Budget) <https://www.ynab.com/>`__ — Zero-based budgeting
+  application designed to allocate income to planned expenses and savings.
+* `CoinMarketCap <https://coinmarketcap.com/>`__ — Cryptocurrency market tracking
+  platform with real-time prices, coin rankings, and market capitalizations.
+* `ClearTax <https://cleartax.in/>`__ — Financial platform for income tax return
+  filing, GST compliance, and financial management.
+* `Groww <https://groww.in/>`__ — Investment platform for direct mutual funds,
+  stocks, IPOs, and exchange-traded funds.
+* `PayPal <https://www.paypal.com/>`__ — Digital payments platform supporting
+  electronic money transfers, merchant transactions, and international invoicing.
+* `Wise <https://wise.com/>`__ — International money transfer service providing
+  transparent mid-market exchange rates and multi-currency accounts.
+* `Credit Karma <https://www.creditkarma.com/>`__ — Personal financial management
+  platform offering credit score monitoring and spending insights (formerly Mint).
 * `NerdWallet <https://www.nerdwallet.com/>`__ — Personal finance and money
   management guides.
 * `Coursera Finance Courses
@@ -319,6 +371,8 @@ Video playlists
 Educational media
 -----------------
 
+* `TED <https://www.ted.com/>`__ — Talks and educational presentations
+  exploring technology, science, design, and global ideas.
 * `MinutePhysics <https://www.minutephysics.com/>`__
 * `MKBHD <https://mkbhd.com/>`__
 * `National Digital Library of India (NDLI) <https://ndl.iitkgp.ac.in/>`__
@@ -331,6 +385,24 @@ Career and remote work
 For positioning, metric-backed project descriptions, and search optimization on
 professional networks, see :doc:`linkedin_profile_optimization`.
 
+* `LinkedIn <https://www.linkedin.com/>`__ — Professional networking, company
+  discovery, and global job search platform.
+* `Indeed <https://www.indeed.com/>`__ — Comprehensive job search engine
+  aggregating openings across corporate portals and job boards.
+* `Glassdoor <https://www.glassdoor.com/>`__ — Workplace insights, salary
+  transparency, and employee company reviews.
+* `Wellfound <https://wellfound.com/>`__ — Tech startup hiring platform
+  connecting engineers and designers directly with founding teams (formerly AngelList Talent).
+* `Internshala <https://internshala.com/>`__ — Internship and early-career portal
+  connecting students and graduates with training and employment opportunities.
+* `Naukri <https://www.naukri.com/>`__ — Employment portal and recruitment
+  database serving job seekers in South Asia.
+* `Levels.fyi <https://www.levels.fyi/>`__ — Verified tech compensation benchmarks,
+  career leveling comparisons, and total compensation breakdowns.
+* `FlexJobs <https://www.flexjobs.com/>`__ — Curated job board specializing in
+  vetted remote, hybrid, freelance, and flexible work opportunities.
+* `Jobscan <https://www.jobscan.co/>`__ — Resume optimization utility comparing
+  resumes against job descriptions and applicant tracking system (ATS) algorithms.
 * `Fiverr - Freelance Services Marketplace <https://www.fiverr.com/>`__
 * `Guru.com - Find and Hire Expert Freelancers <https://www.guru.com/>`__
 * `Hire Freelancers & Find Freelance Jobs Online | Freelancer <https://www.freelancer.com/>`__

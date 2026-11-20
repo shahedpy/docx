@@ -55,6 +55,20 @@ Documentation tools
 * `Dokit - Create better User Guides, Manuals & Work Instructions <https://dokit.io/>`__
 * `Online Manual Creator <https://www.paperturn.com/online-manual-creator>`__
 
+Writing and editing tools
+-------------------------
+
+* `Grammarly <https://www.grammarly.com/>`__ — Real-time grammar, spelling, clarity, and tone assistance for documents and web inputs.
+* `Hemingway App <https://hemingwayapp.com/>`__ — Text editor highlighting complex sentences, passive voice, and reading grade level for clarity.
+* `ProWritingAid <https://prowritingaid.com/>`__ — Manuscript and copy editor evaluating style, readability, pacing, and repeated words.
+* `QuillBot <https://quillbot.com/>`__ — AI-powered paraphrasing, text summarizing, and grammar enhancement utility.
+* `Wordtune <https://www.wordtune.com/>`__ — Sentence rewriting assistant offering suggestions to clarify, shorten, or expand copy.
+* `Readsy <https://readsy.co/>`__ — Speed-reading web utility utilizing Rapid Serial Visual Presentation (RSVP) powered by Spritz.
+* `Airstory <https://www.airstory.co/>`__ — Writing and research tool for compiling web notes and citation cards directly into draft documents.
+* `CoSchedule Headline Studio <https://coschedule.com/headline-analyzer>`__ — Editorial headline scoring tool evaluating emotional engagement, readability, and SEO.
+* `Cliche Finder <https://clichefinder.net/>`__ — Text auditing utility that highlights clichés and overused expressions to sharpen writing.
+* `CanIRank <https://www.canirank.com/>`__ — SEO content ranking software providing targeted recommendations and keyword difficulty insights.
+
 Data and format tools
 ---------------------
 
@@ -82,6 +96,7 @@ Security and privacy checks
 
 * `Have I Been Pwned? <https://haveibeenpwned.com/>`__ - Check whether an email address appears in known data breaches.
 * `10 Minute Mail <https://10minutemail.com/>`__ - Create a temporary email address for short-lived sign-ups.
+* `Temp Mail <https://temp-mail.org/>`__ — Disposable temporary email service providing disposable inboxes to prevent spam and tracking.
 * `VirusTotal <https://www.virustotal.com/gui/home/upload>`__ - Scan files, URLs, domains, and IP addresses with multiple security engines.
 
 .. warning::
@@ -118,18 +133,32 @@ Browser extensions
 Productivity tools
 ------------------
 
-* `Edit Pad - Online Text Editor & Wordpad (Notepad) for Notes <https://www.editpad.org/>`__
-* `Notion <https://www.notion.com/>`__ - Organize notes, documents, databases, and team workspaces.
+* `Notion <https://www.notion.so/>`__ - Organize notes, documents, databases, and team workspaces.
+* `Trello <https://trello.com/>`__ - Manage work with boards, lists, and cards.
+* `Todoist <https://todoist.com/>`__ — Task management and habit tracking with recurring schedules, priorities, and project filters.
+* `RescueTime <https://www.rescuetime.com/>`__ — Automated time tracking and productivity analysis software monitoring app usage and focus sessions.
+* `Clockify <https://clockify.me/>`__ — Free time tracker and timesheet application for logging project hours and billable work.
+* `Pomofocus <https://pomofocus.io/>`__ — Browser-based customizable Pomodoro timer with task tracking and interval notifications.
+* `Miro <https://miro.com/>`__ — Collaborative visual whiteboard for diagramming, brainstorming, and sprint planning.
+* `Google Keep <https://keep.google.com/>`__ — Lightweight note-taking and checklist app synced across devices with color labeling and reminders.
+* `Evernote <https://evernote.com/>`__ — Cross-platform note-taking, document scanning, web clipping, and multi-notebook organization.
+* `Loom <https://www.loom.com/>`__ — Asynchronous screen and webcam video recorder with instant cloud sharing and transcription.
 * `Raycast <https://www.raycast.com/>`__ — Keyboard-first launcher and
   productivity tools for macOS.
+* `Edit Pad - Online Text Editor & Wordpad (Notepad) for Notes <https://www.editpad.org/>`__
 * `Text To Handwriting Converter - Create Assignments Now <https://texttohandwriting.com/>`__
-* `Trello <https://trello.com/>`__ - Manage work with boards, lists, and cards.
 
 Network and file tools
 ----------------------
 
-* `Fast.com <https://fast.com/>`__ - Quickly measure the apparent download speed of an internet connection.
+* `TinyURL <https://tinyurl.com/>`__ — URL shortener service for creating compact web links and custom aliases.
+* `Bitly <https://bitly.com/>`__ — Link management platform providing custom short URLs, QR codes, and click analytics.
+* `PDFescape <https://www.pdfescape.com/>`__ — Web-based PDF reader, editor, form filler, and page reorganizer.
+* `CloudConvert <https://cloudconvert.com/>`__ — Universal online file conversion tool supporting documents, audio, video, spreadsheets, and archives.
+* `WeTransfer <https://wetransfer.com/>`__ — Large file transfer service enabling simple sharing up to 2 GB without mandatory registration.
 * `Smallpdf <https://smallpdf.com/>`__ - Convert, compress, merge, and edit PDF files online.
+* `ShareX <https://getsharex.com/>`__ — Free and open-source screen capture, file sharing, and productivity tool for Windows with automated upload workflows.
+* `Fast.com <https://fast.com/>`__ - Quickly measure the apparent download speed of an internet connection.
 
 General web utilities
 ---------------------

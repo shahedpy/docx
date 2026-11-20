@@ -323,6 +323,8 @@ Design Tools
   flows, and exporting prompts for AI coding tools.
 * `Canva <https://www.canva.com/>`_
 * `Figma <https://www.figma.com/>`_
+* `Spline <https://spline.design/>`_ - Collaborative 3D web design and modeling tool for interactive browser experiences.
+* `Remove.bg <https://www.remove.bg/>`_ - Automated image background removal for product photos and UI assets.
 * `Website Prompts <https://websiteprompts.ai/>`_ - Example prompts and
   generated references for AI website builders; review generated output for
   accessibility, correctness, and originality.

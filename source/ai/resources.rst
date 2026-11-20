@@ -134,6 +134,7 @@ Coding
   locally or in the cloud. The former Codeium website currently redirects to
   this product.
 * `Lovable <https://lovable.dev/>`__ — app and website builder.
+* `Durable <https://durable.co/>`__ — AI website builder generating complete business websites with layout, copy, imagery, and contact forms.
 * `AI assistant for software developers | Tabnine <https://www.tabnine.com/>`__
 * `BLACKBOX AI <https://www.blackbox.ai/>`__
 * `Bolt AI builder: Websites, apps & prototypes <https://bolt.new/>`__
@@ -214,6 +215,7 @@ Images and design
 * `Logojoy - AI-powered logo maker - IconScout Blogs <https://iconscout.com/blog/logojoy-ai-powered-logo-maker>`__
 * `Lummi — Free AI Stock Images, Illustrations & 3D <https://www.lummi.ai/>`__
 * `Magic Avatar - Turn your selfies into an AI art <https://magicavatar.ai/>`__
+* `Midjourney <https://www.midjourney.com/>`__ — Diffusion-based generative AI system producing high-fidelity visual artwork, concept designs, and illustrations from natural language prompts.
 * `Mixo | Launch your startup in seconds <https://www.mixo.io/>`__
 * `Product photography and avatars with AI | DYVO <https://www.dyvo.ai/>`__
 * `Reclaim | Smart Scheduling for Busy Teams <https://reclaim.ai/>`__
@@ -252,6 +254,7 @@ Audio and voice
 ---------------
 
 * `ElevenLabs <https://elevenlabs.io/>`__ — voice generation and audio tools.
+* `Murf AI <https://murf.ai/>`__ — Studio-grade text-to-speech voice generator for voiceovers, product demos, podcasts, and presentations.
 * `AI Music Generator - SOUNDRAW <https://soundraw.io/>`__
 * `AI Test Kitchen <https://aitestkitchen.withgoogle.com/experiments/music-lm>`__
 * `AssemblyAI | AI models to transcribe and understand speech <https://www.assemblyai.com/>`__
