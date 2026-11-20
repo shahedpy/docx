@@ -1,9 +1,9 @@
-.. _backend-and-system-design-interview-questions:
+.. _backend-and-system-design-topics:
 
 Backend and System Design Topics
 ================================
 
-.. figure:: assets/backend-and-system-design-interview-questions-topic-map.svg
+.. figure:: assets/backend-and-system-design-topic-map.svg
    :alt: A client calls an API, which reaches data storage and asynchronous workers. Four
          annotations map design topics to protocol and identity, data access, scaling, and
          operational recovery. These are design viewpoints, not stacked runtime layers.

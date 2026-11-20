@@ -854,8 +854,6 @@ After choosing component and data boundaries, refine the
 handling, security, observability, and recovery. Revisit the requirements
 when a design trade-off changes a promised behavior or quality target.
 
-.. _interview-practice:
-
 .. _learning-and-reference:
 
 Synthesis and practice
@@ -869,7 +867,7 @@ and practice system design trade-offs:
 .. toctree::
    :maxdepth: 1
 
-   interview_questions
+   backend_and_system_design_topics
 
 Related Guides
 --------------

@@ -21,8 +21,8 @@ when new constraints or evidence appear.
    scale, reliability, and security.
 6. :doc:`Master core system design concepts <system_design_concepts>`.
    Review foundational building blocks, analogies, architectural trade-offs,
-   and scenario quizzes.
-7. :doc:`Explore backend and system design topics <interview_questions>`.
+   and scenario-based design exercises.
+7. :doc:`Explore backend and system design topics <backend_and_system_design_topics>`.
    Explain assumptions, trade-offs, and how the design would be verified.
 
 .. toctree::

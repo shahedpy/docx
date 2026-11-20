@@ -698,7 +698,7 @@ See :ref:`CQRS and Event Sourcing <architecture-cqrs>` and
 Phase 4: Practice and Master
 ----------------------------
 
-.. figure:: assets/system-design-interview-method-and-practice.svg
+.. figure:: assets/system-design-method-and-practice.svg
    :alt: A structured visual guide presenting the system design methodology from requirements and capacity estimation to API design and trade-offs, alongside concrete graded practice system architectures from URL shorteners to real-time chat and distributed payment ledgers.
    :align: center
    :width: 100%
@@ -901,7 +901,7 @@ Tier 3: Advanced Archetypes
     document content, and distributed inverted indexes stored on MapReduce/Spark
     clusters.
 
-For practice walkthroughs, see :doc:`System Design Practice Scenarios <interview_questions>`.
+For practice walkthroughs, see :doc:`System Design Practice Scenarios <backend_and_system_design_topics>`.
 
 ---
 
@@ -914,7 +914,7 @@ Continue mastering system design through canonical industry literature:
   definitive foundational text on distributed systems, data models, encoding,
   replication, partitioning, transactions, consensus, and batch/stream processing.
 * **System Design Interview – An Insider's Guide (Vols. 1 & 2)** by *Alex Xu* —
-  Practical step-by-step interview blueprints covering scale estimates, API
+  Practical step-by-step architecture blueprints covering scale estimates, API
   contracts, and high-level architectural trade-offs.
 * **Site Reliability Engineering (SRE)** by *Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy* (Google) —
   The foundational principles of running production systems at scale: SLOs,
@@ -936,7 +936,7 @@ Related Documentation
 * :doc:`Event-Driven Systems & Streaming <event_driven_systems>`
 * :doc:`Database Models, ACID & Indexing <database>`
 * :doc:`In-Memory Caching Strategies <caching>`
-* :doc:`System Design Practice Scenarios <interview_questions>`
+* :doc:`System Design Practice Scenarios <backend_and_system_design_topics>`
 * :doc:`REST API Design Patterns <../backend/rest_api_design_patterns>`
 * :doc:`Load Balancing & Reverse Proxies <../networking/load_balancing>`
 * :doc:`Content Delivery Networks <../networking/cdn>`
