@@ -188,6 +188,26 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label-on-light: #000000;
+        --diagram-red-label: #B91C1C;
+        --diagram-green-label: #15803D;
+        --diagram-amber-label: #B45309;
+        --diagram-slate-label: #526176;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label-on-light: #26364D;
+          --diagram-red-label: #F87171;
+          --diagram-green-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-slate-label: #A8B6C8;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -231,7 +251,7 @@
       Single-field corrections without full-page reloads: pencil trigger, explicit Save/Cancel, update_fields safety, and concurrency control.
     </text>
     <rect x="756" y="12" width="138" height="24" rx="12" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="825" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">
+    <text x="825" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">
       REST + ORM Protocol
     </text>
   </g>
@@ -258,7 +278,7 @@
     <!-- Field State 2: Active Inline Editing Input with Blinking Cursor -->
     <g transform="translate(12, 98)">
       <rect width="252" height="76" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.5" />
-      <text x="10" y="17" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent)">ACTIVE EDIT (CLICKED PENCIL)</text>
+      <text x="10" y="17" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" style="fill: var(--diagram-sky-label)">ACTIVE EDIT (CLICKED PENCIL)</text>
       <!-- Input Mockup -->
       <rect x="8" y="24" width="236" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="14" y="40" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text)">Shahed Mohammad Hridoy</text>
@@ -267,7 +287,7 @@
       <!-- Save and Cancel Buttons -->
       <g class="save-active">
         <rect x="132" y="53" width="50" height="18" rx="3" fill="var(--diagram-accent)" />
-        <text x="157" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle">Save</text>
+        <text x="157" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light); fill-opacity: 1">Save</text>
       </g>
       <rect x="188" y="53" width="56" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
       <text x="216" y="66" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">Cancel</text>
@@ -276,7 +296,7 @@
     <!-- Contextual Validation Error Capsule -->
     <g transform="translate(12, 182)">
       <rect width="252" height="24" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
-      <text x="10" y="16" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-danger)">
+      <text x="10" y="16" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9" font-weight="500" style="fill: var(--diagram-red-label)">
         Error: Latin characters only (a-z, A-Z)
       </text>
     </g>
@@ -291,11 +311,11 @@
       </circle>
       <!-- Steady solid status core -->
       <circle cx="18" cy="17.5" r="3" fill="var(--diagram-success)" />
-      <text x="32" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-success)">
+      <text x="32" y="21" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="600" style="fill: var(--diagram-green-label)">
         Saved without page reload
       </text>
       <text x="10" y="42" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="500" fill="var(--diagram-text-muted)">
-        Updated: Just now <tspan fill="var(--diagram-text-muted)">•</tspan> <tspan font-weight="600" fill="var(--diagram-accent)">Full Edit Form ↗</tspan>
+        Updated: Just now <tspan fill="var(--diagram-text-muted)">•</tspan> <tspan font-weight="600" style="fill: var(--diagram-sky-label)">Full Edit Form ↗</tspan>
       </text>
     </g>
 
@@ -325,7 +345,7 @@
     <!-- Connector Flow Labels in Center -->
     <g transform="translate(10, 144)">
       <rect width="236" height="42" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="118" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-accent)" text-anchor="middle">
+      <text x="118" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-sky-label)">
         Partial Update (Only 1 Field)
       </text>
       <text x="118" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.8" font-weight="400" fill="var(--diagram-text-muted)" text-anchor="middle">
@@ -338,11 +358,11 @@
       <rect width="236" height="74" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
       <!-- 200 OK -->
       <circle cx="16" cy="16" r="4.5" fill="var(--diagram-success)" />
-      <text x="28" y="20" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-success)">200 OK</text>
+      <text x="28" y="20" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-green-label)">200 OK</text>
       <text x="74" y="20" font-family="Inter, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Refreshed data and version</text>
       <!-- 422 Unprocessable -->
       <circle cx="16" cy="37" r="4.5" fill="var(--diagram-warning)" />
-      <text x="28" y="41" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--diagram-warning)">422</text>
+      <text x="28" y="41" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-amber-label)">422</text>
       <text x="54" y="41" font-family="Inter, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Inline validation error</text>
       <!-- 409 Conflict -->
       <circle cx="16" cy="58" r="4.5" fill="var(--diagram-danger)" />
@@ -380,19 +400,19 @@
     <!-- Backend Step 2: Explicit update_fields Restriction with Glow -->
     <g transform="translate(12, 110)">
       <rect class="scoped-border-anim" width="320" height="84" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5" />
-      <text x="12" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-success)">
+      <text x="12" y="18" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10" font-weight="700" style="fill: var(--diagram-green-label)">
         Strict Database Update Restriction
       </text>
       <text x="12" y="34" font-family="ui-monospace, monospace" font-size="8.8" font-weight="600" fill="var(--diagram-title)">
         citizen.save(update_fields=['name_en', 'version'])
       </text>
-      <text x="12" y="50" font-family="ui-monospace, monospace" font-size="8.2" fill="var(--diagram-text-muted)">
+      <text x="12" y="50" font-family="ui-monospace, monospace" font-size="8.2" style="fill: var(--diagram-slate-label)">
         SET name_en = 'Shahed Mohammad Hridoy', updated_at = ...
       </text>
-      <text x="12" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">
+      <text x="12" y="64" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.5" style="fill: var(--diagram-slate-label)">
         Touches strictly submitted columns; prevents silent overwrite.
       </text>
-      <text x="12" y="76" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" fill="var(--diagram-text-muted)">
+      <text x="12" y="76" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="8.2" style="fill: var(--diagram-slate-label)">
         Preserves concurrent background changes to other fields.
       </text>
     </g>
@@ -420,7 +440,7 @@
     <rect width="908" height="54" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" filter="url(#card-shadow)" />
     <!-- Visual Indicator Pill -->
     <rect x="12" y="11" width="130" height="32" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-    <text x="77" y="29" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">
+    <text x="77" y="29" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">
       Core Principle
     </text>
     <!-- Dual-line Explanation Banner -->
