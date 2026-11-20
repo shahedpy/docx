@@ -198,16 +198,30 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-rose-label: #BE123C;
+        --diagram-sky-label: #475569;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-rose-label: #FB7185;
+          --diagram-sky-label: #A8B6C8;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
 
     <filter id="sl-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
 
-    <marker id="sl-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="sl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-blue)"/>
     </marker>
-    <marker id="sl-arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="sl-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-purple)"/>
     </marker>
   </defs>
@@ -247,13 +261,13 @@
       <line x1="105" y1="0" x2="105" y2="90" stroke="var(--diagram-border)" stroke-width="1"/>
       
       <text x="12" y="38" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">[1200, 2, 1]</text>
-      <text x="132" y="38" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose)">1</text>
+      <text x="132" y="38" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-rose-label)">1</text>
       
       <text x="12" y="58" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">[ 850, 1, 0]</text>
-      <text x="132" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose)">0</text>
+      <text x="132" y="58" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-rose-label)">0</text>
       
       <text x="12" y="78" font-family="ui-monospace, monospace" font-size="9" fill="var(--diagram-text)">[2000, 3, 1]</text>
-      <text x="132" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="var(--c-rose)">1</text>
+      <text x="132" y="78" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9" font-weight="700" style="fill: var(--diagram-rose-label)">1</text>
     </g>
 
     <!-- Flow Connector 1 -->
@@ -290,7 +304,7 @@
       <line x1="32" y1="34" x2="32" y2="25" stroke="var(--c-emerald)" stroke-width="2"/>
 
       <text x="52" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-emerald-text)">Inference / Prediction</text>
-      <text x="52" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Predicts on unseen X_test</text>
+      <text x="52" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" style="fill: var(--diagram-sky-label)">Predicts on unseen X_test</text>
 
       <rect x="14" y="56" width="198" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="1"/>
       <text x="113" y="73" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)">y_pred = model.predict(X_new)</text>
@@ -410,7 +424,7 @@
     <!-- Code box at bottom -->
     <g transform="translate(18, 218)">
       <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model = <tspan fill="var(--c-emerald)">LogisticRegression()</tspan></text>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model = <tspan style="fill: var(--diagram-emerald-label)">LogisticRegression()</tspan></text>
       <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">model.fit(X_train, y_train)</text>
     </g>
 

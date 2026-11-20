@@ -198,19 +198,33 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #FFFFFF;
+        --diagram-sky-label: #475569;
+        --diagram-emerald-label-on-light: #0F172A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #172033;
+          --diagram-sky-label: #A8B6C8;
+          --diagram-emerald-label-on-light: #022C22;
+        }
+      }
     </style>
 
     <filter id="tts-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
 
-    <marker id="tts-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="tts-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-blue)"/>
     </marker>
-    <marker id="tts-arrow-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="tts-arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-rose)"/>
     </marker>
-    <marker id="tts-arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="tts-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-emerald)"/>
     </marker>
   </defs>
@@ -262,7 +276,7 @@
     <g transform="translate(262, 64)">
       <rect width="270" height="38" rx="6" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1.2"/>
       <rect x="8" y="8" width="58" height="22" rx="4" fill="var(--c-rose)"/>
-      <text x="37" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="#FFFFFF">≈ 20%</text>
+      <text x="37" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" style="fill: var(--diagram-slate-label)">≈ 20%</text>
       <text x="76" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-rose-text)">Test Set (X_test, y_test)</text>
     </g>
 
@@ -309,7 +323,7 @@
       <text x="20" y="31" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--badge-accent-text)">2</text>
       
       <text x="40" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-blue-text)">Learn Model Parameters (θ*)</text>
-      <text x="40" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Optimization adjusts parameters θ to minimize training loss</text>
+      <text x="40" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" style="fill: var(--diagram-sky-label)">Optimization adjusts parameters θ to minimize training loss</text>
     </g>
 
     <!-- Arrow down -->
@@ -352,10 +366,10 @@
     <g transform="translate(20, 124)">
       <rect width="416" height="54" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
       <circle cx="20" cy="27" r="10" fill="var(--c-emerald)" stroke="var(--c-emerald-text)" stroke-width="1.2"/>
-      <text x="20" y="31" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--badge-success-text)">2</text>
+      <text x="20" y="31" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" style="fill: var(--diagram-emerald-label-on-light)">2</text>
       
       <text x="40" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--c-emerald-text)">Compare Predictions (y_pred) vs Truth (y_test)</text>
-      <text x="40" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Evaluate error on observations never seen during training</text>
+      <text x="40" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" style="fill: var(--diagram-sky-label)">Evaluate error on observations never seen during training</text>
     </g>
 
     <!-- Arrow down -->

@@ -213,16 +213,30 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #475569;
+        --diagram-amber-label: #A04B0D;
+        --diagram-cyan-label: #0E7490;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #CBD5E1;
+          --diagram-amber-label: #FBBF24;
+          --diagram-cyan-label: #22D3EE;
+        }
+      }
     </style>
 
     <filter id="usl-shadow" x="-6%" y="-6%" width="112%" height="114%" filterUnits="userSpaceOnUse">
       <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
     </filter>
 
-    <marker id="usl-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="usl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-amber)"/>
     </marker>
-    <marker id="usl-arrow-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="usl-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-cyan)"/>
     </marker>
   </defs>
@@ -284,7 +298,7 @@
       <circle cx="32" cy="26" r="3" fill="var(--c-amber)"/>
 
       <text x="50" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--c-cyan-text)">Actionable Insights</text>
-      <text x="50" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Cohorts &amp; low-D coordinates</text>
+      <text x="50" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" style="fill: var(--diagram-sky-label)">Cohorts &amp; low-D coordinates</text>
 
       <text x="14" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Customer segmentation</text>
       <text x="14" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="var(--diagram-text)">• Anomaly &amp; fraud detection</text>
@@ -346,7 +360,7 @@
     <!-- Code box at bottom -->
     <g transform="translate(18, 218)">
       <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">kmeans = <tspan fill="var(--c-amber)">KMeans(n_clusters=3)</tspan></text>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">kmeans = <tspan style="fill: var(--diagram-amber-label)">KMeans(n_clusters=3)</tspan></text>
       <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">clusters = kmeans.fit_predict(X)</text>
     </g>
 
@@ -409,7 +423,7 @@
     <!-- Code box at bottom -->
     <g transform="translate(18, 218)">
       <rect width="422" height="46" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">pca = <tspan fill="var(--c-cyan)">PCA(n_components=2)</tspan></text>
+      <text x="14" y="20" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">pca = <tspan style="fill: var(--diagram-cyan-label)">PCA(n_components=2)</tspan></text>
       <text x="14" y="36" font-family="ui-monospace, monospace" font-size="9.5" fill="var(--diagram-text)">X_2d = pca.fit_transform(X)</text>
     </g>
 
