@@ -32,5 +32,6 @@ Current release: **1.0**
 Source repository
 -----------------
 
-The canonical source is maintained in the `DOCX GitHub repository
-<https://github.com/shahedpy/docx>`__.
+The canonical source is maintained in a private GitHub repository and is not
+available for public browsing or contributions. Page edits and releases are
+managed by the maintainer.
