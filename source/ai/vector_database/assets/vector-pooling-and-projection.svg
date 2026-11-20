@@ -142,12 +142,22 @@
       @media (prefers-reduced-motion: reduce) {
         .flow-packet { display: none; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
 
-    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-emerald, #059669)" />
     </marker>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--c-blue, #2563EB)" />
     </marker>
   </defs>
@@ -168,10 +178,14 @@
   <path d="M 315 200 L 335 200" fill="none" stroke="var(--c-emerald, #059669)" stroke-width="2" marker-end="url(#arrow-emerald)" />
   <path d="M 645 200 L 665 200" fill="none" stroke="var(--c-blue, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)" />
 
-  <!-- Animated flow dot -->
-  <circle r="4" fill="var(--c-emerald, #059669)" opacity="0" class="flow-packet">
-    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.3s" path="M 300 200 L 665 200" />
-    <set attributeName="opacity" to="1" begin="0.3s" />
+  <!-- Pooling feeds projection, then the projected vector reaches the index. -->
+  <circle r="3.5" fill="var(--c-emerald, #059669)" class="flow-packet">
+    <animateMotion path="M 315 200 H 335" dur="2.6s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="2.6s" calcMode="discrete" keyTimes="0;0.5;1" values="1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--c-blue, #2563EB)" class="flow-packet" opacity="0">
+    <animateMotion path="M 645 200 H 665" dur="2.6s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;0;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="2.6s" calcMode="discrete" keyTimes="0;0.5;1" values="0;1;0" repeatCount="indefinite"/>
   </circle>
 
   <!-- ==================== COLUMN 1: MEAN POOLING ==================== -->
@@ -284,10 +298,10 @@
       <g transform="translate(128, -6)">
         <path d="M 3 0 H 0 V 60 H 3" fill="none" stroke="var(--c-emerald, #059669)" stroke-width="1.6" />
         <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10.5" font-weight="700" fill="var(--c-emerald, #059669)">
-          <text x="8" y="14">3/3</text>
-          <text x="8" y="28">2/3</text>
-          <text x="8" y="42">1/3</text>
-          <text x="8" y="56">1/3</text>
+          <text x="8" y="14" style="fill: var(--diagram-emerald-label)">3/3</text>
+          <text x="8" y="28" style="fill: var(--diagram-emerald-label)">2/3</text>
+          <text x="8" y="42" style="fill: var(--diagram-emerald-label)">1/3</text>
+          <text x="8" y="56" style="fill: var(--diagram-emerald-label)">1/3</text>
         </g>
         <path d="M 32 0 H 35 V 60 H 32" fill="none" stroke="var(--c-emerald, #059669)" stroke-width="1.6" />
       </g>
