@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title-compose desc-compose" preserveAspectRatio="xMidYMid meet">
+  <title id="title-compose">Docker Compose Multi-Service Architecture and Healthcheck Orchestration</title>
+  <desc id="desc-compose">Architecture diagram of a multi-service Docker Compose stack showing declarative YAML configuration, project networks, container DNS discovery, healthcheck dependencies, and persistent volumes.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --accent-yaml: #0284C7;
+        --accent-yaml-bg: #F0F9FF;
+        --accent-yaml-border: #BAE6FD;
+
+        --accent-web: #16A34A;
+        --accent-web-bg: #F0FDF4;
+        --accent-web-border: #BBF7D0;
+
+        --accent-db: #6366F1;
+        --accent-db-bg: #EEF2FF;
+        --accent-db-border: #C7D2FE;
+
+        --accent-cache: #DC2626;
+        --accent-cache-bg: #FEF2F2;
+        --accent-cache-border: #FECACA;
+
+        --accent-vol: #D97706;
+        --accent-vol-bg: #FFFBEB;
+        --accent-vol-border: #FDE68A;
+
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-yaml: #38BDF8;
+          --accent-yaml-bg: #0C4A6E;
+          --accent-yaml-border: #0369A1;
+
+          --accent-web: #4ADE80;
+          --accent-web-bg: #064E3B;
+          --accent-web-border: #047857;
+
+          --accent-db: #818CF8;
+          --accent-db-bg: #1E1B4B;
+          --accent-db-border: #3730A3;
+
+          --accent-cache: #FB7185;
+          --accent-cache-bg: #450A0A;
+          --accent-cache-border: #991B1B;
+
+          --accent-vol: #FBBF24;
+          --accent-vol-bg: #451A03;
+          --accent-vol-border: #78350F;
+
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-yaml: #38BDF8;
+        --accent-yaml-bg: #0C4A6E;
+        --accent-yaml-border: #0369A1;
+
+        --accent-web: #4ADE80;
+        --accent-web-bg: #064E3B;
+        --accent-web-border: #047857;
+
+        --accent-db: #818CF8;
+        --accent-db-bg: #1E1B4B;
+        --accent-db-border: #3730A3;
+
+        --accent-cache: #FB7185;
+        --accent-cache-bg: #450A0A;
+        --accent-cache-border: #991B1B;
+
+        --accent-vol: #FBBF24;
+        --accent-vol-bg: #451A03;
+        --accent-vol-border: #78350F;
+
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      .flow-dash {
+        stroke-dasharray: 4 3;
+        animation: composeFlow 16s linear infinite;
+      }
+      @keyframes composeFlow {
+        to { stroke-dashoffset: -70; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dash { animation: none; }
+      }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--text-muted)" />
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="500" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Docker Compose Multi-Container Orchestration</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Declarative service topology, isolated project networking, healthcheck readiness synchronization, and persistent storage</text>
+  </g>
+
+  <!-- LEFT: DECLARATIVE COMPOSE.YAML DEFINITION (x=40, y=75, w=380) -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <rect width="375" height="395" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 367,0 A 8,8 0 0 1 375,8 L 375,36 Z" fill="var(--accent-yaml-bg)" />
+    <line x1="0" y1="36" x2="375" y2="36" stroke="var(--accent-yaml-border)" stroke-width="1.5" />
+    <text x="16" y="23" font-size="12.5" font-weight="700" fill="var(--accent-yaml)">compose.yaml (Stack Blueprint)</text>
+
+    <!-- Code Block -->
+    <g transform="translate(16, 48)">
+      <rect width="343" height="330" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="14" y="22" font-size="9.5" font-weight="700" fill="var(--text-primary)" class="code-font">services:</text>
+
+      <text x="24" y="40" font-size="9" font-weight="700" fill="var(--accent-web)" class="code-font">web:</text>
+      <text x="36" y="54" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">build: .</text>
+      <text x="36" y="68" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">ports: ["8000:8000"]</text>
+      <text x="36" y="82" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">depends_on:</text>
+      <text x="48" y="96" font-size="8.5" font-weight="600" fill="var(--accent-db)" class="code-font">db: { condition: service_healthy }</text>
+
+      <text x="24" y="122" font-size="9" font-weight="700" fill="var(--accent-db)" class="code-font">db:</text>
+      <text x="36" y="136" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">image: postgres:16-alpine</text>
+      <text x="36" y="150" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">environment:</text>
+      <text x="48" y="164" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">POSTGRES_DB: appdb</text>
+      <text x="48" y="178" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">POSTGRES_PASSWORD: ${DB_PASS}</text>
+      <text x="36" y="192" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">volumes: [postgres_data:/var/lib/postgresql/data]</text>
+      <text x="36" y="206" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">healthcheck:</text>
+      <text x="48" y="220" font-size="8.5" font-weight="600" fill="var(--accent-db)" class="code-font">test: ["CMD", "pg_isready", "-U", "app"]</text>
+      <text x="48" y="234" font-size="8.5" font-weight="500" fill="var(--text-muted)" class="code-font">interval: 5s, retries: 5</text>
+
+      <text x="24" y="260" font-size="9" font-weight="700" fill="var(--accent-cache)" class="code-font">cache:</text>
+      <text x="36" y="274" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">image: redis:7-alpine</text>
+
+      <text x="14" y="298" font-size="9.5" font-weight="700" fill="var(--accent-vol)" class="code-font">volumes:</text>
+      <text x="24" y="312" font-size="9" font-weight="500" fill="var(--text-secondary)" class="code-font">postgres_data:</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: RUNTIME PROJECT NETWORK & MULTI-CONTAINER TOPOLOGY (x=440, y=75, w=580) -->
+  <g transform="translate(440, 75)" filter="url(#card-shadow)">
+    <rect width="580" height="395" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 572,0 A 8,8 0 0 1 580,8 L 580,36 Z" fill="var(--card-header)" />
+    <line x1="0" y1="36" x2="580" y2="36" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="23" font-size="13" font-weight="700" fill="var(--text-primary)">Runtime Stack Topology &amp; Inter-Service Discovery</text>
+    <rect x="420" y="8" width="145" height="20" rx="10" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="492" y="22" font-size="10" font-weight="600" fill="var(--text-muted)" text-anchor="middle">Project Network (DNS)</text>
+
+    <!-- Project Network Outer Boundary -->
+    <rect x="18" y="48" width="544" height="250" rx="6" fill="var(--bg-color)" stroke="var(--accent-yaml-border)" stroke-width="1.5" stroke-dasharray="6 3" />
+    <text x="30" y="68" font-size="10.5" font-weight="700" fill="var(--accent-yaml)">Docker Project Network: app_default (172.28.0.0/16)</text>
+
+    <!-- Service 1: Web App Container -->
+    <g transform="translate(35, 82)">
+      <rect width="235" height="110" rx="6" fill="var(--accent-web-bg)" stroke="var(--accent-web-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="100" height="20" rx="3" fill="var(--accent-web)" />
+      <text x="60" y="22" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">SERVICE: web</text>
+      <text x="120" y="22" font-size="9.5" font-weight="700" fill="var(--text-primary)">App (Node/Python)</text>
+
+      <text x="12" y="44" font-size="9" font-weight="600" fill="var(--text-primary)">Ingress Port Mapping:</text>
+      <text x="12" y="58" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">Host: 8000 → Container: 8000</text>
+      <text x="12" y="74" font-size="8.5" font-weight="700" fill="var(--accent-web)">DNS Resolution:</text>
+      <text x="12" y="88" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">connects to db:5432 &amp; cache:6379</text>
+      <text x="12" y="102" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Gated by db healthcheck readiness</text>
+    </g>
+
+    <!-- Service 2: Database Container -->
+    <g transform="translate(310, 82)">
+      <rect width="235" height="110" rx="6" fill="var(--accent-db-bg)" stroke="var(--accent-db-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="90" height="20" rx="3" fill="var(--accent-db)" />
+      <text x="55" y="22" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">SERVICE: db</text>
+      <text x="110" y="22" font-size="9.5" font-weight="700" fill="var(--text-primary)">PostgreSQL 16</text>
+
+      <text x="12" y="44" font-size="9" font-weight="600" fill="var(--text-primary)">Healthcheck Monitor:</text>
+      <text x="12" y="58" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">pg_isready -U app (every 5s)</text>
+      <text x="12" y="74" font-size="8.5" font-weight="600" fill="var(--text-primary)">Internal Port: 5432</text>
+      <text x="12" y="88" font-size="8" font-weight="500" fill="var(--text-muted)">(Not exposed to host interface)</text>
+      <text x="12" y="102" font-size="8" font-weight="600" fill="var(--accent-db)">Attached to persistent volume</text>
+    </g>
+
+    <!-- Service 3: Cache Container -->
+    <g transform="translate(35, 204)">
+      <rect width="235" height="80" rx="6" fill="var(--accent-cache-bg)" stroke="var(--accent-cache-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="105" height="20" rx="3" fill="var(--accent-cache)" />
+      <text x="62" y="22" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">SERVICE: cache</text>
+      <text x="125" y="22" font-size="9.5" font-weight="700" fill="var(--text-primary)">Redis 7</text>
+
+      <text x="12" y="44" font-size="8.5" font-weight="600" fill="var(--text-primary)">Internal Port: 6379 (Fast session store)</text>
+      <text x="12" y="60" font-size="8" font-weight="500" fill="var(--text-secondary)">Isolated within app_default network</text>
+      <text x="12" y="72" font-size="8" font-weight="500" fill="var(--text-muted)">Ephemeral memory caching</text>
+    </g>
+
+    <!-- Persistent Volume Box -->
+    <g transform="translate(310, 204)">
+      <rect width="235" height="80" rx="6" fill="var(--accent-vol-bg)" stroke="var(--accent-vol-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="130" height="20" rx="3" fill="var(--accent-vol)" />
+      <text x="75" y="22" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">VOLUME: postgres_data</text>
+
+      <text x="12" y="44" font-size="8.5" font-weight="600" fill="var(--text-primary)">Mount: /var/lib/postgresql/data</text>
+      <text x="12" y="60" font-size="8" font-weight="500" fill="var(--text-secondary)">Survives 'docker compose down'</text>
+      <text x="12" y="72" font-size="8" font-weight="500" fill="var(--text-secondary)">Preserved unless --volumes flag is passed</text>
+    </g>
+
+    <!-- Connectors -->
+    <!-- Web to DB arrow -->
+    <line x1="270" y1="137" x2="310" y2="137" stroke="var(--text-muted)" stroke-width="1.5" class="flow-dash" marker-end="url(#arrow)" />
+    <!-- DB to Volume connection -->
+    <line x1="427" y1="192" x2="427" y2="204" stroke="var(--accent-vol)" stroke-width="2" />
+
+    <!-- Bottom CLI Commands Row -->
+    <g transform="translate(18, 310)">
+      <rect width="544" height="70" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="12" y="18" font-size="9.5" font-weight="700" fill="var(--text-primary)">Essential Docker Compose Commands</text>
+
+      <text x="12" y="36" font-size="8.5" font-weight="600" fill="var(--accent-yaml)" class="code-font">docker compose up -d</text>
+      <text x="180" y="36" font-size="8" font-weight="400" fill="var(--text-muted)">Start all services in background</text>
+
+      <text x="12" y="50" font-size="8.5" font-weight="600" fill="var(--accent-yaml)" class="code-font">docker compose ps</text>
+      <text x="180" y="50" font-size="8" font-weight="400" fill="var(--text-muted)">List stack status and healthcheck states</text>
+
+      <text x="12" y="64" font-size="8.5" font-weight="600" fill="var(--accent-yaml)" class="code-font">docker compose logs -f web</text>
+      <text x="180" y="64" font-size="8" font-weight="400" fill="var(--text-muted)">Follow real-time streaming service logs</text>
+
+      <text x="360" y="36" font-size="8.5" font-weight="600" fill="var(--accent-yaml)" class="code-font">docker compose exec db sh</text>
+      <text x="360" y="50" font-size="8.5" font-weight="600" fill="var(--accent-cache)" class="code-font">docker compose down</text>
+      <text x="360" y="64" font-size="8" font-weight="500" fill="var(--accent-cache)">(down -v drops volumes)</text>
+    </g>
+  </g>
+</svg>

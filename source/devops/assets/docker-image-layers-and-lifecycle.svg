@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 480" role="img" aria-labelledby="title-image-layers desc-image-layers" preserveAspectRatio="xMidYMid meet">
+  <title id="title-image-layers">Docker Image Layered Architecture and Distribution Lifecycle</title>
+  <desc id="desc-image-layers">Diagram illustrating immutable read-only image layers stacked via UnionFS overlay2 beneath a container copy-on-write layer, connected to the end-to-end Build, Tag, Push, Pull, and Run lifecycle.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --layer-base: #64748B;
+        --layer-base-bg: #F1F5F9;
+        --layer-base-border: #CBD5E1;
+
+        --layer-deps: #0284C7;
+        --layer-deps-bg: #F0F9FF;
+        --layer-deps-border: #BAE6FD;
+
+        --layer-app: #7C3AED;
+        --layer-app-bg: #F5F3FF;
+        --layer-app-border: #DDD6FE;
+
+        --layer-cow: #16A34A;
+        --layer-cow-bg: #F0FDF4;
+        --layer-cow-border: #BBF7D0;
+
+        --lifecycle-build: #0284C7;
+        --lifecycle-tag: #6366F1;
+        --lifecycle-push: #7C3AED;
+        --lifecycle-pull: #D97706;
+        --lifecycle-run: #16A34A;
+
+        --accent-flow: #0284C7;
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --layer-base: #94A3B8;
+          --layer-base-bg: #1E293B;
+          --layer-base-border: #475569;
+
+          --layer-deps: #38BDF8;
+          --layer-deps-bg: #0C4A6E;
+          --layer-deps-border: #0369A1;
+
+          --layer-app: #A78BFA;
+          --layer-app-bg: #2E1065;
+          --layer-app-border: #5B21B6;
+
+          --layer-cow: #4ADE80;
+          --layer-cow-bg: #064E3B;
+          --layer-cow-border: #047857;
+
+          --lifecycle-build: #38BDF8;
+          --lifecycle-tag: #818CF8;
+          --lifecycle-push: #A78BFA;
+          --lifecycle-pull: #FBBF24;
+          --lifecycle-run: #4ADE80;
+
+          --accent-flow: #38BDF8;
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --layer-base: #94A3B8;
+        --layer-base-bg: #1E293B;
+        --layer-base-border: #475569;
+
+        --layer-deps: #38BDF8;
+        --layer-deps-bg: #0C4A6E;
+        --layer-deps-border: #0369A1;
+
+        --layer-app: #A78BFA;
+        --layer-app-bg: #2E1065;
+        --layer-app-border: #5B21B6;
+
+        --layer-cow: #4ADE80;
+        --layer-cow-bg: #064E3B;
+        --layer-cow-border: #047857;
+
+        --lifecycle-build: #38BDF8;
+        --lifecycle-tag: #818CF8;
+        --lifecycle-push: #A78BFA;
+        --lifecycle-pull: #FBBF24;
+        --lifecycle-run: #4ADE80;
+
+        --accent-flow: #38BDF8;
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .flow-pulse {
+        animation: pulse 2.5s infinite alternate;
+      }
+      @keyframes pulse {
+        0% { stroke-opacity: 0.6; }
+        100% { stroke-opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { animation: none; }
+      }
+    </style>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-flow)" />
+    </marker>
+    <filter id="box-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="480" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Docker Image Layered Architecture &amp; Lifecycle</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Immutable stacked UnionFS (overlay2) layers topped with ephemeral Copy-on-Write container state</text>
+  </g>
+
+  <!-- LEFT: LAYERED FILESYSTEM STACK -->
+  <g transform="translate(40, 75)" filter="url(#box-shadow)">
+    <rect width="460" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 452,0 A 8,8 0 0 1 460,8 L 460,36 Z" fill="var(--layer-base-bg)" />
+    <line x1="0" y1="36" x2="460" y2="36" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="23" font-size="13" font-weight="700" fill="var(--text-primary)">Layered Union File System (overlay2)</text>
+    <text x="320" y="23" font-size="10" font-weight="600" fill="var(--text-muted)">Copy-on-Write (CoW)</text>
+
+    <!-- Layer 4: Container R/W Layer -->
+    <g transform="translate(18, 48)">
+      <rect width="424" height="48" rx="6" fill="var(--layer-cow-bg)" stroke="var(--layer-cow-border)" stroke-width="1.5" />
+      <rect x="10" y="10" width="105" height="20" rx="4" fill="var(--layer-cow)" />
+      <text x="62" y="24" font-size="9.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">READ / WRITE</text>
+      <text x="126" y="24" font-size="11" font-weight="700" fill="var(--layer-cow)">Container Writable Layer</text>
+      <text x="126" y="38" font-size="9" font-weight="500" fill="var(--text-secondary)">Ephemeral logs, temp files, app modifications (lost on rm)</text>
+    </g>
+
+    <!-- Layer 3: Application Code Layer -->
+    <g transform="translate(18, 104)">
+      <rect width="424" height="48" rx="6" fill="var(--layer-app-bg)" stroke="var(--layer-app-border)" stroke-width="1.5" />
+      <rect x="10" y="10" width="105" height="20" rx="4" fill="var(--layer-app)" />
+      <text x="62" y="24" font-size="9.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">READ-ONLY</text>
+      <text x="126" y="24" font-size="11" font-weight="700" fill="var(--layer-app)">COPY . . (Application Code)</text>
+      <text x="126" y="38" font-size="9" font-weight="500" fill="var(--text-secondary)">Source files, templates, compiled binaries (~15 MB)</text>
+    </g>
+
+    <!-- Layer 2: Dependencies Layer -->
+    <g transform="translate(18, 160)">
+      <rect width="424" height="48" rx="6" fill="var(--layer-deps-bg)" stroke="var(--layer-deps-border)" stroke-width="1.5" />
+      <rect x="10" y="10" width="105" height="20" rx="4" fill="var(--layer-deps)" />
+      <text x="62" y="24" font-size="9.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">READ-ONLY</text>
+      <text x="126" y="24" font-size="11" font-weight="700" fill="var(--layer-deps)">RUN npm ci / pip install</text>
+      <text x="126" y="38" font-size="9" font-weight="500" fill="var(--text-secondary)">Cached packages, node_modules, Python wheels (~120 MB)</text>
+    </g>
+
+    <!-- Layer 1: Base Image Layer -->
+    <g transform="translate(18, 216)">
+      <rect width="424" height="48" rx="6" fill="var(--layer-base-bg)" stroke="var(--layer-base-border)" stroke-width="1.5" />
+      <rect x="10" y="10" width="105" height="20" rx="4" fill="var(--layer-base)" />
+      <text x="62" y="24" font-size="9.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">READ-ONLY</text>
+      <text x="126" y="24" font-size="11" font-weight="700" fill="var(--text-primary)">FROM alpine:3.19 (Base OS)</text>
+      <text x="126" y="38" font-size="9" font-weight="500" fill="var(--text-secondary)">Root filesystem, core libc libraries, package manager (~7 MB)</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: IMAGE LIFECYCLE FLOW -->
+  <g transform="translate(530, 75)" filter="url(#box-shadow)">
+    <rect width="490" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 482,0 A 8,8 0 0 1 490,8 L 490,36 Z" fill="var(--layer-base-bg)" />
+    <line x1="0" y1="36" x2="490" y2="36" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="20" y="23" font-size="13" font-weight="700" fill="var(--text-primary)">Docker Image Distribution Lifecycle</text>
+    <text x="360" y="23" font-size="10" font-weight="600" fill="var(--text-muted)">Supply Chain</text>
+
+    <!-- Stage 1: Build -->
+    <g transform="translate(20, 48)">
+      <rect width="130" height="88" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="10" width="55" height="18" rx="3" fill="var(--lifecycle-build)" />
+      <text x="37" y="22" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">1. BUILD</text>
+      <text x="10" y="44" font-size="10" font-weight="700" fill="var(--text-primary)">docker build -t</text>
+      <text x="10" y="60" font-size="8.5" font-weight="400" fill="var(--text-muted)">Reads Dockerfile,</text>
+      <text x="10" y="74" font-size="8.5" font-weight="400" fill="var(--text-muted)">generates layers</text>
+    </g>
+
+    <!-- Arrow 1 to 2 -->
+    <line x1="150" y1="92" x2="180" y2="92" stroke="var(--accent-flow)" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Stage 2: Tag -->
+    <g transform="translate(180, 48)">
+      <rect width="130" height="88" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="10" width="50" height="18" rx="3" fill="var(--lifecycle-tag)" />
+      <text x="35" y="22" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">2. TAG</text>
+      <text x="10" y="44" font-size="10" font-weight="700" fill="var(--text-primary)">docker tag</text>
+      <text x="10" y="60" font-size="8.5" font-weight="400" fill="var(--text-muted)">Semantic name:</text>
+      <text x="10" y="74" font-size="8.5" font-weight="600" fill="var(--text-secondary)">repo/app:1.2.0</text>
+    </g>
+
+    <!-- Arrow 2 to 3 -->
+    <line x1="310" y1="92" x2="340" y2="92" stroke="var(--accent-flow)" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Stage 3: Push -->
+    <g transform="translate(340, 48)">
+      <rect width="130" height="88" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="10" width="55" height="18" rx="3" fill="var(--lifecycle-push)" />
+      <text x="37" y="22" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">3. PUSH</text>
+      <text x="10" y="44" font-size="10" font-weight="700" fill="var(--text-primary)">docker push</text>
+      <text x="10" y="60" font-size="8.5" font-weight="400" fill="var(--text-muted)">Uploads layers to</text>
+      <text x="10" y="74" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Registry (ECR/Hub)</text>
+    </g>
+
+    <!-- Connector down to Pull -->
+    <path d="M 405 136 L 405 158 L 245 158 L 245 180" fill="none" stroke="var(--accent-flow)" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Stage 4: Pull -->
+    <g transform="translate(180, 180)">
+      <rect width="130" height="80" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="10" width="55" height="18" rx="3" fill="var(--lifecycle-pull)" />
+      <text x="37" y="22" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">4. PULL</text>
+      <text x="10" y="44" font-size="10" font-weight="700" fill="var(--text-primary)">docker pull</text>
+      <text x="10" y="60" font-size="8.5" font-weight="400" fill="var(--text-muted)">Downloads missing</text>
+      <text x="10" y="72" font-size="8.5" font-weight="500" fill="var(--text-secondary)">layers to local host</text>
+    </g>
+
+    <!-- Arrow 4 to 5 -->
+    <line x1="310" y1="220" x2="340" y2="220" stroke="var(--accent-flow)" stroke-width="2" marker-end="url(#arrow)" />
+
+    <!-- Stage 5: Run -->
+    <g transform="translate(340, 180)">
+      <rect width="130" height="80" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <rect x="10" y="10" width="50" height="18" rx="3" fill="var(--lifecycle-run)" />
+      <text x="35" y="22" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">5. RUN</text>
+      <text x="10" y="44" font-size="10" font-weight="700" fill="var(--text-primary)">docker run</text>
+      <text x="10" y="60" font-size="8.5" font-weight="400" fill="var(--text-muted)">Adds writable layer,</text>
+      <text x="10" y="72" font-size="8.5" font-weight="500" fill="var(--text-secondary)">starts container</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM COMPARISON SUMMARY RAIL -->
+  <g transform="translate(40, 365)">
+    <rect width="980" height="95" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+
+    <!-- Pillar 1: Nature -->
+    <g transform="translate(20, 14)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Architectural Nature</text>
+      <text x="0" y="36" font-size="11" font-weight="700" fill="var(--layer-deps)">Image: Immutable Snapshot</text>
+      <text x="0" y="54" font-size="10" font-weight="400" fill="var(--text-muted)">Read-only blueprint of code &amp; libraries</text>
+      <text x="0" y="70" font-size="11" font-weight="700" fill="var(--layer-cow)">Container: Running Process</text>
+    </g>
+
+    <!-- Pillar 2: Mutability -->
+    <g transform="translate(270, 14)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">State &amp; Mutability</text>
+      <text x="0" y="36" font-size="11" font-weight="700" fill="var(--layer-deps)">Image: Strictly Immutable</text>
+      <text x="0" y="54" font-size="10" font-weight="400" fill="var(--text-muted)">Never modified after build completion</text>
+      <text x="0" y="70" font-size="11" font-weight="700" fill="var(--layer-cow)">Container: Ephemeral Mutable Layer</text>
+    </g>
+
+    <!-- Pillar 3: Storage Efficiency -->
+    <g transform="translate(530, 14)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Storage Deduplication</text>
+      <text x="0" y="36" font-size="11" font-weight="700" fill="var(--layer-deps)">Layer Sharing (Content Addressable)</text>
+      <text x="0" y="54" font-size="10" font-weight="400" fill="var(--text-muted)">Common base layers stored only once per host</text>
+      <text x="0" y="70" font-size="11" font-weight="700" fill="var(--layer-cow)">Independent COW layer per instance</text>
+    </g>
+
+    <!-- Pillar 4: Command Distinction -->
+    <g transform="translate(775, 14)">
+      <text x="0" y="14" font-size="10" font-weight="700" fill="var(--text-muted)" text-transform="uppercase" letter-spacing="0.04em">Core Command Spectrum</text>
+      <text x="0" y="36" font-size="10.5" font-weight="700" fill="var(--text-primary)">build: Dockerfile → Image</text>
+      <text x="0" y="54" font-size="10.5" font-weight="700" fill="var(--text-primary)">pull: Registry → Host Disk</text>
+      <text x="0" y="70" font-size="10.5" font-weight="700" fill="var(--accent-flow)">run: Image → Running Container</text>
+    </g>
+  </g>
+</svg>

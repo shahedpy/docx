@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title-storage desc-storage" preserveAspectRatio="xMidYMid meet">
+  <title id="title-storage">Docker Storage Architecture: Volumes, Bind Mounts, and tmpfs</title>
+  <desc id="desc-storage">Diagram contrasting Named Volumes, Bind Mounts, and in-memory tmpfs mounts with ephemeral container storage, including containerized volume backup and restore workflows.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --accent-vol: #0284C7;
+        --accent-vol-bg: #F0F9FF;
+        --accent-vol-border: #BAE6FD;
+
+        --accent-bind: #7C3AED;
+        --accent-bind-bg: #F5F3FF;
+        --accent-bind-border: #DDD6FE;
+
+        --accent-tmpfs: #D97706;
+        --accent-tmpfs-bg: #FFFBEB;
+        --accent-tmpfs-border: #FDE68A;
+
+        --accent-backup: #16A34A;
+        --accent-backup-bg: #F0FDF4;
+        --accent-backup-border: #BBF7D0;
+
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-vol: #38BDF8;
+          --accent-vol-bg: #0C4A6E;
+          --accent-vol-border: #0369A1;
+
+          --accent-bind: #A78BFA;
+          --accent-bind-bg: #2E1065;
+          --accent-bind-border: #5B21B6;
+
+          --accent-tmpfs: #FBBF24;
+          --accent-tmpfs-bg: #451A03;
+          --accent-tmpfs-border: #78350F;
+
+          --accent-backup: #4ADE80;
+          --accent-backup-bg: #064E3B;
+          --accent-backup-border: #047857;
+
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-vol: #38BDF8;
+        --accent-vol-bg: #0C4A6E;
+        --accent-vol-border: #0369A1;
+
+        --accent-bind: #A78BFA;
+        --accent-bind-bg: #2E1065;
+        --accent-bind-border: #5B21B6;
+
+        --accent-tmpfs: #FBBF24;
+        --accent-tmpfs-bg: #451A03;
+        --accent-tmpfs-border: #78350F;
+
+        --accent-backup: #4ADE80;
+        --accent-backup-bg: #064E3B;
+        --accent-backup-border: #047857;
+
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-vol)" />
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="500" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Docker Storage Architecture: Volumes, Bind Mounts &amp; tmpfs</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Decoupling stateful data from ephemeral container lifecycles and executing containerized tar backup workflows</text>
+  </g>
+
+  <!-- THREE STORAGE PARADIGMS (x=40, y=75, w=980) -->
+  <!-- Card 1: Named Volumes (Production Recommended) -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <rect width="310" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 302,0 A 8,8 0 0 1 310,8 L 310,36 Z" fill="var(--accent-vol-bg)" />
+    <line x1="0" y1="36" x2="310" y2="36" stroke="var(--accent-vol-border)" stroke-width="1.5" />
+    <text x="16" y="23" font-size="12.5" font-weight="700" fill="var(--accent-vol)">1. Named Volumes (Docker Managed)</text>
+
+    <!-- Details -->
+    <g transform="translate(16, 48)">
+      <rect width="278" height="38" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="16" font-size="9" font-weight="700" fill="var(--text-muted)">STORAGE LOCATION</text>
+      <text x="10" y="30" font-size="9.5" font-weight="600" fill="var(--text-primary)" class="code-font">/var/lib/docker/volumes/</text>
+
+      <text x="0" y="58" font-size="10" font-weight="600" fill="var(--text-primary)">Lifecycle: Completely Independent</text>
+      <text x="0" y="72" font-size="9" font-weight="400" fill="var(--text-secondary)">Survives container removal; deleted</text>
+      <text x="0" y="83" font-size="9" font-weight="400" fill="var(--text-secondary)">only via explicit 'docker volume rm'</text>
+
+      <rect x="0" y="94" width="278" height="50" rx="4" fill="var(--accent-vol-bg)" stroke="var(--accent-vol-border)" stroke-width="1" />
+      <text x="10" y="112" font-size="9.5" font-weight="700" fill="var(--accent-vol)">Best For: Production Databases</text>
+      <text x="10" y="126" font-size="8.5" font-weight="500" fill="var(--text-secondary)">PostgreSQL, MySQL, Redis, persistent data</text>
+      <text x="10" y="138" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Safe multi-container volume attachment</text>
+
+      <!-- Syntax Example -->
+      <rect x="0" y="152" width="278" height="66" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="168" font-size="9" font-weight="700" fill="var(--text-muted)">CLI SYNTAX (--mount format)</text>
+      <text x="10" y="184" font-size="8.5" font-weight="600" fill="var(--accent-vol)" class="code-font">--mount type=volume,\</text>
+      <text x="10" y="198" font-size="8.5" font-weight="600" fill="var(--accent-vol)" class="code-font">src=db_data,dst=/var/lib/postgresql</text>
+      <text x="10" y="210" font-size="8" font-weight="500" fill="var(--text-muted)">(Legacy: -v db_data:/var/lib/postgresql)</text>
+    </g>
+  </g>
+
+  <!-- Card 2: Bind Mounts (Local Development) -->
+  <g transform="translate(375, 75)" filter="url(#card-shadow)">
+    <rect width="310" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 302,0 A 8,8 0 0 1 310,8 L 310,36 Z" fill="var(--accent-bind-bg)" />
+    <line x1="0" y1="36" x2="310" y2="36" stroke="var(--accent-bind-border)" stroke-width="1.5" />
+    <text x="16" y="23" font-size="12.5" font-weight="700" fill="var(--accent-bind)">2. Bind Mounts (Host Filesystem)</text>
+
+    <!-- Details -->
+    <g transform="translate(16, 48)">
+      <rect width="278" height="38" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="16" font-size="9" font-weight="700" fill="var(--text-muted)">STORAGE LOCATION</text>
+      <text x="10" y="30" font-size="9.5" font-weight="600" fill="var(--text-primary)" class="code-font">Any Host Path (e.g. $PWD/src)</text>
+
+      <text x="0" y="58" font-size="10" font-weight="600" fill="var(--text-primary)">Lifecycle: Host Controlled</text>
+      <text x="0" y="72" font-size="9" font-weight="400" fill="var(--text-secondary)">Files live directly on host; edits on host</text>
+      <text x="0" y="83" font-size="9" font-weight="400" fill="var(--text-secondary)">reflect immediately inside container</text>
+
+      <rect x="0" y="94" width="278" height="50" rx="4" fill="var(--accent-bind-bg)" stroke="var(--accent-bind-border)" stroke-width="1" />
+      <text x="10" y="112" font-size="9.5" font-weight="700" fill="var(--accent-bind)">Best For: Local Dev &amp; Config Files</text>
+      <text x="10" y="126" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Hot reload (Node/React/Python nodemon)</text>
+      <text x="10" y="138" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Mounting nginx.conf or SSL certs (ro)</text>
+
+      <!-- Syntax Example -->
+      <rect x="0" y="152" width="278" height="66" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="168" font-size="9" font-weight="700" fill="var(--text-muted)">CLI SYNTAX (--mount format)</text>
+      <text x="10" y="184" font-size="8.5" font-weight="600" fill="var(--accent-bind)" class="code-font">--mount type=bind,\</text>
+      <text x="10" y="198" font-size="8.5" font-weight="600" fill="var(--accent-bind)" class="code-font">src="$PWD",dst=/app,readonly</text>
+      <text x="10" y="210" font-size="8" font-weight="500" fill="var(--text-muted)">(Legacy: -v "$PWD:/app:ro")</text>
+    </g>
+  </g>
+
+  <!-- Card 3: tmpfs Mounts (In-Memory RAM) -->
+  <g transform="translate(710, 75)" filter="url(#card-shadow)">
+    <rect width="310" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 302,0 A 8,8 0 0 1 310,8 L 310,36 Z" fill="var(--accent-tmpfs-bg)" />
+    <line x1="0" y1="36" x2="310" y2="36" stroke="var(--accent-tmpfs-border)" stroke-width="1.5" />
+    <text x="16" y="23" font-size="12.5" font-weight="700" fill="var(--accent-tmpfs)">3. tmpfs Mounts (In-Memory RAM)</text>
+
+    <!-- Details -->
+    <g transform="translate(16, 48)">
+      <rect width="278" height="38" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="16" font-size="9" font-weight="700" fill="var(--text-muted)">STORAGE LOCATION</text>
+      <text x="10" y="30" font-size="9.5" font-weight="600" fill="var(--text-primary)" class="code-font">Host System RAM (Never touches disk)</text>
+
+      <text x="0" y="58" font-size="10" font-weight="600" fill="var(--text-primary)">Lifecycle: Container Execution Only</text>
+      <text x="0" y="72" font-size="9" font-weight="400" fill="var(--text-secondary)">Strictly ephemeral; permanently wiped</text>
+      <text x="0" y="83" font-size="9" font-weight="400" fill="var(--text-secondary)">from RAM whenever container stops</text>
+
+      <rect x="0" y="94" width="278" height="50" rx="4" fill="var(--accent-tmpfs-bg)" stroke="var(--accent-tmpfs-border)" stroke-width="1" />
+      <text x="10" y="112" font-size="9.5" font-weight="700" fill="var(--accent-tmpfs)">Best For: Sensitive Ephemeral Data</text>
+      <text x="10" y="126" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Fast temporary session stores</text>
+      <text x="10" y="138" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Sensitive decryption keys &amp; tokens</text>
+
+      <!-- Syntax Example -->
+      <rect x="0" y="152" width="278" height="66" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="10" y="168" font-size="9" font-weight="700" fill="var(--text-muted)">CLI SYNTAX (--tmpfs format)</text>
+      <text x="10" y="184" font-size="8.5" font-weight="600" fill="var(--accent-tmpfs)" class="code-font">--tmpfs /cache:rw,size=64m</text>
+      <text x="10" y="198" font-size="8" font-weight="500" fill="var(--text-muted)">or --mount type=tmpfs,dst=/cache</text>
+      <text x="10" y="210" font-size="8" font-weight="500" fill="var(--text-muted)">Ultra-high IOPS; zero disk wear</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM BACKUP & RESTORE WORKFLOW (x=40, y=368, w=980) -->
+  <g transform="translate(40, 368)">
+    <rect width="980" height="110" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="20" font-size="11.5" font-weight="700" fill="var(--text-primary)">Transient Container Backup &amp; Restore Pattern</text>
+    <text x="320" y="20" font-size="9.5" font-weight="500" fill="var(--text-muted)">Using an ephemeral alpine container to stream tar archives without host daemon plugins</text>
+
+    <!-- Backup Box -->
+    <g transform="translate(18, 30)">
+      <rect width="460" height="68" rx="5" fill="var(--accent-backup-bg)" stroke="var(--accent-backup-border)" stroke-width="1" />
+      <rect x="8" y="8" width="65" height="18" rx="3" fill="var(--accent-backup)" />
+      <text x="40" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">BACKUP</text>
+      <text x="82" y="21" font-size="9.5" font-weight="700" fill="var(--accent-backup)">Volume → tar.gz archive</text>
+      <text x="10" y="42" font-size="8" font-weight="600" fill="var(--text-primary)" class="code-font">docker run --rm -v db_data:/data:ro -v "$PWD":/backup \</text>
+      <text x="10" y="56" font-size="8" font-weight="600" fill="var(--accent-backup)" class="code-font">    ubuntu tar czf /backup/db.tar.gz -C /data .</text>
+    </g>
+
+    <!-- Restore Box -->
+    <g transform="translate(500, 30)">
+      <rect width="460" height="68" rx="5" fill="var(--accent-vol-bg)" stroke="var(--accent-vol-border)" stroke-width="1" />
+      <rect x="8" y="8" width="70" height="18" rx="3" fill="var(--accent-vol)" />
+      <text x="43" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">RESTORE</text>
+      <text x="88" y="21" font-size="9.5" font-weight="700" fill="var(--accent-vol)">tar.gz archive → Clean Volume</text>
+      <text x="10" y="42" font-size="8" font-weight="600" fill="var(--text-primary)" class="code-font">docker run --rm -v db_data_new:/data -v "$PWD":/backup:ro \</text>
+      <text x="10" y="56" font-size="8" font-weight="600" fill="var(--accent-vol)" class="code-font">    ubuntu tar xzf /backup/db.tar.gz -C /data</text>
+    </g>
+  </g>
+</svg>

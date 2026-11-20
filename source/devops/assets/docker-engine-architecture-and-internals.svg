@@ -1,0 +1,378 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img" aria-labelledby="title-engine-internals desc-engine-internals" preserveAspectRatio="xMidYMid meet">
+  <title id="title-engine-internals">Docker Engine Architecture and Runtime Internals</title>
+  <desc id="desc-engine-internals">Architecture diagram showing Docker Client communicating via REST API and Unix socket to dockerd, containerd, and runc, backed by Linux namespaces, cgroups, and the five container lifecycle states.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --accent-client: #0284C7;
+        --accent-client-bg: #F0F9FF;
+        --accent-client-border: #BAE6FD;
+
+        --accent-daemon: #0369A1;
+        --accent-daemon-bg: #E0F2FE;
+        --accent-daemon-border: #7DD3FC;
+
+        --accent-runtime: #7C3AED;
+        --accent-runtime-bg: #F5F3FF;
+        --accent-runtime-border: #DDD6FE;
+
+        --accent-kernel: #0D9488;
+        --accent-kernel-bg: #F0FDFA;
+        --accent-kernel-border: #99F6E4;
+
+        --lifecycle-created: #64748B;
+        --lifecycle-running: #16A34A;
+        --lifecycle-running-bg: #F0FDF4;
+        --lifecycle-running-border: #86EFAC;
+        --lifecycle-paused: #D97706;
+        --lifecycle-paused-bg: #FFFBEB;
+        --lifecycle-paused-border: #FDE68A;
+        --lifecycle-stopped: #E11D48;
+        --lifecycle-stopped-bg: #FEF2F2;
+        --lifecycle-stopped-border: #FECACA;
+
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-client: #38BDF8;
+          --accent-client-bg: #0C4A6E;
+          --accent-client-border: #0369A1;
+
+          --accent-daemon: #7DD3FC;
+          --accent-daemon-bg: #082F49;
+          --accent-daemon-border: #0284C7;
+
+          --accent-runtime: #A78BFA;
+          --accent-runtime-bg: #2E1065;
+          --accent-runtime-border: #5B21B6;
+
+          --accent-kernel: #2DD4BF;
+          --accent-kernel-bg: #134E4A;
+          --accent-kernel-border: #115E59;
+
+          --lifecycle-created: #94A3B8;
+          --lifecycle-running: #4ADE80;
+          --lifecycle-running-bg: #064E3B;
+          --lifecycle-running-border: #047857;
+          --lifecycle-paused: #FBBF24;
+          --lifecycle-paused-bg: #451A03;
+          --lifecycle-paused-border: #78350F;
+          --lifecycle-stopped: #FB7185;
+          --lifecycle-stopped-bg: #450A0A;
+          --lifecycle-stopped-border: #991B1B;
+
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-client: #38BDF8;
+        --accent-client-bg: #0C4A6E;
+        --accent-client-border: #0369A1;
+
+        --accent-daemon: #7DD3FC;
+        --accent-daemon-bg: #082F49;
+        --accent-daemon-border: #0284C7;
+
+        --accent-runtime: #A78BFA;
+        --accent-runtime-bg: #2E1065;
+        --accent-runtime-border: #5B21B6;
+
+        --accent-kernel: #2DD4BF;
+        --accent-kernel-bg: #134E4A;
+        --accent-kernel-border: #115E59;
+
+          --lifecycle-created: #94A3B8;
+          --lifecycle-running: #4ADE80;
+          --lifecycle-running-bg: #064E3B;
+          --lifecycle-running-border: #047857;
+          --lifecycle-paused: #FBBF24;
+          --lifecycle-paused-bg: #451A03;
+          --lifecycle-paused-border: #78350F;
+          --lifecycle-stopped: #FB7185;
+          --lifecycle-stopped-bg: #450A0A;
+          --lifecycle-stopped-border: #991B1B;
+
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .flow-line {
+        stroke-dasharray: 6 4;
+        animation: dash 20s linear infinite;
+      }
+
+      @keyframes dash {
+        to {
+          stroke-dashoffset: -100;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-line {
+          animation: none;
+        }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-client)" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-runtime)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--text-muted)" />
+    </marker>
+
+    <filter id="shadow-box" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+      <marker id="arrow-kernel" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-kernel)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="510" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Docker Engine Architecture &amp; Execution Pipeline</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">From CLI invocation over Unix Socket / REST API to containerd, runc, Linux kernel cgroups, and Namespaces</text>
+  </g>
+
+  <!-- MAIN ARCHITECTURE STACK -->
+  <!-- Col 1: Docker Client (x=40, y=75, w=220) -->
+  <g transform="translate(40, 75)" filter="url(#shadow-box)">
+    <rect width="210" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,34 L 0,8 A 8,8 0 0 1 8,0 L 202,0 A 8,8 0 0 1 210,8 L 210,34 Z" fill="var(--accent-client-bg)" />
+    <line x1="0" y1="34" x2="210" y2="34" stroke="var(--accent-client-border)" stroke-width="1.5" />
+    <text x="14" y="22" font-size="12" font-weight="700" fill="var(--accent-client)">Docker Client (CLI / API)</text>
+
+    <!-- Sub-items -->
+    <rect x="14" y="48" width="182" height="48" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="68" font-size="11" font-weight="600" fill="var(--text-primary)">Docker CLI</text>
+    <text x="24" y="84" font-size="9.5" font-weight="400" fill="var(--text-muted)">docker run, build, compose</text>
+
+    <rect x="14" y="106" width="182" height="48" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="126" font-size="11" font-weight="600" fill="var(--text-primary)">Language SDKs</text>
+    <text x="24" y="142" font-size="9.5" font-weight="400" fill="var(--text-muted)">Python, Go, Node.js API</text>
+
+    <rect x="14" y="164" width="182" height="48" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="184" font-size="11" font-weight="600" fill="var(--text-primary)">Remote HTTP Clients</text>
+    <text x="24" y="200" font-size="9.5" font-weight="400" fill="var(--text-muted)">CI/CD agents over TLS</text>
+
+    <!-- Transport Badge -->
+    <rect x="14" y="224" width="182" height="42" rx="5" fill="var(--accent-client-bg)" stroke="var(--accent-client-border)" stroke-width="1" />
+    <text x="105" y="242" font-size="9.5" font-weight="700" fill="var(--accent-client)" text-anchor="middle">UNIX DOMAIN SOCKET</text>
+    <text x="105" y="256" font-size="9" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">/var/run/docker.sock</text>
+  </g>
+
+  <!-- Flow Arrow from Client to Daemon -->
+  <g transform="translate(260, 195)">
+    <line x1="0" y1="0" x2="45" y2="0" stroke="var(--accent-client)" stroke-width="2" class="flow-line" marker-end="url(#arrow-blue)" />
+    <text x="22.5" y="-10" font-size="9" font-weight="600" fill="var(--accent-client)" text-anchor="middle">REST API</text>
+  </g>
+
+  <!-- Col 2: Docker Daemon / dockerd (x=305, y=75, w=220) -->
+  <g transform="translate(305, 75)" filter="url(#shadow-box)">
+    <rect width="220" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,34 L 0,8 A 8,8 0 0 1 8,0 L 212,0 A 8,8 0 0 1 220,8 L 220,34 Z" fill="var(--accent-daemon-bg)" />
+    <line x1="0" y1="34" x2="220" y2="34" stroke="var(--accent-daemon-border)" stroke-width="1.5" />
+    <text x="14" y="22" font-size="12" font-weight="700" fill="var(--accent-daemon)">Docker Daemon (dockerd)</text>
+
+    <!-- Subsystem Modules -->
+    <rect x="14" y="46" width="192" height="36" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="68" font-size="10.5" font-weight="600" fill="var(--text-primary)">Image Management &amp; Cache</text>
+
+    <rect x="14" y="90" width="192" height="36" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="112" font-size="10.5" font-weight="600" fill="var(--text-primary)">Container Lifecycle Coordinator</text>
+
+    <rect x="14" y="134" width="192" height="36" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="156" font-size="10.5" font-weight="600" fill="var(--text-primary)">Storage &amp; Volume Graph Driver</text>
+
+    <rect x="14" y="178" width="192" height="36" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+    <text x="24" y="200" font-size="10.5" font-weight="600" fill="var(--text-primary)">Network Driver Manager</text>
+
+    <rect x="14" y="224" width="192" height="42" rx="4" fill="var(--accent-daemon-bg)" stroke="var(--accent-daemon-border)" stroke-width="1" />
+    <text x="110" y="242" font-size="9.5" font-weight="700" fill="var(--accent-daemon)" text-anchor="middle">gRPC API BRIDGE</text>
+    <text x="110" y="256" font-size="9" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Delegates to containerd</text>
+  </g>
+
+  <!-- Flow Arrow from Daemon to Runtime -->
+  <g transform="translate(525, 195)">
+    <line x1="0" y1="0" x2="55" y2="0" stroke="var(--accent-runtime)" stroke-width="2" class="flow-line" marker-end="url(#arrow-purple)" />
+    <text x="27.5" y="-10" font-size="9" font-weight="600" fill="var(--accent-runtime)" text-anchor="middle">gRPC</text>
+  </g>
+
+  <!-- Col 3: Container Runtimes: containerd & runc (x=580, y=75, w=200) -->
+  <g transform="translate(580, 75)" filter="url(#shadow-box)">
+    <rect width="200" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,34 L 0,8 A 8,8 0 0 1 8,0 L 192,0 A 8,8 0 0 1 200,8 L 200,34 Z" fill="var(--accent-runtime-bg)" />
+    <line x1="0" y1="34" x2="200" y2="34" stroke="var(--accent-runtime-border)" stroke-width="1.5" />
+    <text x="14" y="22" font-size="12" font-weight="700" fill="var(--accent-runtime)">Runtime Stack</text>
+
+    <!-- containerd Card -->
+    <rect x="14" y="46" width="172" height="96" rx="5" fill="var(--bg-color)" stroke="var(--accent-runtime-border)" stroke-width="1" />
+    <text x="24" y="68" font-size="11" font-weight="700" fill="var(--accent-runtime)">containerd</text>
+    <text x="24" y="84" font-size="9" font-weight="500" fill="var(--text-secondary)">High-Level Runtime</text>
+    <text x="24" y="100" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Pulls / pushes OCI images</text>
+    <text x="24" y="114" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Manages overlay2 snapshots</text>
+    <text x="24" y="128" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Manages container shims</text>
+
+    <!-- runc Card -->
+    <rect x="14" y="152" width="172" height="114" rx="5" fill="var(--accent-runtime-bg)" stroke="var(--accent-runtime-border)" stroke-width="1" />
+    <text x="24" y="174" font-size="11" font-weight="700" fill="var(--accent-runtime)">runc</text>
+    <text x="24" y="190" font-size="9" font-weight="600" fill="var(--text-secondary)">Low-Level OCI Runtime</text>
+    <text x="24" y="208" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Creates container boundary</text>
+    <text x="24" y="222" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Configures Linux namespaces</text>
+    <text x="24" y="236" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Attaches cgroups limits</text>
+    <text x="24" y="250" font-size="8.5" font-weight="400" fill="var(--text-muted)">• Forks process &amp; exits cleanly</text>
+  </g>
+
+  <!-- Flow Arrow from runc to Kernel -->
+  <g transform="translate(780, 195)">
+    <line x1="0" y1="0" x2="50" y2="0" stroke="var(--accent-kernel)" stroke-width="2" class="flow-line" marker-end="url(#arrow-kernel)" />
+    <text x="25" y="-10" font-size="9" font-weight="600" fill="var(--accent-kernel)" text-anchor="middle">Syscalls</text>
+  </g>
+
+  <!-- Col 4: Linux Kernel Isolation (x=830, y=75, w=190) -->
+  <g transform="translate(830, 75)" filter="url(#shadow-box)">
+    <rect width="190" height="280" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,34 L 0,8 A 8,8 0 0 1 8,0 L 182,0 A 8,8 0 0 1 190,8 L 190,34 Z" fill="var(--accent-kernel-bg)" />
+    <line x1="0" y1="34" x2="190" y2="34" stroke="var(--accent-kernel-border)" stroke-width="1.5" />
+    <text x="14" y="22" font-size="12" font-weight="700" fill="var(--accent-kernel)">Kernel Primitives</text>
+
+    <!-- Namespaces -->
+    <rect x="12" y="46" width="166" height="110" rx="4" fill="var(--bg-color)" stroke="var(--accent-kernel-border)" stroke-width="1" />
+    <text x="20" y="66" font-size="10.5" font-weight="700" fill="var(--accent-kernel)">Linux Namespaces</text>
+    <text x="20" y="82" font-size="8.5" font-weight="500" fill="var(--text-secondary)">PID: Process trees</text>
+    <text x="20" y="96" font-size="8.5" font-weight="500" fill="var(--text-secondary)">NET: IP routes &amp; ports</text>
+    <text x="20" y="110" font-size="8.5" font-weight="500" fill="var(--text-secondary)">MNT: Filesystem mount points</text>
+    <text x="20" y="124" font-size="8.5" font-weight="500" fill="var(--text-secondary)">UTS: Hostname / domain</text>
+    <text x="20" y="138" font-size="8.5" font-weight="500" fill="var(--text-secondary)">IPC / USER: Semaphores &amp; UIDs</text>
+
+    <!-- cgroups -->
+    <rect x="12" y="164" width="166" height="102" rx="4" fill="var(--bg-color)" stroke="var(--accent-kernel-border)" stroke-width="1" />
+    <text x="20" y="184" font-size="10.5" font-weight="700" fill="var(--accent-kernel)">cgroups (v1 / v2)</text>
+    <text x="20" y="200" font-size="8.5" font-weight="500" fill="var(--text-secondary)">CPU: Quotas &amp; shares</text>
+    <text x="20" y="214" font-size="8.5" font-weight="500" fill="var(--text-secondary)">Memory: Hard/soft limits &amp; OOM</text>
+    <text x="20" y="228" font-size="8.5" font-weight="500" fill="var(--text-secondary)">blkio: Read/write IOPS caps</text>
+    <text x="20" y="242" font-size="8.5" font-weight="500" fill="var(--text-secondary)">pids: Fork-bomb prevention</text>
+  </g>
+
+  <!-- BOTTOM LIFECYCLE FLOW (State Machine) -->
+  <g transform="translate(40, 375)">
+    <rect width="980" height="115" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="20" y="24" font-size="11.5" font-weight="700" fill="var(--text-primary)">Container Lifecycle State Transitions</text>
+    <text x="290" y="24" font-size="10" font-weight="500" fill="var(--text-muted)">OCI Runtime standard state progression managed by dockerd and containerd</text>
+
+    <!-- Step 1: Created -->
+    <g transform="translate(25, 42)">
+      <rect width="150" height="52" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1.5" />
+      <rect x="8" y="8" width="65" height="18" rx="3" fill="var(--text-muted)" />
+      <text x="40" y="21" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">CREATED</text>
+      <text x="12" y="38" font-size="8.5" font-weight="500" fill="var(--text-secondary)">docker create</text>
+      <text x="12" y="47" font-size="7.5" font-weight="400" fill="var(--text-muted)">RW layer generated</text>
+    </g>
+
+    <!-- Transition 1 -->
+    <g transform="translate(175, 68)">
+      <line x1="0" y1="0" x2="50" y2="0" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+      <text x="25" y="-6" font-size="8" font-weight="600" fill="var(--text-muted)" text-anchor="middle">start</text>
+    </g>
+
+    <!-- Step 2: Running -->
+    <g transform="translate(225, 42)">
+      <rect width="165" height="52" rx="6" fill="var(--lifecycle-running-bg)" stroke="var(--lifecycle-running-border)" stroke-width="1.5" />
+      <rect x="8" y="8" width="70" height="18" rx="3" fill="var(--lifecycle-running)" />
+      <text x="43" y="21" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">RUNNING</text>
+      <text x="12" y="38" font-size="8.5" font-weight="600" fill="var(--lifecycle-running)">docker run / start</text>
+      <text x="12" y="47" font-size="7.5" font-weight="400" fill="var(--text-secondary)">Active PID 1 process</text>
+    </g>
+
+    <!-- Transition 2 (Bidirectional with Paused) -->
+    <g transform="translate(390, 58)">
+      <line x1="0" y1="0" x2="50" y2="0" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+      <text x="25" y="-5" font-size="8" font-weight="600" fill="var(--text-muted)" text-anchor="middle">pause</text>
+    </g>
+    <g transform="translate(390, 78)">
+      <line x1="50" y1="0" x2="0" y2="0" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+      <text x="25" y="10" font-size="8" font-weight="600" fill="var(--text-muted)" text-anchor="middle">unpause</text>
+    </g>
+
+    <!-- Step 3: Paused -->
+    <g transform="translate(440, 42)">
+      <rect width="155" height="52" rx="6" fill="var(--lifecycle-paused-bg)" stroke="var(--lifecycle-paused-border)" stroke-width="1.5" />
+      <rect x="8" y="8" width="65" height="18" rx="3" fill="var(--lifecycle-paused)" />
+      <text x="40" y="21" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">PAUSED</text>
+      <text x="12" y="38" font-size="8.5" font-weight="600" fill="var(--lifecycle-paused)">cgroups freezer</text>
+      <text x="12" y="47" font-size="7.5" font-weight="400" fill="var(--text-secondary)">Threads suspended</text>
+    </g>
+
+    <!-- Transition 3 -->
+    <g transform="translate(595, 68)">
+      <line x1="0" y1="0" x2="50" y2="0" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+      <text x="25" y="-6" font-size="8" font-weight="600" fill="var(--text-muted)" text-anchor="middle">stop / kill</text>
+    </g>
+
+    <!-- Step 4: Stopped -->
+    <g transform="translate(645, 42)">
+      <rect width="155" height="52" rx="6" fill="var(--lifecycle-stopped-bg)" stroke="var(--lifecycle-stopped-border)" stroke-width="1.5" />
+      <rect x="8" y="8" width="68" height="18" rx="3" fill="var(--lifecycle-stopped)" />
+      <text x="42" y="21" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STOPPED</text>
+      <text x="12" y="38" font-size="8.5" font-weight="600" fill="var(--lifecycle-stopped)">SIGTERM → SIGKILL</text>
+      <text x="12" y="47" font-size="7.5" font-weight="400" fill="var(--text-secondary)">Exit code preserved</text>
+    </g>
+
+    <!-- Transition 4 -->
+    <g transform="translate(800, 68)">
+      <line x1="0" y1="0" x2="50" y2="0" stroke="var(--text-muted)" stroke-width="1.5" marker-end="url(#arrow-muted)" />
+      <text x="25" y="-6" font-size="8" font-weight="600" fill="var(--text-muted)" text-anchor="middle">rm</text>
+    </g>
+
+    <!-- Step 5: Removed -->
+    <g transform="translate(850, 42)">
+      <rect width="115" height="52" rx="6" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1.5" />
+      <rect x="8" y="8" width="68" height="18" rx="3" fill="var(--text-muted)" />
+      <text x="42" y="21" font-size="9" font-weight="700" fill="var(--badge-text)" text-anchor="middle">REMOVED</text>
+      <text x="12" y="38" font-size="8.5" font-weight="500" fill="var(--text-secondary)">docker rm</text>
+      <text x="12" y="47" font-size="7.5" font-weight="400" fill="var(--text-muted)">Cleanup &amp; deleted</text>
+    </g>
+  </g>
+</svg>

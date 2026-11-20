@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 500" role="img" aria-labelledby="title-troubleshoot desc-troubleshoot" preserveAspectRatio="xMidYMid meet">
+  <title id="title-troubleshoot">5-Step Docker Troubleshooting and Incident Triage Workflow</title>
+  <desc id="desc-troubleshoot">Flowchart and diagnostics matrix outlining the 5-step triage sequence from container status and logs to deep inspection, telemetry monitoring, and resolution of common failures.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --step-status: #64748B;
+        --step-status-bg: #F1F5F9;
+        --step-status-border: #CBD5E1;
+
+        --step-logs: #0284C7;
+        --step-logs-bg: #F0F9FF;
+        --step-logs-border: #BAE6FD;
+
+        --step-inspect: #7C3AED;
+        --step-inspect-bg: #F5F3FF;
+        --step-inspect-border: #DDD6FE;
+
+        --step-stats: #D97706;
+        --step-stats-bg: #FFFBEB;
+        --step-stats-border: #FDE68A;
+
+        --step-fix: #16A34A;
+        --step-fix-bg: #F0FDF4;
+        --step-fix-border: #BBF7D0;
+
+        --issue-danger: #DC2626;
+        --issue-bg: #FEF2F2;
+        --issue-border: #FECACA;
+
+        --badge-text: #FFFFFF;
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --step-status: #94A3B8;
+          --step-status-bg: #1E293B;
+          --step-status-border: #475569;
+
+          --step-logs: #38BDF8;
+          --step-logs-bg: #0C4A6E;
+          --step-logs-border: #0369A1;
+
+          --step-inspect: #A78BFA;
+          --step-inspect-bg: #2E1065;
+          --step-inspect-border: #5B21B6;
+
+          --step-stats: #FBBF24;
+          --step-stats-bg: #451A03;
+          --step-stats-border: #78350F;
+
+          --step-fix: #4ADE80;
+          --step-fix-bg: #064E3B;
+          --step-fix-border: #047857;
+
+          --issue-danger: #FB7185;
+          --issue-bg: #450A0A;
+          --issue-border: #991B1B;
+
+          --badge-text: #0F172A;
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --step-status: #94A3B8;
+        --step-status-bg: #1E293B;
+        --step-status-border: #475569;
+
+        --step-logs: #38BDF8;
+        --step-logs-bg: #0C4A6E;
+        --step-logs-border: #0369A1;
+
+        --step-inspect: #A78BFA;
+        --step-inspect-bg: #2E1065;
+        --step-inspect-border: #5B21B6;
+
+        --step-stats: #FBBF24;
+        --step-stats-bg: #451A03;
+        --step-stats-border: #78350F;
+
+        --step-fix: #4ADE80;
+        --step-fix-bg: #064E3B;
+        --step-fix-border: #047857;
+
+        --issue-danger: #FB7185;
+        --issue-bg: #450A0A;
+        --issue-border: #991B1B;
+
+        --badge-text: #0F172A;
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--step-logs)" />
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="500" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">5-Step Docker Debugging &amp; Incident Triage Methodology</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Systematic workflow for diagnosing unhealthy containers, crash loops, port conflicts, and resource exhaustion</text>
+  </g>
+
+  <!-- 5-STEP TRIAGE PIPELINE (x=40, y=75, w=980) -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <rect width="980" height="150" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,34 L 0,8 A 8,8 0 0 1 8,0 L 972,0 A 8,8 0 0 1 980,8 L 980,34 Z" fill="var(--card-header)" />
+    <line x1="0" y1="34" x2="980" y2="34" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="22" font-size="12.5" font-weight="700" fill="var(--text-primary)">Structured Diagnostic Sequence (Follow in Order)</text>
+
+    <!-- Step 1: Status -->
+    <g transform="translate(18, 48)">
+      <rect width="170" height="88" rx="6" fill="var(--step-status-bg)" stroke="var(--step-status-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="60" height="18" rx="3" fill="#64748B" />
+      <text x="40" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STEP 1</text>
+      <text x="75" y="21" font-size="9.5" font-weight="700" fill="var(--text-primary)">Check Status</text>
+
+      <text x="10" y="42" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker ps -a</text>
+      <text x="10" y="58" font-size="8" font-weight="500" fill="var(--text-secondary)">Inspect Exit Code:</text>
+      <text x="10" y="70" font-size="8" font-weight="500" fill="var(--text-muted)">• 0: Clean normal stop</text>
+      <text x="10" y="82" font-size="8" font-weight="600" fill="var(--issue-danger)">• 137: OOM killer (RAM)</text>
+    </g>
+
+    <!-- Arrow 1 to 2 -->
+    <line x1="194" y1="92" x2="210" y2="92" stroke="var(--step-logs)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 2: Logs -->
+    <g transform="translate(214, 48)">
+      <rect width="170" height="88" rx="6" fill="var(--step-logs-bg)" stroke="var(--step-logs-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="60" height="18" rx="3" fill="var(--step-logs)" />
+      <text x="40" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STEP 2</text>
+      <text x="75" y="21" font-size="9.5" font-weight="700" fill="var(--step-logs)">Inspect Logs</text>
+
+      <text x="10" y="42" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker logs --tail 100 -f</text>
+      <text x="10" y="58" font-size="8" font-weight="500" fill="var(--text-secondary)">Scan for Exceptions:</text>
+      <text x="10" y="70" font-size="8" font-weight="500" fill="var(--text-muted)">• Unhandled stack trace</text>
+      <text x="10" y="82" font-size="8" font-weight="500" fill="var(--text-muted)">• Missing ENV variable</text>
+    </g>
+
+    <!-- Arrow 2 to 3 -->
+    <line x1="390" y1="92" x2="406" y2="92" stroke="var(--step-logs)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 3: Inspect -->
+    <g transform="translate(410, 48)">
+      <rect width="170" height="88" rx="6" fill="var(--step-inspect-bg)" stroke="var(--step-inspect-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="60" height="18" rx="3" fill="var(--step-inspect)" />
+      <text x="40" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STEP 3</text>
+      <text x="75" y="21" font-size="9.5" font-weight="700" fill="var(--step-inspect)">Deep Inspect</text>
+
+      <text x="10" y="42" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker inspect &lt;id&gt;</text>
+      <text x="10" y="58" font-size="8" font-weight="500" fill="var(--text-secondary)">Verify Configuration:</text>
+      <text x="10" y="70" font-size="8" font-weight="500" fill="var(--text-muted)">• IP &amp; Network gateway</text>
+      <text x="10" y="82" font-size="8" font-weight="500" fill="var(--text-muted)">• Mount paths &amp; read-only</text>
+    </g>
+
+    <!-- Arrow 3 to 4 -->
+    <line x1="586" y1="92" x2="602" y2="92" stroke="var(--step-logs)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 4: Stats -->
+    <g transform="translate(606, 48)">
+      <rect width="170" height="88" rx="6" fill="var(--step-stats-bg)" stroke="var(--step-stats-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="60" height="18" rx="3" fill="var(--step-stats)" />
+      <text x="40" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STEP 4</text>
+      <text x="75" y="21" font-size="9.5" font-weight="700" fill="var(--step-stats)">Live Telemetry</text>
+
+      <text x="10" y="42" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker stats &amp; top</text>
+      <text x="10" y="58" font-size="8" font-weight="500" fill="var(--text-secondary)">Measure Metrics:</text>
+      <text x="10" y="70" font-size="8" font-weight="500" fill="var(--text-muted)">• CPU throttle / spikes</text>
+      <text x="10" y="82" font-size="8" font-weight="500" fill="var(--text-muted)">• Memory leak approaching cap</text>
+    </g>
+
+    <!-- Arrow 4 to 5 -->
+    <line x1="782" y1="92" x2="798" y2="92" stroke="var(--step-logs)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 5: Fix & Shell -->
+    <g transform="translate(802, 48)">
+      <rect width="160" height="88" rx="6" fill="var(--step-fix-bg)" stroke="var(--step-fix-border)" stroke-width="1.5" />
+      <rect x="10" y="8" width="60" height="18" rx="3" fill="var(--step-fix)" />
+      <text x="40" y="21" font-size="8.5" font-weight="700" fill="var(--badge-text)" text-anchor="middle">STEP 5</text>
+      <text x="75" y="21" font-size="9.5" font-weight="700" fill="var(--step-fix)">Fix &amp; Exec</text>
+
+      <text x="10" y="42" font-size="8.5" font-weight="600" fill="var(--text-primary)" class="code-font">docker exec -it sh</text>
+      <text x="10" y="58" font-size="8" font-weight="500" fill="var(--text-secondary)">Interactive Shell:</text>
+      <text x="10" y="70" font-size="8" font-weight="500" fill="var(--text-muted)">• Test socket connection</text>
+      <text x="10" y="82" font-size="8.5" font-weight="700" fill="var(--step-fix)">docker restart &lt;id&gt;</text>
+    </g>
+  </g>
+
+  <!-- COMMON FAILURE SCENARIOS & ROOT CAUSE RESOLUTIONS (x=40, y=240, w=980) -->
+  <g transform="translate(40, 240)" filter="url(#card-shadow)">
+    <rect width="980" height="235" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,34 L 0,8 A 8,8 0 0 1 8,0 L 972,0 A 8,8 0 0 1 980,8 L 980,34 Z" fill="var(--card-header)" />
+    <line x1="0" y1="34" x2="980" y2="34" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="22" font-size="12.5" font-weight="700" fill="var(--text-primary)">Rapid Incident Triage Matrix: 5 Most Common Docker Failures</text>
+
+    <!-- Column Headers -->
+    <text x="24" y="52" font-size="9" font-weight="700" fill="var(--text-muted)" text-transform="uppercase">Error Symptom</text>
+    <text x="260" y="52" font-size="9" font-weight="700" fill="var(--text-muted)" text-transform="uppercase">Underlying Root Cause</text>
+    <text x="560" y="52" font-size="9" font-weight="700" fill="var(--text-muted)" text-transform="uppercase">Standard Remediation Command</text>
+
+    <!-- Row 1: Port in use -->
+    <g transform="translate(18, 62)">
+      <rect width="944" height="28" rx="4" fill="var(--bg-color)" />
+      <text x="12" y="18" font-size="9.5" font-weight="700" fill="var(--issue-danger)">Port already in use (EADDRINUSE)</text>
+      <text x="242" y="18" font-size="9" font-weight="500" fill="var(--text-secondary)">Another container or host service occupies port 8080</text>
+      <text x="542" y="18" font-size="9" font-weight="600" fill="var(--step-logs)" class="code-font">docker ps | grep 8080 &amp;&amp; docker stop &lt;old_id&gt;</text>
+    </g>
+
+    <!-- Row 2: Immediate Exit -->
+    <g transform="translate(18, 96)">
+      <rect width="944" height="28" rx="4" fill="var(--bg-color)" />
+      <text x="12" y="18" font-size="9.5" font-weight="700" fill="var(--issue-danger)">Container exits immediately (Code 0 / 1)</text>
+      <text x="242" y="18" font-size="9" font-weight="500" fill="var(--text-secondary)">Process completed and PID 1 terminated; or CMD syntax error</text>
+      <text x="542" y="18" font-size="9" font-weight="600" fill="var(--step-logs)" class="code-font">docker logs &lt;id&gt; (ensure app runs in foreground, not daemon)</text>
+    </g>
+
+    <!-- Row 3: Permission Denied docker.sock -->
+    <g transform="translate(18, 130)">
+      <rect width="944" height="28" rx="4" fill="var(--bg-color)" />
+      <text x="12" y="18" font-size="9.5" font-weight="700" fill="var(--issue-danger)">Permission denied (/var/run/docker.sock)</text>
+      <text x="242" y="18" font-size="9" font-weight="500" fill="var(--text-secondary)">Current Linux user is not in the 'docker' system group</text>
+      <text x="542" y="18" font-size="9" font-weight="600" fill="var(--step-logs)" class="code-font">sudo usermod -aG docker $USER &amp;&amp; newgrp docker</text>
+    </g>
+
+    <!-- Row 4: Disk Space Full -->
+    <g transform="translate(18, 164)">
+      <rect width="944" height="28" rx="4" fill="var(--bg-color)" />
+      <text x="12" y="18" font-size="9.5" font-weight="700" fill="var(--issue-danger)">No space left on device</text>
+      <text x="242" y="18" font-size="9" font-weight="500" fill="var(--text-secondary)">Dangling images, stopped containers, and build cache accumulation</text>
+      <text x="542" y="18" font-size="9" font-weight="600" fill="var(--step-logs)" class="code-font">docker system df &amp;&amp; docker system prune -a --volumes</text>
+    </g>
+
+    <!-- Row 5: Failed Build / Cache corruption -->
+    <g transform="translate(18, 198)">
+      <rect width="944" height="28" rx="4" fill="var(--bg-color)" />
+      <text x="12" y="18" font-size="9.5" font-weight="700" fill="var(--issue-danger)">Build fails during package install</text>
+      <text x="242" y="18" font-size="9" font-weight="500" fill="var(--text-secondary)">Stale cache or mirror failure during apt-get / npm install</text>
+      <text x="542" y="18" font-size="9" font-weight="600" fill="var(--step-logs)" class="code-font">docker build --no-cache --pull -t app:latest .</text>
+    </g>
+  </g>
+</svg>

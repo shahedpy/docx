@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 510" role="img" aria-labelledby="title-net desc-net" preserveAspectRatio="xMidYMid meet">
+  <title id="title-net">Docker Network Topologies and Driver Architecture</title>
+  <desc id="desc-net">Architectural topology diagram illustrating Bridge, Host, None, and Overlay network drivers alongside host port mapping and container-name DNS resolution.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --bg-color: #F8FAFC;
+        --card-bg: #FFFFFF;
+        --card-header: #F1F5F9;
+        --border-color: #CBD5E1;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+
+        --accent-bridge: #0284C7;
+        --accent-bridge-bg: #F0F9FF;
+        --accent-bridge-border: #BAE6FD;
+
+        --accent-host: #D97706;
+        --accent-host-bg: #FFFBEB;
+        --accent-host-border: #FDE68A;
+
+        --accent-none: #DC2626;
+        --accent-none-bg: #FEF2F2;
+        --accent-none-border: #FECACA;
+
+        --accent-overlay: #7C3AED;
+        --accent-overlay-bg: #F5F3FF;
+        --accent-overlay-border: #DDD6FE;
+
+        --shadow: rgba(15, 23, 42, 0.05);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-color: #0B1120;
+          --card-bg: #1E293B;
+          --card-header: #152232;
+          --border-color: #334155;
+          --text-primary: #F8FAFC;
+          --text-secondary: #CBD5E1;
+          --text-muted: #94A3B8;
+
+          --accent-bridge: #38BDF8;
+          --accent-bridge-bg: #0C4A6E;
+          --accent-bridge-border: #0369A1;
+
+          --accent-host: #FBBF24;
+          --accent-host-bg: #451A03;
+          --accent-host-border: #78350F;
+
+          --accent-none: #FB7185;
+          --accent-none-bg: #450A0A;
+          --accent-none-border: #991B1B;
+
+          --accent-overlay: #A78BFA;
+          --accent-overlay-bg: #2E1065;
+          --accent-overlay-border: #5B21B6;
+
+          --shadow: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --bg-color: #0B1120;
+        --card-bg: #1E293B;
+        --card-header: #152232;
+        --border-color: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+
+        --accent-bridge: #38BDF8;
+        --accent-bridge-bg: #0C4A6E;
+        --accent-bridge-border: #0369A1;
+
+        --accent-host: #FBBF24;
+        --accent-host-bg: #451A03;
+        --accent-host-border: #78350F;
+
+        --accent-none: #FB7185;
+        --accent-none-bg: #450A0A;
+        --accent-none-border: #991B1B;
+
+        --accent-overlay: #A78BFA;
+        --accent-overlay-bg: #2E1065;
+        --accent-overlay-border: #5B21B6;
+
+        --shadow: rgba(0, 0, 0, 0.35);
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      .code-font {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      .flow-anim {
+        stroke-dasharray: 4 3;
+        animation: netflow 12s linear infinite;
+      }
+      @keyframes netflow {
+        to { stroke-dashoffset: -70; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-anim { animation: none; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--accent-bridge)" />
+    </marker>
+    <filter id="card-shadow" x="-2%" y="-2%" width="104%" height="106%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow)" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="510" rx="12" fill="var(--bg-color)" />
+
+  <!-- Header -->
+  <g transform="translate(40, 22)">
+    <text x="0" y="18" font-size="18" font-weight="700" fill="var(--text-primary)" letter-spacing="-0.01em">Docker Network Topologies &amp; Driver Architecture</text>
+    <text x="0" y="38" font-size="12" font-weight="400" fill="var(--text-muted)">Contrasting bridge DNS resolution, host networking, none air-gapping, and multi-node overlay mesh</text>
+  </g>
+
+  <!-- FOUR NETWORK DRIVER PANELS (x=40, y=75) -->
+  <!-- 1. Bridge Driver (Default & Most Common) -->
+  <g transform="translate(40, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="295" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--accent-bridge-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--accent-bridge-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--accent-bridge)">1. Bridge (Default / Custom)</text>
+
+    <!-- Topology Visual -->
+    <g transform="translate(12, 48)">
+      <!-- Container A -->
+      <rect width="98" height="60" rx="4" fill="var(--bg-color)" stroke="var(--accent-bridge-border)" stroke-width="1" />
+      <text x="49" y="18" font-size="10" font-weight="700" fill="var(--text-primary)" text-anchor="middle">web (nginx)</text>
+      <text x="49" y="34" font-size="8.5" font-weight="600" fill="var(--accent-bridge)" text-anchor="middle" class="code-font">172.20.0.2</text>
+      <text x="49" y="48" font-size="7.5" font-weight="400" fill="var(--text-muted)" text-anchor="middle">veth_a</text>
+
+      <!-- Container B -->
+      <g transform="translate(112, 0)">
+        <rect width="98" height="60" rx="4" fill="var(--bg-color)" stroke="var(--accent-bridge-border)" stroke-width="1" />
+        <text x="49" y="18" font-size="10" font-weight="700" fill="var(--text-primary)" text-anchor="middle">db (postgres)</text>
+        <text x="49" y="34" font-size="8.5" font-weight="600" fill="var(--accent-bridge)" text-anchor="middle" class="code-font">172.20.0.3</text>
+        <text x="49" y="48" font-size="7.5" font-weight="400" fill="var(--text-muted)" text-anchor="middle">veth_b</text>
+      </g>
+
+      <!-- Inter-container DNS / Communication line -->
+      <line x1="98" y1="30" x2="112" y2="30" stroke="var(--accent-bridge)" stroke-width="1.5" class="flow-anim" />
+
+      <!-- Bridge Device -->
+      <rect x="0" y="78" width="210" height="34" rx="4" fill="var(--accent-bridge-bg)" stroke="var(--accent-bridge-border)" stroke-width="1" />
+      <text x="105" y="94" font-size="9.5" font-weight="700" fill="var(--accent-bridge)" text-anchor="middle">Virtual Bridge (docker0 / br-app)</text>
+      <text x="105" y="106" font-size="8" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Subnet: 172.20.0.0/16 with DNS</text>
+
+      <!-- Description -->
+      <text x="0" y="132" font-size="9.5" font-weight="600" fill="var(--text-primary)">Automatic Service Discovery</text>
+      <text x="0" y="148" font-size="8.5" font-weight="400" fill="var(--text-secondary)">Custom bridge enables container</text>
+      <text x="0" y="160" font-size="8.5" font-weight="400" fill="var(--text-secondary)">name resolution (curl http://db:5432)</text>
+      <text x="0" y="174" font-size="8.5" font-weight="500" fill="var(--accent-bridge)">Default for dev and single hosts</text>
+
+      <!-- Command Pill -->
+      <rect x="0" y="196" width="210" height="34" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="8" y="210" font-size="8" font-weight="700" fill="var(--text-muted)">NETWORK CREATION</text>
+      <text x="8" y="222" font-size="8.5" font-weight="600" fill="var(--accent-bridge)" class="code-font">docker network create app_net</text>
+    </g>
+  </g>
+
+  <!-- 2. Host Driver (Performance) -->
+  <g transform="translate(290, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="295" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--accent-host-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--accent-host-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--accent-host)">2. Host Driver (--net=host)</text>
+
+    <!-- Topology Visual -->
+    <g transform="translate(12, 48)">
+      <rect width="210" height="92" rx="4" fill="var(--accent-host-bg)" stroke="var(--accent-host-border)" stroke-width="1" />
+      <rect x="10" y="10" width="190" height="32" rx="4" fill="var(--card-bg)" stroke="var(--accent-host-border)" stroke-width="1" />
+      <text x="105" y="26" font-size="10" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Container (App Process)</text>
+      <text x="105" y="38" font-size="8" font-weight="500" fill="var(--accent-host)" text-anchor="middle">Uses Host's Network Namespace Directly</text>
+
+      <text x="105" y="62" font-size="9" font-weight="700" fill="var(--accent-host)" text-anchor="middle">Shared Host IP: 192.168.1.50</text>
+      <text x="105" y="76" font-size="8" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Listens directly on host eth0</text>
+      <text x="105" y="88" font-size="8" font-weight="500" fill="var(--text-muted)" text-anchor="middle">No port mapping or NAT needed</text>
+
+      <!-- Description -->
+      <text x="0" y="132" font-size="9.5" font-weight="600" fill="var(--text-primary)">Zero Overhead Throughput</text>
+      <text x="0" y="148" font-size="8.5" font-weight="400" fill="var(--text-secondary)">Bypasses docker-proxy and iptables</text>
+      <text x="0" y="160" font-size="8.5" font-weight="400" fill="var(--text-secondary)">NAT. Best for ultra-low latency.</text>
+      <text x="0" y="174" font-size="8.5" font-weight="600" fill="#B45309">Drawback: No port isolation</text>
+
+      <!-- Command Pill -->
+      <rect x="0" y="196" width="210" height="34" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="8" y="210" font-size="8" font-weight="700" fill="var(--text-muted)">CLI SYNTAX</text>
+      <text x="8" y="222" font-size="8.5" font-weight="600" fill="var(--accent-host)" class="code-font">docker run --network host ...</text>
+    </g>
+  </g>
+
+  <!-- 3. None Driver (Air-Gapped Isolation) -->
+  <g transform="translate(540, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="295" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--accent-none-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--accent-none-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--accent-none)">3. None Driver (--net=none)</text>
+
+    <!-- Topology Visual -->
+    <g transform="translate(12, 48)">
+      <rect width="210" height="92" rx="4" fill="var(--accent-none-bg)" stroke="var(--accent-none-border)" stroke-width="1" />
+      <rect x="10" y="10" width="190" height="32" rx="4" fill="var(--card-bg)" stroke="var(--accent-none-border)" stroke-width="1" />
+      <text x="105" y="26" font-size="10" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Air-Gapped Container</text>
+      <text x="105" y="38" font-size="8" font-weight="500" fill="var(--text-muted)" text-anchor="middle">Loopback Only (127.0.0.1)</text>
+
+      <!-- Severed line / X mark -->
+      <line x1="45" y1="62" x2="165" y2="62" stroke="#DC2626" stroke-width="2" stroke-dasharray="4 2" />
+      <circle cx="105" cy="62" r="10" fill="#DC2626" />
+      <text x="105" y="66" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">✕</text>
+      <text x="105" y="84" font-size="8" font-weight="600" fill="var(--accent-none)" text-anchor="middle">Zero External Network Stack</text>
+
+      <!-- Description -->
+      <text x="0" y="132" font-size="9.5" font-weight="600" fill="var(--text-primary)">Complete Network Air-Gap</text>
+      <text x="0" y="148" font-size="8.5" font-weight="400" fill="var(--text-secondary)">No IP address assigned; cannot send</text>
+      <text x="0" y="160" font-size="8.5" font-weight="400" fill="var(--text-secondary)">or receive any remote packets.</text>
+      <text x="0" y="174" font-size="8.5" font-weight="600" fill="var(--accent-none)">Best for batch jobs &amp; cryptographic ops</text>
+
+      <!-- Command Pill -->
+      <rect x="0" y="196" width="210" height="34" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="8" y="210" font-size="8" font-weight="700" fill="var(--text-muted)">CLI SYNTAX</text>
+      <text x="8" y="222" font-size="8.5" font-weight="600" fill="var(--accent-none)" class="code-font">docker run --network none ...</text>
+    </g>
+  </g>
+
+  <!-- 4. Overlay Driver (Multi-Host) -->
+  <g transform="translate(790, 75)" filter="url(#card-shadow)">
+    <rect width="235" height="295" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <path d="M 0,36 L 0,8 A 8,8 0 0 1 8,0 L 227,0 A 8,8 0 0 1 235,8 L 235,36 Z" fill="var(--accent-overlay-bg)" />
+    <line x1="0" y1="36" x2="235" y2="36" stroke="var(--accent-overlay-border)" stroke-width="1.5" />
+    <text x="14" y="23" font-size="12" font-weight="700" fill="var(--accent-overlay)">4. Overlay (Multi-Host Mesh)</text>
+
+    <!-- Topology Visual -->
+    <g transform="translate(12, 48)">
+      <!-- Host 1 & Host 2 -->
+      <rect width="98" height="50" rx="4" fill="var(--bg-color)" stroke="var(--accent-overlay-border)" stroke-width="1" />
+      <text x="49" y="16" font-size="9" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Host 1</text>
+      <text x="49" y="30" font-size="8" font-weight="500" fill="var(--accent-overlay)" text-anchor="middle">Container A</text>
+
+      <g transform="translate(112, 0)">
+        <rect width="98" height="50" rx="4" fill="var(--bg-color)" stroke="var(--accent-overlay-border)" stroke-width="1" />
+        <text x="49" y="16" font-size="9" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Host 2</text>
+        <text x="49" y="30" font-size="8" font-weight="500" fill="var(--accent-overlay)" text-anchor="middle">Container B</text>
+      </g>
+
+      <!-- VXLAN Tunnel Bridge -->
+      <rect x="0" y="62" width="210" height="38" rx="4" fill="var(--accent-overlay-bg)" stroke="var(--accent-overlay-border)" stroke-width="1" />
+      <text x="105" y="78" font-size="9" font-weight="700" fill="var(--accent-overlay)" text-anchor="middle">VXLAN Encapsulated Tunnel</text>
+      <text x="105" y="92" font-size="8" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">Multi-host Swarm routing mesh</text>
+
+      <!-- Description -->
+      <text x="0" y="132" font-size="9.5" font-weight="600" fill="var(--text-primary)">Clustered Cross-Host Routing</text>
+      <text x="0" y="148" font-size="8.5" font-weight="400" fill="var(--text-secondary)">Enables containers on distinct physical</text>
+      <text x="0" y="160" font-size="8.5" font-weight="400" fill="var(--text-secondary)">servers to talk over virtual L2.</text>
+      <text x="0" y="174" font-size="8.5" font-weight="500" fill="var(--accent-overlay)">Core of Swarm / multi-node stacks</text>
+
+      <!-- Command Pill -->
+      <rect x="0" y="196" width="210" height="34" rx="4" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="8" y="210" font-size="8" font-weight="700" fill="var(--text-muted)">NETWORK DRIVER</text>
+      <text x="8" y="222" font-size="8.5" font-weight="600" fill="var(--accent-overlay)" class="code-font">docker network create -d overlay</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM PORT FORWARDING & INGRESS TRAFFIC MECHANICS (x=40, y=385, w=980) -->
+  <g transform="translate(40, 385)">
+    <rect width="980" height="105" rx="8" fill="var(--card-bg)" stroke="var(--border-color)" stroke-width="1.5" />
+    <text x="18" y="20" font-size="11.5" font-weight="700" fill="var(--text-primary)">Port Mapping Mechanics (-p host_port:container_port)</text>
+    <text x="390" y="20" font-size="9.5" font-weight="500" fill="var(--text-muted)">How Linux kernel iptables and docker-proxy bridge external traffic into isolated containers</text>
+
+    <!-- Ingress flow pipeline -->
+    <!-- Step 1: External Client -->
+    <g transform="translate(18, 36)">
+      <rect width="180" height="52" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="14" y="22" font-size="10" font-weight="700" fill="var(--text-primary)">1. Remote Client</text>
+      <text x="14" y="38" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">http://203.0.113.10:8080</text>
+    </g>
+
+    <!-- Arrow 1 to 2 -->
+    <line x1="206" y1="62" x2="236" y2="62" stroke="var(--accent-bridge)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 2: Host Interface & iptables NAT -->
+    <g transform="translate(244, 36)">
+      <rect width="250" height="52" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="14" y="22" font-size="10" font-weight="700" fill="var(--text-primary)">2. Host Linux Kernel NAT</text>
+      <text x="14" y="38" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">iptables PREROUTING: 8080 → docker0</text>
+    </g>
+
+    <!-- Arrow 2 to 3 -->
+    <line x1="502" y1="62" x2="532" y2="62" stroke="var(--accent-bridge)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 3: Docker Virtual Bridge -->
+    <g transform="translate(540, 36)">
+      <rect width="210" height="52" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="14" y="22" font-size="10" font-weight="700" fill="var(--text-primary)">3. Bridge (docker0)</text>
+      <text x="14" y="38" font-size="8.5" font-weight="500" fill="var(--text-secondary)" class="code-font">Routes frame across veth pair</text>
+    </g>
+
+    <!-- Arrow 3 to 4 -->
+    <line x1="758" y1="62" x2="788" y2="62" stroke="var(--accent-bridge)" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+    <!-- Step 4: Container Application -->
+    <g transform="translate(796, 36)">
+      <rect width="166" height="52" rx="5" fill="var(--bg-color)" stroke="var(--border-color)" stroke-width="1" />
+      <text x="14" y="22" font-size="10" font-weight="700" fill="var(--text-primary)">4. Container (eth0:80)</text>
+      <text x="14" y="38" font-size="8.5" font-weight="600" fill="var(--accent-bridge)" class="code-font">Nginx accepts HTTP request</text>
+    </g>
+  </g>
+</svg>

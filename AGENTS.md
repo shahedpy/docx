@@ -523,6 +523,20 @@ element also fails.
 
 Spacing must respond to the content that actually exists.
 
+#### Uniform Inter-Card Vertical Stacking Gap (Zero 0px Card Collisions)
+
+When stacking sequential cards, filesystem layers, execution phases, or pipeline steps vertically:
+
+1. **Strictly Uniform Gaps**: The vertical gap between every adjacent pair of stacked cards MUST be strictly uniform (standard **8px** or **12px**).
+2. **Formula**: Calculate each card's $Y$ translation explicitly:
+   $$y_{n+1} = y_n + \text{height}_n + \text{gap}_{\text{uniform}}$$
+   For example, with cards of height $48\text{px}$ and an $8\text{px}$ gap:
+   - Layer 4: `y = 48` (bottom at $48 + 48 = 96$)
+   - Layer 3: `y = 104` ($96 + 8$) (bottom at $104 + 48 = 152$)
+   - Layer 2: `y = 160` ($152 + 8$) (bottom at $160 + 48 = 208$)
+   - Layer 1: `y = 216` ($208 + 8$)
+3. **Zero 0px Collisions**: Never allow any two adjacent cards to touch with a 0px gap while neighboring cards have spacing. Uneven stacking looks unpolished and visually merges separate architectural layers into a single confusing block.
+
 - Distribute points based on the real number of points.
 - Do not reserve space for nonexistent steps.
 - Recalculate positions when steps are added or removed.
@@ -683,6 +697,16 @@ Every text block must have a defined safe zone.
     - When a card contains both descriptive body text and a secondary bottom chip or pill (e.g. `SMP / NUMA`, `HA Failover / RAC`), calculate vertical clearance:
       `chip_top_y - (last_tspan_y + font_size) >= 10px`.
     - If a card has a bottom chip at $y=74$, the description must have at most 2 lines (e.g. $y=54, 65$). A 3rd line at $y=78$ will render directly on top of the chip.
+
+19. **Horizontal Multi-Item Row Containment and Right-Boundary Guard (Zero Boundary Blowout)**:
+    - In row containers or instruction cards where two text elements share the same horizontal baseline (e.g. code command on the left and metadata/explanation on the right):
+      - Calculate the combined horizontal extent:
+        $$\text{extent} = x_{\text{left}} + (\text{char\_count}_{\text{left}} \times 6.5\text{px}) + \text{gap}_{\text{min}} (24\text{px}) + (\text{char\_count}_{\text{right}} \times 5.5\text{px})$$
+      - If $\text{extent} > \text{container\_width} - 16\text{px}$, the text WILL blow out through the right card boundary (e.g., `ENV PORT=8080 | EXPOSE 8080` + `Configuration metadata (zero-size layers)` extending $37\text{px}$ outside a $473\text{px}$ card).
+      - **Mandatory fix**:
+        - Either split into two structured vertical lines (`<text y="16">` and `<text y="28">`).
+        - OR anchor the secondary text at the right edge with `text-anchor="end"` and enforce at least $16\text{px}$ inner padding: `x = container_width - 16px`, verifying that `x - (char_count * 5.5px) > x_left + (left_chars * 6.5px) + 24px`.
+        - Never place long parentheticals or explanations on the same horizontal row without measuring text length against the remaining width.
 
 #### Final Text-Fit Gate
 
@@ -912,6 +936,30 @@ For secondary status chips, HTTP method tags, or category tags:
 <text x="64" y="15" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--diagram-accent, #2563EB)">NAT TRANSLATION</text>
 ```
 
+#### 4. Semantic Accent vs. Body Text Contrast Rule (Zero Colored Body Sentences on Dark Containers)
+
+Inside dark, tinted, or accent card containers (e.g., database service cards, runtime cache blocks, risk/warning cards):
+
+1. **Accent Colors Are Strictly for Badges, Chips, and Keyword Prefixes**:
+   - Accent CSS variables (`var(--accent-*)`, `var(--lifecycle-*)`, `var(--step-*)`, `var(--diagram-*)`) are reserved strictly for:
+     - Badge/chip background pills
+     - Section icons
+     - Bold keyword prefixes (e.g., `<tspan font-weight="700" fill="var(--accent-heavy)">Risk:</tspan>`)
+2. **All Body Text, Attributes, and Explanations Must Use Text Tokens**:
+   - Secondary attributes (such as `Internal Port: 5432`, `Attached to persistent volume`), configuration descriptions, and explanatory sentences MUST use high-contrast text tokens:
+     - `fill="var(--text-primary)"` for headings and primary attributes.
+     - `fill="var(--text-secondary)"` for descriptions and secondary details.
+     - `fill="var(--text-muted)"` for tertiary parentheticals.
+3. **Never Color Entire Body Sentences in Accent Colors**:
+   - Coloring multi-word sentences (e.g. `Risk: Unnecessary CVE surface, build credentials exposure...`) in red or green on tinted cards makes them unreadable in dark mode.
+   - Use structured tspans to isolate the colored keyword while keeping the body text crisp and high-contrast:
+     ```xml
+     <text x="14" y="90" font-size="9">
+       <tspan font-weight="700" fill="var(--accent-heavy)">Risk:</tspan>
+       <tspan fill="var(--text-primary)"> Unnecessary CVE surface, build credentials exposure, slow deployments</tspan>
+     </text>
+     ```
+
 #### 3. Takeaway and Principle Banner Standards
 
 In bottom takeaway, principle, or diagnostic summary banners:
@@ -939,6 +987,37 @@ relationships and direction.
 #### General Connector Requirements
 
 - Use connectors only when they communicate a real relationship.
+
+#### Zero-Gap Border Anchoring Rule (Mandatory Edge-to-Edge Touch - Zero Floating Arrows)
+
+Directional connector lines, state transitions, and flow arrows must NEVER float in empty air with gaps separating them from the cards they connect:
+
+1. **Direct Boundary Touch**:
+   - Every connector line or path MUST start directly on the source card's outer border edge ($x_1 = x_{\text{source}} + w_{\text{source}}$, or $x_1 = 0$ in local coordinates translated to the card border).
+   - Every connector line or path MUST end directly on the destination card's outer border edge ($x_2 = x_{\text{target}}$).
+2. **Zero Offset Flaws**:
+   - Never write arbitrary offsets like `x1="8"` or `x2="35"` when the gap between cards is $50\text{px}$. An arrow starting 8px inside the gap and ending 7px before the target card floats in mid-air and visually disconnects the pipeline.
+3. **Elbow and Vertical Path Coordinates**:
+   - When routing an elbow path (e.g., from step 3 bottom down and left to step 4 top):
+     ```xml
+     <path d="M 405 136 L 405 158 L 245 158 L 245 180" fill="none" stroke="var(--accent-flow)" stroke-width="2" marker-end="url(#arrow)" />
+     ```
+     - Start point `M 405 136` must exactly match the source card's bottom center border ($y = 48 + 88 = 136$).
+     - End point `L 245 180` must exactly match the destination card's top center border ($y = 180$).
+     - Leaving vertical gaps (e.g. starting at $y=140$ or ending at $y=175$) fails review.
+
+#### Connector Annotation Pill Clearance Rule (Minimum 6px–8px Breathing Gap)
+
+When placing a descriptive chip, badge, or annotation pill above (or below) a horizontal connector line (e.g., `push`, `pull`, `REST API`, `gRPC`):
+
+1. **Minimum Vertical Breathing Room**:
+   - Enforce at least **6px to 8px of clear vertical clearance** between the pill's container border and the outer edge of the stroke:
+     $$\text{clearance} = |y_{\text{pill\_edge}} - y_{\text{stroke\_edge}}| \ge 6\text{px}$$
+2. **Never Graze the Connector Stroke**:
+   - Placing a pill at $y=-18$ with $h=15$ above a line at $y=0$ (stroke-width 2.5) leaves a bottom edge at $y=-3$ and a stroke top at $y=-1.25$—a minuscule gap of only $1.75\text{px}$. The pill visually sits on top of the stroke without breathing room.
+   - Adjust the pill translation to $y=-24$ with $h=16$ (bottom at $-8$), providing a clean $6.75\text{px}$ gap from the stroke top.
+3. **Centered Monospace / Uppercase Typography**:
+   - Center text vertically within the pill: for a pill spanning $[-24, -8]$ (center at $-16$), place text baseline at $y=-13$.
 - Every directed connector must have an obvious direction.
 - Arrowheads must be clearly visible at normal display size.
 - Arrowheads must remain visible after responsive scaling.
