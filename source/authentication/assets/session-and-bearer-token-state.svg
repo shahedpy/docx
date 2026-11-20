@@ -78,14 +78,26 @@
         .flow-packet { display: none !important; }
         animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-slate-label: #526176;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-slate-label: #8B949E;
+          --diagram-emerald-label: #3FB950;
+        }
+      }
     </style>
     <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="118%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
     </filter>
-    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-accent, #2563EB)"/>
     </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-safe, #059669)"/>
     </marker>
   </defs>
@@ -137,7 +149,7 @@
       <text x="283" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">HttpOnly</text>
       <rect x="322" y="10" width="68" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <text x="356" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">SameSite</text>
-      <text x="14" y="59" class="t-sans" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">Sent automatically on matching domain requests (needs CSRF defense)</text>
+      <text x="14" y="59" class="t-sans" font-size="10.5" style="fill: var(--diagram-slate-label)">Sent automatically on matching domain requests (needs CSRF defense)</text>
     </g>
 
     <!-- App Box -->
@@ -169,13 +181,13 @@
     <rect width="438" height="288" rx="14" fill="var(--diagram-surface, #FFFFFF)" filter="url(#card-shadow)"/>
     <path d="M0 14 Q0 0 14 0 L424 0 Q438 0 438 14 L438 38 L0 38 Z" fill="var(--diagram-surface-green, #ECFDF5)"/>
     <line x1="0" y1="38" x2="438" y2="38" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
-    <text x="16" y="23" class="t-sans" font-size="11" font-weight="800" letter-spacing="0.06em" fill="var(--diagram-safe, #059669)">JWT BEARER TOKEN</text>
+    <text x="16" y="23" class="t-sans" font-size="11" font-weight="800" letter-spacing="0.06em" style="fill: var(--diagram-emerald-label)">JWT BEARER TOKEN</text>
     <rect x="288" y="9" width="134" height="20" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
-    <text x="355" y="22" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">SELF-CONTAINED</text>
+    <text x="355" y="22" class="t-sans" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">SELF-CONTAINED</text>
 
     <!-- Vertical arrow behind nodes -->
     <path d="M 219 122 L 219 156" fill="none" stroke="var(--diagram-safe, #059669)" stroke-width="2" marker-end="url(#arrow-green)"/>
-    <text x="230" y="143" class="t-sans" font-size="10" font-weight="700" fill="var(--diagram-safe, #059669)">Bearer Header</text>
+    <text x="230" y="143" class="t-sans" font-size="10" font-weight="700" style="fill: var(--diagram-emerald-label)">Bearer Header</text>
     <circle class="flow-packet" r="3.5" fill="var(--diagram-safe, #059669)" opacity="0" aria-hidden="true">
       <set attributeName="opacity" to="1" begin="0.25s"/>
       <animateMotion dur="2.2s" begin="0.25s" repeatCount="indefinite" path="M 219 122 L 219 156"/>
@@ -185,12 +197,12 @@
     <g transform="translate(18, 52)">
       <rect width="402" height="70" rx="10" fill="var(--diagram-surface-muted, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.25"/>
       <text x="14" y="22" class="t-sans" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)">API / MOBILE CLIENT</text>
-      <text x="14" y="42" class="t-mono" font-size="11.5" font-weight="600" fill="var(--diagram-safe, #059669)">Authorization: Bearer eyJhbGci...</text>
+      <text x="14" y="42" class="t-mono" font-size="11.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Authorization: Bearer eyJhbGci...</text>
       <rect x="266" y="10" width="60" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <text x="296" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Header</text>
       <rect x="332" y="10" width="58" height="18" rx="9" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
       <text x="361" y="22" class="t-sans" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted, #64748B)" text-anchor="middle">Signed</text>
-      <text x="14" y="59" class="t-sans" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">Attached explicitly per API call; avoids automatic cookie CSRF</text>
+      <text x="14" y="59" class="t-sans" font-size="10.5" style="fill: var(--diagram-slate-label)">Attached explicitly per API call; avoids automatic cookie CSRF</text>
     </g>
 
     <!-- App Verification Box -->
@@ -204,16 +216,16 @@
 
       <!-- 4 Verification Check Chips -->
       <rect x="14" y="58" width="90" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
-      <text x="59" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">1. Signature</text>
+      <text x="59" y="73" class="t-sans" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">1. Signature</text>
 
       <rect x="110" y="58" width="84" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
-      <text x="152" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">2. Expiry</text>
+      <text x="152" y="73" class="t-sans" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">2. Expiry</text>
 
       <rect x="200" y="58" width="88" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
-      <text x="244" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">3. Issuer</text>
+      <text x="244" y="73" class="t-sans" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">3. Issuer</text>
 
       <rect x="294" y="58" width="94" height="22" rx="6" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-safe-border, #6EE7B7)" stroke-width="1"/>
-      <text x="341" y="73" class="t-sans" font-size="10.5" font-weight="700" fill="var(--diagram-safe, #059669)" text-anchor="middle">4. Audience</text>
+      <text x="341" y="73" class="t-sans" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">4. Audience</text>
 
       <text x="14" y="98" class="t-sans" font-size="10.5" fill="var(--diagram-text-muted, #64748B)">No session-DB lookup per request; rely on short TTL or deny-list</text>
     </g>
