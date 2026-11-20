@@ -121,12 +121,26 @@
           animation: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #A04B0D;
+        --diagram-slate-label: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+          --diagram-slate-label: #172033;
+        }
+      }
     </style>
     <linearGradient id="econ-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="var(--diagram-bg-start)" />
       <stop offset="100%" stop-color="var(--diagram-bg-end)" />
     </linearGradient>
-    <marker id="econ-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <marker id="econ-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M1,1 L7,4 L1,7 Z" fill="var(--diagram-accent)" />
     </marker>
   </defs>
@@ -164,7 +178,7 @@
 
     <!-- Security Pill -->
     <rect x="45" y="348" width="245" height="28" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="167" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)" text-anchor="middle">✓ Zero API Keys Leaked to GitHub</text>
+    <text x="167" y="366" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle" style="fill: var(--diagram-emerald-label)">✓ Zero API Keys Leaked to GitHub</text>
   </g>
 
   <!-- Flow Connector 1 to 2 -->
@@ -181,18 +195,18 @@
     <text x="372" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Prompt / Input Tokens</text>
     <text x="598" y="172" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">1,240 tokens</text>
     <text x="372" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">System prompt + Context + User query</text>
-    <text x="372" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-highlight)">Rate: $0.150 per 1M tokens</text>
+    <text x="372" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" style="fill: var(--diagram-amber-label)">Rate: $0.150 per 1M tokens</text>
 
     <!-- Inference Engine Pill -->
     <rect x="410" y="234" width="150" height="22" rx="11" fill="var(--diagram-accent)" />
-    <text x="485" y="249" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-badge-text)" text-anchor="middle">TRANSFORMER FORWARD</text>
+    <text x="485" y="249" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label)">TRANSFORMER FORWARD</text>
 
     <!-- Output Tokens Card -->
     <rect x="360" y="266" width="250" height="72" rx="6" fill="var(--diagram-pill-bg)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="372" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Completion / Output Tokens</text>
+    <text x="372" y="286" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Output Tokens</text>
     <text x="598" y="286" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="end">310 tokens</text>
     <text x="372" y="306" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="400" fill="var(--diagram-text-muted)">Generated response tokens (autoregressive)</text>
-    <text x="372" y="322" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-highlight)">Rate: $0.600 per 1M tokens</text>
+    <text x="372" y="322" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" style="fill: var(--diagram-amber-label)">Rate: $0.600 per 1M tokens</text>
 
     <!-- Total Tokens Pill -->
     <rect x="360" y="348" width="250" height="28" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
@@ -218,7 +232,7 @@
 
     <!-- Converted Currency Gauge -->
     <rect x="675" y="250" width="240" height="80" rx="6" fill="var(--diagram-highlight-bg)" stroke="var(--diagram-highlight)" stroke-width="1" />
-    <text x="687" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-highlight)">Operational Cost (1 USD ≈ ₹86.50):</text>
+    <text x="687" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-amber-label)">Operational Cost (1 USD ≈ ₹86.50):</text>
     <text x="795" y="302" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">₹ 0.0322</text>
     <text x="795" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">(~3.2 paise per single question)</text>
 

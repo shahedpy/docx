@@ -143,6 +143,20 @@
           repeatCount: 0 !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
     </style>
     <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -222,13 +236,13 @@
     <!-- Outbound User Goal Button (Center y=252, exactly aligned with Agent Brain port) -->
     <g transform="translate(44, 236)">
       <rect width="80" height="32" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
-      <text x="40" y="20" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">1. User Goal</text>
+      <text x="40" y="20" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-sky-label)">1. User Goal</text>
     </g>
 
     <!-- Inbound Final Result Button (Center y=304, exactly aligned with Agent Brain output) -->
     <g transform="translate(44, 288)">
       <rect width="80" height="32" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
-      <text x="40" y="20" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">4. Final Result</text>
+      <text x="40" y="20" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label)">4. Final Result</text>
     </g>
 
     <!-- Outer Card Border in Front -->
@@ -251,7 +265,7 @@
     <!-- Top Left: Memory Subsystem (height=74) -->
     <g transform="translate(196, 132)">
       <rect width="198" height="74" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
-      <text x="99" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">Memory Subsystem</text>
+      <text x="99" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" text-anchor="middle" style="fill: var(--diagram-sky-label)">Memory Subsystem</text>
 
       <!-- Short Term & Long Term Tags -->
       <g transform="translate(8, 28)">
@@ -311,7 +325,7 @@
   <g id="agent-tools-container" filter="url(#shadow)">
     <rect x="650" y="98" width="274" height="260" rx="10" fill="var(--diagram-surface)" />
     <path d="M 650 108 A 10 10 0 0 1 660 98 L 914 98 A 10 10 0 0 1 924 108 L 924 124 L 650 124 Z" fill="var(--diagram-warning-surface)" />
-    <text x="664" y="115" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-warning)">TOOL EXECUTION &amp; ENVIRONMENT</text>
+    <text x="664" y="115" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" style="fill: var(--diagram-amber-label)">TOOL EXECUTION &amp; ENVIRONMENT</text>
 
     <!-- Top: Tools Gateway (height=74) -->
     <g transform="translate(665, 132)">
@@ -323,7 +337,7 @@
         <path d="M 12 14 L 24 26 M 24 14 L 12 26" stroke="var(--diagram-warning)" stroke-width="2" stroke-linecap="round" />
       </g>
 
-      <text x="62" y="24" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-warning)">Tools Gateway</text>
+      <text x="62" y="24" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" style="fill: var(--diagram-amber-label)">Tools Gateway</text>
       <text x="62" y="40" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text)">Tool requests &amp; input validation</text>
       <text x="62" y="54" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Optional isolation &amp; authorization checks</text>
     </g>

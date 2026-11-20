@@ -139,6 +139,20 @@
           display: none !important;
         }
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-amber-label: #B45309;
+        --diagram-sky-label: #0369A1;
+        --diagram-orange-label-on-light: #172033;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-amber-label: #FBBF24;
+          --diagram-sky-label: #38BDF8;
+          --diagram-orange-label-on-light: #451A03;
+        }
+      }
     </style>
     <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
@@ -243,7 +257,7 @@
   <g id="card-model" filter="url(#shadow)">
     <rect x="670" y="106" width="240" height="120" rx="8" fill="var(--diagram-surface)" />
     <path d="M 670 114 A 8 8 0 0 1 678 106 L 902 106 A 8 8 0 0 1 910 114 L 910 128 L 670 128 Z" fill="var(--diagram-warning-surface)" />
-    <text x="682" y="120" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)">FITTED ARTIFACT</text>
+    <text x="682" y="120" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" style="fill: var(--diagram-amber-label)">FITTED ARTIFACT</text>
 
     <!-- Cube / Model Icon -->
     <g transform="translate(682, 140)">
@@ -267,11 +281,11 @@
   <g id="card-new-input" filter="url(#shadow)">
     <rect x="360" y="250" width="240" height="84" rx="8" fill="var(--diagram-surface)" />
     <path d="M 360 258 A 8 8 0 0 1 368 250 L 592 250 A 8 8 0 0 1 600 258 L 600 270 L 360 270 Z" fill="var(--diagram-accent-surface)" />
-    <text x="372" y="263" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-accent)">LIVE PRODUCTION TRAFFIC</text>
+    <text x="372" y="263" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" style="fill: var(--diagram-sky-label)">LIVE PRODUCTION TRAFFIC</text>
 
     <text x="372" y="290" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="750" fill="var(--diagram-title)">New Unseen Email</text>
     <text x="372" y="306" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">"Claim free bonus tokens before midnight"</text>
-    <text x="372" y="320" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-accent)">Never observed in training dataset</text>
+    <text x="372" y="320" font-family="Inter,Arial,sans-serif" font-size="8" style="fill: var(--diagram-sky-label)">Never observed in training dataset</text>
 
     <rect x="360" y="250" width="240" height="84" rx="8" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.5" />
   </g>
@@ -291,7 +305,7 @@
 
     <g transform="translate(684, 288)">
       <rect width="104" height="22" rx="4" fill="var(--diagram-warning)" />
-      <text x="52" y="15" font-family="monospace" font-size="10.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">SPAM: 0.97</text>
+      <text x="52" y="15" font-family="monospace" font-size="10.5" font-weight="800" text-anchor="middle" style="fill: var(--diagram-orange-label-on-light)">SPAM: 0.97</text>
       <text x="114" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Score >= 0.80 threshold</text>
     </g>
     <text x="684" y="324" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Model evaluates features against learned weights</text>

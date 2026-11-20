@@ -123,12 +123,27 @@
           display: none !important;
         }
       }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label-on-light: #0F172A;
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label-on-light: #022C22;
+          --diagram-emerald-label: #34D399;
+        }
+      }
     </style>
     <linearGradient id="ml-bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="var(--diagram-bg-start)" />
       <stop offset="100%" stop-color="var(--diagram-bg-end)" />
     </linearGradient>
-    <marker id="arrow-ml" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrow-ml" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--diagram-accent)" />
     </marker>
   </defs>
@@ -146,6 +161,15 @@
   <!-- Connectors between containers -->
   <line x1="315" y1="225" x2="338" y2="225" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-ml)" />
   <line x1="630" y1="225" x2="653" y2="225" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arrow-ml)" />
+
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion path="M 315 225 H 338" dur="2.8s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;1;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="2.8s" calcMode="discrete" keyTimes="0;0.5;1" values="1;0;0" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion path="M 630 225 H 653" dur="2.8s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;0;1" repeatCount="indefinite"/>
+    <animate attributeName="opacity" dur="2.8s" calcMode="discrete" keyTimes="0;0.5;1" values="0;1;0" repeatCount="indefinite"/>
+  </circle>
 
   <!-- Column 1: Training Loop (Left) -->
   <g id="col-training">
@@ -239,8 +263,8 @@
     <line x1="660" y1="110" x2="930" y2="110" stroke="var(--diagram-accent-border)" stroke-width="1" />
 
     <rect x="672" y="83" width="76" height="18" rx="9" fill="var(--diagram-success)" />
-    <text x="710" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-success-text, #FFFFFF)" text-anchor="middle">INFERENCE</text>
-    <text x="918" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="end">Production API</text>
+    <text x="710" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" text-anchor="middle" style="fill: var(--diagram-emerald-label-on-light)">INFERENCE</text>
+    <text x="918" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" text-anchor="end" style="fill: var(--diagram-emerald-label)">Production API</text>
 
     <!-- Subtitle -->
     <text x="672" y="130" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">GPU Serving Pipeline</text>
@@ -266,7 +290,7 @@
     </g>
 
     <rect x="672" y="332" width="246" height="34" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-border)" stroke-width="1" />
-    <text x="682" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-success)">GOAL: Low latency &amp; high throughput</text>
+    <text x="682" y="346" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" style="fill: var(--diagram-emerald-label)">GOAL: Low latency &amp; high throughput</text>
     <text x="682" y="359" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text)">Sub-50ms inference on production GPU</text>
 
     <!-- Topmost border -->
