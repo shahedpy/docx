@@ -133,6 +133,26 @@
 
         --diagram-shadow: rgba(15, 23, 42, 0.06);
       }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-sky-label: #0369A1;
+        --diagram-slate-label: #526176;
+        --diagram-cyan-label-2: #0E7490;
+        --diagram-emerald-label-2: #047857;
+        --diagram-amber-label-2: #A04B0D;
+        --diagram-violet-label-2: #7C3AED;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-sky-label: #38BDF8;
+          --diagram-slate-label: #94A3B8;
+          --diagram-cyan-label-2: #06B6D4;
+          --diagram-emerald-label-2: #10B981;
+          --diagram-amber-label-2: #F59E0B;
+          --diagram-violet-label-2: #A78BFA;
+        }
+      }
     </style>
 
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
@@ -148,15 +168,15 @@
   <!-- ============================================== -->
   <g id="header-group" transform="translate(40, 20)">
     <rect width="1120" height="76" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <text x="24" y="27" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-accent)" letter-spacing="1.5">SOFTWARE ENGINEERING / ARCHITECTURAL DOMAINS</text>
+    <text x="24" y="27" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" style="fill: var(--diagram-sky-label)">SOFTWARE ENGINEERING / ARCHITECTURAL DOMAINS</text>
     <text x="24" y="52" font-family="Inter,system-ui,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Developer Vocabulary Domains &amp; System Lifecycle</text>
     <text x="24" y="68" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Core architectural boundaries connecting code creation, application layers, network contracts, and secure runtime operations.</text>
 
     <!-- Header Badge -->
     <g transform="translate(908, 16)">
       <rect width="188" height="44" rx="8" fill="var(--diagram-accent-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="94" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">4 CORE DOMAINS</text>
-      <text x="94" y="34" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="middle">System Lifecycle Architecture</text>
+      <text x="94" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">4 CORE DOMAINS</text>
+      <text x="94" y="34" font-family="Inter,system-ui,sans-serif" font-size="9" font-weight="500" text-anchor="middle" style="fill: var(--diagram-slate-label)">System Lifecycle Architecture</text>
     </g>
     <!-- Border in front -->
     <rect width="1120" height="76" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -172,9 +192,7 @@
     <!-- Header with Square Bottom Corners -->
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-api-bg)"/>
     <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-api-border)" stroke-width="1.5"/>
-    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-api)" opacity="0.2"/>
-    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-api)" text-anchor="middle">01</text>
-    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-api)">WEB &amp; API ARCHITECTURE</text>
+    <text x="14" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-cyan-label-2)">WEB &amp; API ARCHITECTURE</text>
 
     <!-- Role Scope Eyebrow -->
     <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Network Contracts &amp; Routing</text>
@@ -201,8 +219,8 @@
 
     <!-- Bottom Goal Chip -->
     <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-api)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
-    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Decouples consumers from service logic</text>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-cyan-label-2)">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">Decouples consumers from service logic</text>
 
     <!-- Border in front -->
     <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -214,9 +232,7 @@
     <!-- Header with Square Bottom Corners -->
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-sys-bg)"/>
     <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-sys-border)" stroke-width="1.5"/>
-    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-sys)" opacity="0.2"/>
-    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-sys)" text-anchor="middle">02</text>
-    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-sys)">APPLICATION LAYERS</text>
+    <text x="14" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-emerald-label-2)">APPLICATION LAYERS</text>
 
     <!-- Role Scope Eyebrow -->
     <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Separation of Concerns</text>
@@ -243,8 +259,8 @@
 
     <!-- Bottom Goal Chip -->
     <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-sys)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
-    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Partitions presentation, logic &amp; storage</text>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label-2)">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">Partitions presentation, logic &amp; storage</text>
 
     <!-- Border in front -->
     <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -256,9 +272,7 @@
     <!-- Header with Square Bottom Corners -->
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-git-bg)"/>
     <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-git-border)" stroke-width="1.5"/>
-    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-git)" opacity="0.2"/>
-    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-git)" text-anchor="middle">03</text>
-    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-git)">VERSION CONTROL &amp; BUILD</text>
+    <text x="14" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-amber-label-2)">VERSION CONTROL &amp; BUILD</text>
 
     <!-- Role Scope Eyebrow -->
     <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Lineage &amp; Quality Gates</text>
@@ -285,8 +299,8 @@
 
     <!-- Bottom Goal Chip -->
     <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-git)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
-    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Guards code lineage &amp; build repeatability</text>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label-2)">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">Guards code lineage &amp; build repeatability</text>
 
     <!-- Border in front -->
     <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -298,9 +312,7 @@
     <!-- Header with Square Bottom Corners -->
     <path d="M 0 10 A 10 10 0 0 1 10 0 H 258 A 10 10 0 0 1 268 10 V 44 H 0 Z" fill="var(--c-ops-bg)"/>
     <line x1="0" y1="44" x2="268" y2="44" stroke="var(--c-ops-border)" stroke-width="1.5"/>
-    <rect x="12" y="12" width="24" height="20" rx="4" fill="var(--c-ops)" opacity="0.2"/>
-    <text x="24" y="26" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="800" fill="var(--c-ops)" text-anchor="middle">04</text>
-    <text x="44" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" fill="var(--c-ops)">RUNTIME &amp; SECURITY</text>
+    <text x="14" y="27" font-family="Inter,system-ui,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-violet-label-2)">RUNTIME &amp; SECURITY</text>
 
     <!-- Role Scope Eyebrow -->
     <text x="16" y="66" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)" text-transform="uppercase" letter-spacing="0.4">Execution &amp; Identity Guards</text>
@@ -327,8 +339,8 @@
 
     <!-- Bottom Goal Chip -->
     <rect x="14" y="278" width="240" height="38" rx="6" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--c-ops)" text-anchor="middle">PRIMARY ARCHITECTURAL ROLE</text>
-    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">Protects live state, secrets &amp; access</text>
+    <text x="134" y="294" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-violet-label-2)">PRIMARY ARCHITECTURAL ROLE</text>
+    <text x="134" y="307" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">Protects live state, secrets &amp; access</text>
 
     <!-- Border in front -->
     <rect width="268" height="330" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -342,7 +354,7 @@
     
     <!-- Chip Tag -->
     <rect x="16" y="18" width="144" height="26" rx="5" fill="var(--diagram-accent-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
-    <text x="88" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">SYSTEM CONTRACT</text>
+    <text x="88" y="35" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-sky-label)">SYSTEM CONTRACT</text>
 
     <!-- Text -->
     <text x="176" y="29" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)">Engineering vocabulary connects code to production reality:</text>
