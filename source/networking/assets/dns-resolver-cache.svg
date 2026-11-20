@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 225" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">DNS Resolver Cache</title>
+  <desc id="desc">A subsequent query is answered from the resolver cache while the DNS record remains valid for its TTL.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-hover: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #34D399;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-pulse: #4F46E5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #272E59;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #818CF8;
+          --diagram-accent-surface: #272E59;
+          --diagram-accent-hover: #A5B4FC;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-code-bg: #030712;
+          --diagram-code-text: #6EE7B7;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .3;
+          --diagram-pulse: #818CF8;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #272E59;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #818CF8;
+        --diagram-accent-surface: #272E59;
+        --diagram-accent-hover: #A5B4FC;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-code-bg: #030712;
+        --diagram-code-text: #6EE7B7;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .3;
+        --diagram-pulse: #818CF8;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EEF2FF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #4F46E5;
+        --diagram-accent-surface: #EEF2FF;
+        --diagram-accent-hover: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-code-bg: #0F172A;
+        --diagram-code-text: #34D399;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .05;
+        --diagram-pulse: #4F46E5;
+      }
+
+      /* Animated path and pulse effects */
+      .flow-stream {
+        stroke-dasharray: 8 8;
+        animation: flowDash 2.4s linear infinite;
+      }
+      .flow-stream-reverse {
+        stroke-dasharray: 8 8;
+        animation: flowDashRev 2.4s linear infinite;
+      }
+      .flow-stream-fast {
+        stroke-dasharray: 6 6;
+        animation: flowDash 1.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -32; }
+      }
+      @keyframes flowDashRev {
+        to { stroke-dashoffset: 32; }
+      }
+
+      .pulse-beacon {
+        animation: pulseFade 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        transform-origin: center;
+      }
+      @keyframes pulseFade {
+        0%, 100% { opacity: 0.3; transform: scale(0.92); }
+        50% { opacity: 0.95; transform: scale(1.08); }
+      }
+
+      .glow-badge {
+        animation: badgeGlow 3s ease-in-out infinite;
+      }
+      @keyframes badgeGlow {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(79, 70, 229, 0.2)); }
+        50% { filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.6)); }
+      }
+
+      .cache-pulse {
+        animation: cachePop 2.8s ease-in-out infinite;
+      }
+      @keyframes cachePop {
+        0%, 100% { stroke: var(--diagram-success); stroke-width: 1.5; }
+        50% { stroke: var(--diagram-success); stroke-width: 2.5; filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4)); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream, .flow-stream-reverse, .flow-stream-fast, .pulse-beacon, .glow-badge, .cache-pulse {
+          animation: none !important;
+        }
+        .flow-packet { display: none !important; }
+      }
+
+      /* Label colors for contrast against the existing surfaces. */
+      :root {
+        --diagram-emerald-label: #047857;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-emerald-label: #34D399;
+        }
+      }
+    </style>
+    <filter id="shadow" x="-8%" y="-10%" width="116%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arrow-accent" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--diagram-text-muted)" />
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1138" height="223" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <g transform="translate(-30, -612)">
+    <!-- Optimization: Resolver keeps answer for its TTL -->
+    <g id="step3-card">
+      <!-- 1. Background fill -->
+      <rect x="50" y="632" width="1100" height="185" rx="14" fill="var(--diagram-surface)" filter="url(#shadow)" />
+
+      <!-- 2. Header background with top arcs and square bottom -->
+      <path d="M 50 646 A 14 14 0 0 1 64 632 H 1136 A 14 14 0 0 1 1150 646 V 669 H 50 Z" fill="var(--diagram-surface-strong)" />
+      <line x1="50" y1="669" x2="1150" y2="669" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+
+      <!-- Step 3 Header content -->
+      <text x="68" y="655" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="700" fill="var(--diagram-title)">The resolver keeps the answer for its TTL (Cache Hit)</text>
+      <text x="1130" y="654" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" text-anchor="end" style="fill: var(--diagram-emerald-label)">Instant Response • 0 External Hops</text>
+
+      <!-- Client Box (Repeat query) -->
+      <g id="step3-client">
+        <rect x="75" y="684" width="225" height="116" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+        <rect x="95" y="700" width="30" height="48" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="2" />
+        <rect x="103" y="738" width="14" height="3" rx="1.5" fill="var(--diagram-success)" />
+        <!-- Labels -->
+        <text x="140" y="710" font-family="Inter,Arial,sans-serif" font-size="14.5" font-weight="700" fill="var(--diagram-text)">Client / Phone</text>
+        <text x="140" y="730" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)">Repeat lookup:</text>
+        <rect x="140" y="738" width="145" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="212" y="753" font-family="Courier,monospace,sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">yourapp.com</text>
+        <text x="140" y="784" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" style="fill: var(--diagram-emerald-label)">Answered straight away</text>
+      </g>
+
+      <!-- Instant Query/Response Loop Connectors -->
+      <g id="step3-connectors">
+        <!-- Fast forward query -->
+        <path d="M 300 722 H 490" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" class="flow-stream-fast" marker-end="url(#arrow-accent)" />
+        <!-- Fast reverse response -->
+        <path d="M 490 762 H 300" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" class="flow-stream-fast" marker-end="url(#arrow-success)" />
+
+        <circle class="flow-packet" r="4" fill="var(--diagram-accent)" opacity="0">
+          <animateMotion path="M 300 722 H 490" dur="3s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;1;1" repeatCount="indefinite"/>
+          <animate attributeName="opacity" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" values="1;0;0" repeatCount="indefinite"/>
+        </circle>
+        <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+          <animateMotion path="M 490 762 H 300" dur="3s" calcMode="linear" keyTimes="0;0.5;1" keyPoints="0;0;1" repeatCount="indefinite"/>
+          <animate attributeName="opacity" dur="3s" calcMode="discrete" keyTimes="0;0.5;1" values="0;1;0" repeatCount="indefinite"/>
+        </circle>
+
+        <rect x="335" y="694" width="120" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+        <text x="395" y="708" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1. Request name</text>
+
+        <rect x="335" y="770" width="120" height="20" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1" />
+        <text x="395" y="784" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">2. Immediate IP</text>
+      </g>
+
+      <!-- Resolver Cache Store (Right Box) -->
+      <g id="step3-resolver-cache">
+        <rect x="495" y="684" width="630" height="116" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" class="cache-pulse" filter="url(#shadow)" />
+
+        <!-- Left portion of cache box: Icon & Label -->
+        <rect x="515" y="702" width="170" height="80" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <circle cx="538" cy="726" r="12" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.5" />
+        <!-- Memory chip / check icon -->
+        <path d="M 533 726 L 537 730 L 544 722" fill="none" stroke="var(--diagram-success)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="558" y="724" font-family="Inter,Arial,sans-serif" font-size="13.5" font-weight="800" fill="var(--diagram-text)">Resolver Cache</text>
+        <text x="558" y="742" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" style="fill: var(--diagram-emerald-label)">CACHE HIT (Memory)</text>
+        <text x="525" y="768" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="400" fill="var(--diagram-text-muted)">Skips Root, TLD, &amp; Auth</text>
+
+        <!-- Right portion: Cached DNS Record -->
+        <rect x="700" y="702" width="410" height="80" rx="8" fill="var(--diagram-code-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="718" y="724" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#94A3B8" letter-spacing="0.5">CACHED RECORD IN MEMORY</text>
+
+        <!-- DNS Record code pill -->
+        <rect x="718" y="734" width="374" height="28" rx="5" fill="#000000" fill-opacity="0.3" stroke="var(--diagram-success)" stroke-width="1" />
+        <text x="728" y="753" font-family="Courier,monospace,sans-serif" font-size="13" font-weight="700" fill="#E2E8F0">
+          yourapp.com
+          <tspan fill="#38BDF8"> IN A </tspan>
+          <tspan fill="#34D399" font-weight="800">52.84.12.7</tspan>
+        </text>
+        <text x="1080" y="753" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#FBBF24" text-anchor="end">TTL = 300s</text>
+
+        <text x="718" y="774" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="400" fill="#94A3B8">Kept for its TTL (Time-to-Live) • Subsequent queries answered in &lt; 2ms</text>
+      </g>
+
+      <!-- 5. CRITICAL: Outer card border brought to the top -->
+      <rect x="50" y="632" width="1100" height="185" rx="14" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+    </g>
+
+  </g>
+</svg>
