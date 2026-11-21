@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 495" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Distributed Locks and Monotonic Fencing Tokens</title>
+  <desc id="desc">Distributed coordination architecture showing Redis/ZooKeeper issuing monotonic fencing tokens. Server A with stale token 42 is rejected by storage, while Server B with token 43 successfully writes.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="495" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Main Container -->
+  <g transform="translate(30, 20)">
+    <rect width="900" height="455" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+    <!-- Header -->
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text)">Concept 10: Distributed Locks &amp; Fencing Tokens</text>
+    <text x="24" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-muted)">When multiple servers share a resource across a network, a database lock is not enough. Fencing tokens prevent stale writes after GC pauses.</text>
+
+    <!-- Top: Distributed Lock Service -->
+    <g transform="translate(330, 70)">
+      <rect width="240" height="58" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-purple)" stroke-width="2" />
+      <text x="120" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)">Lock Coordinator Service</text>
+      <text x="120" y="44" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--diagram-purple)">Redis (Redlock) / ZooKeeper / etcd</text>
+    </g>
+
+    <!-- Lock Grant Arrows -->
+    <!-- To Server A (Token 42) -->
+    <path d="M 330 110 C 230 118 160 138 155 168" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+    <rect x="115" y="124" width="180" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="205" y="139" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600" fill="var(--diagram-muted)">1. Grant Lock (Token = 42)</text>
+
+    <!-- To Server B (Token 43) -->
+    <path d="M 570 110 C 670 118 740 138 745 168" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+    <rect x="605" y="124" width="180" height="22" rx="4" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+    <text x="695" y="139" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diagram-accent)">2. Grant Lock (Token = 43)</text>
+
+    <!-- Servers Row -->
+    <!-- Server A (Delayed / GC Paused) -->
+    <g transform="translate(50, 172)">
+      <rect width="210" height="82" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-danger)" stroke-width="2" />
+      <text x="105" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-text)">Server A</text>
+      <rect x="20" y="31" width="170" height="24" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2" />
+      <text x="105" y="47" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">Token = 42 (Expired)</text>
+      <text x="105" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-danger)">GC Pause / Network Lag</text>
+    </g>
+
+    <!-- Server B (Active Lock Holder) -->
+    <g transform="translate(640, 172)">
+      <rect width="210" height="82" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="2" />
+      <text x="105" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-text)">Server B</text>
+      <rect x="20" y="31" width="170" height="24" rx="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+      <text x="105" y="47" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Token = 43 (Active)</text>
+      <text x="105" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-success)">Healthy Node Execution</text>
+    </g>
+
+    <!-- Write Paths to Shared Storage -->
+    <!-- Server B write (Accepted) -->
+    <path d="M 745 254 C 745 304 590 314 540 314" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
+    <rect x="580" y="278" width="200" height="22" rx="4" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+    <text x="680" y="293" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diagram-success)">Write token=43: ACCEPTED</text>
+
+    <!-- Server A write (Rejected) -->
+    <path d="M 155 254 C 155 304 310 314 360 314" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-danger)" />
+    <rect x="120" y="278" width="200" height="22" rx="4" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2" />
+    <text x="220" y="293" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="var(--diagram-danger)">Write token=42: REJECTED</text>
+
+    <!-- Bottom: Shared Storage Target -->
+    <g transform="translate(350, 286)">
+      <rect width="200" height="56" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="2" />
+      <text x="100" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="var(--diagram-text)">Shared Storage / DB</text>
+      <text x="100" y="43" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diagram-success)">Highest Seen Token: 43</text>
+    </g>
+
+    <!-- Footer Explanation with Generous Inner and Outer Spacing -->
+    <g transform="translate(50, 360)">
+      <rect width="800" height="70" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="24" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Fencing Mechanism Rule:</text>
+      <text x="24" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text)">
+        <tspan x="24" dy="0">Tokens monotonically increase (42 → 43). Storage strictly rejects any incoming write where</tspan>
+        <tspan x="24" dy="17">token ≤ highest_token_seen, preventing silent data corruption from paused or delayed nodes.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Backend Concurrency and Synchronization Architecture Map</title>
+  <desc id="desc">Four architectural quadrants of backend concurrency: Hardware and Scheduling, In-Memory Synchronization Primitives, Execution Architectures and Decoupling, and Distributed State and Resilience.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="500" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Header Banner -->
+  <g transform="translate(30, 20)">
+    <rect width="900" height="52" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="var(--diagram-text)">Backend Concurrency &amp; Synchronization Architecture</text>
+    <text x="640" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-accent)">Production Engineering Map</text>
+  </g>
+
+  <!-- Quadrant 1: Hardware & Execution Models -->
+  <g transform="translate(30, 88)">
+    <rect width="435" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="0" y="0" width="435" height="32" rx="8" fill="var(--diagram-accent-bg)" />
+    <path d="M 0 24 L 0 32 L 435 32 L 435 24 Z" fill="var(--diagram-accent-bg)" />
+    <text x="16" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-accent)">1. Hardware &amp; CPU Scheduling Models</text>
+
+    <!-- Item 1.1 -->
+    <rect x="16" y="44" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="34" cy="75" r="10" fill="var(--diagram-accent)" />
+    <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">01</text>
+    <text x="54" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Concurrency vs. Parallelism</text>
+    <text x="54" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
+      <tspan x="54" dy="0">Single-core time slicing vs. multi-core</tspan>
+      <tspan x="54" dy="14">simultaneous hardware execution</tspan>
+    </text>
+
+    <!-- Item 1.2 -->
+    <rect x="16" y="114" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="34" cy="145" r="10" fill="var(--diagram-danger)" />
+    <text x="34" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">02</text>
+    <text x="54" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Race Conditions &amp; Lost Updates</text>
+    <text x="54" y="149" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
+      <tspan x="54" dy="0">Interleaved read-modify-write memory hazards</tspan>
+      <tspan x="54" dy="14">and silent data corruption</tspan>
+    </text>
+  </g>
+
+  <!-- Quadrant 2: In-Process Synchronization Primitives -->
+  <g transform="translate(495, 88)">
+    <rect width="435" height="188" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="0" y="0" width="435" height="32" rx="8" fill="var(--diagram-purple-bg)" />
+    <path d="M 0 24 L 0 32 L 435 32 L 435 24 Z" fill="var(--diagram-purple-bg)" />
+    <text x="16" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-purple)">2. In-Memory Synchronization Primitives</text>
+
+    <!-- Item 2.1 & 2.2 -->
+    <rect x="16" y="44" width="195" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="24" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">03. Mutex &amp; Critical Section</text>
+    <text x="24" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">
+      <tspan x="24" dy="0">Exclusive lock ensuring single</tspan>
+      <tspan x="24" dy="13">thread entry at any time</tspan>
+    </text>
+
+    <rect x="224" y="44" width="195" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="232" y="64" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-danger)">04. Deadlock Prevention</text>
+    <text x="232" y="81" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">
+      <tspan x="232" dy="0">Breaking circular wait via</tspan>
+      <tspan x="232" dy="13">global lock ordering</tspan>
+    </text>
+
+    <!-- Item 2.3 & 2.4 -->
+    <rect x="16" y="114" width="195" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="24" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">05. Counting Semaphores</text>
+    <text x="24" y="151" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">
+      <tspan x="24" dy="0">Bounded capacity pool</tspan>
+      <tspan x="24" dy="13">distributing finite permits</tspan>
+    </text>
+
+    <rect x="224" y="114" width="195" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="232" y="134" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-success)">06. Atomic Ops &amp; CAS</text>
+    <text x="232" y="151" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">
+      <tspan x="232" dy="0">Lock-free hardware</tspan>
+      <tspan x="232" dy="13">Compare-And-Swap</tspan>
+    </text>
+  </g>
+
+  <!-- Quadrant 3: Execution & Decoupling -->
+  <g transform="translate(30, 290)">
+    <rect width="435" height="190" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="0" y="0" width="435" height="32" rx="8" fill="var(--diagram-accent-bg)" />
+    <path d="M 0 24 L 0 32 L 435 32 L 435 24 Z" fill="var(--diagram-accent-bg)" />
+    <text x="16" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-accent)">3. Execution Architectures &amp; Decoupling</text>
+
+    <!-- Item 3.1 -->
+    <rect x="16" y="44" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="34" cy="75" r="10" fill="var(--diagram-accent)" />
+    <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">07</text>
+    <text x="54" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Thread Pools vs. Event Loops</text>
+    <text x="54" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
+      <tspan x="54" dy="0">Worker thread reuse vs. single-threaded</tspan>
+      <tspan x="54" dy="14">asynchronous non-blocking I/O multiplexing</tspan>
+    </text>
+
+    <!-- Item 3.2 -->
+    <rect x="16" y="114" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <circle cx="34" cy="145" r="10" fill="var(--diagram-accent)" />
+    <text x="34" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">08</text>
+    <text x="54" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Producer-Consumer Queue Pattern</text>
+    <text x="54" y="149" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
+      <tspan x="54" dy="0">Rate decoupling, bounded queue buffering,</tspan>
+      <tspan x="54" dy="14">and backpressure protection against OOM</tspan>
+    </text>
+  </g>
+
+  <!-- Quadrant 4: Distributed State & Resilience -->
+  <g transform="translate(495, 290)">
+    <rect width="435" height="190" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <rect x="0" y="0" width="435" height="32" rx="8" fill="var(--diagram-success-bg)" />
+    <path d="M 0 24 L 0 32 L 435 32 L 435 24 Z" fill="var(--diagram-success-bg)" />
+    <text x="16" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-success)">4. Distributed State &amp; Resilience</text>
+
+    <!-- Item 4.1 -->
+    <rect x="16" y="44" width="403" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="24" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">09. Pessimistic vs. Optimistic Locking</text>
+    <text x="24" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">SELECT FOR UPDATE exclusive locks vs. version checks</text>
+
+    <!-- Item 4.2 -->
+    <rect x="16" y="92" width="403" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="24" y="109" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">10. Distributed Locks &amp; Fencing Tokens</text>
+    <text x="24" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">Monotonic tokens preventing stale writes across GC pauses</text>
+
+    <!-- Item 4.3 -->
+    <rect x="16" y="140" width="403" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="24" y="157" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-text)">11. API Idempotency Keys &amp; Retries</text>
+    <text x="24" y="172" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">Atomic deduplication cache ensuring exactly-once mutations</text>
+  </g>
+</svg>

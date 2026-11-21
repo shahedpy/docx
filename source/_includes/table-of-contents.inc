@@ -71,6 +71,7 @@ Recommended learning path
    gateways, caching, :doc:`rate limiting <system_analysis_and_design/rate_limiting>`,
    storage, security, and observability guidance.
 10. **Backend Development and Security**: Structure server-side applications,
+    master :doc:`Backend Concurrency and Synchronization <backend/concurrency>`,
     apply :doc:`REST API design patterns <backend/rest_api_design_patterns>`, guard
     endpoints against :doc:`Backend Security Vulnerabilities <backend/web_security_threats>`, secure
     workflows with :doc:`Authentication <authentication/index>`, and build production
@@ -191,6 +192,8 @@ Reference and further reading
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
   10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
+- :doc:`Backend Concurrency and Synchronization <backend/concurrency>`:
+  hardware time-slicing vs parallelism, race condition mitigation, mutexes, deadlocks, semaphores, CAS, thread pools, event loops, optimistic/pessimistic locking, distributed fencing tokens, and API idempotency keys.
 - :doc:`API Architecture Reference: Fundamentals and HTTP Semantics <backend/api_architecture>`:
   concise reference covering API fundamentals, REST constraints, HTTP methods, PUT vs PATCH, and idempotency.
 - :doc:`CI/CD Fundamentals and Release Engineering <devops/delivery/cicd>`:

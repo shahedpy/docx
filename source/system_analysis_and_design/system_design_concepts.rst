@@ -1241,6 +1241,9 @@ Related Guides
 - :doc:`System Design Roadmap <roadmap>` — The 4-phase, 20-milestone engineering curriculum from
   fundamentals to advanced distributed consensus.
 
+- :doc:`Backend Concurrency and Synchronization <../backend/concurrency>` —
+  Hardware time-slicing, mutexes, semaphores, CAS, thread pools, event loops, optimistic locking, and distributed fencing tokens.
+
 - :doc:`Rate Limiting Architecture & Algorithms <rate_limiting>` — In-depth guide to token buckets,
   sliding windows, and multi-tier perimeter defense.
 

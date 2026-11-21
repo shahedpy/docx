@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Semaphore Counting Permit Pool Architecture</title>
+  <desc id="desc">Visual diagram of a counting semaphore holding 3 available permits. Active threads 1, 2, and 3 hold permits, while threads 4 and 5 wait in queue until permits are released.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Main Container -->
+  <g transform="translate(30, 20)">
+    <rect width="900" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+    <!-- Header -->
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text)">Concept 05: Semaphores &amp; Bounded Concurrency</text>
+    <text x="24" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-muted)">A semaphore regulates access to a finite set of resources via permits. Think of a parking garage with limited slots.</text>
+
+    <!-- Central Semaphore Box -->
+    <g transform="translate(350, 68)">
+      <rect width="200" height="58" rx="8" fill="#0f172a" stroke="var(--diagram-accent)" stroke-width="2" />
+      <text x="100" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#93c5fd">Counting Semaphore</text>
+      <text x="100" y="44" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#ffffff">3 Permits Total</text>
+    </g>
+
+    <!-- Arrows from Semaphore to Active Threads -->
+    <line x1="390" y1="126" x2="130" y2="182" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arrow-success)" />
+    <line x1="450" y1="126" x2="295" y2="182" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arrow-success)" />
+    <line x1="510" y1="126" x2="460" y2="182" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arrow-success)" />
+
+    <!-- Dashed arrows to Waiting Threads -->
+    <line x1="535" y1="126" x2="625" y2="182" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+    <line x1="545" y1="122" x2="790" y2="182" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+
+    <!-- Active Threads (Has Permit) -->
+    <g transform="translate(50, 190)">
+      <!-- Thread 1 -->
+      <rect x="0" y="0" width="150" height="50" rx="6" fill="#0f172a" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <text x="75" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Thread 1</text>
+      <text x="75" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-success)">Permit Acquired</text>
+
+      <!-- Thread 2 -->
+      <rect x="165" y="0" width="150" height="50" rx="6" fill="#0f172a" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <text x="240" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Thread 2</text>
+      <text x="240" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-success)">Permit Acquired</text>
+
+      <!-- Thread 3 -->
+      <rect x="330" y="0" width="150" height="50" rx="6" fill="#0f172a" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <text x="405" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Thread 3</text>
+      <text x="405" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-success)">Permit Acquired</text>
+    </g>
+
+    <!-- Queued Threads (Waiting for permit) -->
+    <g transform="translate(545, 190)">
+      <!-- Thread 4 -->
+      <rect x="0" y="0" width="150" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 4" />
+      <text x="75" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-muted)">Thread 4</text>
+      <text x="75" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-warning)">Waiting (0 permits)</text>
+
+      <!-- Thread 5 -->
+      <rect x="165" y="0" width="150" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 4" />
+      <text x="240" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="var(--diagram-muted)">Thread 5</text>
+      <text x="240" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-warning)">Waiting (0 permits)</text>
+    </g>
+
+    <!-- Return Arc (curves down to y=270, well clear of text below) -->
+    <path d="M 125 240 C 125 272 770 272 770 240" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow-accent)" />
+    
+    <!-- Explanatory Label (Placed at y=298, 26px below the lowest point of the arc) -->
+    <text x="450" y="298" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="var(--diagram-accent)">When Thread 1 releases its permit, Thread 4 immediately unblocks</text>
+
+    <!-- Footer Note (Placed at y=324, 26px below the label) -->
+    <g transform="translate(50, 322)">
+      <rect width="800" height="38" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="400" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="var(--diagram-muted)">
+        Primary Use Cases: Database connection pool limits, outbound external API rate limiting, and resource throttling.
+      </text>
+    </g>
+  </g>
+</svg>

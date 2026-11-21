@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Thread Pools vs Event Loops Concurrency Runtimes</title>
+  <desc id="desc">Architectural comparison of a pre-allocated Worker Thread Pool consuming from a queue versus a Single-Threaded Asynchronous Event Loop using non-blocking I/O multiplexing.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Left Card: Thread Pool -->
+  <g transform="translate(30, 20)">
+    <rect width="435" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="435" height="50" rx="10" fill="var(--diagram-accent-bg)" />
+    <path d="M 0 38 L 0 50 L 435 50 L 435 38 Z" fill="var(--diagram-accent-bg)" />
+    <text x="20" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-accent)">Worker Thread Pool</text>
+
+    <!-- Description -->
+    <text x="20" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text)">
+      <tspan x="20" dy="0">Spawning new threads per request is too expensive.</tspan>
+      <tspan x="20" dy="17">Tasks wait in a queue and are dispatched to a pre-allocated,</tspan>
+      <tspan x="20" dy="17">fixed pool of worker threads. No per-request spin-up cost.</tspan>
+    </text>
+
+    <!-- Visual Diagram: Queue to Workers -->
+    <g transform="translate(20, 135)">
+      <!-- Task Queue -->
+      <g transform="translate(0, 0)">
+        <rect width="130" height="145" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+        <text x="65" y="20" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Task Queue</text>
+
+        <!-- Tasks inside Queue -->
+        <rect x="15" y="32" width="100" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="65" y="49" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="var(--diagram-text)">Task 1</text>
+
+        <rect x="15" y="66" width="100" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="65" y="83" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="var(--diagram-text)">Task 2</text>
+
+        <rect x="15" y="100" width="100" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="65" y="117" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="var(--diagram-text)">Task 3</text>
+      </g>
+
+      <!-- Dispatch Arrows -->
+      <line x1="130" y1="45" x2="230" y2="35" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+      <line x1="130" y1="75" x2="230" y2="75" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+      <line x1="130" y1="105" x2="230" y2="115" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+      <!-- Worker Threads -->
+      <g transform="translate(240, 10)">
+        <rect x="0" y="0" width="150" height="34" rx="6" fill="#0f172a" />
+        <text x="75" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Worker Thread 1</text>
+
+        <rect x="0" y="44" width="150" height="34" rx="6" fill="#1e293b" />
+        <text x="75" y="65" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Worker Thread 2</text>
+
+        <rect x="0" y="88" width="150" height="34" rx="6" fill="#334155" />
+        <text x="75" y="109" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Worker Thread 3</text>
+      </g>
+    </g>
+
+    <!-- Footer Note -->
+    <g transform="translate(20, 295)">
+      <rect width="395" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent)">Best Fit &amp; Production Examples:</text>
+      <text x="16" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="16" dy="0">• CPU-intensive tasks and blocking file/DB I/O.</tspan>
+        <tspan x="16" dy="16" fill="var(--diagram-muted)">• Java ThreadPoolExecutor, Python concurrent.futures.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Card: Event Loop -->
+  <g transform="translate(495, 20)">
+    <rect width="435" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="435" height="50" rx="10" fill="var(--diagram-purple-bg)" />
+    <path d="M 0 38 L 0 50 L 435 50 L 435 38 Z" fill="var(--diagram-purple-bg)" />
+    <text x="20" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-purple)">Asynchronous Event Loop</text>
+
+    <!-- Description -->
+    <text x="20" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text)">
+      <tspan x="20" dy="0">A single main thread multiplexes thousands of connections.</tspan>
+      <tspan x="20" dy="17">While waiting for I/O (network/disk), the thread switches to</tspan>
+      <tspan x="20" dy="17">other events and fires callbacks when data is ready.</tspan>
+    </text>
+
+    <!-- Visual Diagram: Circular Event Loop -->
+    <g transform="translate(142.5, 135)">
+      <!-- Outer circle ring -->
+      <circle cx="75" cy="75" r="62" fill="none" stroke="var(--diagram-line)" stroke-width="2" stroke-dasharray="6 4" class="animated-flow" />
+      
+      <!-- Central Single Thread -->
+      <circle cx="75" cy="75" r="30" fill="#0f172a" stroke="var(--diagram-purple)" stroke-width="2" />
+      <text x="75" y="71" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">Single</text>
+      <text x="75" y="85" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">Thread</text>
+
+      <!-- Stage Markers on Ring -->
+      <!-- Top: Request In -->
+      <rect x="30" y="-12" width="90" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="75" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">1. Request In</text>
+
+      <!-- Right: Wait I/O (Non-blocking) -->
+      <rect x="135" y="63" width="90" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="180" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">2. Non-block I/O</text>
+
+      <!-- Bottom: Callback Runs -->
+      <rect x="30" y="138" width="90" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="75" y="154" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">3. Callback</text>
+
+      <!-- Left: Next Task -->
+      <rect x="-75" y="63" width="85" height="24" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="-32.5" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="var(--diagram-text)">4. Next Task</text>
+    </g>
+
+    <!-- Footer Note -->
+    <g transform="translate(20, 295)">
+      <rect width="395" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-purple)">Best Fit &amp; Production Examples:</text>
+      <text x="16" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="16" dy="0">• High-concurrency I/O, WebSockets, streaming APIs.</tspan>
+        <tspan x="16" dy="16" fill="var(--diagram-muted)">• Node.js, Python asyncio, Nginx, Netty event loops.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

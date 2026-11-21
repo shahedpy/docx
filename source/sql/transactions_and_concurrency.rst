@@ -804,6 +804,7 @@ Related Topics
 --------------
 
 * :doc:`index`: Relational data modeling, constraints, indexes, views, and normalization.
+* :doc:`../backend/concurrency`: Application-level concurrency, race condition mitigation, CAS primitives, thread pools, and distributed fencing tokens.
 * :doc:`../postgres/index`: PostgreSQL operations, physical storage, and spatial extensions.
 * :doc:`../system_analysis_and_design/database`: Database selection, distributed partitioning, and scalar vs. vector storage architectures.
 * :ref:`sql-normalization`: Preventing insertion, update, and deletion anomalies through 1NF–3NF normalization.

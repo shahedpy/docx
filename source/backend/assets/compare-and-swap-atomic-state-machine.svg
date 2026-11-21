@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Compare-And-Swap (CAS) and Hardware Atomic Operations</title>
+  <desc id="desc">Three-step state machine of Compare-And-Swap showing Read, Compute, and Atomic compare step with branch on match versus contention retry loop.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Left: CAS Process Flow -->
+  <g transform="translate(30, 20)">
+    <rect width="520" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text)">How Compare-And-Swap (CAS) Works</text>
+    <text x="24" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-muted)">Single uninterruptible CPU instruction (e.g. CMPXCHG). Zero locks needed.</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(24, 66)">
+      <rect width="472" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="18" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)">Step 1: Read &amp; Remember State</text>
+      <text x="18" y="33" font-family="ui-monospace, monospace" font-size="11" fill="var(--diagram-text)">Thread reads memory location. Remembers expected_value = 5.</text>
+    </g>
+
+    <!-- Arrow 1 to 2 -->
+    <line x1="260" y1="108" x2="260" y2="120" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- Step 2 -->
+    <g transform="translate(24, 122)">
+      <rect width="472" height="42" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="18" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)">Step 2: Local Computation</text>
+      <text x="18" y="33" font-family="ui-monospace, monospace" font-size="11" fill="var(--diagram-text)">Thread computes new_value = 5 + 1 = 6 (in thread register).</text>
+    </g>
+
+    <!-- Arrow 2 to 3 -->
+    <line x1="260" y1="164" x2="260" y2="176" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- Step 3: Atomic CAS (Height expanded to 64px, text cleanly wrapped in 2 lines) -->
+    <g transform="translate(24, 178)">
+      <rect width="472" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-purple)" stroke-width="1.5" />
+      <text x="18" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-purple)">Step 3: Atomic Compare-And-Swap (Hardware Instruction)</text>
+      <text x="18" y="38" font-family="ui-monospace, monospace" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="18" dy="0">if (*addr == expected) { *addr = 6; return TRUE; }</tspan>
+        <tspan x="18" dy="16">else { return FALSE; /* conflict detected, retry */ }</tspan>
+      </text>
+    </g>
+
+    <!-- Branch Arrows -->
+    <path d="M 140 242 L 140 268" fill="none" stroke="var(--diagram-success)" stroke-width="1.5" marker-end="url(#arrow-success)" />
+    <path d="M 380 242 L 380 268" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+
+    <!-- Branch Outcomes -->
+    <g transform="translate(24, 270)">
+      <!-- Success Box -->
+      <rect x="16" y="0" width="200" height="50" rx="6" fill="#0f172a" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <text x="116" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Match Found (*addr == 5)</text>
+      <text x="116" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#ffffff">Atomic Write Succeeds</text>
+
+      <!-- Failure Box -->
+      <rect x="256" y="0" width="200" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="356" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-warning)">Mismatch (*addr != 5)</text>
+      <text x="356" y="39" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="var(--diagram-text)">Retry Loop from Step 1</text>
+    </g>
+
+    <!-- Retry Loop Arc -->
+    <path d="M 456 295 C 510 295 510 88 496 88" fill="none" stroke="var(--diagram-line)" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+  </g>
+
+  <!-- Right: Why It Matters & Real World Use -->
+  <g transform="translate(570, 20)">
+    <!-- Why It Matters -->
+    <rect width="360" height="182" rx="10" fill="#0f172a" />
+    <g transform="translate(24, 22)">
+      <text x="0" y="16" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#94a3b8">Why It Matters</text>
+      <text x="0" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#ffffff">No lock needed.</text>
+      <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="800" fill="#ffffff">No thread blocking.</text>
+      <text x="0" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#cbd5e1">
+        <tspan x="0" dy="0">Avoids expensive operating system thread context</tspan>
+        <tspan x="0" dy="16">switches. Threads spin in userspace instead of</tspan>
+        <tspan x="0" dy="16">blocking the kernel scheduler.</tspan>
+      </text>
+    </g>
+
+    <!-- Real-World Implementations -->
+    <g transform="translate(0, 198)">
+      <rect width="360" height="182" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <g transform="translate(24, 22)">
+        <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent)">Real-World Production Uses</text>
+        <g transform="translate(0, 26)">
+          <text x="0" y="14" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">• Java AtomicInteger / AtomicReference</text>
+          <text x="0" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">CPU CMPXCHG hardware lock prefix</text>
+
+          <text x="0" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">• Redis WATCH / MULTI / EXEC</text>
+          <text x="0" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">Key version check before transaction commit</text>
+
+          <text x="0" y="94" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-text)">• Database Optimistic Version Columns</text>
+          <text x="0" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">UPDATE tbl SET v=v+1 WHERE id=1 AND v=current</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

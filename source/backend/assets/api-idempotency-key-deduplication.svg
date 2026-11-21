@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">API Idempotency Key Deduplication Lifecycle</title>
+  <desc id="desc">Comparison diagram showing how network timeouts without idempotency lead to double charges, versus using an Idempotency-Key header to safely deduplicate retries and return cached responses.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="480" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Left Card: Without Idempotency -->
+  <g transform="translate(30, 20)">
+    <rect width="435" height="440" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="435" height="50" rx="10" fill="var(--diagram-danger-bg)" />
+    <path d="M 0 38 L 0 50 L 435 50 L 435 38 Z" fill="var(--diagram-danger-bg)" />
+    <text x="20" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-danger)">Without Idempotency</text>
+    <rect x="330" y="14" width="85" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+    <text x="372.5" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Unsafe</text>
+
+    <!-- Description -->
+    <text x="20" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text)">
+      <tspan x="20" dy="0">Client retries mutation on network timeout.</tspan>
+      <tspan x="20" dy="17">Server processed original request but ACK was dropped.</tspan>
+      <tspan x="20" dy="17">Server executes again, resulting in duplicate side-effects.</tspan>
+    </text>
+
+    <!-- Sequence Flow -->
+    <g transform="translate(20, 130)">
+      <!-- Client Node -->
+      <rect x="10" y="0" width="70" height="130" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="45" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Client</text>
+      <line x1="45" y1="36" x2="45" y2="120" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Server Node -->
+      <rect x="315" y="0" width="70" height="130" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="350" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Server</text>
+      <line x1="350" y1="36" x2="350" y2="120" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Request 1: Pill & Arrow -->
+      <line x1="80" y1="36" x2="313" y2="36" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+      <rect x="98" y="10" width="200" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" />
+      <text x="198" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="var(--diagram-text)">POST /charge ($99)</text>
+
+      <!-- Timeout Drop Notice -->
+      <line x1="315" y1="74" x2="80" y2="74" stroke="var(--diagram-danger)" stroke-width="1.5" stroke-dasharray="3 3" />
+      <rect x="102" y="62" width="192" height="24" rx="5" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1" />
+      <text x="198" y="78" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-danger)">✕ Network Timeout / Drop</text>
+
+      <!-- Retry Request: Pill & Arrow -->
+      <line x1="80" y1="116" x2="313" y2="116" stroke="var(--diagram-danger)" stroke-width="1.8" marker-end="url(#arrow-danger)" />
+      <rect x="90" y="90" width="216" height="24" rx="5" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.2" />
+      <text x="198" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diagram-danger)">POST /charge ($99) [Retry]</text>
+    </g>
+
+    <!-- Outcome Box (Generous height & padding) -->
+    <g transform="translate(20, 280)">
+      <rect width="395" height="135" rx="8" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+      <text x="20" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-danger)">Hazard: Double Charge Occurred!</text>
+      <text x="20" y="58" font-family="ui-monospace, monospace" font-size="15" font-weight="800" fill="var(--diagram-danger)">$99 + $99 = $198 Charged</text>
+      <text x="20" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text)">
+        <tspan x="20" dy="0">Customer billed twice, duplicate inventory deducted,</tspan>
+        <tspan x="20" dy="18">and duplicate order notification emails dispatched.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Card: With Idempotency Key -->
+  <g transform="translate(495, 20)">
+    <rect width="435" height="440" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="435" height="50" rx="10" fill="var(--diagram-success-bg)" />
+    <path d="M 0 38 L 0 50 L 435 50 L 435 38 Z" fill="var(--diagram-success-bg)" />
+    <text x="20" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-success)">With Idempotency Key</text>
+    <rect x="330" y="14" width="85" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="372.5" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-success)">Safe Retry</text>
+
+    <!-- Description -->
+    <text x="20" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text)">
+      <tspan x="20" dy="0">Client attaches a unique Idempotency-Key header.</tspan>
+      <tspan x="20" dy="17">Server atomically caches the key and execution response.</tspan>
+      <tspan x="20" dy="17">Any retry with the same key returns the cached response.</tspan>
+    </text>
+
+    <!-- Sequence Flow -->
+    <g transform="translate(20, 130)">
+      <!-- Client Node -->
+      <rect x="10" y="0" width="70" height="130" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="45" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Client</text>
+      <line x1="45" y1="36" x2="45" y2="120" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Server Node -->
+      <rect x="315" y="0" width="70" height="130" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5" />
+      <text x="350" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Server</text>
+      <line x1="350" y1="36" x2="350" y2="120" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="3 3" />
+
+      <!-- Request 1: Pill & Arrow -->
+      <line x1="80" y1="36" x2="313" y2="36" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)" />
+      <rect x="88" y="10" width="220" height="24" rx="5" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+      <text x="198" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diagram-accent)">key: txn-abc-001 ($99)</text>
+
+      <!-- Timeout Drop Notice -->
+      <line x1="315" y1="74" x2="80" y2="74" stroke="var(--diagram-warning)" stroke-width="1.5" stroke-dasharray="3 3" />
+      <rect x="102" y="62" width="192" height="24" rx="5" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="198" y="78" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-warning)">✕ Network Timeout / Drop</text>
+
+      <!-- Retry Request: Pill & Arrow -->
+      <line x1="80" y1="116" x2="313" y2="116" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arrow-success)" />
+      <rect x="88" y="90" width="220" height="24" rx="5" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+      <text x="198" y="106" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="var(--diagram-success)">key: txn-abc-001 (Same Key)</text>
+    </g>
+
+    <!-- Outcome Box (Generous height & padding) -->
+    <g transform="translate(20, 280)">
+      <rect width="395" height="135" rx="8" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.5" />
+      <text x="20" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-success)">Result: Exactly-Once Mutation Semantics</text>
+      <text x="20" y="58" font-family="ui-monospace, monospace" font-size="15" font-weight="800" fill="var(--diagram-success)">$99 Charged Once Only</text>
+      <text x="20" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text)">
+        <tspan x="20" dy="0">Server identifies existing key in Redis cache, skips</tspan>
+        <tspan x="20" dy="18">payment mutation, and replays cached 200 OK receipt.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

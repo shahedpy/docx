@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Mutex Locks and Deadlock Prevention Architecture</title>
+  <desc id="desc">Left side illustrates a Mutex Lock ensuring mutual exclusion inside a critical section. Right side illustrates a Circular Wait Deadlock condition and the lock-ordering resolution.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Left Card: Mutex Lock -->
+  <g transform="translate(30, 20)">
+    <rect width="435" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="435" height="50" rx="10" fill="var(--diagram-accent-bg)" />
+    <path d="M 0 38 L 0 50 L 435 50 L 435 38 Z" fill="var(--diagram-accent-bg)" />
+    <text x="20" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-accent)">Concept 03: Mutex Lock</text>
+
+    <!-- Description -->
+    <text x="20" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text)">
+      <tspan x="20" dy="0">A Mutex (Mutual Exclusion) ensures only one thread</tspan>
+      <tspan x="20" dy="17">enters the Critical Section at any time. Other threads wait</tspan>
+      <tspan x="20" dy="17">at the boundary until the lock holder releases it.</tspan>
+    </text>
+
+    <!-- Visual Architecture -->
+    <g transform="translate(20, 135)">
+      <!-- Waiting Thread B -->
+      <g transform="translate(10, 30)">
+        <circle cx="28" cy="28" r="26" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-line)" stroke-width="1.5" />
+        <text x="28" y="33" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)">B</text>
+        <text x="28" y="70" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="var(--diagram-danger)">Blocked</text>
+      </g>
+
+      <!-- Blocked line -->
+      <line x1="68" y1="58" x2="160" y2="58" stroke="var(--diagram-danger)" stroke-width="2" stroke-dasharray="4 4" />
+      <circle cx="114" cy="58" r="10" fill="var(--diagram-danger)" />
+      <text x="114" y="62" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">✕</text>
+
+      <!-- Critical Section Box with Thread A inside -->
+      <g transform="translate(170, 0)">
+        <rect width="215" height="120" rx="8" fill="#0f172a" stroke="var(--diagram-accent)" stroke-width="2" />
+        <text x="107.5" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Critical Section</text>
+        <text x="107.5" y="42" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#93c5fd">Protected Memory Access</text>
+
+        <!-- Active Thread A inside -->
+        <circle cx="107.5" cy="76" r="22" fill="var(--diagram-accent)" />
+        <text x="107.5" y="81" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">A</text>
+      </g>
+    </g>
+
+    <!-- Bottom note -->
+    <g transform="translate(20, 290)">
+      <rect width="395" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="16" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-text)">Guarantees &amp; Trade-offs:</text>
+      <text x="16" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
+        <tspan x="16" dy="0">• Enforces strict serial execution of the critical path.</tspan>
+        <tspan x="16" dy="16">• High thread contention introduces queuing latency.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Card: Deadlocks -->
+  <g transform="translate(495, 20)">
+    <rect width="435" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    
+    <!-- Header -->
+    <rect x="0" y="0" width="435" height="50" rx="10" fill="var(--diagram-danger-bg)" />
+    <path d="M 0 38 L 0 50 L 435 50 L 435 38 Z" fill="var(--diagram-danger-bg)" />
+    <text x="20" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-danger)">Concept 04: Deadlock &amp; Prevention</text>
+
+    <!-- Description -->
+    <text x="20" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-text)">
+      <tspan x="20" dy="0">Deadlock occurs when Thread A holds Lock 1 and requests</tspan>
+      <tspan x="20" dy="17">Lock 2, while Thread B holds Lock 2 and requests Lock 1.</tspan>
+      <tspan x="20" dy="17">Both threads freeze forever in a circular dependency.</tspan>
+    </text>
+
+    <!-- Visual Architecture: Deadlock Cycle -->
+    <g transform="translate(20, 135)">
+      <!-- Thread A -->
+      <circle cx="60" cy="50" r="24" fill="#0f172a" />
+      <text x="60" y="55" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Thread A</text>
+
+      <!-- Lock 1 held by A -->
+      <rect x="135" y="8" width="75" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-line)" stroke-width="1" />
+      <text x="172.5" y="26" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--diagram-text)">Lock 1</text>
+      <!-- line from A to Lock 1 -->
+      <line x1="84" y1="40" x2="135" y2="24" stroke="var(--diagram-line)" stroke-width="1.5" />
+
+      <!-- Lock 2 held by B -->
+      <rect x="185" y="66" width="75" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-line)" stroke-width="1" />
+      <text x="222.5" y="84" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--diagram-text)">Lock 2</text>
+      <!-- line from B to Lock 2 -->
+      <line x1="311" y1="60" x2="260" y2="78" stroke="var(--diagram-line)" stroke-width="1.5" />
+
+      <!-- Thread B -->
+      <circle cx="335" cy="50" r="24" fill="#64748b" />
+      <text x="335" y="55" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Thread B</text>
+
+      <!-- Circular waiting arrows -->
+      <path d="M 210 22 C 260 22 315 31 325 36" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-danger)" />
+      <path d="M 185 80 C 130 80 85 71 70 66" fill="none" stroke="var(--diagram-danger)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrow-danger)" />
+    </g>
+
+    <!-- Bottom note: Resolution -->
+    <g transform="translate(20, 290)">
+      <rect width="395" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success)" stroke-width="1.5" />
+      <text x="16" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success)">Definitive Fix: Global Lock Ordering</text>
+      <text x="16" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="16" dy="0">Always acquire shared locks in an identical sequence:</tspan>
+        <tspan x="16" dy="16" font-family="ui-monospace, monospace" font-size="10" font-weight="600">Lock(A) then Lock(B). Never invert acquisition order.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

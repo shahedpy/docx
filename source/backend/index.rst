@@ -31,6 +31,9 @@ Choose a path
    * :doc:`Choose a framework <overview>`
      Compare server runtimes,
      data access, and framework responsibilities.
+   * :doc:`Master concurrency and synchronization <concurrency>`
+     Prevent race conditions, deadlocks, lost updates, and duplicate mutations across
+     in-memory and distributed systems.
    * :doc:`Prepare a release <shipping_checklist>`
      Verify security, data,
      performance, observability, deployment, and rollback readiness.
@@ -74,6 +77,7 @@ Browse backend guides
    api
    api_architecture
    rest_api_design_patterns
+   concurrency
    ../authentication/index
    web_security_threats
    django/index
@@ -86,6 +90,7 @@ Browse backend guides
 Related Guides
 --------------
 
+- :doc:`Backend Concurrency and Synchronization <concurrency>`
 - :doc:`Production Launch Checklist <production_launch_checklist>`
 - :doc:`Shipping Checklist <shipping_checklist>`
 - :doc:`System Design <../system_analysis_and_design/system_design>`

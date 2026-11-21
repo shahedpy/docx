@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Race Condition and Lost Update Hazard</title>
+  <desc id="desc">Step-by-step memory hazard timeline showing Thread A and Thread B reading a shared counter at 0, computing increments, and both writing 1, resulting in a lost update.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(30, 20)">
+    <rect width="900" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+    <!-- Header -->
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text)">Race Conditions and the Lost Update Problem</text>
+    <text x="24" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-muted)">Two concurrent threads read identical state, compute independently, and overwrite each other. One update disappears.</text>
+
+    <!-- Thread Labels -->
+    <rect x="60" y="70" width="220" height="30" rx="6" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="170" y="90" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">Thread A (Worker 1)</text>
+
+    <!-- Shared Memory Box (Initial) -->
+    <rect x="360" y="64" width="180" height="42" rx="6" fill="#0f172a" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <text x="450" y="82" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8">Shared Variable</text>
+    <text x="450" y="99" text-anchor="middle" font-family="ui-monospace, monospace" font-size="14" font-weight="700" fill="#ffffff">counter = 0</text>
+
+    <rect x="620" y="70" width="220" height="30" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="730" y="90" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)">Thread B (Worker 2)</text>
+
+    <!-- Timeline Step 1: Read -->
+    <g transform="translate(0, 118)">
+      <!-- Thread A Read -->
+      <rect x="60" y="0" width="220" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="170" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="var(--diagram-text)">READ counter = 0</text>
+
+      <!-- Thread B Read -->
+      <rect x="620" y="0" width="220" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="730" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="var(--diagram-text)">READ counter = 0</text>
+    </g>
+
+    <!-- Read Connecting Arrows (Directly from READ cards to Shared Variable) -->
+    <line x1="280" y1="128" x2="354" y2="92" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+    <line x1="620" y1="128" x2="546" y2="92" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)" />
+
+    <!-- Timeline Step 2: Compute -->
+    <g transform="translate(0, 162)">
+      <!-- Thread A Compute -->
+      <rect x="60" y="0" width="220" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="170" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="var(--diagram-text)">Compute: 0 + 1 = 1</text>
+
+      <!-- Thread B Compute -->
+      <rect x="620" y="0" width="220" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="730" y="22" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="var(--diagram-text)">Compute: 0 + 1 = 1</text>
+    </g>
+
+    <!-- Timeline Step 3: Concurrent Write -->
+    <g transform="translate(0, 206)">
+      <!-- Thread A Write -->
+      <rect x="60" y="0" width="220" height="38" rx="6" fill="#0f172a" />
+      <text x="170" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">WRITE counter = 1</text>
+
+      <!-- Thread B Write -->
+      <rect x="620" y="0" width="220" height="38" rx="6" fill="#0f172a" />
+      <text x="730" y="24" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">WRITE counter = 1</text>
+    </g>
+
+    <!-- Shared Memory Box (Final Result) -->
+    <g transform="translate(360, 203)">
+      <rect width="180" height="44" rx="6" fill="#0f172a" stroke="var(--diagram-danger)" stroke-width="2" />
+      <text x="90" y="18" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#fca5a5">Final State (Corrupted)</text>
+      <text x="90" y="36" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15" font-weight="700" fill="#ffffff">counter = 1</text>
+    </g>
+
+    <!-- Write Connecting Arrows (Horizontal direct lines into Final State) -->
+    <line x1="280" y1="225" x2="354" y2="225" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#arrow-danger)" />
+    <line x1="620" y1="225" x2="546" y2="225" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#arrow-danger)" />
+
+    <!-- Result & Impact Banner -->
+    <g transform="translate(60, 276)">
+      <rect width="780" height="84" rx="8" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger-border)" stroke-width="1.5" />
+      <text x="24" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-danger)">Expected: counter = 2 | Actual Got: counter = 1</text>
+      <text x="24" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="var(--diagram-text)">
+        <tspan x="24" dy="0">Failure Impact: Exactly one increment silently disappeared. This hazard causes</tspan>
+        <tspan x="24" dy="18">oversold inventory stockouts, double-booked seats, and financial discrepancies.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

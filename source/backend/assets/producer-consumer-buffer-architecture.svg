@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Producer-Consumer Pattern and Decoupled Buffer Architecture</title>
+  <desc id="desc">Architectural diagram showing multiple producers publishing tasks into a bounded shared queue buffer, which absorbs load bursts while consumers process tasks at a decoupled steady rate.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #526176;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #bfdbfe;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-warning: #b45309;
+        --diagram-warning-bg: #fffbeb;
+        --diagram-warning-border: #fcd34d;
+        --diagram-danger: #dc2626;
+        --diagram-danger-bg: #fef2f2;
+        --diagram-danger-border: #fca5a5;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #ddd6fe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172437;
+          --diagram-text: #f1f5f9;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #93c5fd;
+          --diagram-accent-bg: #172b45;
+          --diagram-accent-border: #315782;
+          --diagram-success: #6ee7b7;
+          --diagram-success-bg: #102c29;
+          --diagram-success-border: #246a54;
+          --diagram-warning: #fcd34d;
+          --diagram-warning-bg: #34260f;
+          --diagram-warning-border: #815d20;
+          --diagram-danger: #f87171;
+          --diagram-danger-bg: #371717;
+          --diagram-danger-border: #7f1d1d;
+          --diagram-purple: #c4b5fd;
+          --diagram-purple-bg: #261b40;
+          --diagram-purple-border: #5b21b6;
+        }
+      }
+      :root[data-theme="dark"], svg[data-theme="dark"], [data-theme="dark"] svg {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172437;
+        --diagram-text: #f1f5f9;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #93c5fd;
+        --diagram-accent-bg: #172b45;
+        --diagram-accent-border: #315782;
+        --diagram-success: #6ee7b7;
+        --diagram-success-bg: #102c29;
+        --diagram-success-border: #246a54;
+        --diagram-warning: #fcd34d;
+        --diagram-warning-bg: #34260f;
+        --diagram-warning-border: #815d20;
+        --diagram-danger: #f87171;
+        --diagram-danger-bg: #371717;
+        --diagram-danger-border: #7f1d1d;
+        --diagram-purple: #c4b5fd;
+        --diagram-purple-bg: #261b40;
+        --diagram-purple-border: #5b21b6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-flow {
+          animation: none !important;
+        }
+      }
+      .animated-flow {
+        stroke-dasharray: 6 6;
+        animation: flowAnimation 25s linear infinite;
+      }
+      @keyframes flowAnimation {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-line)" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arrow-danger" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-danger)" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12" />
+
+  <!-- Main Container -->
+  <g transform="translate(30, 20)">
+    <rect width="900" height="380" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+    <!-- Header -->
+    <text x="24" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="var(--diagram-text)">Concept 08: Producer-Consumer Pattern</text>
+    <text x="24" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="var(--diagram-muted)">Producers create tasks and push them to a shared buffer. Consumers pull at their own pace. Neither waits directly for the other.</text>
+
+    <!-- Producers Column (Left) -->
+    <g transform="translate(40, 78)">
+      <text x="90" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)">Producers (Burst Speed)</text>
+      
+      <!-- Producer 1 -->
+      <g transform="translate(0, 28)">
+        <rect width="180" height="40" rx="6" fill="#0f172a" />
+        <text x="90" y="19" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Producer 1</text>
+        <text x="90" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94a3b8">Web Ingestion API</text>
+      </g>
+
+      <!-- Producer 2 -->
+      <g transform="translate(0, 76)">
+        <rect width="180" height="40" rx="6" fill="#0f172a" />
+        <text x="90" y="19" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Producer 2</text>
+        <text x="90" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94a3b8">Cron Scheduled Job</text>
+      </g>
+
+      <!-- Producer 3 -->
+      <g transform="translate(0, 124)">
+        <rect width="180" height="40" rx="6" fill="#0f172a" />
+        <text x="90" y="19" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Producer 3</text>
+        <text x="90" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#94a3b8">Webhook Listener</text>
+      </g>
+    </g>
+
+    <!-- Push Arrows to Queue -->
+    <path d="M 220 126 L 330 145" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 220 174 L 330 174" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 220 222 L 330 203" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- Shared Queue / Buffer (Center) -->
+    <g transform="translate(340, 78)">
+      <rect width="220" height="186" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent)" stroke-width="2" />
+      <text x="110" y="24" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-accent)">Shared Queue Buffer</text>
+      <text x="110" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="var(--diagram-muted)">Bounded FIFO Queue (Capacity: N)</text>
+
+      <!-- Queue Items -->
+      <g transform="translate(20, 52)">
+        <rect width="180" height="32" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="90" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--diagram-text)">task-uuid-001</text>
+      </g>
+
+      <g transform="translate(20, 92)">
+        <rect width="180" height="32" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="90" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--diagram-text)">task-uuid-002</text>
+      </g>
+
+      <g transform="translate(20, 132)">
+        <rect width="180" height="32" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+        <text x="90" y="20" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="var(--diagram-text)">task-uuid-003</text>
+      </g>
+    </g>
+
+    <!-- Pull Arrows from Queue to Consumers -->
+    <path d="M 560 145 L 670 126" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 560 174 L 670 174" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 560 203 L 670 222" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+
+    <!-- Consumers Column (Right) -->
+    <g transform="translate(680, 78)">
+      <text x="90" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-text)">Consumers (Steady Rate)</text>
+      
+      <!-- Consumer 1 -->
+      <g transform="translate(0, 28)">
+        <rect width="180" height="40" rx="6" fill="#334155" />
+        <text x="90" y="19" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Consumer Worker 1</text>
+        <text x="90" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#cbd5e1">Image Resize Worker</text>
+      </g>
+
+      <!-- Consumer 2 -->
+      <g transform="translate(0, 76)">
+        <rect width="180" height="40" rx="6" fill="#334155" />
+        <text x="90" y="19" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Consumer Worker 2</text>
+        <text x="90" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#cbd5e1">Email Dispatcher</text>
+      </g>
+
+      <!-- Consumer 3 -->
+      <g transform="translate(0, 124)">
+        <rect width="180" height="40" rx="6" fill="#334155" />
+        <text x="90" y="19" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Consumer Worker 3</text>
+        <text x="90" y="32" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#cbd5e1">Report Generator</text>
+      </g>
+    </g>
+
+    <!-- Bottom Decoupling Callout -->
+    <g transform="translate(40, 290)">
+      <rect width="820" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="24" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-text)">Key Architectural Benefit: Asymmetric Throughput Decoupling</text>
+      <text x="24" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="var(--diagram-muted)">
+        <tspan x="24" dy="0">Producers and consumers execute at independent velocities. The bounded buffer</tspan>
+        <tspan x="24" dy="16">absorbs traffic bursts and provides backpressure protection to prevent OOM crashes.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

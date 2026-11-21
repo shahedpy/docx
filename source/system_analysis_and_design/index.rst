@@ -83,6 +83,8 @@ copies of the same guidance.
      - :ref:`Sharding <system-design-sharding>`
    * - Consistency models and the CAP theorem
      - :ref:`Consistency Models and CAP <system-design-consistency-models>`
+   * - Concurrency control, locking primitives, and idempotency
+     - :doc:`Backend Concurrency and Synchronization <../backend/concurrency>`
    * - Data replication and disaster recovery
      - :ref:`Replication <system-design-replication>` and :doc:`backup and disaster recovery <../devops/backup_recovery>`
    * - Distributed ID generation
