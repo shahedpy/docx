@@ -364,6 +364,9 @@ are unordered collections of unique, hashable objects:
    frontend_only = frontend - backend   # Difference
    symmetric = frontend ^ backend       # Symmetric difference (in either, not both)
 
+For comprehensive tuple declaration patterns (empty, mixed-type, nested, and
+singleton tuples) and immutability behavior, see :ref:`Tuples <python-tuples>`.
+
 ---
 
 .. _python-stage-2-control-flow-functions:
@@ -1587,6 +1590,29 @@ function returns, and hashable dictionary keys:
 
 .. code-block:: python
 
+   # Empty Tuple
+   tup = ()
+
+   # Tuple having integers
+   int_tup = (1, 2, 3, 4, 5, 6, 7)
+
+   # Tuple having Strings
+   str_tup = ("a", "e", "i", "o", "u")
+
+   # Tuple with mixed datatypes
+   mixed_tup = (1, 2, 3, 4, 5, 6, "python", 3.14)
+
+   # Tuple of strings and list
+   new_tup = ("python", [1, 2, 3, 4, 5, 6])
+
+   # Tuple inside another tuple / nested tuple
+   nested_tup = ((1, 2, 3, 4), (5, 6, 7))
+
+   # Tuple with single element
+   tup2 = (1,)
+
+.. code-block:: python
+
    t = (1, 2, 3)
 
    # Accessing elements and length
@@ -1604,6 +1630,16 @@ function returns, and hashable dictionary keys:
    # Extended unpacking with wildcard
    head, *tail = t
    print(head, tail)      # 1 [2, 3]
+
+Because a tuple is immutable, assigning to an index (such as ``t[0] = 99``)
+raises a ``TypeError``. However, if a tuple contains a mutable object such as a
+list (like ``new_tup`` above), that nested object can still be modified in place:
+
+.. code-block:: python
+
+   # Modifying a mutable list element inside an immutable tuple
+   new_tup[1].append(7)
+   print(new_tup)         # ('python', [1, 2, 3, 4, 5, 6, 7])
 
 .. _python-sets:
 
