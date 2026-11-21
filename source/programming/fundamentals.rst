@@ -19,7 +19,7 @@ Programming
 
 Programming is writing computer code to create a program that solves a problem. A program implements an **algorithm**: a finite, well-defined sequence of steps that computes a result or solves a problem. Algorithms can be represented as pseudocode or a flow chart and then translated into a programming language.
 
-To tell a computer to do something, a program must be written to tell it exactly what to do and how to do it. If an algorithm has been designed, the computer program will follow this algorithm, step-by-step, which will tell the computer exactly what it should do. For an applied interactive example tracing input capture, type casting, and arithmetic evaluation, see :ref:`python-triangle-area-calculation`. For the foundational hardware organization that fetches, decodes, and executes these instructions, see :doc:`Computer System Architecture and Organization <computer_architecture>`.
+To tell a computer to do something, a program must be written to tell it exactly what to do and how to do it. If an algorithm has been designed, the computer program will follow this algorithm, step-by-step, which will tell the computer exactly what it should do. For an applied interactive example tracing input capture, type casting, and arithmetic evaluation, see :ref:`python-triangle-area-calculation`. For multiway conditional branching and score evaluation logic, see :ref:`python-grade-calculation-multiway-branching`. For the foundational hardware organization that fetches, decodes, and executes these instructions, see :doc:`Computer System Architecture and Organization <computer_architecture>`.
 
 .. _programming-variables:
 

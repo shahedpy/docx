@@ -399,6 +399,153 @@ Branch execution based on boolean conditions. Use conditional expressions
    # Conditional expression (ternary)
    access_level = "Admin" if status_code == 200 else "Guest"
 
+.. _python-grade-calculation-multiway-branching:
+
+Multiway Conditional Branching: Academic Grade Evaluation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A fundamental application of multiway conditional branching (``if``, ``elif``,
+``else``) is partitioning continuous or discrete numerical inputs into discrete
+categories or rating tiers. In an academic grading system, student marks captured
+from standard input are evaluated against threshold boundaries to assign standard
+letter marks.
+
+.. figure:: assets/python-conditional-grade-evaluation.svg
+   :alt: Architectural data flow of multiway conditional branching in Python: standard input captures numeric marks as text, int() casts the token to a signed integer, a sequential if-elif-else cascade checks thresholds in descending order from 80 down to 32 with short-circuit bypassing, and print transmits the resulting letter mark to stdout.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Multiway conditional branching architecture: sequential threshold testing, short-circuit bypass mechanics, and discrete score interval mapping.
+
+.. code-block:: python
+
+   marks = int(input("Input Marks: "))
+
+   if marks >= 80:
+       print("A+")
+   elif marks >= 70:
+       print("A")
+   elif marks >= 60:
+       print("A-")
+   elif marks >= 50:
+       print("B")
+   elif marks >= 40:
+       print("C")
+   elif marks > 32:
+       print("D")
+   else:
+       print("F")
+
+Execution Mechanics and Short-Circuit Flow
+""""""""""""""""""""""""""""""""""""""""""
+
+When this script executes, CPython evaluates expressions sequentially in top-to-bottom order:
+
+1. **Input Parsing (``int(input())``)**:
+   The built-in ``input("Input Marks: ")`` prompts the user on ``sys.stdout``,
+   suspends execution until characters are entered on ``sys.stdin`` terminated by
+   a newline (``\n``), and returns a string (``str``). The ``int()`` constructor
+   parses this ASCII string into a CPython integer object, bound to the identifier
+   ``marks``. Entering non-numeric text raises a runtime ``ValueError``.
+
+2. **Sequential Threshold Evaluation**:
+   Python evaluates each conditional expression sequentially:
+
+   - ``marks >= 80``: Matches any score in :math:`[80, \infty)`. If true, emits ``"A+"``.
+   - ``elif marks >= 70``: Evaluated **only** if ``marks >= 80`` was ``False``. Because the prior check failed, ``marks`` is already known to be :math:`< 80`. Thus, this branch effectively checks :math:`[70, 79]`. If true, emits ``"A"``.
+   - ``elif marks >= 60``: Evaluated only if both earlier checks failed. Effectively checks :math:`[60, 69]`. If true, emits ``"A-"``.
+   - ``elif marks >= 50``: Evaluated only if prior checks failed. Effectively checks :math:`[50, 59]`. If true, emits ``"B"``.
+   - ``elif marks >= 40``: Evaluated only if prior checks failed. Effectively checks :math:`[40, 49]`. If true, emits ``"C"``.
+   - ``elif marks > 32``: Evaluated only if prior checks failed. For integer values, ``marks > 32`` is equivalent to ``marks >= 33``, capturing :math:`[33, 39]`. If true, emits ``"D"`` (the minimum passing tier).
+   - ``else``: Fallback branch entered unconditionally when all preceding boolean conditions evaluate to ``False`` (i.e., :math:`(-\infty, 32]`). Emits ``"F"``.
+
+3. **Short-Circuit Bypass (Mutual Exclusion)**:
+   In Python bytecode, each conditional branch terminates with a jump instruction
+   (such as ``JUMP_FORWARD``). Once any ``if`` or ``elif`` condition evaluates to
+   ``True``, CPython executes that branch's suite and immediately jumps to the end of
+   the entire ``if-elif-else`` construct, bypassing all subsequent condition tests.
+
+Threshold Ordering and Comparison Mechanics
+"""""""""""""""""""""""""""""""""""""""""""
+
+When mapping numerical ranges with multiway conditionals, **the ordering of checks is critical**:
+
+- **Descending Ordering for Greater-Than-or-Equal (``>=``)**:
+  Because each branch relies on the failure of preceding guards, checking thresholds
+  from highest to lowest ensures mutually exclusive interval evaluation. If inverted
+  to ascending order (e.g., checking ``marks > 32`` first), an input of ``95`` would
+  satisfy ``95 > 32`` and immediately output ``"D"``, erroneously bypassing all higher
+  distinctions.
+
+- **Boundary Condition Semantics (``> 32`` vs ``>= 33``)**:
+  For discrete integer data types, ``marks > 32`` includes all values :math:`\ge 33`.
+  A score of exactly ``32`` evaluates to ``False`` and transitions to the ``else``
+  fallback (``"F"``), cleanly demarcating the passing versus failing threshold.
+
+Production Patterns: Domain Validation and Modular Design
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+In production services (such as school management ERPs, grading pipelines, and API
+backends), scripts must defend against invalid input formats and out-of-bounds
+scores, while isolating grading rules into pure, testable functions:
+
+.. code-block:: python
+
+   def calculate_letter_grade(marks: int) -> str:
+       """Calculate the academic letter grade for an integer score.
+
+       :param marks: Obtained score (must fall within the closed interval [0, 100]).
+       :return: Corresponding academic letter grade.
+       :raises ValueError: If marks fall outside [0, 100].
+       """
+       if not (0 <= marks <= 100):
+           raise ValueError(f"Marks must be between 0 and 100, received: {marks}")
+
+       if marks >= 80:
+           return "A+"
+       if marks >= 70:
+           return "A"
+       if marks >= 60:
+           return "A-"
+       if marks >= 50:
+           return "B"
+       if marks >= 40:
+           return "C"
+       if marks > 32:
+           return "D"
+       return "F"
+
+
+   def run_interactive_grading_session() -> None:
+       """Prompt the user for marks and display the calculated grade with defensive handling."""
+       try:
+           raw_input = input("Input Marks: ")
+           marks = int(raw_input)
+           grade = calculate_letter_grade(marks)
+           print(f"Assigned Grade: {grade}")
+       except ValueError as err:
+           print(f"Grading Error: Invalid input ({err})")
+
+
+   if __name__ == "__main__":
+       # Verification assertions across all threshold boundaries
+       assert calculate_letter_grade(100) == "A+"
+       assert calculate_letter_grade(80) == "A+"
+       assert calculate_letter_grade(79) == "A"
+       assert calculate_letter_grade(70) == "A"
+       assert calculate_letter_grade(69) == "A-"
+       assert calculate_letter_grade(60) == "A-"
+       assert calculate_letter_grade(59) == "B"
+       assert calculate_letter_grade(50) == "B"
+       assert calculate_letter_grade(49) == "C"
+       assert calculate_letter_grade(40) == "C"
+       assert calculate_letter_grade(39) == "D"
+       assert calculate_letter_grade(33) == "D"
+       assert calculate_letter_grade(32) == "F"
+       assert calculate_letter_grade(0) == "F"
+       print("All grading boundary assertions verified successfully.")
+
 Loops (for, while)
 ~~~~~~~~~~~~~~~~~~
 
@@ -1724,6 +1871,10 @@ branching:
 
    # Conditional expression (ternary operator)
    status = "Admin" if x > 5 else "User"
+
+For an applied interactive example tracing multiway conditional branching,
+short-circuit evaluation, and academic grading logic, see
+:ref:`python-grade-calculation-multiway-branching`.
 
 Loops
 ~~~~~
