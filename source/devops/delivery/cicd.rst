@@ -285,6 +285,171 @@ environment-scoped secrets. Give each workflow the smallest ``permissions``
 block it needs. Avoid ``pull_request_target`` for jobs that check out and run
 untrusted pull-request code with privileged secrets.
 
+.. _cicd-github-pages-frontend:
+
+Automated GitHub Pages Deployment for Modern Frontend Stacks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Modern client-side web frameworks and build engines (such as Vite, Tailwind CSS v4,
+and Lightning CSS) rely on compiled, platform-specific native binaries (e.g., Rust- or
+C-compiled executables) rather than pure JavaScript dependencies. When projects are
+developed locally across differing developer operating systems (such as macOS on Apple
+Silicon or Windows) and deployed to Linux CI runners (such as ``ubuntu-latest``),
+package lockfiles generated on local workstations can omit required Linux-specific
+optional native packages.
+
+The following production GitHub Actions workflow provides automated building and
+deployment to GitHub Pages with least-privilege security permissions, deployment
+concurrency serialization, and explicit platform-targeted native binary resolution:
+
+.. figure:: assets/github-pages-frontend-ci-pipeline.svg
+   :alt: Multi-stage pipeline diagram illustrating GitHub Pages deployment for modern frontend stacks, showing push triggers, concurrency serialization, Node setup, optional Linux binary resolution for Rollup, Lightning CSS, and Tailwind Oxide, production build, artifact upload, and deployment through OpenID Connect.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Automated GitHub Pages deployment pipeline with cross-platform native binary resolution.
+
+.. code-block:: yaml
+
+   name: Deploy to GitHub Pages
+
+   on:
+     push:
+       branches:
+         - main
+     workflow_dispatch:
+
+   permissions:
+     contents: read
+     pages: write
+     id-token: write
+
+   concurrency:
+     group: pages
+     cancel-in-progress: true
+
+   jobs:
+     build:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Checkout
+           uses: actions/checkout@v4
+
+         - name: Setup Node.js
+           uses: actions/setup-node@v4
+           with:
+             node-version: 20
+             cache: npm
+
+         - name: Install dependencies
+           run: npm install --include=optional
+
+         - name: Ensure Rollup Linux binary
+           if: runner.os == 'Linux'
+           run: npm install --no-save @rollup/rollup-linux-x64-gnu@$(node -p "require('./node_modules/rollup/package.json').version")
+
+         - name: Ensure Lightning CSS Linux binary
+           if: runner.os == 'Linux'
+           run: npm install --no-save lightningcss-linux-x64-gnu@$(node -p "require('./node_modules/lightningcss/package.json').version")
+
+         - name: Ensure Tailwind Oxide Linux binary
+           if: runner.os == 'Linux'
+           run: npm install --no-save @tailwindcss/oxide-linux-x64-gnu@$(node -p "require('./node_modules/@tailwindcss/oxide/package.json').version")
+
+         - name: Build
+           run: npm run build
+
+         - name: Setup Pages
+           uses: actions/configure-pages@v5
+
+         - name: Upload artifact
+           uses: actions/upload-pages-artifact@v3
+           with:
+             path: dist
+
+     deploy:
+       environment:
+         name: github-pages
+         url: ${{ steps.deployment.outputs.page_url }}
+       needs: build
+       runs-on: ubuntu-latest
+       steps:
+         - name: Deploy to GitHub Pages
+           id: deployment
+           uses: actions/deploy-pages@v4
+
+Key Architectural and Operational Mechanics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Least-Privilege Security Scoping**:
+   Instead of using broad administrative repository tokens, the workflow declares
+   minimal required permissions:
+
+   * ``contents: read``: Grants read-only access to check out repository code.
+   * ``pages: write``: Authorizes publishing built assets to GitHub Pages.
+   * ``id-token: write``: Requests an OpenID Connect (OIDC) JSON Web Token (JWT),
+     allowing GitHub Pages deployment actions to authenticate securely without
+     managing long-lived personal access tokens (PATs).
+
+2. **Concurrency Serialization & Race Condition Prevention**:
+   Setting ``concurrency.group: pages`` with ``cancel-in-progress: true`` prevents
+   competing concurrent deployment runs. If developers push rapid successive commits
+   to ``main``, any queued or in-flight stale builds are immediately canceled in
+   favor of the latest commit, preventing out-of-order asset overwrites.
+
+3. **Cross-Platform Native Binary Resolution**:
+   Modern bundlers and CSS tooling utilize compiled native engines:
+
+   * Rollup relies on platform-specific packages such as ``@rollup/rollup-linux-x64-gnu``.
+   * Lightning CSS uses prebuilt Rust native binaries (``lightningcss-linux-x64-gnu``).
+   * Tailwind CSS v4 relies on the Rust-based Oxide parsing engine (``@tailwindcss/oxide-linux-x64-gnu``).
+
+   When developers run ``npm install`` on macOS (such as Apple Silicon ``darwin-arm64``)
+   or Windows, the resulting lockfile records binaries matching the local operating system.
+   On an ``ubuntu-latest`` runner, standard ``npm ci`` or ``npm install`` may fail with
+   missing module or missing GLIBC library errors.
+   The workflow circumvents this by:
+
+   * Passing ``--include=optional`` to ensure optional platform packages are considered.
+   * Querying the installed package version dynamically using ``node -p`` (e.g.
+     ``require('./node_modules/rollup/package.json').version``) and fetching the exact
+     matching Linux x64 binary with ``--no-save`` to avoid modifying ``package.json``
+     or ``package-lock.json``.
+
+4. **Multi-Job Pipeline Separation (Build vs. Deploy)**:
+   Separating the workflow into ``build`` and ``deploy`` jobs with an explicit ``needs: build``
+   dependency enforces the deployment pipeline gate. If dependency resolution, linting, or
+   compilation fails in the ``build`` job, the ``deploy`` job never runs.
+   The ``deploy`` job binds directly to the ``github-pages`` environment, surfacing the live
+   deployment URL in the GitHub repository UI via ``${{ steps.deployment.outputs.page_url }}``.
+
+Production Configuration Checklist
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Before activating this workflow, verify the following repository settings:
+
+- **Enable GitHub Actions Pages Source**:
+  Navigate to **Settings → Pages → Build and deployment → Source** and select
+  **GitHub Actions** (rather than *Deploy from a branch*).
+- **Configure Base Path for Subpath Hosting**:
+  If the repository is hosted at ``https://<username>.github.io/<repo-name>/`` rather than
+  a custom apex domain, update the bundler base path (e.g., in ``vite.config.ts``):
+
+  .. code-block:: ts
+
+     import { defineConfig } from 'vite';
+
+     export default defineConfig({
+       base: process.env.GITHUB_PAGES ? '/<repo-name>/' : '/',
+     });
+
+- **Single-Page Application (SPA) Routing Fallback**:
+  GitHub Pages serves static files directly. For client-side routers (such as React Router,
+  Vue Router, or SvelteKit SPA mode), visiting nested routes directly (e.g. ``/dashboard``)
+  returns a 404 HTTP status. Add a lightweight ``404.html`` in your ``public/`` directory
+  that redirects queries back to ``index.html`` with preserved path parameters.
+
 GitLab Pipeline Triggers
 ------------------------
 

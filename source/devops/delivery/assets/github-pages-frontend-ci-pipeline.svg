@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub Pages frontend CI/CD deployment pipeline</title>
+  <desc id="desc">Multi-stage workflow illustrating automated GitHub Pages deployment for modern frontend stacks, showing push triggers, concurrency serialization, Node setup, optional Linux binary resolution for Rollup, Lightning CSS, and Tailwind Oxide, production build, artifact upload, and deployment through OpenID Connect.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-text: #172033;
+        --diagram-muted: #526176;
+        --diagram-border: #64748b;
+        --diagram-stable: #075a9c;
+        --diagram-candidate: #007c83;
+        --diagram-line: #64748b;
+        --diagram-tint: #e8f6f6;
+        --diagram-card-border: #cbd5e1;
+        --diagram-highlight-border: #0ea5e9;
+        --diagram-highlight-bg: #f0f9ff;
+        --diagram-badge-bg: #e2e8f0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-text: #e2e8f0;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #64748b;
+          --diagram-stable: #83c9ff;
+          --diagram-candidate: #5eead4;
+          --diagram-line: #94a3b8;
+          --diagram-tint: #17383e;
+          --diagram-card-border: #334155;
+          --diagram-highlight-border: #38bdf8;
+          --diagram-highlight-bg: #0c4a6e;
+          --diagram-badge-bg: #334155;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-text: #e2e8f0;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #64748b;
+        --diagram-stable: #83c9ff;
+        --diagram-candidate: #5eead4;
+        --diagram-line: #94a3b8;
+        --diagram-tint: #17383e;
+        --diagram-card-border: #334155;
+        --diagram-highlight-border: #38bdf8;
+        --diagram-highlight-bg: #0c4a6e;
+        --diagram-badge-bg: #334155;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-text: #172033;
+        --diagram-muted: #526176;
+        --diagram-border: #64748b;
+        --diagram-stable: #075a9c;
+        --diagram-candidate: #007c83;
+        --diagram-line: #64748b;
+        --diagram-tint: #e8f6f6;
+        --diagram-card-border: #cbd5e1;
+        --diagram-highlight-border: #0ea5e9;
+        --diagram-highlight-bg: #f0f9ff;
+        --diagram-badge-bg: #e2e8f0;
+      }
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .route { fill: none; stroke-width: 2.5; }
+      .flow-stream { stroke-dasharray: 6 8; animation: flow 2.2s linear infinite; }
+      @keyframes flow { to { stroke-dashoffset: -28; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="14" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L13 6 L1 11 L4 6 Z" fill="var(--diagram-candidate)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect x="1" y="1" width="958" height="378" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <text x="32" y="38" font-size="21" font-weight="700" data-safe-width="600" data-safe-height="26">GitHub Pages Frontend CI/CD Pipeline</text>
+  <text x="32" y="60" font-size="13" class="muted" data-safe-width="600" data-safe-height="18">Automated build, cross-platform native binary resolution, and OIDC deployment</text>
+
+  <!-- Top Status Badge -->
+  <g transform="translate(642, 22)">
+    <rect x="0" y="0" width="286" height="36" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-card-border)" stroke-width="1"/>
+    <circle cx="16" cy="18" r="5" fill="var(--diagram-candidate)"/>
+    <text x="28" y="22" font-size="11.5" font-weight="600" data-safe-width="250" data-safe-height="16">Concurrency: pages · Cancel in-progress</text>
+  </g>
+
+  <!-- Connectors Between Stages -->
+  <path d="M188 193 H215" class="route" stroke="var(--diagram-candidate)" opacity="0.3"/>
+  <path d="M188 193 H215" class="route flow-stream" stroke="var(--diagram-candidate)" marker-end="url(#arrow)"/>
+
+  <path d="M373 193 H400" class="route" stroke="var(--diagram-candidate)" opacity="0.3"/>
+  <path d="M373 193 H400" class="route flow-stream" stroke="var(--diagram-candidate)" marker-end="url(#arrow)"/>
+
+  <path d="M558 193 H585" class="route" stroke="var(--diagram-candidate)" opacity="0.3"/>
+  <path d="M558 193 H585" class="route flow-stream" stroke="var(--diagram-candidate)" marker-end="url(#arrow)"/>
+
+  <path d="M743 193 H770" class="route" stroke="var(--diagram-candidate)" opacity="0.3"/>
+  <path d="M743 193 H770" class="route flow-stream" stroke="var(--diagram-candidate)" marker-end="url(#arrow)"/>
+
+  <!-- Stage 1: Trigger -->
+  <g transform="translate(32, 86)">
+    <rect x="0" y="0" width="156" height="214" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-card-border)" stroke-width="1.5"/>
+    <rect x="12" y="14" width="72" height="18" rx="4" fill="var(--diagram-badge-bg)"/>
+    <text x="48" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-muted)">1 · TRIGGER</text>
+    <text x="12" y="52" font-size="14" font-weight="700" data-safe-width="132" data-safe-height="18">Code Commit</text>
+    <text x="12" y="68" font-size="10.5" class="muted" data-safe-width="132" data-safe-height="14">Push to main branch</text>
+    <line x1="12" y1="80" x2="144" y2="80" stroke="var(--diagram-card-border)" stroke-width="1"/>
+    <text x="12" y="102" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• workflow_dispatch</text>
+    <text x="12" y="122" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• contents: read</text>
+    <text x="12" y="142" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• id-token: write</text>
+    <text x="12" y="162" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• pages: write</text>
+    <text x="12" y="182" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• actions/checkout@v4</text>
+  </g>
+
+  <!-- Stage 2: Runtime Setup -->
+  <g transform="translate(217, 86)">
+    <rect x="0" y="0" width="156" height="214" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-card-border)" stroke-width="1.5"/>
+    <rect x="12" y="14" width="76" height="18" rx="4" fill="var(--diagram-badge-bg)"/>
+    <text x="50" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-muted)">2 · RUNTIME</text>
+    <text x="12" y="52" font-size="14" font-weight="700" data-safe-width="132" data-safe-height="18">Node Setup</text>
+    <text x="12" y="68" font-size="10.5" class="muted" data-safe-width="132" data-safe-height="14">Runner: ubuntu-latest</text>
+    <line x1="12" y1="80" x2="144" y2="80" stroke="var(--diagram-card-border)" stroke-width="1"/>
+    <text x="12" y="102" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• setup-node@v4</text>
+    <text x="12" y="122" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• Node.js 20 LTS</text>
+    <text x="12" y="142" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• cache: npm</text>
+    <text x="12" y="162" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• npm install</text>
+    <text x="12" y="182" font-size="10" font-weight="600" fill="var(--diagram-candidate)" data-safe-width="132" data-safe-height="14">• --include=optional</text>
+  </g>
+
+  <!-- Stage 3: Native Binary Resolution (Highlighted Feature) -->
+  <g transform="translate(402, 86)">
+    <rect x="0" y="0" width="156" height="214" rx="10" fill="var(--diagram-highlight-bg)" stroke="var(--diagram-highlight-border)" stroke-width="2"/>
+    <rect x="12" y="14" width="94" height="18" rx="4" fill="var(--diagram-tint)"/>
+    <text x="59" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-candidate)">3 · NATIVE SYNC</text>
+    <text x="12" y="52" font-size="14" font-weight="700" fill="var(--diagram-candidate)" data-safe-width="132" data-safe-height="18">Linux Binaries</text>
+    <text x="12" y="68" font-size="10.5" class="muted" data-safe-width="132" data-safe-height="14">Cross-platform fix</text>
+    <line x1="12" y1="80" x2="144" y2="80" stroke="var(--diagram-highlight-border)" stroke-width="1" opacity="0.4"/>
+    <text x="12" y="102" font-size="10" font-weight="600" data-safe-width="132" data-safe-height="14">• @rollup Linux x64</text>
+    <text x="12" y="122" font-size="10" font-weight="600" data-safe-width="132" data-safe-height="14">• lightningcss-linux</text>
+    <text x="12" y="142" font-size="10" font-weight="600" data-safe-width="132" data-safe-height="14">• @tailwindcss/oxide</text>
+    <text x="12" y="166" font-size="9.5" class="muted" data-safe-width="132" data-safe-height="14">Matches package.json</text>
+    <text x="12" y="182" font-size="9.5" class="muted" data-safe-width="132" data-safe-height="14">version with --no-save</text>
+  </g>
+
+  <!-- Stage 4: Production Build -->
+  <g transform="translate(587, 86)">
+    <rect x="0" y="0" width="156" height="214" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-card-border)" stroke-width="1.5"/>
+    <rect x="12" y="14" width="70" height="18" rx="4" fill="var(--diagram-badge-bg)"/>
+    <text x="47" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-muted)">4 · COMPILE</text>
+    <text x="12" y="52" font-size="14" font-weight="700" data-safe-width="132" data-safe-height="18">Static Build</text>
+    <text x="12" y="68" font-size="10.5" class="muted" data-safe-width="132" data-safe-height="14">Vite / SPA bundler</text>
+    <line x1="12" y1="80" x2="144" y2="80" stroke="var(--diagram-card-border)" stroke-width="1"/>
+    <text x="12" y="102" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• npm run build</text>
+    <text x="12" y="122" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• HTML, JS &amp; CSS min</text>
+    <text x="12" y="142" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• Tree-shaken output</text>
+    <text x="12" y="162" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• Assets to ./dist</text>
+    <text x="12" y="182" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• Optional 404.html</text>
+  </g>
+
+  <!-- Stage 5: Deploy to GitHub Pages -->
+  <g transform="translate(772, 86)">
+    <rect x="0" y="0" width="156" height="214" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-card-border)" stroke-width="1.5"/>
+    <rect x="12" y="14" width="82" height="18" rx="4" fill="var(--diagram-tint)"/>
+    <text x="53" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-candidate)">5 · DEPLOYMENT</text>
+    <text x="12" y="52" font-size="14" font-weight="700" data-safe-width="132" data-safe-height="18">Pages Publish</text>
+    <text x="12" y="68" font-size="10.5" class="muted" data-safe-width="132" data-safe-height="14">OIDC authorization</text>
+    <line x1="12" y1="80" x2="144" y2="80" stroke="var(--diagram-card-border)" stroke-width="1"/>
+    <text x="12" y="102" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• configure-pages@v5</text>
+    <text x="12" y="122" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• upload-pages-artifact</text>
+    <text x="12" y="142" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• deploy-pages@v4</text>
+    <text x="12" y="162" font-size="10" class="muted" data-safe-width="132" data-safe-height="14">• github-pages env</text>
+    <text x="12" y="182" font-size="10" font-weight="600" fill="var(--diagram-candidate)" data-safe-width="132" data-safe-height="14">• Live site URL output</text>
+  </g>
+
+  <!-- Footer Information Bar -->
+  <line x1="32" y1="318" x2="928" y2="318" stroke="var(--diagram-card-border)" stroke-width="1"/>
+  <text x="32" y="342" font-size="12" font-weight="600" data-safe-width="896" data-safe-height="16">Key Guarantees: Least-privilege OIDC tokens · Automatic stale build cancellation · Separation of build and deploy jobs</text>
+  <text x="32" y="360" font-size="11.5" class="muted" data-safe-width="896" data-safe-height="16">Cross-Platform Resilience: Injects matching Linux x64 packages on-demand, resolving macOS/Windows lockfile incompatibilities</text>
+</svg>

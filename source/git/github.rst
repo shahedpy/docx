@@ -114,7 +114,8 @@ Repository administrators configure governance policies through the repository's
      - **Settings → Webhooks**
    * - **GitHub Pages**
      - Configure static web hosting served directly from an active branch
-       (e.g., ``gh-pages`` or ``docs/``).
+       or through automated continuous integration workflows. See
+       :ref:`cicd-github-pages-frontend` for automated Vite and Tailwind v4 pipelines.
      - **Settings → Pages**
    * - **Danger Zone**
      - Perform sensitive lifecycle actions: change repository visibility, transfer
@@ -730,8 +731,8 @@ The Eight Pillars of the GitHub Ecosystem
      - Open community message boards, RFC proposals, and Q&A threads.
      - Separates conversational exploration from actionable work tickets in Issues.
    * - **GitHub Pages**
-     - Static website hosting directly from a Git branch or ``/docs`` directory.
-     - Hosts project documentation sites, design guides, or portfolio applications.
+     - Static website hosting directly from a Git branch or automated Actions pipeline.
+     - Hosts documentation sites, client-side SPAs, and design libraries. See :ref:`cicd-github-pages-frontend`.
    * - **Wiki**
      - Git-backed long-form markdown documentation and knowledge base.
      - Stores developer runbooks, deployment playbooks, and onboarding guides.

@@ -183,6 +183,117 @@ Use ``print()`` for console output and ``input()`` for user input. Because
    threshold = 80
    print(f"{threshold=}")  # Output: threshold=80
 
+.. _python-triangle-area-calculation:
+
+Interactive Input and Type Conversion: Triangle Area Calculation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A fundamental programming pattern is the **Input-Process-Output (IPO)** model:
+capturing user input from the console, parsing and validating that data into
+typed representations, executing algorithmic or mathematical operations, and
+emitting the computed result to standard output.
+
+A classic implementation calculates the area of a triangle from user-provided
+base and height dimensions:
+
+.. figure:: assets/python-triangle-area-ipo-flow.svg
+   :alt: Architectural data flow of the Python triangle area calculation: standard input captures string tokens for base and height, explicit float casting converts strings to IEEE 754 floating-point numbers, the arithmetic expression 0.5 * base * height computes half the bounding rectangle, and print transmits the result to stdout.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The Input-Process-Output (IPO) architecture: interactive user input is captured as text, cast to numeric floats, evaluated geometrically, and emitted to standard output.
+
+.. code-block:: python
+
+   base = float(input("Enter value for base: "))
+   height = float(input("Enter value for height: "))
+   result = 0.5 * base * height
+   print(result)
+
+Execution Mechanics
+"""""""""""""""""""
+
+When this script executes, the CPython runtime performs four sequential phases:
+
+1. **Console Input Capture (``input()``)**:
+   The built-in ``input()`` function outputs the prompt string to standard output
+   (``sys.stdout``) and suspends execution until the user enters characters into
+   standard input (``sys.stdin``) terminated by a newline (``\n``). It **always**
+   returns the captured characters as a string (``str``), such as ``"10"`` or ``"6.5"``,
+   even if the input consists exclusively of numeric digits.
+
+2. **Explicit Type Casting (``float()``)**:
+   Python is strongly typed and does not implicitly coerce strings to numbers in
+   arithmetic expressions. Attempting ``"10" * 0.5`` raises a runtime ``TypeError``.
+   Passing the input string to ``float()`` invokes CPython's string-to-float
+   parser, which parses the ASCII string and allocates an IEEE 754 double-precision
+   (64-bit) floating-point number in memory. The variable names ``base`` and
+   ``height`` are then bound to these respective float objects.
+
+3. **Geometric Arithmetic Evaluation (``0.5 * base * height``)**:
+   The mathematical formula for the area of a triangle with base :math:`b` and
+   perpendicular height :math:`h` is:
+
+   .. math::
+
+      \text{Area} = \frac{1}{2} \times b \times h = 0.5 \times b \times h
+
+   The arithmetic operator ``*`` performs floating-point multiplication from left
+   to right (``(0.5 * base) * height``). Geometrically, a triangle occupies exactly
+   half the area of a bounding rectangle of dimensions :math:`b \times h`. The
+   computed floating-point result is bound to the identifier ``result``.
+
+4. **Standard Output Emission (``print()``)**:
+   The ``print()`` function converts the float object bound to ``result`` into a
+   human-readable string representation via ``str()`` and flushes it to
+   ``sys.stdout``, terminated by a default newline (``\n``).
+
+Production Patterns: Robust Validation and Formatting
+"""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+In production CLI scripts and reusable modules, interactive inputs must account
+for invalid inputs (such as non-numeric strings) and domain constraints (such as
+non-positive geometric lengths):
+
+.. code-block:: python
+
+   def calculate_triangle_area(base: float, height: float) -> float:
+       """Calculate the area of a triangle given its base and perpendicular height.
+
+       :param base: Length of the triangle base (must be strictly positive).
+       :param height: Perpendicular altitude of the triangle (must be strictly positive).
+       :return: Calculated geometric area.
+       :raises ValueError: If base or height are non-positive.
+       """
+       if base <= 0 or height <= 0:
+           raise ValueError(
+               f"Triangle dimensions must be strictly positive: base={base}, height={height}"
+           )
+       return 0.5 * base * height
+
+
+   def run_interactive_triangle_calculator() -> None:
+       """Run an interactive console session with defensive error handling."""
+       try:
+           raw_base = input("Enter value for base: ")
+           base = float(raw_base)
+
+           raw_height = input("Enter value for height: ")
+           height = float(raw_height)
+
+           result = calculate_triangle_area(base, height)
+           print(f"Triangle Area: {result:.2f} sq units")
+       except ValueError as err:
+           print(f"Input Error: Invalid numeric dimension ({err})")
+
+
+   if __name__ == "__main__":
+       # Verification assertions
+       assert calculate_triangle_area(10.0, 6.0) == 30.0
+       assert calculate_triangle_area(5.5, 4.0) == 11.0
+       print("All unit assertions passed.")
+
 Strings & String Operations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
