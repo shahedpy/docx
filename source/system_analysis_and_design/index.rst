@@ -13,7 +13,8 @@ when new constraints or evidence appear.
    Record testable behavior, quality targets, interfaces, and traceability.
 3. :doc:`Model the system <modeling>`. Choose diagrams that answer specific
    questions about users, data movement, data relationships, or component
-   interactions.
+   interactions, including :ref:`Use Case Diagrams <use-case-diagram>` for
+   behavioral scope and :ref:`Class Diagrams <class-diagram>` for domain contracts.
 4. :doc:`Follow the engineering roadmap <roadmap>`. Master the 4-phase, 20-milestone
    curriculum from hardware and networking to distributed consensus and cloud tiers.
 5. :doc:`Design the system <system_design>`. Set architecture and
@@ -55,6 +56,8 @@ copies of the same guidance.
    * - Requirements and scope
      - :doc:`System Analysis <system_analysis>` and the
        :doc:`Software Requirements Specification <software_requirements_specification>`
+   * - System modeling, Use Case, and Class diagrams
+     - :doc:`Modeling and Diagrams <modeling>`
    * - Capacity estimation and performance planning
      - :ref:`Capacity Planning and Performance Optimization <system-design-capacity-planning>`
    * - API and interface design

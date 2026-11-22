@@ -98,7 +98,9 @@ decision and its verification method. For the booking example:
 
 Continue with the :doc:`Software Requirements Specification
 <software_requirements_specification>` to record testable obligations and
-traceability, then :doc:`modeling <modeling>` to express boundaries and data
-relationships and :doc:`System Design <system_design>` for
-architecture and detailed trade-offs. For delivery process choices, see
+traceability, then :doc:`modeling <modeling>` to express boundaries and domain
+relationships (including :ref:`Use Case Diagrams <use-case-diagram>` for
+behavioral scope and :ref:`Class Diagrams <class-diagram>` for domain entities)
+and :doc:`System Design <system_design>` for architecture and detailed
+trade-offs. For delivery process choices, see
 :doc:`SDLC models <../software_engineering/sdlc_models>`.

@@ -11,7 +11,9 @@ requirements; its level of formality depends on the project and its obligations.
 
 Start with :doc:`system analysis <system_analysis>` to identify the problem,
 stakeholders, and system boundary. Use this guide to turn the findings into a
-reviewable specification, then continue to :doc:`modeling <modeling>` and
+reviewable specification, then continue to :doc:`system modeling <modeling>`
+(formalizing functional scope with :ref:`Use Case Diagrams <use-case-diagram>`
+and structural contracts with :ref:`Class Diagrams <class-diagram>`) and
 :doc:`system design <system_design>`.
 
 Purpose and place in the life cycle

@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="100%" height="100%" role="img" aria-labelledby="title-use-case desc-use-case">
+  <title id="title-use-case">Use Case Diagram Architecture: System Boundary and Behavioral Contracts</title>
+  <desc id="desc-use-case">Architectural Use Case Diagram specifying the system boundary for a Clinical Appointment and Telehealth Platform. Primary human actors on the left include Patient and Clinician. Inside the system boundary are core use cases including Search Available Slots, Book Appointment Slot, and Cancel or Reschedule Booking, linked via UML include and extend relationships to Authenticate, Validate Insurance, and Configure Telehealth Room. Secondary supporting systems on the right include Calendar Sync, Payment Gateway, and Notification Dispatcher.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-accent-text: #ffffff;
+        --badge-success-text: #ffffff;
+        --badge-purple-text: #ffffff;
+        --badge-amber-text: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172554;
+          --diagram-text: #f8fafc;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a8a;
+          --diagram-accent-border: #3b82f6;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #064e3b;
+          --diagram-success-border: #059669;
+          --diagram-purple: #c084fc;
+          --diagram-purple-bg: #3b0764;
+          --diagram-purple-border: #9333ea;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #451a03;
+          --diagram-amber-border: #d97706;
+          --badge-accent-text: #0f172a;
+          --badge-success-text: #022c22;
+          --badge-purple-text: #1e1b4b;
+          --badge-amber-text: #451a03;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172554;
+        --diagram-text: #f8fafc;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a8a;
+        --diagram-accent-border: #3b82f6;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #064e3b;
+        --diagram-success-border: #059669;
+        --diagram-purple: #c084fc;
+        --diagram-purple-bg: #3b0764;
+        --diagram-purple-border: #9333ea;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #451a03;
+        --diagram-amber-border: #d97706;
+        --badge-accent-text: #0f172a;
+        --badge-success-text: #022c22;
+        --badge-purple-text: #1e1b4b;
+        --badge-amber-text: #451a03;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-accent-text: #ffffff;
+        --badge-success-text: #ffffff;
+        --badge-purple-text: #ffffff;
+        --badge-amber-text: #ffffff;
+      }
+      .anim-packet {
+        animation: flowPacket 3s linear infinite;
+      }
+      @keyframes flowPacket {
+        0% { stroke-dashoffset: 48; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-packet, circle[cx] animateMotion {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-dot {
+          display: none !important;
+        }
+      }
+    </style>
+    <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-line)"/>
+    </marker>
+    <marker id="arrow-include" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arrow-extend" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="960" height="480" rx="10" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title Bar -->
+  <g id="title-group">
+    <rect x="20" y="12" width="920" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="36" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--diagram-text)" letter-spacing="0.02em">USE CASE ARCHITECTURE: SYSTEM BOUNDARY &amp; BEHAVIORAL CONTRACTS</text>
+    <text x="924" y="37" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-muted)">Clinical Appointment &amp; Telehealth Platform (UML 2.5)</text>
+  </g>
+
+  <!-- Left Column: Primary Actors -->
+  <!-- Actor 1: Patient / Client -->
+  <g id="actor-patient" transform="translate(25, 75)">
+    <rect width="150" height="155" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <circle cx="75" cy="36" r="14" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <!-- Body line connected firmly into head circle at y=46 -->
+    <line x1="75" y1="46" x2="75" y2="86" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="48" y1="64" x2="102" y2="64" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="75" y1="86" x2="52" y2="116" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="75" y1="86" x2="98" y2="116" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="75" y="133" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text)">Patient / Client</text>
+    <rect x="27" y="138" width="96" height="14" rx="3" fill="var(--diagram-accent-bg)"/>
+    <text x="75" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-accent)">PRIMARY ACTOR</text>
+  </g>
+
+  <!-- Actor 2: Clinician / Doctor -->
+  <g id="actor-clinician" transform="translate(25, 245)">
+    <rect width="150" height="155" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <circle cx="75" cy="36" r="14" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="2"/>
+    <!-- Body line connected firmly into head circle at y=46 -->
+    <line x1="75" y1="46" x2="75" y2="86" stroke="var(--diagram-success)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="48" y1="64" x2="102" y2="64" stroke="var(--diagram-success)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="75" y1="86" x2="52" y2="116" stroke="var(--diagram-success)" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="75" y1="86" x2="98" y2="116" stroke="var(--diagram-success)" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="75" y="133" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text)">Clinician / Doctor</text>
+    <rect x="23" y="138" width="104" height="14" rx="3" fill="var(--diagram-success-bg)"/>
+    <text x="75" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success)">PRACTITIONER ACTOR</text>
+  </g>
+
+  <!-- Center: System Boundary Container -->
+  <g id="system-boundary-group">
+    <rect x="195" y="68" width="565" height="342" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <rect x="207" y="78" width="295" height="20" rx="4" fill="var(--diagram-accent-bg)"/>
+    <text x="215" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" letter-spacing="0.03em">SYSTEM BOUNDARY: Telehealth &amp; Clinical Platform</text>
+    <rect x="615" y="78" width="133" height="20" rx="4" fill="var(--diagram-surface-subtle)"/>
+    <text x="681" y="92" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-muted)">Internal System Scope</text>
+  </g>
+
+  <!-- Connectors (Rendered under use cases, with exact boundary contacts) -->
+  <g id="connector-lines">
+    <!-- Patient to UC1 (Search Available Slots: x=230, y=130) -->
+    <path id="conn-patient-uc1" d="M 175 130 L 230 130" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+    <!-- Patient to UC2 (Book Appointment Slot: x=220, y=205) -->
+    <path id="conn-patient-uc2" d="M 175 155 L 195 155 Q 205 155 205 165 L 205 195 Q 205 205 215 205 L 220 205" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+    <!-- Patient to UC3 (Cancel / Reschedule Booking: x=223, y=280) -->
+    <path id="conn-patient-uc3" d="M 175 180 L 185 180 Q 195 180 195 190 L 195 270 Q 195 280 205 280 L 223 280" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+
+    <!-- Clinician to UC3 (Cancel / Reschedule Booking: x=223, y=280) -->
+    <path id="conn-clinician-uc3" d="M 175 305 L 185 305 Q 195 305 195 295 L 195 290 Q 195 280 205 280 L 223 280" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+    <!-- Clinician to UC4 (Manage Practitioner Schedule: x=223, y=355) -->
+    <path id="conn-clinician-uc4" d="M 175 355 L 223 355" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+
+    <!-- UC2 to UC-AUTH (<<include>>): Exactly touches UC-AUTH perimeter at (543, 138) -->
+    <path id="conn-uc2-auth" d="M 424 196 L 543 138" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-include)"/>
+    <!-- UC2 to UC-INS (<<include>>): Exactly touches UC-INS perimeter at (537, 205) -->
+    <path id="conn-uc2-ins" d="M 430 205 L 537 205" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-include)"/>
+    <!-- UC-TELE to UC2 (<<extend>>): Exactly touches UC2 perimeter at (424, 214) from (541, 272) -->
+    <path id="conn-tele-uc2" d="M 541 272 L 424 214" stroke="var(--diagram-purple)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow-extend)"/>
+
+    <!-- Search/Book to Secondary Actor: Calendar Sync (x=780, y=120) - Arches gracefully above UC-AUTH -->
+    <path id="conn-uc1-calendar" d="M 410 120 Q 560 78 780 120" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow-default)"/>
+    <!-- UC2 to Secondary Actor: Payment Gateway (x=780, y=238) -->
+    <path id="conn-uc2-payment" d="M 425 215 Q 600 245 780 238" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow-default)"/>
+    <!-- UC3 to Secondary Actor: Notification Engine (x=780, y=348) -->
+    <path id="conn-uc3-notification" d="M 427 285 Q 600 330 780 348" stroke="var(--diagram-line)" stroke-width="1.5" fill="none" marker-end="url(#arrow-default)"/>
+  </g>
+
+  <!-- Included and Extended Relationship Pills (Centered on path segments) -->
+  <g id="relationship-labels">
+    <g transform="translate(452, 158)">
+      <rect width="62" height="17" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="31" y="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-accent)">«include»</text>
+    </g>
+    <g transform="translate(452, 196)">
+      <rect width="62" height="17" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="31" y="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-accent)">«include»</text>
+    </g>
+    <g transform="translate(452, 235)">
+      <rect width="62" height="17" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text x="31" y="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-purple)">«extend»</text>
+    </g>
+  </g>
+
+  <!-- Inside System Boundary: Core Use Cases (Ellipses with text) -->
+  <!-- UC 1: Search Available Slots -->
+  <g id="uc-search" transform="translate(325, 130)">
+    <ellipse cx="0" cy="0" rx="95" ry="22" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="650" fill="var(--diagram-text)">Search Available Slots</text>
+  </g>
+
+  <!-- UC 2: Book Appointment Slot (Base Use Case) -->
+  <g id="uc-book" transform="translate(325, 205)">
+    <ellipse cx="0" cy="0" rx="105" ry="26" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <text x="0" y="-3" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-accent)">Book Appointment Slot</text>
+    <text x="0" y="11" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-muted)">pt: onTelehealthRequested</text>
+  </g>
+
+  <!-- UC 3: Cancel / Reschedule Booking -->
+  <g id="uc-cancel" transform="translate(325, 280)">
+    <ellipse cx="0" cy="0" rx="102" ry="22" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="650" fill="var(--diagram-text)">Cancel / Reschedule Booking</text>
+  </g>
+
+  <!-- UC 4: Manage Practitioner Schedule -->
+  <g id="uc-schedule" transform="translate(325, 355)">
+    <ellipse cx="0" cy="0" rx="102" ry="22" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="650" fill="var(--diagram-text)">Manage Practitioner Schedule</text>
+  </g>
+
+  <!-- UC AUTH: Authenticate & Verify Identity (Included) -->
+  <g id="uc-auth" transform="translate(635, 130)">
+    <ellipse cx="0" cy="0" rx="98" ry="22" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="650" fill="var(--diagram-text)">Authenticate &amp; Verify Identity</text>
+  </g>
+
+  <!-- UC INS: Validate Insurance Eligibility (Included) -->
+  <g id="uc-insurance" transform="translate(635, 205)">
+    <ellipse cx="0" cy="0" rx="98" ry="22" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    <text x="0" y="4" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="650" fill="var(--diagram-text)">Validate Insurance Eligibility</text>
+  </g>
+
+  <!-- UC TELE: Configure Telehealth Video (Extended) -->
+  <g id="uc-telehealth" transform="translate(635, 280)">
+    <ellipse cx="0" cy="0" rx="100" ry="24" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-purple)">Configure Telehealth Video</text>
+    <text x="0" y="11" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.8" font-weight="600" fill="var(--diagram-muted)">[guard: is_virtual == true]</text>
+  </g>
+
+  <!-- Right Column: Secondary Supporting Systems -->
+  <!-- Secondary Actor 1: Calendar Sync -->
+  <g id="actor-calendar" transform="translate(780, 85)">
+    <rect width="155" height="85" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="10" y="10" width="86" height="16" rx="3" fill="var(--diagram-surface-subtle)"/>
+    <text x="53" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--diagram-muted)">«secondary actor»</text>
+    <text x="12" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text)">Calendar Sync</text>
+    <text x="12" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-muted)">CalDAV / Exchange API</text>
+    <text x="12" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent)">Syncs slot reservations</text>
+  </g>
+
+  <!-- Secondary Actor 2: Payment Gateway -->
+  <g id="actor-payment" transform="translate(780, 195)">
+    <rect width="155" height="85" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="10" y="10" width="86" height="16" rx="3" fill="var(--diagram-surface-subtle)"/>
+    <text x="53" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--diagram-muted)">«secondary actor»</text>
+    <text x="12" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text)">Payment Gateway</text>
+    <text x="12" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-muted)">PCI-DSS / Stripe Vault</text>
+    <text x="12" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent)">Authorizes copay / fee</text>
+  </g>
+
+  <!-- Secondary Actor 3: Notification Dispatcher -->
+  <g id="actor-notification" transform="translate(780, 305)">
+    <rect width="155" height="85" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="10" y="10" width="86" height="16" rx="3" fill="var(--diagram-surface-subtle)"/>
+    <text x="53" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="700" fill="var(--diagram-muted)">«secondary actor»</text>
+    <text x="12" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="750" fill="var(--diagram-text)">Notification Engine</text>
+    <text x="12" y="61" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="500" fill="var(--diagram-muted)">SMS, Email &amp; Web Push</text>
+    <text x="12" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="600" fill="var(--diagram-accent)">Sends confirmation alerts</text>
+  </g>
+
+  <!-- Guided Animated Packet Dots (Aligned to exact paths) -->
+  <g id="flow-dots">
+    <!-- Dot on Book to Auth -->
+    <circle class="flow-dot" r="3.5" fill="var(--diagram-accent)">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 424 196 L 543 138"/>
+    </circle>
+    <!-- Dot on Book to Insurance -->
+    <circle class="flow-dot" r="3.5" fill="var(--diagram-accent)">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 430 205 L 537 205"/>
+    </circle>
+    <!-- Dot on Telehealth to Book -->
+    <circle class="flow-dot" r="3.5" fill="var(--diagram-purple)">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 541 272 L 424 214"/>
+    </circle>
+    <!-- Dot on Book to Payment Gateway -->
+    <circle class="flow-dot" r="3.5" fill="var(--diagram-line)">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 425 215 Q 600 245 780 238"/>
+    </circle>
+  </g>
+
+  <!-- Bottom Legend / Architecture Key -->
+  <g id="legend-rail" transform="translate(20, 422)">
+    <rect width="920" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Pillar 1: Association -->
+    <g transform="translate(25, 12)">
+      <line x1="0" y1="10" x2="28" y2="10" stroke="var(--diagram-line)" stroke-width="2"/>
+      <text x="38" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text)">Association Line</text>
+      <text x="38" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="8.2" font-weight="500" fill="var(--diagram-muted)">Actor interacts with boundary goal</text>
+    </g>
+
+    <!-- Pillar 2: <<include>> -->
+    <g transform="translate(255, 12)">
+      <line x1="0" y1="10" x2="24" y2="10" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow-include)"/>
+      <text x="38" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)">«include» Dependency</text>
+      <text x="38" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="8.2" font-weight="500" fill="var(--diagram-muted)">Mandatory reusable sub-routine</text>
+    </g>
+
+    <!-- Pillar 3: <<extend>> -->
+    <g transform="translate(490, 12)">
+      <line x1="0" y1="10" x2="24" y2="10" stroke="var(--diagram-purple)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arrow-extend)"/>
+      <text x="38" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-purple)">«extend» Branch</text>
+      <text x="38" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="8.2" font-weight="500" fill="var(--diagram-muted)">Conditional branch upon extension point</text>
+    </g>
+
+    <!-- Pillar 4: System Boundary -->
+    <g transform="translate(730, 12)">
+      <rect x="0" y="2" width="28" height="16" rx="3" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="36" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text)">System Boundary</text>
+      <text x="36" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="8.2" font-weight="500" fill="var(--diagram-muted)">Internal software vs. external actors</text>
+    </g>
+  </g>
+</svg>

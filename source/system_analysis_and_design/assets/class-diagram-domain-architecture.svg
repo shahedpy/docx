@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="100%" height="100%" role="img" aria-labelledby="title-class-diagram desc-class-diagram">
+  <title id="title-class-diagram">Class Diagram Architecture: Domain Entities and Structural Contracts</title>
+  <desc id="desc-class-diagram">UML Class Diagram specifying domain entities, visibility modifiers, and object-oriented relationships for a Clinical Appointment and Telehealth system. Abstract User class specializes into Patient and Practitioner via generalization. Central AppointmentBooking aggregate root is connected to Patient and Practitioner through association with multiplicities, owns AppointmentSlot and ConsultationNote via composition, links to PaymentReceipt via aggregation, and depends on NotificationService via realization.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-accent-text: #ffffff;
+        --badge-success-text: #ffffff;
+        --badge-purple-text: #ffffff;
+        --badge-amber-text: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0f172a;
+          --diagram-surface: #1e293b;
+          --diagram-surface-subtle: #172554;
+          --diagram-text: #f8fafc;
+          --diagram-muted: #94a3b8;
+          --diagram-border: #334155;
+          --diagram-line: #94a3b8;
+          --diagram-accent: #60a5fa;
+          --diagram-accent-bg: #1e3a8a;
+          --diagram-accent-border: #3b82f6;
+          --diagram-success: #34d399;
+          --diagram-success-bg: #064e3b;
+          --diagram-success-border: #059669;
+          --diagram-purple: #c084fc;
+          --diagram-purple-bg: #3b0764;
+          --diagram-purple-border: #9333ea;
+          --diagram-amber: #fbbf24;
+          --diagram-amber-bg: #451a03;
+          --diagram-amber-border: #d97706;
+          --badge-accent-text: #0f172a;
+          --badge-success-text: #022c22;
+          --badge-purple-text: #1e1b4b;
+          --badge-amber-text: #451a03;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0f172a;
+        --diagram-surface: #1e293b;
+        --diagram-surface-subtle: #172554;
+        --diagram-text: #f8fafc;
+        --diagram-muted: #94a3b8;
+        --diagram-border: #334155;
+        --diagram-line: #94a3b8;
+        --diagram-accent: #60a5fa;
+        --diagram-accent-bg: #1e3a8a;
+        --diagram-accent-border: #3b82f6;
+        --diagram-success: #34d399;
+        --diagram-success-bg: #064e3b;
+        --diagram-success-border: #059669;
+        --diagram-purple: #c084fc;
+        --diagram-purple-bg: #3b0764;
+        --diagram-purple-border: #9333ea;
+        --diagram-amber: #fbbf24;
+        --diagram-amber-bg: #451a03;
+        --diagram-amber-border: #d97706;
+        --badge-accent-text: #0f172a;
+        --badge-success-text: #022c22;
+        --badge-purple-text: #1e1b4b;
+        --badge-amber-text: #451a03;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #f8fafc;
+        --diagram-surface: #ffffff;
+        --diagram-surface-subtle: #f1f5f9;
+        --diagram-text: #0f172a;
+        --diagram-muted: #475569;
+        --diagram-border: #cbd5e1;
+        --diagram-line: #64748b;
+        --diagram-accent: #0f6cbd;
+        --diagram-accent-bg: #eff6ff;
+        --diagram-accent-border: #93c5fd;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ecfdf5;
+        --diagram-success-border: #6ee7b7;
+        --diagram-purple: #7c3aed;
+        --diagram-purple-bg: #f5f3ff;
+        --diagram-purple-border: #c4b5fd;
+        --diagram-amber: #b45309;
+        --diagram-amber-bg: #fffbeb;
+        --diagram-amber-border: #fcd34d;
+        --badge-accent-text: #ffffff;
+        --badge-success-text: #ffffff;
+        --badge-purple-text: #ffffff;
+        --badge-amber-text: #ffffff;
+      }
+      .anim-packet {
+        animation: flowPacket 3s linear infinite;
+      }
+      @keyframes flowPacket {
+        0% { stroke-dashoffset: 48; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-packet, circle[cx] animateMotion {
+          animation: none !important;
+          stroke-dasharray: none !important;
+        }
+        .flow-dot {
+          display: none !important;
+        }
+      }
+    </style>
+    <!-- Hollow Triangle Marker for Generalization and Realization -->
+    <marker id="marker-generalization" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <polygon points="1,1 9,5 1,9" fill="var(--diagram-surface)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+    </marker>
+    <!-- Open Arrow Marker for Dependency -->
+    <marker id="marker-dependency" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="980" height="540" rx="10" fill="var(--diagram-bg)"/>
+
+  <!-- Top Title Bar -->
+  <g id="title-group-class">
+    <rect x="20" y="12" width="940" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="36" y="37" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="750" fill="var(--diagram-text)" letter-spacing="0.02em">CLASS DIAGRAM: DOMAIN ENTITIES &amp; STRUCTURAL CONTRACTS</text>
+    <text x="944" y="37" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-muted)">Clinical Consultation &amp; Billing Domain (UML 2.5)</text>
+  </g>
+
+  <!-- Connector Lines (Drawn before cards so headers/borders sit cleanly in front) -->
+  <g id="class-connectors">
+    <!-- Generalization: Patient to User -->
+    <line x1="250" y1="111" x2="390" y2="111" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#marker-generalization)"/>
+    <!-- Generalization: Practitioner to User -->
+    <line x1="730" y1="111" x2="590" y2="111" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#marker-generalization)"/>
+
+    <!-- Association: Patient to AppointmentBooking (enters at y=232) -->
+    <path id="path-assoc-patient-booking" d="M 155 157 L 155 227 Q 155 232 165 232 L 365 232" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+    <!-- Association: Practitioner to AppointmentBooking (enters at y=232) -->
+    <path id="path-assoc-doctor-booking" d="M 825 157 L 825 227 Q 825 232 815 232 L 615 232" stroke="var(--diagram-line)" stroke-width="1.5" fill="none"/>
+
+    <!-- Composition: AppointmentBooking to AppointmentSlot (Solid Diamond at Booking) -->
+    <line x1="365" y1="270" x2="250" y2="270" stroke="var(--diagram-line)" stroke-width="1.5"/>
+    <!-- Composition Diamond Polygon at (365, 270) -->
+    <polygon points="365,270 357,265 349,270 357,275" fill="var(--diagram-line)" stroke="var(--diagram-line)" stroke-width="1"/>
+
+    <!-- Aggregation: AppointmentBooking to PaymentReceipt (Hollow Diamond at Booking) -->
+    <line x1="615" y1="270" x2="730" y2="270" stroke="var(--diagram-line)" stroke-width="1.5"/>
+    <!-- Aggregation Diamond Polygon at (615, 270) -->
+    <polygon points="615,270 623,265 631,270 623,275" fill="var(--diagram-surface)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+
+    <!-- Composition: AppointmentBooking to ConsultationNote (Solid Diamond at Booking) -->
+    <line x1="490" y1="347" x2="490" y2="365" stroke="var(--diagram-line)" stroke-width="1.5"/>
+    <polygon points="490,347 485,355 490,363 495,355" fill="var(--diagram-line)" stroke="var(--diagram-line)" stroke-width="1"/>
+
+    <!-- Realization: EmailSmsNotifier to NotificationService (from y=415 up to y=403) -->
+    <line x1="825" y1="415" x2="825" y2="403" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#marker-generalization)"/>
+
+    <!-- Dependency: AppointmentBooking to NotificationService (enters at y=374) -->
+    <path id="path-dep-booking-notify" d="M 615 315 Q 672 315 672 374 L 730 374" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#marker-dependency)"/>
+  </g>
+
+  <!-- Multiplicity Labels (Carefully positioned to avoid all lines and diamonds) -->
+  <g id="multiplicity-labels" font-family="system-ui, -apple-system, monospace" font-size="9" font-weight="700" fill="var(--diagram-text)">
+    <!-- Patient assoc -->
+    <text x="163" y="175">1</text>
+    <text x="336" y="226">0..*</text>
+    <!-- Doctor assoc -->
+    <text x="808" y="175">1</text>
+    <text x="622" y="226">0..*</text>
+    <!-- Slot composition -->
+    <text x="332" y="263">1</text>
+    <text x="256" y="263">1..1</text>
+    <!-- Receipt aggregation -->
+    <text x="638" y="263">1</text>
+    <text x="704" y="263">0..1</text>
+    <!-- Note composition (placed clear of line and diamond) -->
+    <text x="502" y="360">0..*</text>
+  </g>
+
+  <!-- Dependency Label Pill (Cleanly positioned above the curve) -->
+  <g transform="translate(648, 335)">
+    <rect width="48" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="24" y="11" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="750" fill="var(--diagram-accent)">«uses»</text>
+  </g>
+
+  <!-- Class 1: User (Abstract Base Class) -->
+  <g id="class-user" transform="translate(390, 65)">
+    <rect width="200" height="92" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 192 0 Q 200 0 200 8 L 200 24 L 0 24 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="100" y="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-style="italic" font-weight="600" fill="var(--diagram-muted)">«abstract»</text>
+    <text x="100" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-text)">User</text>
+    <line x1="0" y1="24" x2="200" y2="24" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="10" y="37" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- id: UUID</text>
+    <text x="10" y="49" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- fullName: String</text>
+    <text x="10" y="61" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- email: String</text>
+    <line x1="0" y1="68" x2="200" y2="68" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="10" y="82" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ authenticate(): boolean</text>
+    <rect width="200" height="92" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 2: Patient (Specialization of User) -->
+  <g id="class-patient" transform="translate(60, 65)">
+    <rect width="190" height="92" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--diagram-accent-bg)"/>
+    <text x="95" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)">Patient</text>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text x="10" y="38" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- medicalRecordId: String</text>
+    <text x="10" y="51" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- insurancePolicyNo: String</text>
+    <line x1="0" y1="64" x2="190" y2="64" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="10" y="78" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ requestBooking(): Booking</text>
+    <rect width="190" height="92" rx="8" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 3: Practitioner (Specialization of User) -->
+  <g id="class-practitioner" transform="translate(730, 65)">
+    <rect width="190" height="92" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--diagram-success-bg)"/>
+    <text x="95" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-success)">Practitioner / Doctor</text>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="10" y="38" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- licenseNumber: String</text>
+    <text x="10" y="51" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- specialty: Specialty</text>
+    <line x1="0" y1="64" x2="190" y2="64" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="10" y="78" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ configureSchedule(): void</text>
+    <rect width="190" height="92" rx="8" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 4: AppointmentBooking (Central Aggregate Root) -->
+  <g id="class-booking" transform="translate(365, 195)">
+    <rect width="250" height="152" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 26 L 0 26 Z" fill="var(--diagram-accent-bg)"/>
+    <text x="125" y="12" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8" font-weight="600" fill="var(--diagram-accent)">«aggregate root»</text>
+    <text x="125" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-accent)">AppointmentBooking</text>
+    <line x1="0" y1="26" x2="250" y2="26" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <!-- Attributes -->
+    <text x="10" y="40" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- bookingRef: String</text>
+    <text x="10" y="53" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- scheduledTime: ZonedDateTime</text>
+    <text x="10" y="66" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- status: BookingStatus</text>
+    <text x="10" y="79" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- isVirtual: boolean</text>
+    <line x1="0" y1="87" x2="250" y2="87" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Operations -->
+    <text x="10" y="103" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ confirm(receipt: Receipt): void</text>
+    <text x="10" y="118" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ reschedule(slot: Slot): boolean</text>
+    <text x="10" y="133" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ cancel(reason: String): void</text>
+    <rect width="250" height="152" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="2"/>
+  </g>
+
+  <!-- Class 5: AppointmentSlot (Composed Part of Booking - height 126 for comfortable padding) -->
+  <g id="class-slot" transform="translate(60, 210)">
+    <rect width="190" height="126" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="95" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-text)">AppointmentSlot</text>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Attributes -->
+    <text x="10" y="38" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- slotId: UUID</text>
+    <text x="10" y="51" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- startTime: Instant</text>
+    <text x="10" y="64" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- durationMinutes: int</text>
+    <text x="10" y="77" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- isReserved: boolean</text>
+    <line x1="0" y1="85" x2="190" y2="85" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Operations with generous breathing room -->
+    <text x="10" y="99" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ lock(ttlSec: int): boolean</text>
+    <text x="10" y="112" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ release(): void</text>
+    <rect width="190" height="126" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 6: PaymentReceipt (Aggregated Record - height 126 for symmetry) -->
+  <g id="class-receipt" transform="translate(730, 210)">
+    <rect width="190" height="126" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="95" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-text)">PaymentReceipt</text>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Attributes -->
+    <text x="10" y="38" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- transactionId: String</text>
+    <text x="10" y="51" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- amount: BigDecimal</text>
+    <text x="10" y="64" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- authorizationCode: String</text>
+    <line x1="0" y1="74" x2="190" y2="74" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Operations with generous breathing room -->
+    <text x="10" y="92" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ capture(): boolean</text>
+    <text x="10" y="108" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">+ issueRefund(): boolean</text>
+    <rect width="190" height="126" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 7: BookingStatus (Enum - height 88) -->
+  <g id="class-enum-status" transform="translate(60, 365)">
+    <rect width="190" height="88" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 182 0 Q 190 0 190 8 L 190 24 L 0 24 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="95" y="11" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-muted)">«enumeration»</text>
+    <text x="95" y="20" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">BookingStatus</text>
+    <line x1="0" y1="24" x2="190" y2="24" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="10" y="38" font-family="monospace" font-size="8" fill="var(--diagram-text)">PENDING</text>
+    <text x="10" y="50" font-family="monospace" font-size="8" fill="var(--diagram-text)">CONFIRMED</text>
+    <text x="10" y="62" font-family="monospace" font-size="8" fill="var(--diagram-text)">CANCELLED</text>
+    <text x="10" y="74" font-family="monospace" font-size="8" fill="var(--diagram-text)">COMPLETED</text>
+    <rect width="190" height="88" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 8: ConsultationNote (Composed Part - height 88) -->
+  <g id="class-note" transform="translate(365, 365)">
+    <rect width="250" height="88" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 242 0 Q 250 0 250 8 L 250 24 L 0 24 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="125" y="11" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-muted)">«entity»</text>
+    <text x="125" y="20" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text)">ConsultationNote</text>
+    <line x1="0" y1="24" x2="250" y2="24" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="10" y="38" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- noteId: UUID</text>
+    <text x="10" y="51" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- clinicalSummary: String</text>
+    <text x="10" y="64" font-family="monospace" font-size="8.5" fill="var(--diagram-text)">- recordedAt: Instant</text>
+    <rect width="250" height="88" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 9: NotificationService (Interface - height 58 with declared operations) -->
+  <g id="class-interface-notify" transform="translate(730, 345)">
+    <rect width="190" height="58" rx="6" fill="var(--diagram-surface)"/>
+    <path d="M 0 6 Q 0 0 6 0 L 184 0 Q 190 0 190 6 L 190 25 L 0 25 Z" fill="var(--diagram-purple-bg)"/>
+    <text x="95" y="11" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="600" fill="var(--diagram-purple)">«interface»</text>
+    <text x="95" y="21" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">NotificationService</text>
+    <line x1="0" y1="25" x2="190" y2="25" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Explicit Operation declared on interface -->
+    <text x="10" y="42" font-family="monospace" font-size="8" fill="var(--diagram-text)">+ dispatch(msg: Message): void</text>
+    <rect width="190" height="58" rx="6" fill="none" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Class 10: EmailSmsNotifier (Implementation - height 52 with comfortable breathing room) -->
+  <g id="class-impl-notify" transform="translate(730, 415)">
+    <rect width="190" height="52" rx="6" fill="var(--diagram-surface)"/>
+    <path d="M 0 6 Q 0 0 6 0 L 184 0 Q 190 0 190 6 L 190 22 L 0 22 Z" fill="var(--diagram-surface-subtle)"/>
+    <text x="95" y="16" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">EmailSmsNotifier</text>
+    <line x1="0" y1="22" x2="190" y2="22" stroke="var(--diagram-border)" stroke-width="1"/>
+    <!-- Operation fully contained with 12px bottom clearance -->
+    <text x="10" y="39" font-family="monospace" font-size="8" fill="var(--diagram-text)">+ dispatch(msg: Message): void</text>
+    <rect width="190" height="52" rx="6" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Bottom Legend / Relationship Key (Carefully spaced to keep text inside the rail) -->
+  <g id="legend-rail-class" transform="translate(20, 474)">
+    <rect width="940" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Legend 1: Generalization (x=20) -->
+    <g transform="translate(20, 12)">
+      <line x1="0" y1="10" x2="22" y2="10" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#marker-generalization)"/>
+      <text x="32" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">Generalization</text>
+      <text x="32" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="7.8" font-weight="500" fill="var(--diagram-muted)">Inheritance (is-a)</text>
+    </g>
+
+    <!-- Legend 2: Realization (x=195) -->
+    <g transform="translate(195, 12)">
+      <line x1="0" y1="10" x2="22" y2="10" stroke="var(--diagram-line)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#marker-generalization)"/>
+      <text x="32" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">Realization</text>
+      <text x="32" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="7.8" font-weight="500" fill="var(--diagram-muted)">Interface implementation</text>
+    </g>
+
+    <!-- Legend 3: Composition (x=380) -->
+    <g transform="translate(380, 12)">
+      <line x1="16" y1="10" x2="32" y2="10" stroke="var(--diagram-line)" stroke-width="1.5"/>
+      <polygon points="16,10 8,6 0,10 8,14" fill="var(--diagram-line)" stroke="var(--diagram-line)" stroke-width="1"/>
+      <text x="38" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">Composition</text>
+      <text x="38" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="7.8" font-weight="500" fill="var(--diagram-muted)">Strong part-of, cascade delete</text>
+    </g>
+
+    <!-- Legend 4: Aggregation (x=570) -->
+    <g transform="translate(570, 12)">
+      <line x1="16" y1="10" x2="32" y2="10" stroke="var(--diagram-line)" stroke-width="1.5"/>
+      <polygon points="16,10 8,6 0,10 8,14" fill="var(--diagram-surface)" stroke="var(--diagram-line)" stroke-width="1.5"/>
+      <text x="38" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text)">Aggregation</text>
+      <text x="38" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="7.8" font-weight="500" fill="var(--diagram-muted)">Weak has-a, independent lifecycle</text>
+    </g>
+
+    <!-- Legend 5: Dependency (x=760 - fully contained with 25px safe clearance before right edge) -->
+    <g transform="translate(760, 12)">
+      <line x1="0" y1="10" x2="22" y2="10" stroke="var(--diagram-accent)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#marker-dependency)"/>
+      <text x="30" y="8" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-accent)">Dependency</text>
+      <text x="30" y="19" font-family="system-ui, -apple-system, sans-serif" font-size="7.8" font-weight="500" fill="var(--diagram-muted)">Transient method «uses»</text>
+    </g>
+  </g>
+</svg>
