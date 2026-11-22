@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Transaction Schedules, Conflict Serializability, and Precedence Graphs</title>
+  <desc id="desc">Visual diagram demonstrating interleaved transaction schedules, conflict operations, precedence graph cycle detection for conflict serializability, and recoverable schedule constraints.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 24)">
+    <text class="font-sans" x="0" y="0" font-size="18" font-weight="800" fill="var(--diagram-title)">SCHEDULES, CONFLICT SERIALIZABILITY &amp; PRECEDENCE GRAPHS</text>
+    <text class="font-sans" x="0" y="20" font-size="12" fill="var(--diagram-text-muted)">Testing concurrent execution schedules for equivalent serializability via conflict graph cycle detection</text>
+  </g>
+
+  <!-- Left Column: Interleaved Schedule Timeline (x = 30, y = 58, w = 430, h = 250) -->
+  <g transform="translate(30, 58)" filter="url(#card-shadow)">
+    <rect width="430" height="250" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="430" height="32" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="26" width="430" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="430" y2="32" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="18" y="21" font-size="11" font-weight="800" fill="var(--diagram-title)">INTERLEAVED CONCURRENT SCHEDULE (S)</text>
+
+    <!-- Timeline operations -->
+    <g transform="translate(20, 50)">
+      <!-- T1 row -->
+      <rect x="0" y="0" width="65" height="24" rx="4" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)"/>
+      <text class="font-mono" x="12" y="16" font-size="11" font-weight="700" fill="var(--diagram-primary)">T1</text>
+      <text class="font-mono" x="80" y="16" font-size="11" fill="var(--diagram-text)">R(X)</text>
+      <text class="font-mono" x="280" y="16" font-size="11" fill="var(--diagram-text)">W(Y)</text>
+
+      <!-- T2 row -->
+      <rect x="0" y="44" width="65" height="24" rx="4" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)"/>
+      <text class="font-mono" x="12" y="60" font-size="11" font-weight="700" fill="var(--diagram-purple)">T2</text>
+      <text class="font-mono" x="170" y="60" font-size="11" fill="var(--diagram-text)">W(X)</text>
+      <text class="font-mono" x="230" y="60" font-size="11" fill="var(--diagram-text)">R(Y)</text>
+
+      <!-- Timeline Arrow -->
+      <line x1="75" y1="90" x2="380" y2="90" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <polygon points="380,90 372,86 372,94" fill="var(--diagram-border)"/>
+      <text class="font-sans" x="75" y="106" font-size="9" fill="var(--diagram-text-muted)">Time sequence →</text>
+
+      <!-- Conflict Explanations -->
+      <g transform="translate(0, 115)">
+        <rect width="390" height="68" rx="6" fill="var(--diagram-danger-bg)" stroke="var(--diagram-danger)" stroke-width="1"/>
+        <text class="font-sans" x="12" y="18" font-size="10.5" font-weight="700" fill="var(--diagram-danger)">Conflict 1: R₁(X) precedes W₂(X) on item X → Edge T₁ → T₂</text>
+        <text class="font-sans" x="12" y="36" font-size="10.5" font-weight="700" fill="var(--diagram-danger)">Conflict 2: R₂(Y) precedes W₁(Y) on item Y → Edge T₂ → T₁</text>
+        <text class="font-sans" x="12" y="54" font-size="10.5" font-weight="800" fill="var(--diagram-danger)">RESULT: Cyclic Dependency (T₁ ↔ T₂) → NON-SERIALIZABLE</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Column: Precedence Graph Visualization (x = 485, y = 58, w = 445, h = 250) -->
+  <g transform="translate(485, 58)" filter="url(#card-shadow)">
+    <rect width="445" height="250" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="445" height="32" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="26" width="445" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="445" y2="32" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="18" y="21" font-size="11" font-weight="800" fill="var(--diagram-title)">PRECEDENCE GRAPH (SERIALIZATION GRAPH)</text>
+
+    <!-- Graph Drawing -->
+    <g transform="translate(80, 50)">
+      <!-- Node T1 -->
+      <circle cx="50" cy="50" r="32" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)" stroke-width="2.5"/>
+      <text class="font-mono" x="38" y="56" font-size="16" font-weight="800" fill="var(--diagram-primary)">T1</text>
+
+      <!-- Node T2 -->
+      <circle cx="230" cy="50" r="32" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="2.5"/>
+      <text class="font-mono" x="218" y="56" font-size="16" font-weight="800" fill="var(--diagram-purple)">T2</text>
+
+      <!-- Curved Edge T1 -> T2 (top) -->
+      <path d="M 75 32 Q 140 5 205 32" fill="none" stroke="var(--diagram-danger)" stroke-width="2.5"/>
+      <polygon points="205,32 195,26 198,35" fill="var(--diagram-danger)"/>
+      <text class="font-mono" x="110" y="18" font-size="11" font-weight="700" fill="var(--diagram-danger)">T1 → T2 (X)</text>
+
+      <!-- Curved Edge T2 -> T1 (bottom) -->
+      <path d="M 205 68 Q 140 95 75 68" fill="none" stroke="var(--diagram-danger)" stroke-width="2.5"/>
+      <polygon points="75,68 85,74 82,65" fill="var(--diagram-danger)"/>
+      <text class="font-mono" x="110" y="100" font-size="11" font-weight="700" fill="var(--diagram-danger)">T2 → T1 (Y)</text>
+
+      <!-- Center Cycle Badge -->
+      <rect x="95" y="40" width="90" height="22" rx="4" fill="var(--diagram-danger)"/>
+      <text class="font-sans" x="105" y="55" font-size="10" font-weight="800" fill="#FFFFFF">CYCLE DETECTED</text>
+    </g>
+
+    <!-- Rules Box below graph -->
+    <g transform="translate(20, 168)">
+      <rect width="405" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="18" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Conflict Serializability Verification:</text>
+      <text class="font-sans" x="12" y="36" font-size="10" fill="var(--diagram-text)">1. Build graph: Nodes = Tx, Directed edges = Conflicting operations.</text>
+      <text class="font-sans" x="12" y="52" font-size="10" font-weight="600" fill="var(--diagram-success)">2. Acyclic graph = Serializable (Topological sort gives serial order).</text>
+    </g>
+  </g>
+
+  <!-- Bottom Deep Dive Banner: Recoverable Schedules (x = 30, y = 324, w = 900, h = 116) -->
+  <g transform="translate(30, 324)" filter="url(#card-shadow)">
+    <rect width="900" height="116" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="6" height="116" rx="2" fill="var(--diagram-primary)"/>
+
+    <g transform="translate(22, 18)">
+      <text class="font-sans" x="0" y="0" font-size="11.5" font-weight="800" fill="var(--diagram-primary)" letter-spacing="0.5">RECOVERABILITY &amp; CASCADING ABORTS</text>
+      <text class="font-sans" x="0" y="20" font-size="11" font-weight="700" fill="var(--diagram-title)">
+        <tspan x="0" dy="0">A schedule is recoverable only if each transaction commits after all transactions</tspan>
+        <tspan x="0" dy="15">whose uncommitted dirty writes it read have successfully committed.</tspan>
+      </text>
+      <text class="font-sans" x="0" y="52" font-size="10.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">If T₂ reads uncommitted writes from T₁, and T₂ commits before T₁ aborts,</tspan>
+        <tspan x="0" dy="15">the engine cannot rollback T₂ without violating ACID durability.</tspan>
+        <tspan x="0" dy="15">Strict 2PL prevents cascading aborts by holding write locks until transaction completion.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">PACELC Theorem: Distributed Consistency, Availability, and Latency Trade-offs</title>
+  <desc id="desc">Architectural diagram illustrating the PACELC theorem: If Partition, choose Availability or Consistency; Else (normal state), choose Latency or Consistency, with real-world database system classifications.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 24)">
+    <text class="font-sans" x="0" y="0" font-size="18" font-weight="800" fill="var(--diagram-title)">PACELC THEOREM: EXTENDING CAP FOR NORMAL OPERATIONS</text>
+    <text class="font-sans" x="0" y="20" font-size="12" fill="var(--diagram-text-muted)">Partition: Availability vs. Consistency | Else (Normal State): Latency vs. Consistency</text>
+  </g>
+
+  <!-- Top Formula Ribbon (x = 30, y = 58, w = 900, h = 54) -->
+  <g transform="translate(30, 58)">
+    <rect width="900" height="54" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text class="font-mono" x="24" y="32" font-size="14" font-weight="800" fill="var(--diagram-title)">
+      if <tspan fill="var(--diagram-danger)">[P]</tspan>artition: <tspan fill="var(--diagram-success)">[A]</tspan>vailability vs. <tspan fill="var(--diagram-primary)">[C]</tspan>onsistency ; else <tspan fill="var(--diagram-purple)">[E]</tspan>: <tspan fill="var(--diagram-warning)">[L]</tspan>atency vs. <tspan fill="var(--diagram-primary)">[C]</tspan>onsistency
+    </text>
+  </g>
+
+  <!-- Left Column: If Partition (CAP Branch) (x = 30, y = 126, w = 430, h = 186) -->
+  <g transform="translate(30, 126)" filter="url(#card-shadow)">
+    <rect width="430" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="430" height="30" rx="8" fill="var(--diagram-danger-bg)"/>
+    <rect y="24" width="430" height="6" fill="var(--diagram-danger-bg)"/>
+    <line x1="0" y1="30" x2="430" y2="30" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="16" y="20" font-size="11" font-weight="800" fill="var(--diagram-danger)">IF NETWORK PARTITION OCCURS (P)</text>
+
+    <!-- Choice 1: PA -->
+    <g transform="translate(16, 42)">
+      <rect width="398" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="18" font-size="11" font-weight="800" fill="var(--diagram-success)">Choose Availability (PA)</text>
+      <text class="font-sans" x="12" y="34" font-size="10" fill="var(--diagram-text)">Nodes keep accepting writes/reads independently.</text>
+      <text class="font-sans" x="12" y="48" font-size="9.5" fill="var(--diagram-text-muted)">Risk: Stale reads; requires conflict resolution on heal.</text>
+    </g>
+
+    <!-- Choice 2: PC -->
+    <g transform="translate(16, 110)">
+      <rect width="398" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="18" font-size="11" font-weight="800" fill="var(--diagram-primary)">Choose Consistency (PC)</text>
+      <text class="font-sans" x="12" y="34" font-size="10" fill="var(--diagram-text)">Rejects writes if majority consensus quorum is unreachable.</text>
+      <text class="font-sans" x="12" y="48" font-size="9.5" fill="var(--diagram-text-muted)">Guarantees zero stale reads or split-brain divergence.</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Else Normal State (EL vs EC Branch) (x = 500, y = 126, w = 430, h = 186) -->
+  <g transform="translate(500, 126)" filter="url(#card-shadow)">
+    <rect width="430" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="430" height="30" rx="8" fill="var(--diagram-primary-bg)"/>
+    <rect y="24" width="430" height="6" fill="var(--diagram-primary-bg)"/>
+    <line x1="0" y1="30" x2="430" y2="30" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="16" y="20" font-size="11" font-weight="800" fill="var(--diagram-primary)">ELSE NORMAL EXECUTION (E)</text>
+
+    <!-- Choice 1: EL -->
+    <g transform="translate(16, 42)">
+      <rect width="398" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="18" font-size="11" font-weight="800" fill="var(--diagram-warning)">Choose Low Latency (EL)</text>
+      <text class="font-sans" x="12" y="34" font-size="10" fill="var(--diagram-text)">Asynchronous replication; immediate client acknowledgments.</text>
+      <text class="font-mono" x="12" y="48" font-size="9.5" font-weight="700" fill="var(--diagram-success)">Examples: Cassandra, DynamoDB [PA / EL]</text>
+    </g>
+
+    <!-- Choice 2: EC -->
+    <g transform="translate(16, 110)">
+      <rect width="398" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="18" font-size="11" font-weight="800" fill="var(--diagram-primary)">Choose Strong Consistency (EC)</text>
+      <text class="font-sans" x="12" y="34" font-size="10" fill="var(--diagram-text)">Synchronous roundtrips to all replicas before commit.</text>
+      <text class="font-mono" x="12" y="48" font-size="9.5" font-weight="700" fill="var(--diagram-primary)">Examples: Spanner, CockroachDB, PostgreSQL Sync [PC / EC]</text>
+    </g>
+  </g>
+
+  <!-- Bottom Deep Dive Banner: Why PACELC Matters (x = 30, y = 324, w = 900, h = 116) -->
+  <g transform="translate(30, 324)" filter="url(#card-shadow)">
+    <rect width="900" height="116" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="6" height="116" rx="2" fill="var(--diagram-primary)"/>
+
+    <g transform="translate(22, 18)">
+      <text class="font-sans" x="0" y="0" font-size="11.5" font-weight="800" fill="var(--diagram-primary)" letter-spacing="0.5">ARCHITECTURAL SIGNIFICANCE: CAP ALONE IS INCOMPLETE</text>
+      <text class="font-sans" x="0" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Network partitions are rare exceptions; normal operations are constant.</text>
+      <text class="font-sans" x="0" y="42" font-size="10.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">CAP only defines behavior during network partitions. PACELC explains the trade-off</tspan>
+        <tspan x="0" dy="15">faced 99.99% of the time during normal execution: do you wait for cross-region</tspan>
+        <tspan x="0" dy="15">synchronous replication roundtrips for strict linearizable consistency (EC),</tspan>
+        <tspan x="0" dy="15">or acknowledge immediately with eventual consistency for sub-millisecond latency (EL)?</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

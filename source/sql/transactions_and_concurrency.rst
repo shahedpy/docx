@@ -201,6 +201,84 @@ system crashes, power outages, and operating system restarts.
 
 ---
 
+.. _sql-schedules-and-serializability:
+
+Transaction Schedules and Conflict Serializability
+--------------------------------------------------
+
+.. figure:: assets/sql-serializability-precedence-graph.svg
+   :alt: Transaction schedules and precedence graph cycle detection illustrating conflict serializability and recoverable schedule constraints.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A concurrent schedule is conflict serializable if and only if its precedence graph contains no directed cycles, ensuring equivalence to a serial execution.
+
+When multiple transactions execute concurrently, the database interleaves their
+individual read and write operations. The sequence in which these operations execute
+is called an execution **schedule**:
+
+* **Serial Schedule**: Transactions execute sequentially, one after another
+  (:math:`T_1` runs to completion, then :math:`T_2` runs). Serial schedules are
+  trivially consistent, but severely degrade system throughput by underutilizing CPU
+  cores and I/O channels.
+* **Concurrent Schedule**: Operations from different transactions interleave in time.
+* **Serializable Schedule**: A concurrent schedule that produces the exact same
+  computational outcome and final database state as *some* non-interleaved serial
+  execution.
+
+Conflict Operations
+~~~~~~~~~~~~~~~~~~~
+
+Two operations :math:`O_i` and :math:`O_j` in a schedule are in **conflict** if and
+only if they satisfy three criteria simultaneously:
+
+1. They belong to **different transactions** (:math:`i \neq j`).
+2. They access the **exact same data item** (:math:`X`).
+3. At least one of the operations is a **write** (:math:`W(X)`).
+
+Thus, three conflicting operation pairs exist:
+* :math:`Read_1(X)` and :math:`Write_2(X)`
+* :math:`Write_1(X)` and :math:`Read_2(X)`
+* :math:`Write_1(X)` and :math:`Write_2(X)`
+
+(Two concurrent reads :math:`Read_1(X)` and :math:`Read_2(X)` never conflict.)
+
+Testing Conflict Serializability: The Precedence Graph
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Database engines and researchers verify whether a concurrent schedule is conflict
+serializable by constructing a **Precedence Graph** (also called a **Serialization Graph**):
+
+1. **Nodes**: Create a vertex for each active transaction (:math:`T_1, T_2, \dots, T_n`).
+2. **Directed Edges**: Draw a directed arrow :math:`T_i \to T_j` if an operation of
+   :math:`T_i` conflicts with and executes *before* an operation of :math:`T_j`.
+3. **The Cycle Theorem**:
+
+   * If the precedence graph has **no directed cycles** (it is a Directed Acyclic Graph,
+     DAG), the schedule is **conflict serializable**.
+   * Performing a **topological sort** on the acyclic graph yields the equivalent serial
+     execution order.
+   * If a **directed cycle** exists (e.g., :math:`T_1 \to T_2` on item :math:`X` and
+     :math:`T_2 \to T_1` on item :math:`Y`), the schedule is **not serializable**, and
+     concurrency anomalies are mathematically guaranteed to occur.
+
+Recoverable Schedules & Cascading Rollbacks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A schedule is **recoverable** if every transaction :math:`T_j` that reads data written
+by another transaction :math:`T_i` delays its ``COMMIT`` until *after* :math:`T_i` has
+successfully committed.
+
+If :math:`T_j` commits immediately after reading uncommitted changes from :math:`T_i`,
+and :math:`T_i` subsequently aborts, the database cannot rollback :math:`T_j` without
+violating Durability (since :math:`T_j` was already acknowledged as committed). To
+prevent unrecoverable schedules and cascading rollbacks, production engines enforce
+**Strict Two-Phase Locking (Strict 2PL)**, holding Exclusive locks until the transaction
+officially completes.
+
+---
+
 .. _sql-concurrency-anomalies:
 
 Concurrency Anomalies and Race Conditions
@@ -281,6 +359,40 @@ repeats the same query, it discovers newly added "phantom" rows.
 * **Outcome**: The transaction's working set expands mid-flight due to concurrent inserts.
 * **Resolution**: Prevented in ``SERIALIZABLE``, or in ``REPEATABLE READ`` via next-key
   range locking (MySQL InnoDB) or MVCC snapshot isolation (PostgreSQL).
+
+5. Write Skew (Snapshot Invariant Violation)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Write Skew** is an advanced concurrency anomaly that occurs when two concurrent
+transactions read an overlapping set of rows, verify that a business invariant holds,
+and then write modifications to **distinct, non-overlapping rows** that together
+break the invariant.
+
+* **The On-Call Doctor Scenario**:
+
+  * **Business Rule**: At least one doctor must be on call at all times in a hospital.
+  * Currently, Doctor Alice and Doctor Bob are both on call (count = 2).
+  * **Transaction 1 (Alice requests off)**:
+
+    1. Reads: ``SELECT COUNT(*) FROM on_call WHERE status = true;`` (Observes 2).
+    2. Because count $\ge 2$, Alice is permitted to go off call.
+    3. Updates: ``UPDATE on_call SET status = false WHERE doctor = 'Alice';``
+  * **Transaction 2 (Bob requests off simultaneously)**:
+
+    1. Reads: ``SELECT COUNT(*) FROM on_call WHERE status = true;`` (Observes 2 in its snapshot).
+    2. Because count $\ge 2$, Bob is permitted to go off call.
+    3. Updates: ``UPDATE on_call SET status = false WHERE doctor = 'Bob';``
+  * Both transactions commit simultaneously!
+* **Outcome**: The hospital now has zero doctors on call, violating the invariant!
+* **Why Snapshot Isolation (Repeatable Read) Fails**: Under Snapshot Isolation (used by
+  PostgreSQL and Oracle Repeatable Read), a transaction's write is only aborted if another
+  committed transaction wrote to the **exact same row** ("first-committer-wins"). Because
+  Alice wrote to row A and Bob wrote to row B, neither row collided, so both writes succeeded!
+* **Resolution**:
+
+  - **Serializable Isolation**: Enforces dependency tracking and aborts one transaction with a serialization failure.
+  - **Pessimistic Row Locking**: Lock all rows checked in the precondition: ``SELECT * FROM on_call WHERE status = true FOR UPDATE;``.
+  - **Materialized Conflict**: Enforce the rule via an explicit database table constraint.
 
 ---
 
@@ -383,13 +495,46 @@ each waiting for a lock held by the other:
 
 Neither transaction can proceed, and neither will release its lock voluntarily.
 
+The Four Coffman Conditions for Deadlocks
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A deadlock can occur if and only if all four **Coffman conditions** hold simultaneously
+within the database system:
+
+1. **Mutual Exclusion**: Resources (rows, tables) are held in an exclusive, non-shareable
+   mode (Exclusive/X locks).
+2. **Hold and Wait**: A transaction holds at least one resource while concurrently waiting
+   to acquire additional resources held by other active transactions.
+3. **No Preemption**: Resources cannot be forcibly seized from an active transaction; locks
+   can only be released voluntarily upon completion.
+4. **Circular Wait**: A closed chain of transactions exists such that :math:`T_1` waits for
+   a lock held by :math:`T_2`, :math:`T_2` waits for :math:`T_3`, and :math:`T_n` waits for :math:`T_1`.
+
+Deadlock Detection and Handling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 * **Detection via Wait-For Graphs (WFG)**: Database engines maintain an internal
-  directed graph where nodes represent transactions and edges represent lock requests.
-  A cycle in the graph indicates a deadlock.
-* **Resolution**: When a background deadlock detector thread discovers a cycle, it
+  directed graph where nodes represent transactions and edges represent active lock requests.
+  A directed cycle in the graph indicates an active deadlock.
+* **Victim Selection**: When a background deadlock detector thread detects a cycle, it
   selects one transaction as the **deadlock victim** (typically the transaction with
-  the lowest undo cost), aborts it with an error code (PostgreSQL: ``40P01``, MySQL: ``1213``),
-  and unblocks the remaining transactions.
+  the lowest undo cost or shortest lifetime), aborts it with an error code
+  (PostgreSQL: ``40P01``, MySQL: ``1213``), rolls back its changes, and unblocks the
+  remaining transactions.
+* **Lock Timeouts**: Engines also enforce wait thresholds (e.g., ``lock_timeout`` in
+  PostgreSQL or ``innodb_lock_wait_timeout`` in MySQL) to abort stalled transactions
+  if graph detection fails or latency spikes.
+* **Consistent Lock Ordering**: Applications prevent circular waits by enforcing a
+  strict deterministic order when acquiring multi-row locks (e.g., sorting primary
+  keys alphabetically or numerically before issuing ``SELECT ... FOR UPDATE``).
+
+.. note::
+
+   **Architectural Insight: Does Two-Phase Locking (2PL) Prevent Deadlocks?**
+   **No.** Two-Phase Locking mathematically guarantees **conflict serializability**,
+   meaning it prevents race conditions and data anomalies. However, it does *not*
+   prevent deadlocks. In fact, locking protocols inherently introduce the risk of
+   circular waits, requiring database engines to continuously detect and resolve them.
 
 ---
 
@@ -453,21 +598,57 @@ using three distinct paradigms:
 3. Multi-Version Concurrency Control (MVCC / Snapshot-Based)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+.. figure:: assets/sql-mvcc-version-chains-and-bloat.svg
+   :alt: MVCC row version chains, snapshot read visibility, and dead tuple accumulation causing table bloat.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   MVCC isolates concurrent transactions via row version chains; dead tuples must be periodically purged by vacuuming to avoid disk bloat.
+
 * **Philosophy**: "Readers never block writers, and writers never block readers."
 * **Strategy**: Instead of overwriting existing table rows in place, the engine keeps
   multiple physical versions (snapshots) of each tuple. When a transaction performs
   an update, it writes a new version of the row while leaving the old version intact
   for active readers.
+* **Row Version Chains in Action**:
+
+  Consider an account balance updated from \$500 to \$400, then to \$350:
+  * Version 1 (:math:`v_1`): ``balance = 500`` (``xmin = 100``, ``xmax = 105``)
+  * Version 2 (:math:`v_2`): ``balance = 400`` (``xmin = 105``, ``xmax = 112``)
+  * Version 3 (:math:`v_3`): ``balance = 350`` (``xmin = 112``, ``xmax = 0``, Live)
+  A long-running read query started at transaction timestamp 102 continues reading
+  :math:`v_1` without acquiring any read locks, while new transactions immediately observe
+  the live :math:`v_3` tuple.
 * **Engine Implementations**:
 
-  * **PostgreSQL**: Adds hidden metadata attributes to every tuple: ``xmin`` (the transaction ID
-    that created the tuple) and ``xmax`` (the transaction ID that deleted or replaced it).
-    A transaction only reads tuples that were committed before its snapshot began.
-  * **MySQL InnoDB**: Maintains older row versions in an **Undo Tablespace** and builds
-    in-memory **Read Views** for consistent snapshot reads.
+  - **PostgreSQL**: Adds hidden header attributes to every tuple: ``xmin`` (transaction ID that created the tuple) and ``xmax`` (transaction ID that deleted or replaced it). A transaction only reads tuples that were committed prior to its snapshot boundary.
+  - **MySQL InnoDB**: Modifies the clustered index in place, while recording older versions as delta records inside an **Undo Tablespace** and building in-memory **Read Views** for consistent snapshot reads.
 * **Garbage Collection**: Because older versions accumulate, engines run background
-  cleanup threads (PostgreSQL ``VACUUM`` / autovacuum, InnoDB purge threads) to reclaim
-  storage from obsolete ("dead") tuples once no active transaction requires them.
+  cleanup threads (PostgreSQL ``VACUUM`` / autovacuum daemon, InnoDB undo purge threads)
+  to reclaim storage from obsolete ("dead") tuples once no active transaction requires them.
+
+Operational Diagnostics: Why Do PostgreSQL Tables Bloat?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Table bloat occurs when physical disk storage consumed by a table or its indexes grows
+dramatically even though the active row count remains constant:
+
+* **The Root Cause (VACUUM Starvation)**: In PostgreSQL, an ``UPDATE`` or ``DELETE``
+  does not free disk space immediately; it writes a new tuple and marks the old tuple
+  as "dead" using ``xmax``. The ``VACUUM`` daemon can only reclaim a dead tuple if
+  **no active transaction in the entire database has a snapshot older than the tuple's
+  deletion timestamp**.
+* **The Long-Running Transaction Trap**: If an analytical query, uncommitted migration,
+  or abandoned ORM session (``idle in transaction``) runs for hours, it holds the
+  database-wide **transaction horizon** stationary. As other transactions perform updates,
+  millions of dead tuples accumulate in table disk pages because ``VACUUM`` is legally
+  forbidden from removing them.
+* **Resolution**:
+
+  - Monitor and terminate abandoned connections using ``pg_stat_activity``: ``SELECT pid, state, now() - xact_start AS duration FROM pg_stat_activity WHERE state = 'idle in transaction';``
+  - Configure aggressive autovacuum thresholds for high-churn tables (``autovacuum_vacuum_scale_factor = 0.05``).
+  - Reclaim physical disk bloat after clearing the horizon using ``pg_repack`` or ``VACUUM FULL``.
 
 ---
 
@@ -572,6 +753,109 @@ Setting Isolation Levels in SQL
    BEGIN;
    -- Critical operations execute under strict serializability
    COMMIT;
+
+Production Architecture: Isolation Selection for Payment Systems
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When architecting financial ledgers, double-entry bookkeeping, or payment processing
+gateways, engineering teams must evaluate two competing isolation architectures:
+
+1. **Option A: Serializable with Automated Retries**:
+
+   * **Mechanics**: Execute all payment operations under ``SERIALIZABLE`` isolation.
+   * **Advantage**: 100% mathematical guarantee against all race conditions, lost updates,
+     and write skews without requiring manual locking code.
+   * **Requirement**: The application layer **must** wrap transactions in retry loops with
+     exponential backoff and jitter to catch and replay serialization failures (PostgreSQL ``40001``).
+2. **Option B: Read Committed + Pessimistic Row Locking (``SELECT ... FOR UPDATE``)**:
+
+   * **Mechanics**: Keep the session at ``READ COMMITTED`` for high baseline concurrency,
+     but explicitly acquire exclusive row locks on the account balance rows:
+     ``SELECT balance FROM accounts WHERE id = 'acc_101' FOR UPDATE;``
+   * **Advantage**: Eliminates retry storms under heavy contention by queuing transfers
+     deterministically; avoids false serialization aborts from un-conflicting background queries.
+   * **Pairing**: Always pair with unique **Idempotency Keys** (e.g., ``payment_intent_id``)
+     stored in an ``idempotency_keys`` table with a ``PRIMARY KEY`` to prevent duplicate
+     payment charges on client network timeouts.
+
+---
+
+.. _sql-wal-and-crash-recovery:
+
+Write-Ahead Logging (WAL) and Crash Recovery
+--------------------------------------------
+
+.. figure:: assets/sql-wal-and-crash-recovery-aries.svg
+   :alt: Write-Ahead Logging protocol, asynchronous page flushing, checkpointing, and the three-phase ARIES recovery algorithm.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Write-Ahead Logging ensures Durability via sequential disk appends; ARIES crash recovery reconstructs database state through Analysis, Redo, and Undo phases.
+
+A relational database must guarantee transaction **Durability** even if the host server
+loses power, suffers a kernel panic, or crashes milliseconds after acknowledging a
+successful ``COMMIT``.
+
+The Write-Ahead Logging (WAL) Protocol
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Writing updated 8KB or 16KB data pages directly to their persistent storage files on
+every ``COMMIT`` is catastrophic for performance because modified rows are scattered
+randomly across disk blocks, causing severe disk write amplification and latency.
+
+Modern relational engines resolve this via the **Write-Ahead Logging (WAL)** protocol:
+
+1. **Sequential Append**: When a row is inserted, updated, or deleted, the change is
+   applied to the dirty page cached in RAM (the **Buffer Pool**), and a compact log record
+   describing the modification is appended to an in-memory **WAL Buffer**.
+2. **Synchronous Flush on Commit**: When the client issues ``COMMIT``, the database
+   synchronously flushes only the WAL buffer to non-volatile disk via an ``fsync()``
+   system call. Because WAL writes are strictly sequential and append-only, disk heads
+   or SSD controllers write the log records in fractions of a millisecond.
+3. **Asynchronous Background Page Writing**: The actual dirty table and index pages
+   in the buffer pool are written out to disk lazily in the background by dedicated
+   writer processes (e.g., PostgreSQL Background Writer, MySQL InnoDB Page Cleaner).
+4. **Checkpoints**: To prevent the WAL log from growing infinitely and to bound recovery
+   time after a restart, the database periodically establishes a **Checkpoint**. During a
+   checkpoint, all currently dirty buffer pool pages are flushed to disk, and a checkpoint
+   record is written to the WAL. All WAL logs older than the checkpoint can then be safely
+   recycled or archived.
+
+The ARIES Crash Recovery Algorithm
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When a crashed database server restarts, its crash recovery subsystem (standardly
+based on IBM's **ARIES** recovery algorithm) executes three sequential recovery phases:
+
+1. **Analysis Phase**:
+
+   * Scans the Write-Ahead Log **forward** starting from the last valid checkpoint record.
+   * Reconstructs the internal state of the **Dirty Page Table (DPT)** and the **Active
+     Transaction Table (ATT)** to determine which transactions were uncommitted (the "losers")
+     at the exact moment of the crash.
+2. **Redo Phase (Repeat History)**:
+
+   * Scans the log **forward** from the oldest un-flushed log sequence number identified
+     during the Analysis Phase.
+   * Re-executes every logged modification (both committed and uncommitted) to restore
+     the database pages to the exact physical state they had at the instant of failure.
+     This restores the full effects of all committed transactions (guaranteeing **Durability**).
+3. **Undo Phase**:
+
+   * Scans the log **backward** from the point of the crash.
+   * Reverses and rolls back all operations performed by active transactions that were still
+     uncommitted when the system went down.
+   * Restores the database to a clean, consistent state (guaranteeing **Atomicity**).
+
+.. note::
+
+   **Storage I/O Mechanics: Why Not Just Write Data Pages Directly on Commit?**
+   Page writes are **random and high-latency**; appending to the WAL log is **sequential
+   and fast**. An update to an ``accounts`` table may touch scattered index leaves and table
+   blocks across gigabytes of disk. Writing those randomly requires multiple disk seeks.
+   Appending a 120-byte change vector to the WAL log requires only one contiguous sequential
+   write. Dirty data pages can then be coalesced and written lazily in background batches.
 
 ---
 

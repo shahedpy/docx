@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Database Indexing Architecture: B+ Tree Anatomy and High Fan-Out</title>
+  <desc id="desc">Architectural diagram detailing B+ Tree internal routing nodes, doubly-linked leaf pages for range queries, clustered versus non-clustered index layouts, and why B+ trees outperform binary search trees for disk I/O.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 24)">
+    <text class="font-sans" x="0" y="0" font-size="18" font-weight="800" fill="var(--diagram-title)">B+ TREE INDEX ANATOMY &amp; DISK I/O OPTIMIZATION</text>
+    <text class="font-sans" x="0" y="20" font-size="12" fill="var(--diagram-text-muted)">High fan-out internal routing nodes, sequential linked leaves for range scans, and clustered index layouts</text>
+  </g>
+
+  <!-- Left Column: The B+ Tree Hierarchy (x = 30, y = 56, w = 560, h = 250) -->
+  <g transform="translate(30, 56)" filter="url(#card-shadow)">
+    <rect width="560" height="250" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="560" height="30" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="24" width="560" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="30" x2="560" y2="30" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="16" y="20" font-size="11" font-weight="800" fill="var(--diagram-title)">B+ TREE STORAGE LAYOUT</text>
+
+    <!-- Root Node (Level 0) -->
+    <g transform="translate(205, 42)">
+      <rect width="150" height="36" rx="6" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)" stroke-width="1.5"/>
+      <line x1="75" y1="0" x2="75" y2="36" stroke="var(--diagram-primary)" stroke-width="1"/>
+      <text class="font-mono" x="25" y="23" font-size="13" font-weight="800" fill="var(--diagram-primary)">30</text>
+      <text class="font-mono" x="100" y="23" font-size="13" font-weight="800" fill="var(--diagram-primary)">60</text>
+    </g>
+
+    <!-- Downward Branch Connectors -->
+    <path d="M 223 78 L 102.5 112" stroke="var(--diagram-border)" stroke-width="2"/>
+    <path d="M 280 78 L 281.5 112" stroke="var(--diagram-border)" stroke-width="2"/>
+    <path d="M 337 78 L 460.5 112" stroke="var(--diagram-border)" stroke-width="2"/>
+
+    <!-- Leaf Nodes (Level 1) - Linked Leaves -->
+    <!-- Leaf 1: [10 | 20] -->
+    <g transform="translate(25, 112)">
+      <rect width="155" height="36" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <line x1="77.5" y1="0" x2="77.5" y2="36" stroke="var(--diagram-success)" stroke-width="1"/>
+      <text class="font-mono" x="38.75" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">10</text>
+      <text class="font-mono" x="116.25" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">20</text>
+    </g>
+    <text class="font-sans" x="102.5" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">Leaf Page #1</text>
+
+    <!-- Double-ended arrow between Leaf 1 and Leaf 2 -->
+    <g transform="translate(182, 130)">
+      <line x1="0" y1="0" x2="20" y2="0" stroke="var(--diagram-primary)" stroke-width="2"/>
+      <polygon points="0,0 6,-3.5 6,3.5" fill="var(--diagram-primary)"/>
+      <polygon points="20,0 14,-3.5 14,3.5" fill="var(--diagram-primary)"/>
+    </g>
+
+    <!-- Leaf 2: [30 | 40 | 50] -->
+    <g transform="translate(204, 112)">
+      <rect width="155" height="36" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <line x1="51.7" y1="0" x2="51.7" y2="36" stroke="var(--diagram-success)" stroke-width="1"/>
+      <line x1="103.3" y1="0" x2="103.3" y2="36" stroke="var(--diagram-success)" stroke-width="1"/>
+      <text class="font-mono" x="25.8" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">30</text>
+      <text class="font-mono" x="77.5" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">40</text>
+      <text class="font-mono" x="129.2" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">50</text>
+    </g>
+    <text class="font-sans" x="281.5" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">Leaf Page #2</text>
+
+    <!-- Double-ended arrow between Leaf 2 and Leaf 3 -->
+    <g transform="translate(361, 130)">
+      <line x1="0" y1="0" x2="20" y2="0" stroke="var(--diagram-primary)" stroke-width="2"/>
+      <polygon points="0,0 6,-3.5 6,3.5" fill="var(--diagram-primary)"/>
+      <polygon points="20,0 14,-3.5 14,3.5" fill="var(--diagram-primary)"/>
+    </g>
+
+    <!-- Leaf 3: [60 | 70 | 80] -->
+    <g transform="translate(383, 112)">
+      <rect width="155" height="36" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+      <line x1="51.7" y1="0" x2="51.7" y2="36" stroke="var(--diagram-success)" stroke-width="1"/>
+      <line x1="103.3" y1="0" x2="103.3" y2="36" stroke="var(--diagram-success)" stroke-width="1"/>
+      <text class="font-mono" x="25.8" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">60</text>
+      <text class="font-mono" x="77.5" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">70</text>
+      <text class="font-mono" x="129.2" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="var(--diagram-success)">80</text>
+    </g>
+    <text class="font-sans" x="460.5" y="162" text-anchor="middle" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">Leaf Page #3</text>
+
+    <!-- Range Scan Annotation Banner -->
+    <g transform="translate(25, 174)">
+      <rect width="513" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-title)">O(1) Sequential Range Scan Capability:</text>
+      <text class="font-sans" x="12" y="32" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Leaf pages form a bidirectional linked list for horizontal scans.</tspan>
+        <tspan x="12" dy="14">A query like WHERE id BETWEEN 20 AND 60 descends once to key 20,</tspan>
+        <tspan x="12" dy="14">then scans leaf pointers sequentially with zero tree backtracking.</tspan>
+      </text>
+    </g>
+  </g>
+
+  <!-- Right Column: Clustered vs Non-Clustered & Hash (x = 610, y = 56, w = 320, h = 250) -->
+  <g transform="translate(610, 56)" filter="url(#card-shadow)">
+    <rect width="320" height="250" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="320" height="30" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="24" width="320" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="30" x2="320" y2="30" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="16" y="20" font-size="11" font-weight="800" fill="var(--diagram-title)">INDEX TYPES &amp; TRADE-OFFS</text>
+
+    <!-- Card 1: Clustered -->
+    <g transform="translate(16, 40)">
+      <rect width="288" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="10" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Clustered Index (1 per table)</text>
+      <text class="font-sans" x="10" y="34" font-size="9.5" fill="var(--diagram-text)">Table rows are stored physically in index order.</text>
+      <text class="font-sans" x="10" y="48" font-size="9.5" font-weight="600" fill="var(--diagram-primary)">Leaf nodes contain actual table row data.</text>
+    </g>
+
+    <!-- Card 2: Non-Clustered / Secondary -->
+    <g transform="translate(16, 104)">
+      <rect width="288" height="56" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="10" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Non-Clustered (Multiple per table)</text>
+      <text class="font-sans" x="10" y="34" font-size="9.5" fill="var(--diagram-text)">Separate lookup tree mapping keys to row locators.</text>
+      <text class="font-sans" x="10" y="48" font-size="9.5" font-weight="600" fill="var(--diagram-warning)">May require secondary bookmark table lookup.</text>
+    </g>
+
+    <!-- Card 3: Hash Index -->
+    <g transform="translate(16, 168)">
+      <rect width="288" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="10" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Hash Index (O(1) Equality Only)</text>
+      <text class="font-sans" x="10" y="34" font-size="9.5" fill="var(--diagram-text)">Point lookups (WHERE id = 42). Incapable of range scans.</text>
+      <text class="font-sans" x="10" y="52" font-size="9" fill="var(--diagram-danger)">Cost: Slower writes (amplification) + RAM overhead.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Deep Dive Banner: B+ Tree vs Binary Tree (x = 30, y = 324, w = 900, h = 116) -->
+  <g transform="translate(30, 324)" filter="url(#card-shadow)">
+    <rect width="900" height="116" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="6" height="116" rx="2" fill="var(--diagram-primary)"/>
+
+    <g transform="translate(22, 18)">
+      <text class="font-sans" x="0" y="0" font-size="11.5" font-weight="800" fill="var(--diagram-primary)" letter-spacing="0.5">STORAGE MECHANICS: WHY A B+ TREE AND NOT A BINARY SEARCH TREE?</text>
+      <text class="font-sans" x="0" y="20" font-size="11.5" font-weight="700" fill="var(--diagram-success)">High Fan-Out = Shallow Tree = Only 3 to 4 Disk Page Reads for Billions of Rows.</text>
+
+      <text class="font-sans" x="0" y="40" font-size="10.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">A binary search tree has fan-out of 2, requiring ~30 levels (and 30 seeks) for 1B rows.</tspan>
+        <tspan x="0" dy="15">A B+ Tree node matches an OS disk page (4KB-16KB) holding hundreds of keys,</tspan>
+        <tspan x="0" dy="15">reducing tree depth to 3-4 levels and minimizing expensive disk I/O operations.</tspan>
+        <tspan x="0" dy="15">Linked leaves provide direct sequential range scans without re-traversing parent nodes.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

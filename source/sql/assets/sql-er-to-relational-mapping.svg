@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Mapping Conceptual ER Models to Physical Relational Schemas</title>
+  <desc id="desc">Architectural diagram detailing the conversion rules from Entity-Relationship concepts to relational tables, cardinalities (1:1, 1:N, M:N junction tables), weak entities, and self-referencing social follower graphs.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 24)">
+    <text class="font-sans" x="0" y="0" font-size="18" font-weight="800" fill="var(--diagram-title)">ER MODEL TO RELATIONAL SCHEMA TRANSFORMATION</text>
+    <text class="font-sans" x="0" y="20" font-size="12" fill="var(--diagram-text-muted)">Converting entities, attributes, cardinalities, junction tables, and self-referencing relationship graphs</text>
+  </g>
+
+  <!-- Top Strip: 3 Transformation Rules (x = 30, y = 58, w = 900, h = 42) -->
+  <g transform="translate(30, 58)">
+    <!-- Rule 1: Entity -> Table -->
+    <g transform="translate(0, 0)">
+      <rect width="285" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+      <rect width="4" height="42" rx="2" fill="var(--diagram-primary)"/>
+      <text class="font-sans" x="16" y="26" font-size="12" font-weight="700" fill="var(--diagram-title)">Entity</text>
+      <text class="font-sans" x="70" y="26" font-size="12" fill="var(--diagram-primary)" font-weight="800">→</text>
+      <text class="font-sans" x="95" y="26" font-size="12" font-weight="700" fill="var(--diagram-primary)">Relational Table</text>
+    </g>
+    <!-- Rule 2: Attribute -> Column -->
+    <g transform="translate(307, 0)">
+      <rect width="285" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+      <rect width="4" height="42" rx="2" fill="var(--diagram-success)"/>
+      <text class="font-sans" x="16" y="26" font-size="12" font-weight="700" fill="var(--diagram-title)">Attribute</text>
+      <text class="font-sans" x="90" y="26" font-size="12" fill="var(--diagram-success)" font-weight="800">→</text>
+      <text class="font-sans" x="115" y="26" font-size="12" font-weight="700" fill="var(--diagram-success)">Typed Column</text>
+    </g>
+    <!-- Rule 3: Relationship -> FK or Junction -->
+    <g transform="translate(615, 0)">
+      <rect width="285" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+      <rect width="4" height="42" rx="2" fill="var(--diagram-purple)"/>
+      <text class="font-sans" x="16" y="26" font-size="12" font-weight="700" fill="var(--diagram-title)">Relationship</text>
+      <text class="font-sans" x="110" y="26" font-size="12" fill="var(--diagram-purple)" font-weight="800">→</text>
+      <text class="font-sans" x="135" y="26" font-size="12" font-weight="700" fill="var(--diagram-purple)">Foreign Key / Table</text>
+    </g>
+  </g>
+
+  <!-- Left Column: Cardinality Storage Matrix (x = 30, y = 112, w = 480, h = 226) -->
+  <g transform="translate(30, 112)" filter="url(#card-shadow)">
+    <rect width="480" height="226" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+
+    <!-- Header Row -->
+    <rect width="480" height="32" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="26" width="480" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="480" y2="32" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="18" y="21" font-size="11" font-weight="800" fill="var(--diagram-title)">CARDINALITY</text>
+    <text class="font-sans" x="130" y="21" font-size="11" font-weight="800" fill="var(--diagram-title)">PHYSICAL STORAGE IMPLEMENTATION</text>
+
+    <!-- Row 1: 1:1 -->
+    <g transform="translate(18, 40)">
+      <text class="font-mono" x="0" y="16" font-size="12" font-weight="800" fill="var(--diagram-primary)">1 : 1</text>
+      <text class="font-sans" x="112" y="15" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Foreign Key on either side + UNIQUE constraint</text>
+      <text class="font-sans" x="112" y="30" font-size="10" fill="var(--diagram-text-muted)">e.g., users(id) and user_profiles(user_id UNIQUE FK)</text>
+    </g>
+    <line x1="18" y1="80" x2="462" y2="80" stroke="var(--diagram-border-subtle)"/>
+
+    <!-- Row 2: 1:N -->
+    <g transform="translate(18, 86)">
+      <text class="font-mono" x="0" y="16" font-size="12" font-weight="800" fill="var(--diagram-success)">1 : N</text>
+      <text class="font-sans" x="112" y="15" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Foreign Key placed strictly on the "N" (many) side</text>
+      <text class="font-sans" x="112" y="30" font-size="10" fill="var(--diagram-text-muted)">e.g., orders(id, customer_id FK) referencing customers(id)</text>
+    </g>
+    <line x1="18" y1="126" x2="462" y2="126" stroke="var(--diagram-border-subtle)"/>
+
+    <!-- Row 3: M:N -->
+    <g transform="translate(18, 132)">
+      <text class="font-mono" x="0" y="16" font-size="12" font-weight="800" fill="var(--diagram-purple)">M : N</text>
+      <text class="font-sans" x="112" y="15" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Junction / associative table containing both FKs</text>
+      <text class="font-sans" x="112" y="30" font-size="10" fill="var(--diagram-text-muted)">e.g., student_courses(student_id FK, course_id FK)</text>
+    </g>
+    <line x1="18" y1="172" x2="462" y2="172" stroke="var(--diagram-border-subtle)"/>
+
+    <!-- Row 4: Weak Entity -->
+    <g transform="translate(18, 178)">
+      <text class="font-sans" x="0" y="16" font-size="11" font-weight="800" fill="var(--diagram-warning)">Weak</text>
+      <text class="font-sans" x="112" y="15" font-size="11.5" font-weight="600" fill="var(--diagram-text)">Composite PK includes owner entity's identifying PK</text>
+      <text class="font-sans" x="112" y="30" font-size="10" fill="var(--diagram-text-muted)">e.g., order_items(order_id PK/FK, item_no PK)</text>
+    </g>
+  </g>
+
+  <!-- Right Column: M:N Junction & Social Follower Example (x = 525, y = 112, w = 405, h = 226) -->
+  <g transform="translate(525, 112)" filter="url(#card-shadow)">
+    <rect width="405" height="226" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+
+    <!-- Header bar -->
+    <rect width="405" height="32" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="26" width="405" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="405" y2="32" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="18" y="21" font-size="11" font-weight="800" fill="var(--diagram-title)">JUNCTION &amp; GRAPH PATTERNS</text>
+
+    <!-- Visual 3-Node Junction Diagram -->
+    <g transform="translate(15, 42)">
+      <!-- Left: students -->
+      <g transform="translate(0, 6)">
+        <rect width="90" height="46" rx="6" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)"/>
+        <text class="font-mono" x="45" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-primary)">students</text>
+        <text class="font-mono" x="45" y="35" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted)">(id PK)</text>
+      </g>
+
+      <!-- Connector 1 -->
+      <line x1="90" y1="29" x2="114" y2="29" stroke="var(--diagram-border)" stroke-width="2"/>
+      <polygon points="114,29 108,26 108,32" fill="var(--diagram-border)"/>
+
+      <!-- Middle: student_courses -->
+      <g transform="translate(114, 0)">
+        <rect width="150" height="58" rx="6" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+        <text class="font-mono" x="75" y="18" text-anchor="middle" font-size="10" font-weight="800" fill="var(--diagram-purple)">student_courses</text>
+        <text class="font-mono" x="75" y="34" text-anchor="middle" font-size="8.5" fill="var(--diagram-text)">student_id (PK, FK)</text>
+        <text class="font-mono" x="75" y="48" text-anchor="middle" font-size="8.5" fill="var(--diagram-text)">course_id (PK, FK)</text>
+      </g>
+
+      <!-- Connector 2 -->
+      <line x1="264" y1="29" x2="288" y2="29" stroke="var(--diagram-border)" stroke-width="2"/>
+      <polygon points="288,29 282,26 282,32" fill="var(--diagram-border)"/>
+
+      <!-- Right: courses -->
+      <g transform="translate(288, 6)">
+        <rect width="82" height="46" rx="6" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)"/>
+        <text class="font-mono" x="41" y="21" text-anchor="middle" font-size="10" font-weight="700" fill="var(--diagram-primary)">courses</text>
+        <text class="font-mono" x="41" y="35" text-anchor="middle" font-size="8.5" fill="var(--diagram-text-muted)">(id PK)</text>
+      </g>
+    </g>
+
+    <!-- Social Network Self-Referencing Follower Graph -->
+    <g transform="translate(15, 118)">
+      <rect width="375" height="88" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)"/>
+      <text class="font-sans" x="12" y="18" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Self-Referencing Follower Graph (Social App)</text>
+      <text class="font-mono" x="12" y="36" font-size="9.5" fill="var(--diagram-text)">
+        <tspan font-weight="700" fill="var(--diagram-purple)">follows</tspan>(<tspan fill="var(--diagram-success)">follower_id</tspan>, <tspan fill="var(--diagram-primary)">followee_id</tspan>)
+      </text>
+      <text class="font-sans" x="12" y="53" font-size="9.5" fill="var(--diagram-text-muted)">PK on (follower_id, followee_id) + Secondary Reverse Index on</text>
+      <text class="font-mono" x="12" y="68" font-size="9.5" font-weight="600" fill="var(--diagram-primary)">(followee_id, follower_id) for O(1) "Who follows X" queries.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Deep Dive Banner: Modeling Followers Scenario (x = 30, y = 348, w = 900, h = 110) -->
+  <g transform="translate(30, 348)" filter="url(#card-shadow)">
+    <rect width="900" height="110" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="6" height="110" rx="2" fill="var(--diagram-purple)"/>
+
+    <g transform="translate(22, 18)">
+      <text class="font-sans" x="0" y="0" font-size="11.5" font-weight="800" fill="var(--diagram-purple)" letter-spacing="0.5">PRODUCTION MODELING DEEP DIVE: BIDIRECTIONAL SOCIAL GRAPHS</text>
+      <text class="font-sans" x="0" y="20" font-size="11.5" font-weight="600" fill="var(--diagram-text)">How to model users following users without high-cost table scans?</text>
+      <text class="font-sans" x="0" y="40" font-size="10.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">A self-referencing M:N table with composite PK (follower_id, followee_id)</tspan>
+        <tspan x="0" dy="15">accelerates "Who is A following?". Adding a reverse secondary index</tspan>
+        <tspan x="0" dy="15">on (followee_id, follower_id) enables fast O(1) index scans for "Who follows User A?".</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

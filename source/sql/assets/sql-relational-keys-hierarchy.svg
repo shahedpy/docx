@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Relational Keys Hierarchy and Integrity Constraints</title>
+  <desc id="desc">Venn containment diagram and schema example showing the hierarchy of Super Keys, Candidate Keys, Primary Keys, Alternate Keys, Foreign Keys, and Composite Keys in relational database design.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-primary: #3B82F6;
+          --diagram-primary-bg: #172554;
+          --diagram-success: #10B981;
+          --diagram-success-bg: #064E3B;
+          --diagram-danger: #EF4444;
+          --diagram-danger-bg: #450A0A;
+          --diagram-warning: #F59E0B;
+          --diagram-warning-bg: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-bg: #2E1065;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-primary: #3B82F6;
+        --diagram-primary-bg: #172554;
+        --diagram-success: #10B981;
+        --diagram-success-bg: #064E3B;
+        --diagram-danger: #EF4444;
+        --diagram-danger-bg: #450A0A;
+        --diagram-warning: #F59E0B;
+        --diagram-warning-bg: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-bg: #2E1065;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-primary: #2563EB;
+        --diagram-primary-bg: #EFF6FF;
+        --diagram-success: #059669;
+        --diagram-success-bg: #ECFDF5;
+        --diagram-danger: #DC2626;
+        --diagram-danger-bg: #FEF2F2;
+        --diagram-warning: #D97706;
+        --diagram-warning-bg: #FFFBEB;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-bg: #F5F3FF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      .font-sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .font-mono {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+    </style>
+    <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Canvas Header -->
+  <g transform="translate(30, 24)">
+    <text class="font-sans" x="0" y="0" font-size="18" font-weight="800" fill="var(--diagram-title)">RELATIONAL KEYS HIERARCHY &amp; MINIMALITY PRINCIPLE</text>
+    <text class="font-sans" x="0" y="20" font-size="12" fill="var(--diagram-text-muted)">Formal nesting from unbounded super keys to minimal candidate keys, designated primary keys, and foreign keys</text>
+  </g>
+
+  <!-- Left Column: Venn Diagram of Key Containment (x = 30, y = 62, w = 440, h = 250) -->
+  <g transform="translate(30, 62)" filter="url(#card-shadow)">
+    <rect width="440" height="250" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+
+    <!-- Outermost: Super Keys -->
+    <rect x="20" y="20" width="400" height="210" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text class="font-sans" x="34" y="42" font-size="12" font-weight="800" fill="var(--diagram-primary)">SUPER KEYS (Any set uniquely identifying a row)</text>
+    <text class="font-mono" x="34" y="60" font-size="10" fill="var(--diagram-text-muted)">{roll_no}, {email}, {roll_no, name}, {email, dept_id}, ...</text>
+
+    <!-- Intermediate: Candidate Keys (Minimal Super Keys) -->
+    <rect x="35" y="76" width="370" height="140" rx="8" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+    <text class="font-sans" x="48" y="98" font-size="12" font-weight="800" fill="var(--diagram-purple)">CANDIDATE KEYS (Minimal: no proper subset is unique)</text>
+    <text class="font-mono" x="48" y="114" font-size="10" fill="var(--diagram-text-muted)">Minimal uniqueness: {roll_no}, {email}</text>
+
+    <!-- Inside Candidate Keys: Primary Key -->
+    <rect x="50" y="128" width="165" height="74" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success)" stroke-width="1.5"/>
+    <text class="font-sans" x="62" y="148" font-size="11" font-weight="800" fill="var(--diagram-success)">PRIMARY KEY</text>
+    <text class="font-sans" x="62" y="165" font-size="10" font-weight="600" fill="var(--diagram-text)">Chosen candidate key</text>
+    <text class="font-mono" x="62" y="185" font-size="10" fill="var(--diagram-success)">roll_no (NOT NULL)</text>
+
+    <!-- Inside Candidate Keys: Alternate Key -->
+    <rect x="225" y="128" width="165" height="74" rx="6" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)" stroke-width="1.5"/>
+    <text class="font-sans" x="237" y="148" font-size="11" font-weight="800" fill="var(--diagram-primary)">ALTERNATE KEY</text>
+    <text class="font-sans" x="237" y="165" font-size="10" font-weight="600" fill="var(--diagram-text)">Unchosen candidate key</text>
+    <text class="font-mono" x="237" y="185" font-size="10" fill="var(--diagram-primary)">email (UNIQUE)</text>
+  </g>
+
+  <!-- Right Column: Relational Schema & Foreign Key Mapping (x = 490, y = 62, w = 440, h = 250) -->
+  <g transform="translate(490, 62)" filter="url(#card-shadow)">
+    <rect width="440" height="250" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+
+    <!-- Header bar -->
+    <rect width="440" height="34" rx="8" fill="var(--diagram-surface-subtle)"/>
+    <rect y="28" width="440" height="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="34" x2="440" y2="34" stroke="var(--diagram-border-subtle)"/>
+    <text class="font-sans" x="18" y="22" font-size="12" font-weight="800" fill="var(--diagram-title)">SCHEMA APPLICATION &amp; REFERENTIAL INTEGRITY</text>
+
+    <!-- Table 1: students -->
+    <g transform="translate(20, 48)">
+      <rect width="400" height="82" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)"/>
+      <rect width="400" height="24" rx="6" fill="var(--diagram-primary)"/>
+      <rect y="18" width="400" height="6" fill="var(--diagram-primary)"/>
+      <text class="font-mono" x="12" y="16" font-size="11" font-weight="700" fill="#FFFFFF">TABLE: students</text>
+
+      <text class="font-mono" x="12" y="42" font-size="10.5" fill="var(--diagram-text)">
+        <tspan fill="var(--diagram-success)" font-weight="700">roll_no</tspan> INT (PK) |
+        <tspan fill="var(--diagram-primary)" font-weight="700">email</tspan> VARCHAR (UNIQUE)
+      </text>
+      <text class="font-mono" x="12" y="62" font-size="10.5" fill="var(--diagram-text)">
+        name VARCHAR | <tspan fill="var(--diagram-warning)" font-weight="700">dept_id</tspan> INT (FK)
+      </text>
+    </g>
+
+    <!-- Connector Arrow from FK to PK -->
+    <path d="M 280 130 L 280 156 L 180 156 L 180 172" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <polygon points="180,176 176,168 184,168" fill="var(--diagram-warning)"/>
+    <text class="font-sans" x="290" y="152" font-size="9.5" font-weight="700" fill="var(--diagram-warning)">FOREIGN KEY REFERENCES</text>
+
+    <!-- Table 2: departments -->
+    <g transform="translate(20, 176)">
+      <rect width="400" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)"/>
+      <rect width="400" height="22" rx="6" fill="var(--diagram-purple)"/>
+      <rect y="16" width="400" height="6" fill="var(--diagram-purple)"/>
+      <text class="font-mono" x="12" y="15" font-size="11" font-weight="700" fill="#FFFFFF">TABLE: departments</text>
+
+      <text class="font-mono" x="12" y="40" font-size="10.5" fill="var(--diagram-text)">
+        <tspan fill="var(--diagram-success)" font-weight="700">dept_id</tspan> INT (PK) | dept_name VARCHAR(100)
+      </text>
+    </g>
+  </g>
+
+  <!-- Bottom Deep Dive Banner: Minimality Theorem (x = 30, y = 324, w = 900, h = 114) -->
+  <g transform="translate(30, 324)" filter="url(#card-shadow)">
+    <rect width="900" height="114" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect width="6" height="114" rx="2" fill="var(--diagram-primary)"/>
+
+    <g transform="translate(22, 18)">
+      <text class="font-sans" x="0" y="0" font-size="11.5" font-weight="800" fill="var(--diagram-primary)" letter-spacing="0.5">ARCHITECTURAL RULE: IS EVERY SUPER KEY A CANDIDATE KEY?</text>
+      <text class="font-sans" x="0" y="22" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">No. Every Candidate Key is a Super Key, but a Super Key is NOT necessarily a Candidate Key.</text>
+      <text class="font-sans" x="0" y="44" font-size="10.5" fill="var(--diagram-text-muted)">
+        <tspan x="0" dy="0">A Super Key can contain extraneous attributes (e.g., {roll_no, name}).</tspan>
+        <tspan x="0" dy="15">In contrast, Candidate Keys must satisfy strict minimality: removing any attribute</tspan>
+        <tspan x="0" dy="15">immediately destroys the unique row identification guarantee.</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

@@ -17,6 +17,48 @@ Rows have no guaranteed order when read; use ``ORDER BY`` when the result must
 be sorted. Examples of relational database engines include MySQL, PostgreSQL,
 Oracle Database, Microsoft SQL Server, and SQLite.
 
+.. figure:: assets/sql-dbms-architectural-advantages.svg
+   :alt: Architectural breakdown of the core pillars of a DBMS: redundancy control, declarative data integrity, safe concurrency, crash recovery via WAL, security controls, and two-tier data independence.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A DBMS replaces ad-hoc file storage with declarative integrity, ACID concurrency, durable crash recovery, and multi-tier data independence.
+
+Core Architectural Advantages of a DBMS
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Modern software applications rely on database management systems rather than
+flat files or custom file serialization formats because a DBMS provides six
+fundamental architectural guarantees:
+
+1. **Redundancy Control**: Enforces a single canonical copy for each piece of
+   business data, eliminating the synchronization bugs, conflicting records,
+   and storage bloat inherent in multi-file systems.
+2. **Declarative Integrity**: Enforces structural invariants directly within the
+   engine using declarative constraints (``PRIMARY KEY``, ``FOREIGN KEY``,
+   ``NOT NULL``, and ``CHECK``), preventing corrupted or orphan data from
+   entering the persistent store.
+3. **Safe Multi-User Concurrency**: Coordinates simultaneous reads and writes
+   from hundreds or thousands of clients via transaction isolation, preventing
+   race conditions such as lost updates or dirty reads.
+4. **Crash Recovery & Durability**: Survives sudden power losses, kernel panics,
+   and process crashes by logging changes to an append-only Write-Ahead Log
+   (WAL) before updating data pages, accompanied by periodic checkpoints.
+5. **Security and Access Control**: Governs user authentication, Role-Based
+   Access Control (RBAC), privilege grants, and fine-grained row-level security
+   (RLS).
+6. **Data Independence (Two-Tier Abstraction)**:
+
+   * **Physical Data Independence**: The physical storage architecture—including
+     file layouts, disk page sizes, clustering, and B-Tree indexes—can be modified
+     or re-tuned without requiring changes to logical table schemas or application
+     queries.
+   * **Logical Data Independence**: The logical schema (such as decomposing tables
+     during normalization or adding new columns) can evolve without breaking legacy
+     applications, typically achieved by providing database **views** as stable
+     abstraction layers.
+
 Common RDBMS capabilities include:
 
 * Keys and constraints that protect data integrity and connect related tables;
@@ -32,6 +74,86 @@ Common RDBMS capabilities include:
 * User roles and privileges in many systems. Concurrent sessions are also
   common, but access-control features and transaction-isolation behavior vary
   by engine and configuration; see :ref:`sql-transaction`.
+
+Progressive Curriculum: 16 Core Database Concepts
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To master relational database theory, storage engine internals, and distributed data systems,
+follow the 16 progressive milestones organized from foundational schemas to advanced distributed
+mechanics:
+
+.. list-table:: 16 Core Database Management Concepts
+   :header-rows: 1
+   :widths: 8 27 30 35
+
+   * - #
+     - Milestone
+     - Core Architectural Focus
+     - Canonical Guide Location
+   * - **01**
+     - **Why a DBMS**
+     - Redundancy control, declarative integrity, two-tier data independence
+     - :ref:`Core Architectural Advantages of a DBMS <sql-keys-and-constraints>`
+   * - **02**
+     - **Keys & Constraints**
+     - Super keys, candidate keys, minimality theorem, composite keys
+     - :ref:`The Relational Key Hierarchy <sql-keys-and-constraints>`
+   * - **03**
+     - **ER Model to Tables**
+     - Cardinalities (1:1, 1:N, M:N), junction tables, bidirectional follower graphs
+     - :ref:`Mapping Conceptual ER Models to Relational Schemas <sql-keys-and-constraints>`
+   * - **04**
+     - **Normalization & BCNF**
+     - Functional dependencies, 1NF–3NF progression, BCNF determinant strictness
+     - :ref:`Normalization and Anomaly Prevention <sql-normalization>`
+   * - **05**
+     - **ACID Guarantees**
+     - Atomicity, Consistency, Isolation, Durability via write-ahead logging
+     - :ref:`The ACID Properties <sql-transactions-and-concurrency>`
+   * - **06**
+     - **Serializability**
+     - Interleaved schedules, conflict operations, precedence graph cycle detection
+     - :ref:`Transaction Schedules and Conflict Serializability <sql-transactions-and-concurrency>`
+   * - **07**
+     - **Concurrency Problems**
+     - Lost update, dirty read, fuzzy read, phantom reads, write skew
+     - :ref:`Concurrency Anomalies and Race Conditions <sql-transactions-and-concurrency>`
+   * - **08**
+     - **Isolation Levels**
+     - ANSI SQL levels, PostgreSQL/MySQL engine variances, payment isolation
+     - :ref:`SQL Transaction Isolation Levels <sql-transactions-and-concurrency>`
+   * - **09**
+     - **Locking & Deadlocks**
+     - Shared/Exclusive locks, 2PL, Strict 2PL, 4 Coffman conditions, Wait-For Graphs
+     - :ref:`Locking Mechanisms and Protocols <sql-transactions-and-concurrency>`
+   * - **10**
+     - **MVCC & Table Bloat**
+     - Row version chains, non-blocking reads, VACUUM starvation, table bloat
+     - :ref:`Multi-Version Concurrency Control (MVCC) <sql-transactions-and-concurrency>`
+   * - **11**
+     - **Indexing Architecture**
+     - B+ Tree anatomy, high fan-out, linked leaves for range scans, clustered layouts
+     - :ref:`Indexes and B+ Tree Architecture <sql-indexes>`
+   * - **12**
+     - **How a Query Runs**
+     - 4-stage pipeline (Parse, Rewrite, CBO, Execute), Join algorithms, EXPLAIN
+     - :ref:`The Physical Query Execution Pipeline and Optimizer <sql-query-execution-order>`
+   * - **13**
+     - **WAL & Crash Recovery**
+     - Sequential log append, checkpoints, ARIES 3-phase recovery (Analysis, Redo, Undo)
+     - :ref:`Write-Ahead Logging and Crash Recovery <sql-transactions-and-concurrency>`
+   * - **14**
+     - **SQL vs. NoSQL**
+     - Relational vs Key-Value, Document, Wide-Column, Graph; ACID in NoSQL
+     - :ref:`SQL vs NoSQL Paradigms <sql-vs-nosql>`
+   * - **15**
+     - **CAP & PACELC**
+     - Network partitions (Availability vs Consistency) and normal state (Latency vs Consistency)
+     - :ref:`Distributed Systems Guarantees: CAP and PACELC Theorems <sql-vs-nosql>`
+   * - **16**
+     - **Replication & Sharding**
+     - Primary-replica sync/async, horizontal sharding, consistent hashing, replication lag
+     - :ref:`Database Scalability: Replication and Horizontal Sharding <sql-vs-nosql>`
 
 Common Data Types
 -----------------
@@ -50,20 +172,66 @@ Common Data Types
 Keys and Constraints
 --------------------
 
-.. figure:: assets/sql-topic-map.svg
-   :alt: Customers has a primary key and PhoneNumbers has its own primary key plus a foreign key to
-         Customers. Matching example rows make the relation visible. An index adds a lookup
-         structure with write/storage costs, while a transaction groups related changes for commit
-         or rollback.
+.. figure:: assets/sql-relational-keys-hierarchy.svg
+   :alt: Relational keys hierarchy diagram showing nested containment from unbounded super keys to minimal candidate keys, designated primary keys, alternate keys, and foreign keys.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Constraints enforce entity, domain, and referential integrity; indexes and transactions solve separate performance and concurrency concerns.
+   Relational keys form a strict hierarchy based on uniqueness and minimality, enforcing entity and referential integrity.
 
 **Constraints** are declarative rules enforced by the database engine on table
 columns to preserve data accuracy, consistency, and reliability across all insert,
 update, and delete operations.
+
+The Relational Key Hierarchy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A clear understanding of relational keys is fundamental to relational database
+theory and production schema design:
+
+* **Super Key**: Any set of one or more columns that collectively identifies a
+  row uniquely within a relation. A super key may contain extraneous, non-essential
+  columns.
+* **Candidate Key**: A **minimal super key**. If any single column is removed from
+  a candidate key, the remaining columns no longer uniquely identify every row. A
+  table may have multiple candidate keys.
+* **Primary Key (PK)**: The single candidate key selected by the database architect
+  to serve as the official unique row identifier. It strictly prohibits ``NULL``
+  values and enforces uniqueness.
+* **Alternate Key**: Any candidate key that was *not* chosen as the primary key.
+  Alternate keys are enforced in SQL schemas using ``UNIQUE`` constraints.
+* **Foreign Key (FK)**: A column or group of columns that references a primary or
+  unique candidate key in another table, establishing **referential integrity**.
+* **Composite Key**: A key composed of two or more columns (common in many-to-many
+  junction tables such as ``(student_id, course_id)``).
+
+.. code-block:: text
+
+   Example Relation:
+   students(roll_no PK, email UNIQUE, name, dept_id FK)
+
+   Super Keys:
+   {roll_no}, {email}, {roll_no, name}, {email, name}, {roll_no, email, dept_id} ...
+
+   Candidate Keys (Minimal uniqueness):
+   {roll_no}, {email}
+
+   Primary Key (Selected candidate key):
+   roll_no (enforces UNIQUE + NOT NULL)
+
+   Alternate Key (Unselected candidate key):
+   email (enforced via UNIQUE constraint)
+
+   Foreign Key (Referential link):
+   dept_id REFERENCES departments(dept_id)
+
+.. note::
+
+   **The Minimality Principle**: Every candidate key is a super key, but not every
+   super key is a candidate key. A super key can be arbitrarily widened with redundant
+   attributes (such as ``{roll_no, name, age}``), whereas a candidate key must satisfy
+   strict minimality—no proper subset can uniquely identify the tuple.
 
 Primary Key
 ~~~~~~~~~~~
@@ -71,13 +239,6 @@ Primary Key
 A primary key uniquely identifies each row in a table. It implicitly enforces
 both ``UNIQUE`` and ``NOT NULL`` constraints. A table can have only one primary key,
 though it may consist of multiple columns (a **composite primary key**).
-
-- **Candidate Key:** Any single column or minimal column combination that
-  uniquely identifies rows and qualifies to serve as the primary key. Candidate
-  keys not selected as the primary key are often constrained with ``UNIQUE``.
-- **Composite Key:** A key composed of two or more columns when no single column
-  is unique on its own (common in many-to-many join tables such as
-  ``(student_id, course_id)``).
 
 .. code:: sql
 
@@ -106,12 +267,27 @@ matches an existing primary or unique key in another table (or is ``NULL``):
        ON UPDATE CASCADE
    );
 
-Relationship Cardinality
-~~~~~~~~~~~~~~~~~~~~~~~~
+Mapping Conceptual ER Models to Relational Schemas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Cardinality describes how many rows in one table can be associated with rows
-in another. Foreign keys implement these links; a ``UNIQUE`` constraint or a
-junction table may be needed to enforce a particular cardinality.
+.. figure:: assets/sql-er-to-relational-mapping.svg
+   :alt: Mapping conceptual ER models to physical relational schemas, covering cardinalities, junction tables, and social follower graphs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Conceptual entities map to relational tables, attributes map to typed columns, and relationships map to foreign keys or junction tables.
+
+Translating conceptual Entity-Relationship (ER) diagrams into concrete relational
+schemas follows systematic transformation rules:
+
+1. **Entity to Table**: Each independent real-world entity becomes a named relational table.
+2. **Attribute to Column**: Each property of an entity becomes a column with an appropriate SQL data type.
+3. **Relationship to Foreign Key or Junction Table**: Depending on relationship cardinality,
+   the relationship is either embedded as a foreign key column or isolated into a junction table.
+
+Cardinality Implementations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table:: Common relationship cardinalities
    :header-rows: 1
@@ -122,16 +298,19 @@ junction table may be needed to enforce a particular cardinality.
      - Typical relational design
    * - **One-to-one (1:1)**
      - Each row can be linked to at most one row in the other table.
-     - A foreign key with a ``UNIQUE`` constraint on the referencing side.
+     - A foreign key with a ``UNIQUE`` constraint on either referencing table.
    * - **One-to-many (1:N)**
      - One parent row can be linked to many child rows.
-     - Store a foreign key in the child table.
+     - Store a foreign key strictly on the child ("many") table (e.g., ``orders.customer_id``).
    * - **Many-to-one (N:1)**
      - Many rows on one side can refer to one row on the other side.
      - The same one-to-many relationship viewed from the child side.
    * - **Many-to-many (N:M)**
      - Rows on either side can be linked to many rows on the other side.
-     - Use a junction table with a foreign key to each parent table.
+     - Use a separate **junction / associative table** with composite foreign keys.
+   * - **Weak Entity**
+     - An entity that cannot exist without its parent entity.
+     - Primary key includes the parent identifying entity's primary key as a composite key.
 
 For example, one course can have many students, while each student points to
 one course. That is one-to-many from ``courses`` to ``students``, and
@@ -164,6 +343,46 @@ The composite primary key prevents a student/course pair from being repeated:
      FOREIGN KEY (student_id) REFERENCES students(student_id),
      FOREIGN KEY (course_id) REFERENCES courses(course_id)
    );
+
+Production Modeling Deep Dive: Bidirectional Social Follower Graphs
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In consumer social applications (such as Twitter/X, Instagram, or GitHub), users
+can follow other users. This is a **self-referencing Many-to-Many (M:N)** relationship
+on the ``users`` entity.
+
+To implement this efficiently at scale:
+
+1. Create a dedicated junction table with a composite primary key:
+
+.. code-block:: sql
+
+   CREATE TABLE follows (
+     follower_id int NOT NULL,
+     followee_id int NOT NULL,
+     created_at datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+     PRIMARY KEY (follower_id, followee_id),
+     FOREIGN KEY (follower_id) REFERENCES users(id) ON DELETE CASCADE,
+     FOREIGN KEY (followee_id) REFERENCES users(id) ON DELETE CASCADE
+   );
+
+2. **The Bidirectional Query Challenge**:
+
+   * The clustered primary key on ``(follower_id, followee_id)`` instantly resolves
+     *"Who is User A following?"* using a fast index range scan on ``follower_id``.
+   * However, querying *"Who are User A's followers?"* filters on ``followee_id``.
+     Because ``followee_id`` is the second column of the composite key, standard B-Tree
+     left-prefix rules prevent the engine from using the primary key index, forcing
+     an expensive full table scan.
+   * **The Solution**: Create a secondary reverse index on ``(followee_id, follower_id)``:
+
+.. code-block:: sql
+
+   CREATE INDEX idx_follows_reverse
+   ON follows (followee_id, follower_id);
+
+With both indexes in place, both directions of the social graph resolve as sub-millisecond,
+index-only scans.
 
 Unique Constraint
 ~~~~~~~~~~~~~~~~~
@@ -375,6 +594,209 @@ to reason about like this:
    HAVING COUNT(*) > 5
    ORDER BY employee_count DESC
    LIMIT 10;
+
+The Physical Query Execution Pipeline and Optimizer Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/sql-query-execution-engine-pipeline.svg
+   :alt: The 4-stage query execution pipeline from SQL parsing to execution, join algorithms, and optimizer statistics troubleshooting.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Database engines parse, rewrite, cost-optimize, and execute queries using Volcano iterators and specialized physical join algorithms.
+
+While logical query order governs the semantic scoping of SQL clauses, the physical
+execution of a query follows a rigorous four-stage database engine pipeline:
+
+1. **Parser**:
+
+   * Lexical analysis tokenizes the raw SQL string.
+   * Syntactic analysis validates SQL grammar and constructs an **Abstract Syntax Tree (AST)**.
+2. **Rewriter / Preprocessor**:
+
+   * Resolves table and column names against catalog metadata (data dictionaries).
+   * Expands views into their underlying query expressions.
+   * Applies rule-based static optimizations (such as constant folding, e.g., replacing ``WHERE 1 = 1``,
+     or flattening trivial subqueries).
+3. **Cost-Based Optimizer (CBO)**:
+
+   * Generates candidate physical execution trees (join order permutations, scan algorithms, index choices).
+   * Leverages database **catalog statistics** (histograms, row counts, page counts, NULL fractions)
+     to estimate CPU and disk I/O costs for each candidate.
+   * Selects the lowest estimated-cost execution plan.
+4. **Execution Engine**:
+
+   * Translates the chosen physical plan into an execution tree of operator nodes.
+   * Uses the **Volcano Iterator Model** (pipelined streaming via ``open()``, ``next()``, and ``close()``
+     methods), allowing rows to flow between operators in memory without buffering entire intermediate
+     result sets on disk whenever possible.
+
+Physical Join Algorithms
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+When combining data across multiple relations, the query optimizer selects one of
+three primary physical join algorithms based on data volume, sorting, and index availability:
+
+.. list-table:: Physical Join Strategies
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Join Algorithm
+     - Optimal Scenario
+     - Execution Characteristics
+   * - **Nested Loop Join**
+     - Small outer dataset; index available on the inner join key.
+     - Iterates through outer rows one by one, performing an index probe into the inner table.
+       Very fast for small result sets (e.g., ``LIMIT 10``) or highly selective filters.
+   * - **Hash Join**
+     - Large unsorted inputs; equality join predicates (``A.id = B.id``).
+     - **Build Phase**: Scans the smaller input and constructs an in-memory hash table on the join key.
+       **Probe Phase**: Streams the larger input, probing the hash table for matching rows.
+       Requires memory buffer allocation (e.g., ``work_mem``).
+   * - **Sort-Merge Join**
+     - Inputs are already pre-sorted (via index scan), or non-equality range joins (``A.val BETWEEN B.low AND B.high``).
+     - Both input relations are sorted on the join key, and a two-pointer cursor merges rows linearly.
+       Extremely efficient if inputs are already sorted by clustered indexes.
+
+Plan Inspection and Verification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Engineers verify how the optimizer plans and executes a query using ``EXPLAIN``:
+
+.. code-block:: sql
+
+   -- Inspect estimated optimizer plan without running the query
+   EXPLAIN
+   SELECT e.name, d.department_name
+   FROM employees e
+   JOIN departments d ON e.department_id = d.id
+   WHERE e.salary > 80000;
+
+   -- Execute the query and compare estimated costs with ACTUAL execution rows and time
+   EXPLAIN ANALYZE
+   SELECT e.name, d.department_name
+   FROM employees e
+   JOIN departments d ON e.department_id = d.id
+   WHERE e.salary > 80000;
+
+Performance Troubleshooting: Stale Statistics Regression
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A query that executes in 2 milliseconds can abruptly regress to 30 seconds as production
+data grows. The most common root cause is **stale optimizer statistics**:
+
+* **Failure Mode**: After massive batch inserts, bulk deletions, or schema imports,
+  catalog histograms become outdated. The optimizer underestimates table volume (e.g.,
+  estimating 10 rows instead of 2,000,000 rows). Based on this false estimate, it selects
+  a **Nested Loop Join** instead of a **Hash Join**, creating billions of random disk seeks.
+* **Resolution**: Run the catalog analysis command to recalculate histograms and row distributions:
+  * PostgreSQL: ``ANALYZE employees;`` (or ``VACUUM ANALYZE employees;``)
+  * MySQL: ``ANALYZE TABLE employees;``
+  * Verify with ``EXPLAIN ANALYZE`` that the estimated row count matches the actual row count within an order of magnitude.
+
+The Physical Query Execution Pipeline and Optimizer Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/sql-query-execution-engine-pipeline.svg
+   :alt: The 4-stage query execution pipeline from SQL parsing to execution, join algorithms, and optimizer statistics troubleshooting.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Database engines parse, rewrite, cost-optimize, and execute queries using Volcano iterators and specialized physical join algorithms.
+
+While logical query order governs the semantic scoping of SQL clauses, the physical
+execution of a query follows a rigorous four-stage database engine pipeline:
+
+1. **Parser**:
+
+   * Lexical analysis tokenizes the raw SQL string.
+   * Syntactic analysis validates SQL grammar and constructs an **Abstract Syntax Tree (AST)**.
+
+2. **Rewriter / Preprocessor**:
+
+   * Resolves table and column names against catalog metadata (data dictionaries).
+   * Expands views into their underlying query expressions.
+   * Applies rule-based static optimizations (such as constant folding, e.g., replacing ``WHERE 1 = 1``,
+     or flattening trivial subqueries).
+
+3. **Cost-Based Optimizer (CBO)**:
+
+   * Generates candidate physical execution trees (join order permutations, scan algorithms, index choices).
+   * Leverages database **catalog statistics** (histograms, row counts, page counts, NULL fractions)
+     to estimate CPU and disk I/O costs for each candidate.
+   * Selects the lowest estimated-cost execution plan.
+
+4. **Execution Engine**:
+
+   * Translates the chosen physical plan into an execution tree of operator nodes.
+   * Uses the **Volcano Iterator Model** (pipelined streaming via ``open()``, ``next()``, and ``close()``
+     methods), allowing rows to flow between operators in memory without buffering entire intermediate
+     result sets on disk whenever possible.
+
+Physical Join Algorithms
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+When combining data across multiple relations, the query optimizer selects one of
+three primary physical join algorithms based on data volume, sorting, and index availability:
+
+.. list-table:: Physical Join Strategies
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Join Algorithm
+     - Optimal Scenario
+     - Execution Characteristics
+   * - **Nested Loop Join**
+     - Small outer dataset; index available on the inner join key.
+     - Iterates through outer rows one by one, performing an index probe into the inner table.
+       Very fast for small result sets (e.g., ``LIMIT 10``) or highly selective filters.
+   * - **Hash Join**
+     - Large unsorted inputs; equality join predicates (``A.id = B.id``).
+     - **Build Phase**: Scans the smaller input and constructs an in-memory hash table on the join key.
+       **Probe Phase**: Streams the larger input, probing the hash table for matching rows.
+       Requires memory buffer allocation (e.g., ``work_mem``).
+   * - **Sort-Merge Join**
+     - Inputs are already pre-sorted (via index scan), or non-equality range joins (``A.val BETWEEN B.low AND B.high``).
+     - Both input relations are sorted on the join key, and a two-pointer cursor merges rows linearly.
+       Extremely efficient if inputs are already sorted by clustered indexes.
+
+Plan Inspection and Verification
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Engineers verify how the optimizer plans and executes a query using ``EXPLAIN``:
+
+.. code-block:: sql
+
+   -- Inspect estimated optimizer plan without running the query
+   EXPLAIN
+   SELECT e.name, d.department_name
+   FROM employees e
+   JOIN departments d ON e.department_id = d.id
+   WHERE e.salary > 80000;
+
+   -- Execute the query and compare estimated costs with ACTUAL execution rows and time
+   EXPLAIN ANALYZE
+   SELECT e.name, d.department_name
+   FROM employees e
+   JOIN departments d ON e.department_id = d.id
+   WHERE e.salary > 80000;
+
+Performance Troubleshooting: Stale Statistics Regression
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A query that executes in 2 milliseconds can abruptly regress to 30 seconds as production
+data grows. The most common root cause is **stale optimizer statistics**:
+
+* **Failure Mode**: After massive batch inserts, bulk deletions, or schema imports,
+  catalog histograms become outdated. The optimizer underestimates table volume (e.g.,
+  estimating 10 rows instead of 2,000,000 rows). Based on this false estimate, it selects
+  a **Nested Loop Join** instead of a **Hash Join**, creating billions of random disk seeks.
+* **Resolution**: Run the catalog analysis command to recalculate histograms and row distributions:
+  * PostgreSQL: ``ANALYZE employees;`` (or ``VACUUM ANALYZE employees;``)
+  * MySQL: ``ANALYZE TABLE employees;``
+  * Verify with ``EXPLAIN ANALYZE`` that the estimated row count matches the actual row count within an order of magnitude.
 
 Advanced Query Patterns
 -----------------------
@@ -593,17 +1015,58 @@ Verification
 Indexes
 -------
 
-An **index** is an auxiliary data structure, often a self-balancing **B-Tree**,
-that stores key values and information the engine uses to find matching rows.
-Like the index in a book, it maps a value to a location so the database can
-narrow the rows it needs to examine instead of always reading the entire table.
-For a name index, one key can lead to one or more rows when names are not
-unique. The exact entry and row-location format depends on the database engine.
+An **index** is an auxiliary data structure, standardly a self-balancing **B+ Tree**,
+that stores key values and storage pointers so the database engine can locate
+matching rows without performing a costly sequential full-table scan.
+Like an index in a textbook, it maps a search key to a physical disk page address.
 
-For a selective lookup, an index can reduce the data the engine reads. The
-optimizer may still choose a table scan when that is cheaper, such as for a
-small table or a query that matches many rows. An index does not guarantee that
-every query will run faster.
+.. figure:: assets/sql-bplus-tree-index-architecture.svg
+   :alt: B+ Tree index architecture detailing root and internal routing nodes, doubly linked leaf nodes for range scans, clustered vs secondary layouts, and fan-out advantages over binary search trees.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A B+ Tree index provides high fan-out and shallow depth to minimize disk I/O, with doubly linked leaf nodes enabling sequential range scans.
+
+B+ Tree Architecture and Disk I/O Mechanics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Most relational database storage engines (such as MySQL InnoDB, PostgreSQL btree,
+and Oracle) standardize on the **B+ Tree** data structure:
+
+* **Internal Routing Nodes**: The root and intermediate levels store search key
+  boundaries and child page pointers. Crucially, internal nodes **do not store data rows**,
+  allowing each 4KB–16KB disk page to hold hundreds to thousands of routing keys (a very
+  high **fan-out**).
+* **Leaf Nodes**: The bottom-most level of the tree. In a clustered index, the leaf
+  pages store the actual data rows; in a secondary index, they store the search key and
+  a row pointer (or primary key reference).
+* **Doubly Linked Leaf Chain**: All leaf nodes are linked in a continuous bidirectional
+  linked list. Once a query navigates down to the first matching key via $O(\log N)$
+  internal routing, range queries (such as ``BETWEEN 30 AND 60`` or ``> 100``) simply
+  traverse adjacent leaf pages horizontally with $O(1)$ sequential I/O, without
+  backtracking up the tree hierarchy.
+
+Why a B+ Tree and Not a Binary Search Tree?
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In computer science, balanced binary search trees (such as AVL or Red-Black trees)
+provide $O(\log_2 N)$ search complexity. However, they are disastrous for persistent
+database storage:
+
+1. **Low Fan-Out & Excessive Tree Depth**: A binary tree has a fan-out of only 2.
+   Indexing 1,000,000,000 rows requires a tree depth of $\approx \log_2(10^9) \approx 30$
+   levels. Because each node represents a separate memory allocation, traversing 30
+   levels would require **30 separate random disk page reads**, causing severe I/O latency.
+2. **High Fan-Out of B+ Trees**: A B+ Tree node is sized exactly to match an operating
+   system disk page (typically 8KB or 16KB) and stores hundreds of keys per node
+   (fan-out $F \approx 100$ to $1,000$). With a fan-out of 500, a B+ Tree can index:
+   * Level 1 (Root): 500 keys
+   * Level 2: 250,000 keys
+   * Level 3: 125,000,000 keys
+   * Level 4: 62,500,000,000 keys (62.5 billion rows!)
+   Any row among tens of billions of records is reached in only **3 to 4 disk page reads**,
+   most of which are permanently cached in the database buffer pool.
 
 .. figure:: ../dsa/assets/database-btree-index-traversal.svg
    :alt: Diagram of a B-Tree database index lookup for WHERE id = 342. The root node compares boundaries, skips non-matching ranges, follows the matching range, and locates the row in a leaf page.
@@ -630,6 +1093,30 @@ every query will run faster.
 
 Use ``EXPLAIN`` with representative data to inspect whether the optimizer
 chooses the index for a query.
+
+Index Types and Implementation Trade-offs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Clustered Index**:
+
+   * The physical table rows are sorted and stored directly in the leaf pages of the index.
+   * A table can have **only one** clustered index (typically on the Primary Key).
+   * Range scans and primary key lookups avoid secondary pointer indirection.
+2. **Non-Clustered (Secondary) Index**:
+
+   * An auxiliary structure stored separately from the main table data.
+   * Leaf pages contain the indexed columns and a **row locator** (such as the tuple ID
+     in PostgreSQL or the clustered primary key in MySQL InnoDB).
+   * If a query requests columns not present in the secondary index, the engine must
+     perform a secondary lookup into the clustered table (a "bookmark lookup"), unless
+     the index is a **covering index**.
+3. **Hash Index**:
+
+   * Computes a hash of the search key, providing constant-time $O(1)$ point lookups
+     (``WHERE id = 42``).
+   * **Limitations**: Incapable of range scans (``>``, ``<``, ``BETWEEN``), partial prefix
+     matching, or sorted output (``ORDER BY``). Useful primarily for dedicated in-memory
+     point-lookup caches.
 
 Clustered vs. Non-Clustered Indexes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1009,7 +1496,15 @@ Normalization and Anomaly Prevention
 
 **Normalization** is the systematic process of organizing relational database
 schemas to minimize duplicate data redundancy, enforce logical dependencies, and
-prevent data anomalies.
+prevent data modification anomalies.
+
+.. figure:: assets/sql-normalization-bcnf-progression.svg
+   :alt: Visual roadmap of database normalization progression from 1NF through BCNF, illustrating functional dependency rules, table decomposition, and 3NF vs BCNF differences.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Database normalization progressively eliminates repeating groups, partial dependencies, and transitive dependencies up through Boyce-Codd Normal Form (BCNF).
 
 The Three Data Modification Anomalies
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1030,8 +1525,8 @@ single table suffer from three critical data anomalies:
    department leaves the company and their row is deleted, the department's
    record, budget, and existence are permanently lost.
 
-The Progressive Normal Forms (1NF through 3NF)
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The Progressive Normal Forms (1NF through BCNF)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. list-table::
    :header-rows: 1
@@ -1050,12 +1545,32 @@ The Progressive Normal Forms (1NF through 3NF)
        **Resolution**: Move ``product_name`` into an independent ``products`` table referenced by foreign key.
    * - **3NF (Third Normal Form)**
      - Must be in **2NF**, and no non-key column may depend on another non-key column (eliminates *transitive dependencies*).
-     - **Violation**: In an ``employees`` table with key ``emp_id``, storing ``department_id`` and ``department_head_name`` (the head depends on department, not employee).
-       **Resolution**: Move department metadata into a dedicated ``departments`` table.
+     - **Violation**: In an ``orders`` table ``(order_id PK, customer_id, customer_city)``, ``customer_id -> customer_city`` is a transitive dependency between non-keys.
+       **Resolution**: Decompose into ``customers(customer_id PK, customer_city)`` and ``orders(order_id PK, customer_id FK)``.
    * - **BCNF (Boyce-Codd Normal Form)**
-     - Stronger form of **3NF**: for every non-trivial functional dependency ``X -> Y``, the determinant ``X`` must be a *superkey* (covers overlapping candidate keys).
-     - **Violation**: A scheduling table ``(student, subject, instructor)`` where each ``instructor`` teaches only one ``subject``, so non-superkey ``instructor`` determines ``subject``.
-       **Resolution**: Split into ``(instructor, subject)`` and ``(student, instructor)`` tables.
+     - Stronger form of **3NF**: for every non-trivial functional dependency ``X -> Y``, the determinant ``X`` must strictly be a *super key*.
+     - **Violation**: A scheduling table ``(student, subject, instructor)`` where each ``instructor`` teaches only one ``subject``, so non-super key ``instructor`` determines ``subject``.
+       **Resolution**: Split into ``(instructor, subject)`` and ``(student, instructor)`` relations.
+
+Architectural Deep Dive: 3NF vs. Boyce-Codd Normal Form (BCNF)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Why do database architects distinguish between 3NF and BCNF?
+
+* **The 3NF Loophole**: In formal relational theory, a relation is in 3NF if for
+  every non-trivial functional dependency :math:`X \to Y`:
+  1. Either :math:`X` is a super key, **OR**
+  2. :math:`Y` is a **prime attribute** (a member of any candidate key).
+  This second clause allows dependencies where the determinant :math:`X` is *not* a
+  super key, provided the dependent attribute belongs to some candidate key. While this
+  ensures dependency preservation, it can still harbor redundancy when tables contain
+  multiple overlapping composite candidate keys.
+* **BCNF Strictness**: BCNF completely removes condition (2). In BCNF, for *every*
+  functional dependency :math:`X \to Y`, the determinant :math:`X` must be a super key,
+  period.
+* **Conclusion**: Every relation in BCNF is guaranteed to be in 3NF, but a relation in
+  3NF may fail BCNF. BCNF guarantees complete redundancy elimination at the expense of
+  occasionally requiring cross-table constraints to preserve all functional dependencies.
 
 .. legacy-anchor:: when-to-denormalize
 
