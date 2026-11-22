@@ -35,9 +35,10 @@ Study Order
 
 1. Read the :ref:`complexity reference <dsa-complexity-reference>` below so
    you can compare time and space costs.
-2. Learn arrays, strings, linked lists, stacks, queues, hash tables, trees,
-   heaps, and graphs in :doc:`data_structures`, then explore how they power real
-   software in :doc:`hidden_data_structures_in_everyday_software`.
+2. Learn contiguous arrays, 2D matrices, linked lists, stacks, queues, deques,
+   circular ring buffers, hash maps, sets, LRU caches, trees, heaps, and graphs
+   in :doc:`data_structures`, then explore how they power real software in
+   :doc:`hidden_data_structures_in_everyday_software`.
 3. Master call stack frames, base cases, and reduction mechanics in :doc:`recursion`.
 4. Practice :doc:`linear and binary search <searching>`, then
    :doc:`sorting <sorting>` and its stability and space trade-offs.

@@ -1,0 +1,368 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-hml desc-hml" preserveAspectRatio="xMidYMid meet">
+  <title id="title-hml">Associative and Cache Structures: Hash Maps, Sets, and LRU Eviction</title>
+  <desc id="desc-hml">Visual architectural breakdown of associative data structures and caching policies: Hash Map key routing via deterministic cubbyhole hashing, Set membership enforcement via the duplicate-rejecting bouncer metaphor, and LRU Cache three-slot promotion and eviction combining a hash table with a doubly linked list.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-surface: #ECFDF5;
+        --diagram-green-border: #6EE7B7;
+        --diagram-red: #DC2626;
+        --diagram-red-surface: #FEF2F2;
+        --diagram-red-border: #FECACA;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --badge-purple-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-red-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-subtle: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #581C87;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-surface: #172554;
+          --diagram-blue-border: #1E40AF;
+          --diagram-green: #34D399;
+          --diagram-green-surface: #064E3B;
+          --diagram-green-border: #047857;
+          --diagram-red: #F87171;
+          --diagram-red-surface: #450A0A;
+          --diagram-red-border: #991B1B;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --badge-purple-text: #2E1065;
+          --badge-blue-text: #0F172A;
+          --badge-green-text: #022C22;
+          --badge-red-text: #450A0A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-subtle: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #581C87;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-surface: #172554;
+        --diagram-blue-border: #1E40AF;
+        --diagram-green: #34D399;
+        --diagram-green-surface: #064E3B;
+        --diagram-green-border: #047857;
+        --diagram-red: #F87171;
+        --diagram-red-surface: #450A0A;
+        --diagram-red-border: #991B1B;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --badge-purple-text: #2E1065;
+        --badge-blue-text: #0F172A;
+        --badge-green-text: #022C22;
+        --badge-red-text: #450A0A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-surface: #ECFDF5;
+        --diagram-green-border: #6EE7B7;
+        --diagram-red: #DC2626;
+        --diagram-red-surface: #FEF2F2;
+        --diagram-red-border: #FECACA;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --badge-purple-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --badge-red-text: #FFFFFF;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-stream {
+        stroke-dasharray: 6 4;
+        animation: streamDash 2.4s linear infinite;
+      }
+      @keyframes streamDash {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none; }
+      }
+    </style>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-purple)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(24, 18)">
+    <rect width="240" height="20" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="120" y="14" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-purple)">ASSOCIATIVE &amp; CACHE SYSTEMS</text>
+    <text x="0" y="42" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Hash Maps, Sets, and LRU Cache Eviction</text>
+    <text x="0" y="60" class="font-sans" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Deterministic cubbyhole routing, duplicate rejection gates, and composite hash-list cache slot promotion.</text>
+  </g>
+
+  <!-- Panel 1: Hash Map (Left) -->
+  <g transform="translate(24, 86)">
+    <rect width="292" height="314" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="292" height="36" rx="8" fill="var(--diagram-purple-surface)"/>
+    <rect y="28" width="292" height="8" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+
+    <!-- Header with 140px+ gap to badge -->
+    <text x="12" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-purple)">Hash Map</text>
+    <rect x="216" y="8" width="64" height="20" rx="3" fill="var(--diagram-purple)"/>
+    <text x="248" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-purple-text)">O(1) ROUTE</text>
+
+    <!-- Subtitle chip -->
+    <rect x="12" y="44" width="112" height="16" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
+    <text x="68" y="56" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-purple)">Labeled Cubbyholes</text>
+
+    <!-- Visual Cubbyhole Routing -->
+    <g transform="translate(12, 68)">
+      <!-- Input Key -->
+      <rect width="92" height="24" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="46" y="16" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">&quot;user:42&quot;</text>
+
+      <!-- Hash Arrow -->
+      <path d="M 96 12 L 134 12" fill="none" stroke="var(--diagram-purple)" stroke-width="1.8" marker-end="url(#arr-purp)"/>
+      <text x="115" y="8" text-anchor="middle" class="font-mono" font-size="7.5" fill="var(--diagram-purple)">hash()</text>
+
+      <!-- Hash Box -->
+      <rect x="138" y="0" width="126" height="24" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+      <text x="201" y="16" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="var(--diagram-purple)">hash % 6 = 3</text>
+
+      <!-- Cubbyhole Array (5 slots) -->
+      <g transform="translate(0, 32)">
+        <text x="0" y="10" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Bucket Storage Array:</text>
+        
+        <!-- Slot 0 -->
+        <g transform="translate(0, 16)">
+          <rect width="268" height="16" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="16" y="12" class="font-mono" font-size="8" fill="var(--diagram-text-muted)">Bucket 0: empty</text>
+        </g>
+        <!-- Slot 1 -->
+        <g transform="translate(0, 36)">
+          <rect width="268" height="16" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="16" y="12" class="font-mono" font-size="8" fill="var(--diagram-text-muted)">Bucket 1: [user:11]</text>
+        </g>
+        <!-- Slot 2 -->
+        <g transform="translate(0, 56)">
+          <rect width="268" height="16" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="16" y="12" class="font-mono" font-size="8" fill="var(--diagram-text-muted)">Bucket 2: empty</text>
+        </g>
+        <!-- Slot 3 (MATCHED DIRECTLY with generous spacing) -->
+        <g transform="translate(0, 76)">
+          <rect width="268" height="22" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.8"/>
+          <text x="12" y="15" class="font-mono" font-size="8.5" font-weight="700" fill="var(--diagram-purple)">Bucket 3: &quot;user:42&quot;</text>
+          <rect x="214" y="3" width="50" height="16" rx="2" fill="var(--diagram-purple)"/>
+          <text x="239" y="14" text-anchor="middle" class="font-sans" font-size="7.5" font-weight="700" fill="var(--badge-purple-text)">HIT O(1)</text>
+        </g>
+        <!-- Slot 4 -->
+        <g transform="translate(0, 102)">
+          <rect width="268" height="16" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+          <text x="16" y="12" class="font-mono" font-size="8" fill="var(--diagram-text-muted)">Bucket 4: empty</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Context Card -->
+    <g transform="translate(10, 222)">
+      <rect width="272" height="80" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">The Metaphor in Motion:</text>
+      <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text)">The label tells you the exact box.</text>
+      <text x="10" y="48" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">No linear scanning through other slots.</text>
+      <text x="10" y="64" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Collisions resolved via chaining or open addressing.</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: Set (Middle) -->
+  <g transform="translate(334, 86)">
+    <rect width="292" height="314" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="292" height="36" rx="8" fill="var(--diagram-green-surface)"/>
+    <rect y="28" width="292" height="8" fill="var(--diagram-green-surface)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--diagram-green-border)" stroke-width="1"/>
+
+    <!-- Header with 160px+ gap to badge -->
+    <text x="12" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-green)">Set</text>
+    <rect x="206" y="8" width="74" height="20" rx="3" fill="var(--diagram-green)"/>
+    <text x="243" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-green-text)">UNIQUENESS</text>
+
+    <!-- Subtitle chip -->
+    <rect x="12" y="44" width="108" height="16" rx="3" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)" stroke-width="0.8"/>
+    <text x="66" y="56" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-green)">Door Bouncer Gate</text>
+
+    <!-- Visual Door Bouncer Gate -->
+    <g transform="translate(12, 68)">
+      <!-- Venue Boundary (Inside Set) -->
+      <rect x="110" y="0" width="158" height="142" rx="8" fill="var(--diagram-green-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="189" y="16" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-green)">INSIDE SET</text>
+      
+      <!-- Existing Set Members -->
+      <g transform="translate(124, 24)">
+        <rect width="40" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-green)" stroke-width="1"/>
+        <text x="20" y="15" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">10</text>
+        
+        <rect x="50" width="40" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-green)" stroke-width="1"/>
+        <text x="70" y="15" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">25</text>
+
+        <rect x="24" y="28" width="40" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-green)" stroke-width="1"/>
+        <text x="44" y="43" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">42</text>
+      </g>
+
+      <!-- Case 1: Unique Item (Admitted) -->
+      <g transform="translate(0, 80)">
+        <rect width="36" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="18" y="15" text-anchor="middle" class="font-mono" font-size="9.5" fill="var(--diagram-title)">99</text>
+        <path d="M 42 11 L 84 11" fill="none" stroke="var(--diagram-green)" stroke-width="2" marker-end="url(#arr-grn)" class="flow-stream"/>
+        <rect x="44" y="-8" width="56" height="14" rx="2" fill="var(--diagram-green)"/>
+        <text x="72" y="2" text-anchor="middle" class="font-sans" font-size="7" font-weight="700" fill="var(--badge-green-text)">ADMITTED</text>
+      </g>
+
+      <!-- Case 2: Duplicate Item (Rejected / Turned Away) -->
+      <g transform="translate(0, 114)">
+        <rect width="36" height="22" rx="4" fill="var(--diagram-red-surface)" stroke="var(--diagram-red)" stroke-width="1"/>
+        <text x="18" y="15" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-red)">25</text>
+        <!-- Rebound Arrow -->
+        <path d="M 42 11 Q 78 11 78 0 Q 78 -8 56 -8" fill="none" stroke="var(--diagram-red)" stroke-width="1.8" marker-end="url(#arr-red)"/>
+        <rect x="36" y="-20" width="72" height="14" rx="2" fill="var(--diagram-red)"/>
+        <text x="72" y="-10" text-anchor="middle" class="font-sans" font-size="7" font-weight="700" fill="var(--badge-red-text)">BOUNCED OUT</text>
+      </g>
+    </g>
+
+    <!-- Context Card -->
+    <g transform="translate(10, 222)">
+      <rect width="272" height="80" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">The Metaphor in Motion:</text>
+      <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text)">One of each: duplicates turned away.</text>
+      <text x="10" y="48" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Preserves strict uniqueness invariant.</text>
+      <text x="10" y="64" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Fast deduplication, membership tests, unions.</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: LRU Cache (Right) -->
+  <g transform="translate(644, 86)">
+    <rect width="292" height="314" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="292" height="36" rx="8" fill="var(--diagram-blue-surface)"/>
+    <rect y="28" width="292" height="8" fill="var(--diagram-blue-surface)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+
+    <!-- Header with 130px+ gap to badge -->
+    <text x="12" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-blue)">LRU Cache</text>
+    <rect x="214" y="8" width="66" height="20" rx="3" fill="var(--diagram-blue)"/>
+    <text x="247" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-blue-text)">EVICTION</text>
+
+    <!-- Subtitle chip -->
+    <rect x="12" y="44" width="104" height="16" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="0.8"/>
+    <text x="64" y="56" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">3-Slot Showcase</text>
+
+    <!-- Visual 3-Slot Showcase -->
+    <g transform="translate(12, 68)">
+      <text x="0" y="10" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Capacity = 3 Slots (MRU to LRU):</text>
+
+      <!-- Slot 1: Head (Most Recently Used) -->
+      <g transform="translate(0, 18)">
+        <rect width="82" height="42" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue)" stroke-width="1.8"/>
+        <text x="41" y="19" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="800" fill="var(--diagram-blue)">[C]</text>
+        <text x="41" y="34" text-anchor="middle" class="font-sans" font-size="7.5" font-weight="700" fill="var(--diagram-blue)">Slot 1 (MRU)</text>
+      </g>
+      <!-- Link 1 -> 2 -->
+      <path d="M 86 39 L 98 39" fill="none" stroke="var(--diagram-blue)" stroke-width="1.5"/>
+
+      <!-- Slot 2: Mid -->
+      <g transform="translate(102, 18)">
+        <rect width="74" height="42" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="37" y="19" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="var(--diagram-title)">[A]</text>
+        <text x="37" y="34" text-anchor="middle" class="font-sans" font-size="7.5" fill="var(--diagram-text-muted)">Slot 2</text>
+      </g>
+      <!-- Link 2 -> 3 -->
+      <path d="M 180 39 L 192 39" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+      <!-- Slot 3: Tail (Least Recently Used) -->
+      <g transform="translate(196, 18)">
+        <rect width="72" height="42" rx="4" fill="var(--diagram-red-surface)" stroke="var(--diagram-red)" stroke-width="1.5"/>
+        <text x="36" y="19" text-anchor="middle" class="font-mono" font-size="11.5" font-weight="700" fill="var(--diagram-red)">[B]</text>
+        <text x="36" y="34" text-anchor="middle" class="font-sans" font-size="7.5" font-weight="700" fill="var(--diagram-red)">Slot 3 (LRU)</text>
+      </g>
+
+      <!-- Dynamics Annotation 1: Access Promotion -->
+      <g transform="translate(0, 68)">
+        <rect width="268" height="34" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+        <text x="8" y="14" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">1. Read / Write [C] (Promotion):</text>
+        <text x="8" y="27" class="font-sans" font-size="8" fill="var(--diagram-text)">Node [C] unlinks and jumps to Slot 1 (front).</text>
+      </g>
+
+      <!-- Dynamics Annotation 2: Eviction on Overflow -->
+      <g transform="translate(0, 108)">
+        <rect width="268" height="34" rx="4" fill="var(--diagram-red-surface)" stroke="var(--diagram-red-border)" stroke-width="1"/>
+        <text x="8" y="14" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-red)">2. Insert [D] when full (Eviction):</text>
+        <text x="8" y="27" class="font-sans" font-size="8" fill="var(--diagram-text)">Tail node [B] is dropped. [D] takes Slot 1.</text>
+      </g>
+    </g>
+
+    <!-- Context Card -->
+    <g transform="translate(10, 222)">
+      <rect width="272" height="80" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">Composite Data Structure:</text>
+      <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text)">Hash Table (O(1) lookup) +</text>
+      <text x="10" y="48" class="font-sans" font-size="9" fill="var(--diagram-text)">Doubly Linked List (O(1) unlinking &amp; promotion).</text>
+      <text x="10" y="64" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Powers database buffers, CDNs, and OS pages.</text>
+    </g>
+  </g>
+</svg>

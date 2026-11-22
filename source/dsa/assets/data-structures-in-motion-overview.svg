@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title-overview desc-overview" preserveAspectRatio="xMidYMid meet">
+  <title id="title-overview">Data Structures in Motion: Operational Invariants and Real-Life Physical Models</title>
+  <desc id="desc-overview">Architectural taxonomy organizing fifteen essential data structures into four foundational families—Contiguous and Indexed, Pointer-Linked Chains, Restricted Buffers, and Associative, Hierarchical and Relational networks—mapping their memory layouts, operational complexities, and real-life physical intuitions.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --badge-blue-text: #FFFFFF;
+        --badge-teal-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-subtle: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-surface: #172554;
+          --diagram-blue-border: #1E40AF;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #115E59;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #581C87;
+          --badge-blue-text: #0F172A;
+          --badge-teal-text: #042F2E;
+          --badge-amber-text: #451A03;
+          --badge-purple-text: #2E1065;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-subtle: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-surface: #172554;
+        --diagram-blue-border: #1E40AF;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-teal-border: #115E59;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #581C87;
+        --badge-blue-text: #0F172A;
+        --badge-teal-text: #042F2E;
+        --badge-amber-text: #451A03;
+        --badge-purple-text: #2E1065;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --badge-blue-text: #FFFFFF;
+        --badge-teal-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="960" height="440" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Top Banner / Header -->
+  <g transform="translate(24, 18)">
+    <rect width="240" height="20" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text x="120" y="14" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-blue)" letter-spacing="0.05em">TAXONOMY &amp; REAL-LIFE METAPHORS</text>
+    
+    <text x="0" y="42" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Data Structures in Motion: How Each Holds and Moves Data</text>
+    <text x="0" y="60" class="font-sans" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Four architectural families organized by memory layout, operational invariants, and real-world physical models.</text>
+  </g>
+
+  <!-- Family 1: Contiguous & Indexed -->
+  <g transform="translate(24, 88)">
+    <rect width="216" height="332" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="216" height="36" rx="8" fill="var(--diagram-blue-surface)"/>
+    <rect y="28" width="216" height="8" fill="var(--diagram-blue-surface)"/>
+    <line x1="0" y1="36" x2="216" y2="36" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    
+    <text x="12" y="23" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-blue)">Contiguous Memory</text>
+    <rect x="146" y="8" width="60" height="18" rx="3" fill="var(--diagram-blue)"/>
+    <text x="176" y="21" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-blue-text)">O(1) JUMP</text>
+
+    <!-- Item 1: 1D Array -->
+    <g transform="translate(10, 46)">
+      <rect width="196" height="84" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Array (1D)</text>
+      <rect x="10" y="24" width="92" height="16" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="0.8"/>
+      <text x="56" y="36" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">Numbered Bays</text>
+      <text x="10" y="54" class="font-mono" font-size="9" fill="var(--diagram-blue)">addr = base + i * size</text>
+      <text x="10" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Jump to any bay in O(1) time.</text>
+    </g>
+
+    <!-- Item 2: 2D Array / Matrix -->
+    <g transform="translate(10, 138)">
+      <rect width="196" height="86" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">2D Array / Matrix</text>
+      <rect x="10" y="24" width="86" height="16" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="0.8"/>
+      <text x="53" y="36" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">Cinema Seats</text>
+      <text x="10" y="54" class="font-mono" font-size="9" fill="var(--diagram-blue)">offset = r * C + c</text>
+      <text x="10" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Pick row first, then seat index.</text>
+    </g>
+
+    <!-- Item 3: Dynamic Array -->
+    <g transform="translate(10, 232)">
+      <rect width="196" height="88" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Dynamic Array</text>
+      <rect x="10" y="24" width="88" height="16" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="0.8"/>
+      <text x="54" y="36" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">Flexible Bays</text>
+      <text x="10" y="54" class="font-mono" font-size="9" fill="var(--diagram-blue)">capacity *= 2 (geometric)</text>
+      <text x="10" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Amortized O(1) append at tail.</text>
+    </g>
+  </g>
+
+  <!-- Family 2: Linked Chains -->
+  <g transform="translate(254, 88)">
+    <rect width="216" height="332" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-teal-border)" stroke-width="1.5"/>
+    <rect width="216" height="36" rx="8" fill="var(--diagram-teal-surface)"/>
+    <rect y="28" width="216" height="8" fill="var(--diagram-teal-surface)"/>
+    <line x1="0" y1="36" x2="216" y2="36" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+    
+    <text x="12" y="23" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-teal)">Linked Chains</text>
+    <rect x="142" y="8" width="64" height="18" rx="3" fill="var(--diagram-teal)"/>
+    <text x="174" y="21" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-teal-text)">O(1) RE-LINK</text>
+
+    <!-- Item 1: Singly Linked List -->
+    <g transform="translate(10, 46)">
+      <rect width="196" height="84" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Singly Linked List</text>
+      <rect x="10" y="24" width="92" height="16" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="0.8"/>
+      <text x="56" y="36" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-teal)">Train Carriages</text>
+      <text x="10" y="54" class="font-mono" font-size="9" fill="var(--diagram-teal)">node.next = successor</text>
+      <text x="10" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Insert by uncoupling &amp; relinking.</text>
+    </g>
+
+    <!-- Item 2: Doubly Linked List -->
+    <g transform="translate(10, 138)">
+      <rect width="196" height="86" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Doubly Linked List</text>
+      <rect x="10" y="24" width="96" height="16" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="0.8"/>
+      <text x="58" y="36" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-teal)">Two-Way Coupler</text>
+      <text x="10" y="54" class="font-mono" font-size="9" fill="var(--diagram-teal)">node.prev &amp; node.next</text>
+      <text x="10" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">O(1) deletion with node handle.</text>
+    </g>
+
+    <!-- Item 3: Circular Linked List -->
+    <g transform="translate(10, 232)">
+      <rect width="196" height="88" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Circular Linked List</text>
+      <rect x="10" y="24" width="86" height="16" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="0.8"/>
+      <text x="53" y="36" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-teal)">Loop Track</text>
+      <text x="10" y="54" class="font-mono" font-size="9" fill="var(--diagram-teal)">tail.next = head</text>
+      <text x="10" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Continuous round-robin loops.</text>
+    </g>
+  </g>
+
+  <!-- Family 3: Restricted Access Buffers -->
+  <g transform="translate(484, 88)">
+    <rect width="216" height="332" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-amber-border)" stroke-width="1.5"/>
+    <rect width="216" height="36" rx="8" fill="var(--diagram-amber-surface)"/>
+    <rect y="28" width="216" height="8" fill="var(--diagram-amber-surface)"/>
+    <line x1="0" y1="36" x2="216" y2="36" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+    
+    <text x="12" y="23" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-amber)">Restricted Queues</text>
+    <rect x="142" y="8" width="64" height="18" rx="3" fill="var(--diagram-amber)"/>
+    <text x="174" y="21" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-amber-text)">LIFO / FIFO</text>
+
+    <!-- Item 1: Stack -->
+    <g transform="translate(10, 46)">
+      <rect width="196" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Stack</text>
+      <rect x="10" y="22" width="74" height="15" rx="3" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="0.8"/>
+      <text x="47" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-amber)">Plate Pile</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">LIFO: push / pop at top.</text>
+    </g>
+
+    <!-- Item 2: Queue & Deque -->
+    <g transform="translate(10, 114)">
+      <rect width="196" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Queue &amp; Deque</text>
+      <rect x="10" y="22" width="92" height="15" rx="3" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="0.8"/>
+      <text x="56" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-amber)">Line / Bus Doors</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">FIFO front; Deque: 2-way doors.</text>
+    </g>
+
+    <!-- Item 3: Circular Queue -->
+    <g transform="translate(10, 186)">
+      <rect width="196" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Circular Queue</text>
+      <rect x="10" y="22" width="86" height="15" rx="3" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="0.8"/>
+      <text x="53" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-amber)">Belt Carousel</text>
+      <text x="10" y="50" class="font-mono" font-size="8.5" fill="var(--diagram-amber)">ptr = (ptr + 1) % size</text>
+    </g>
+
+    <!-- Item 4: Priority Queue -->
+    <g transform="translate(10, 256)">
+      <rect width="196" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Priority Queue</text>
+      <rect x="10" y="22" width="78" height="15" rx="3" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="0.8"/>
+      <text x="49" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-amber)">Triage Desk</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">Urgent cases cut to front.</text>
+    </g>
+  </g>
+
+  <!-- Family 4: Associative, Hierarchical & Relational -->
+  <g transform="translate(714, 88)">
+    <rect width="222" height="332" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="222" height="36" rx="8" fill="var(--diagram-purple-surface)"/>
+    <rect y="28" width="222" height="8" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="36" x2="222" y2="36" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    
+    <text x="12" y="23" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-purple)">Associative &amp; Trees</text>
+    <rect x="148" y="8" width="64" height="18" rx="3" fill="var(--diagram-purple)"/>
+    <text x="180" y="21" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-purple-text)">KEY / HIER</text>
+
+    <!-- Item 1: Hash Map & Set -->
+    <g transform="translate(10, 46)">
+      <rect width="202" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Hash Map &amp; Set</text>
+      <rect x="10" y="22" width="92" height="15" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
+      <text x="56" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-purple)">Box &amp; Bouncer</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">Map: O(1) hash; Set: unique.</text>
+    </g>
+
+    <!-- Item 2: LRU Cache -->
+    <g transform="translate(10, 114)">
+      <rect width="202" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">LRU Cache</text>
+      <rect x="10" y="22" width="96" height="15" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
+      <text x="58" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-purple)">3-Slot Showcase</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">Promotion &amp; oldest eviction.</text>
+    </g>
+
+    <!-- Item 3: Tree, BST & Heap -->
+    <g transform="translate(10, 186)">
+      <rect width="202" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Tree, BST &amp; Heap</text>
+      <rect x="10" y="22" width="96" height="15" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
+      <text x="58" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-purple)">Chute &amp; Summit</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">BST order; Heap max top.</text>
+    </g>
+
+    <!-- Item 4: Graph -->
+    <g transform="translate(10, 256)">
+      <rect width="202" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)">Graph</text>
+      <rect x="10" y="22" width="86" height="15" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
+      <text x="53" y="33" text-anchor="middle" class="font-sans" font-size="8" font-weight="700" fill="var(--diagram-purple)">Road Network</text>
+      <text x="10" y="50" class="font-sans" font-size="8.5" fill="var(--diagram-text)">Find routes across edges.</text>
+    </g>
+  </g>
+</svg>

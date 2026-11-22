@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-arr desc-arr" preserveAspectRatio="xMidYMid meet">
+  <title id="title-arr">Contiguous Memory Layouts: 1D Array Bays and 2D Matrix Grid Strides</title>
+  <desc id="desc-arr">Comparative architectural diagram contrasting 1D Array direct memory indexing via numbered parking bays with 2D Matrix coordinate addressing via theater rows and seats, illustrating physical row-major linear flattening and hardware cache line spatial locality.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --badge-blue-text: #FFFFFF;
+        --badge-teal-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-subtle: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-surface: #172554;
+          --diagram-blue-border: #1E40AF;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #115E59;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --badge-blue-text: #0F172A;
+          --badge-teal-text: #042F2E;
+          --badge-amber-text: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-subtle: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-surface: #172554;
+        --diagram-blue-border: #1E40AF;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-teal-border: #115E59;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --badge-blue-text: #0F172A;
+        --badge-teal-text: #042F2E;
+        --badge-amber-text: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --badge-blue-text: #FFFFFF;
+        --badge-teal-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .jump-arrow {
+        stroke-dasharray: 6 4;
+        animation: jumpFlow 2.4s linear infinite;
+      }
+      @keyframes jumpFlow {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .jump-arrow { animation: none; }
+      }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(24, 18)">
+    <rect width="200" height="20" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text x="100" y="14" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-blue)">CONTIGUOUS MEMORY</text>
+    <text x="0" y="42" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">1D Array Bays and 2D Matrix Memory Strides</text>
+    <text x="0" y="60" class="font-sans" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Numbered parking bays enable O(1) pointer math; cinema seating rows map to flat linear RAM cache lines.</text>
+  </g>
+
+  <!-- Panel 1: 1D Array (Left) -->
+  <g transform="translate(24, 86)">
+    <rect width="444" height="312" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="444" height="36" rx="8" fill="var(--diagram-blue-surface)"/>
+    <rect y="28" width="444" height="8" fill="var(--diagram-blue-surface)"/>
+    <line x1="0" y1="36" x2="444" y2="36" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+
+    <text x="14" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-blue)">1D Array: Numbered Bays Metaphor</text>
+    <rect x="336" y="8" width="96" height="20" rx="4" fill="var(--diagram-blue)"/>
+    <text x="384" y="22" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="var(--badge-blue-text)">O(1) DIRECT JUMP</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(14, 48)">
+      <rect width="416" height="32" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="20" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Addressing:</text>
+      <text x="88" y="20" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-blue)">Target_Addr = Base_Address + (Index * Element_Size)</text>
+    </g>
+
+    <!-- Parking Bays Graphic -->
+    <g transform="translate(14, 92)">
+      <text x="0" y="16" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-title)">Contiguous Memory Bays</text>
+
+      <!-- Badge placed far right with 100px+ clearance -->
+      <rect x="234" y="2" width="182" height="20" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text x="325" y="15" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-blue)">Jump to Bay 2: O(1) Access</text>
+
+      <!-- Jump Path -->
+      <path d="M 38 48 Q 124 6 208 44" fill="none" stroke="var(--diagram-blue)" stroke-width="2" marker-end="url(#arr-blue)" class="jump-arrow"/>
+
+      <!-- Bays: 0, 1, 2, 3, 4 -->
+      <!-- Bay 0 -->
+      <g transform="translate(0, 48)">
+        <rect width="76" height="52" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="38" y="24" text-anchor="middle" class="font-mono" font-size="14" font-weight="700" fill="var(--diagram-title)">42</text>
+        <line x1="0" y1="34" x2="76" y2="34" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="38" y="46" text-anchor="middle" class="font-sans" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">Bay 0 [0x1000]</text>
+      </g>
+      <!-- Bay 1 -->
+      <g transform="translate(85, 48)">
+        <rect width="76" height="52" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="38" y="24" text-anchor="middle" class="font-mono" font-size="14" font-weight="700" fill="var(--diagram-title)">17</text>
+        <line x1="0" y1="34" x2="76" y2="34" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="38" y="46" text-anchor="middle" class="font-sans" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">Bay 1 [0x1004]</text>
+      </g>
+      <!-- Bay 2 (Target) -->
+      <g transform="translate(170, 48)">
+        <rect width="76" height="52" rx="5" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue)" stroke-width="2"/>
+        <text x="38" y="24" text-anchor="middle" class="font-mono" font-size="14" font-weight="800" fill="var(--diagram-blue)">88</text>
+        <line x1="0" y1="34" x2="76" y2="34" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+        <text x="38" y="46" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-blue)">Bay 2 [0x1008]</text>
+      </g>
+      <!-- Bay 3 -->
+      <g transform="translate(255, 48)">
+        <rect width="76" height="52" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="38" y="24" text-anchor="middle" class="font-mono" font-size="14" font-weight="700" fill="var(--diagram-title)">95</text>
+        <line x1="0" y1="34" x2="76" y2="34" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="38" y="46" text-anchor="middle" class="font-sans" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">Bay 3 [0x100C]</text>
+      </g>
+      <!-- Bay 4 -->
+      <g transform="translate(340, 48)">
+        <rect width="76" height="52" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="38" y="24" text-anchor="middle" class="font-mono" font-size="14" font-weight="700" fill="var(--diagram-title)">23</text>
+        <line x1="0" y1="34" x2="76" y2="34" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="38" y="46" text-anchor="middle" class="font-sans" font-size="9" font-weight="600" fill="var(--diagram-text-muted)">Bay 4 [0x1010]</text>
+      </g>
+    </g>
+
+    <!-- Trade-off Card: Shifting Elements -->
+    <g transform="translate(14, 212)">
+      <rect width="416" height="86" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+      <text x="12" y="18" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-amber)">Insertion Cost: Element Shifting in Memory</text>
+      <text x="12" y="36" class="font-sans" font-size="10" fill="var(--diagram-text)">Inserting a new element into Bay 1 forces bays 1, 2, 3, 4 to shift right:</text>
+      
+      <!-- Shifting arrow visualization -->
+      <g transform="translate(12, 46)">
+        <rect width="60" height="22" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="30" y="15" text-anchor="middle" class="font-mono" font-size="10" fill="var(--diagram-text-muted)">[1] 17</text>
+        <path d="M 66 11 L 86 11" fill="none" stroke="var(--diagram-amber)" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+        
+        <rect x="94" width="60" height="22" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="124" y="15" text-anchor="middle" class="font-mono" font-size="10" fill="var(--diagram-text-muted)">[2] 88</text>
+        <path d="M 160 11 L 180 11" fill="none" stroke="var(--diagram-amber)" stroke-width="1.5" marker-end="url(#arr-amber)"/>
+
+        <rect x="188" width="60" height="22" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="218" y="15" text-anchor="middle" class="font-mono" font-size="10" fill="var(--diagram-text-muted)">[3] 95</text>
+        
+        <rect x="264" y="1" width="138" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-amber)" stroke-width="1"/>
+        <text x="333" y="15" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-amber)">O(n) Worst-Case Shifting</text>
+      </g>
+      <text x="12" y="78" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Appends at tail are O(1) amortized, but front/middle insertions require shifting.</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: 2D Matrix (Right) -->
+  <g transform="translate(492, 86)">
+    <rect width="444" height="312" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-teal-border)" stroke-width="1.5"/>
+    <rect width="444" height="36" rx="8" fill="var(--diagram-teal-surface)"/>
+    <rect y="28" width="444" height="8" fill="var(--diagram-teal-surface)"/>
+    <line x1="0" y1="36" x2="444" y2="36" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+
+    <text x="14" y="23" class="font-sans" font-size="12.5" font-weight="700" fill="var(--diagram-teal)">2D Array: Auditorium Seats</text>
+    <rect x="316" y="8" width="116" height="20" rx="4" fill="var(--diagram-teal)"/>
+    <text x="374" y="22" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="var(--badge-teal-text)">ROW-MAJOR STRIDE</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(14, 48)">
+      <rect width="416" height="32" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="20" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Linear Stride:</text>
+      <text x="96" y="20" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-teal)">Offset = (Row_Index * Num_Cols) + Col_Index</text>
+    </g>
+
+    <!-- 2D Coordinate Grid with generous left space and readable RAM strip text -->
+    <g transform="translate(14, 92)">
+      <text x="14" y="14" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-title)">Auditorium Grid</text>
+      <rect x="230" y="0" width="186" height="18" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+      <text x="323" y="13" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-teal)">grid[1][2] -&gt; Row 1, Seat 2</text>
+
+      <!-- Matrix Cells: shifted to x=14 to give 14px-30px left clearance -->
+      <!-- Row 0 -->
+      <g transform="translate(14, 24)">
+        <text x="8" y="16" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)">R0</text>
+        <rect x="22" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="42" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(0,0)</text>
+        
+        <rect x="66" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="86" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(0,1)</text>
+        
+        <rect x="110" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="130" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(0,2)</text>
+        
+        <rect x="154" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="174" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(0,3)</text>
+      </g>
+
+      <!-- Row 1 (Highlighted) -->
+      <g transform="translate(14, 50)">
+        <text x="8" y="16" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-teal)">R1</text>
+        <rect x="22" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="42" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(1,0)</text>
+        
+        <rect x="66" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="86" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(1,1)</text>
+        
+        <!-- Seat (1,2) Selected -->
+        <rect x="110" width="40" height="22" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal)" stroke-width="2"/>
+        <text x="130" y="15" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="800" fill="var(--diagram-teal)">(1,2)</text>
+        
+        <rect x="154" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="174" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(1,3)</text>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(14, 76)">
+        <text x="8" y="16" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)">R2</text>
+        <rect x="22" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="42" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(2,0)</text>
+        
+        <rect x="66" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="86" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(2,1)</text>
+        
+        <rect x="110" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="130" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(2,2)</text>
+        
+        <rect x="154" width="40" height="22" rx="3" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="174" y="15" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">(2,3)</text>
+      </g>
+
+      <!-- Flattened RAM Strip with high-contrast text -->
+      <g transform="translate(216, 24)">
+        <text x="0" y="12" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">Physical RAM Layout (1D Strip):</text>
+        <g transform="translate(0, 20)">
+          <rect width="200" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+          <!-- 12 slots with explicit, readable theme fills! -->
+          <rect x="2" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="9" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-text)">0</text>
+          
+          <rect x="18" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="25" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-text)">1</text>
+          
+          <rect x="34" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="41" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-text)">2</text>
+          
+          <rect x="50" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="57" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-text)">3</text>
+          
+          <rect x="66" y="2" width="14" height="22" rx="2" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="0.8"/>
+          <text x="73" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-teal)">4</text>
+          
+          <rect x="82" y="2" width="14" height="22" rx="2" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="0.8"/>
+          <text x="89" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-teal)">5</text>
+          
+          <!-- Slot 6: Target (1,2) -> Offset 6 -->
+          <rect x="98" y="2" width="18" height="22" rx="2" fill="var(--diagram-teal)"/>
+          <text x="107" y="16" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="800" fill="var(--badge-teal-text)">6</text>
+          
+          <rect x="118" y="2" width="14" height="22" rx="2" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="0.8"/>
+          <text x="125" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-teal)">7</text>
+          
+          <rect x="134" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="141" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-text)">8</text>
+          
+          <rect x="150" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="157" y="16" text-anchor="middle" class="font-mono" font-size="8" font-weight="700" fill="var(--diagram-text)">9</text>
+          
+          <rect x="166" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="173" y="16" text-anchor="middle" class="font-mono" font-size="7.5" font-weight="700" fill="var(--diagram-text)">10</text>
+          
+          <rect x="182" y="2" width="14" height="22" rx="2" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="0.5"/>
+          <text x="189" y="16" text-anchor="middle" class="font-mono" font-size="7.5" font-weight="700" fill="var(--diagram-text)">11</text>
+        </g>
+        <text x="0" y="62" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-teal)">Offset = 1 * 4 + 2 = 6</text>
+      </g>
+    </g>
+
+    <!-- Cache Line Callout Card -->
+    <g transform="translate(14, 212)">
+      <rect width="416" height="86" rx="6" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+      <text x="12" y="18" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-teal)">Hardware Optimization: Spatial Cache Locality</text>
+      <text x="12" y="36" class="font-sans" font-size="10" fill="var(--diagram-text)">CPUs fetch memory in 64-byte cache lines, loading adjacent cells automatically:</text>
+      <g transform="translate(12, 46)">
+        <rect width="170" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-teal)" stroke-width="1"/>
+        <text x="85" y="14" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-teal)">Row Iteration: Cache Hit</text>
+        
+        <rect x="184" width="184" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-amber)" stroke-width="1"/>
+        <text x="276" y="14" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="var(--diagram-amber)">Col Jumps: Cache Miss Thrashing</text>
+      </g>
+      <text x="12" y="78" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Always iterate over matrices row-by-row in row-major systems (C, Python, Java).</text>
+    </g>
+  </g>
+</svg>

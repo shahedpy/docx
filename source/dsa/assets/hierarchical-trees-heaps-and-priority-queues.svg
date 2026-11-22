@@ -1,0 +1,329 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-thp desc-thp" preserveAspectRatio="xMidYMid meet">
+  <title id="title-thp">Hierarchical Trees, Binary Search Chutes, and Heap Triage</title>
+  <desc id="desc-thp">Visual architectural comparison of hierarchical and priority structures: General multi-way trees with root and leaf levels, Binary Search Trees with left-smaller and right-larger routing chutes, and Binary Heaps where the maximum element climbs to the summit to power urgent priority triage queues.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-green: #059669;
+        --diagram-green-surface: #ECFDF5;
+        --diagram-green-border: #6EE7B7;
+        --badge-purple-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-subtle: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #581C87;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-surface: #172554;
+          --diagram-blue-border: #1E40AF;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-green: #34D399;
+          --diagram-green-surface: #064E3B;
+          --diagram-green-border: #047857;
+          --badge-purple-text: #2E1065;
+          --badge-blue-text: #0F172A;
+          --badge-amber-text: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-subtle: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #581C87;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-surface: #172554;
+        --diagram-blue-border: #1E40AF;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-green: #34D399;
+        --diagram-green-surface: #064E3B;
+        --diagram-green-border: #047857;
+        --badge-purple-text: #2E1065;
+        --badge-blue-text: #0F172A;
+        --badge-amber-text: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-green: #059669;
+        --diagram-green-surface: #ECFDF5;
+        --diagram-green-border: #6EE7B7;
+        --badge-purple-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .dash-route {
+        stroke-dasharray: 5 4;
+        animation: routeFlow 2.4s linear infinite;
+      }
+      @keyframes routeFlow {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dash-route { animation: none; }
+      }
+    </style>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(24, 18)">
+    <rect width="240" height="20" rx="4" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="120" y="14" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-purple)">HIERARCHY &amp; PRIORITY</text>
+    <text x="0" y="42" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Hierarchical Trees, BST Chutes, and Heap Triage</text>
+    <text x="0" y="60" class="font-sans" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Structural multi-level branching, left/right ordered sorting chutes, and urgent heap triage ascent.</text>
+  </g>
+
+  <!-- Panel 1: General Tree (Left) -->
+  <g transform="translate(24, 86)">
+    <rect width="292" height="314" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="292" height="36" rx="8" fill="var(--diagram-purple-surface)"/>
+    <rect y="28" width="292" height="8" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+
+    <!-- Header with 120px+ gap to badge -->
+    <text x="12" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-purple)">General Tree</text>
+    <rect x="214" y="8" width="66" height="20" rx="3" fill="var(--diagram-purple)"/>
+    <text x="247" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-purple-text)">HIERARCHY</text>
+
+    <!-- Subtitle chip -->
+    <rect x="12" y="44" width="108" height="16" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="0.8"/>
+    <text x="66" y="56" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-purple)">Branching Levels</text>
+
+    <!-- Visual General Tree -->
+    <g transform="translate(146, 68)">
+      <!-- Root Node (Top) -->
+      <circle cx="0" cy="14" r="15" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="2"/>
+      <text x="0" y="18" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="800" fill="var(--diagram-purple)">Root</text>
+
+      <!-- Connecting branches to Level 1 -->
+      <line x1="-10" y1="26" x2="-60" y2="56" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <line x1="0" y1="28" x2="0" y2="56" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <line x1="10" y1="26" x2="60" y2="56" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+      <!-- Level 1 Internal Nodes -->
+      <g transform="translate(-60, 64)">
+        <circle cx="0" cy="0" r="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="0" y="3.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-title)">B1</text>
+      </g>
+      <g transform="translate(0, 64)">
+        <circle cx="0" cy="0" r="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="0" y="3.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-title)">B2</text>
+      </g>
+      <g transform="translate(60, 64)">
+        <circle cx="0" cy="0" r="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <text x="0" y="3.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-title)">B3</text>
+      </g>
+
+      <!-- Connecting to Level 2 Leaves -->
+      <line x1="-70" y1="74" x2="-95" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <line x1="-50" y1="74" x2="-35" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <line x1="50" y1="74" x2="35" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <line x1="70" y1="74" x2="95" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+      <!-- Level 2 Leaves -->
+      <circle cx="-95" cy="112" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="-95" y="115" text-anchor="middle" class="font-mono" font-size="8" fill="var(--diagram-text)">L1</text>
+      <circle cx="-35" cy="112" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="-35" y="115" text-anchor="middle" class="font-mono" font-size="8" fill="var(--diagram-text)">L2</text>
+      <circle cx="35" cy="112" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="35" y="115" text-anchor="middle" class="font-mono" font-size="8" fill="var(--diagram-text)">L3</text>
+      <circle cx="95" cy="112" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="95" y="115" text-anchor="middle" class="font-mono" font-size="8" fill="var(--diagram-text)">L4</text>
+    </g>
+
+    <!-- Context Card -->
+    <g transform="translate(10, 222)">
+      <rect width="272" height="80" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">The Metaphor in Motion:</text>
+      <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text)">One at the top, branches below.</text>
+      <text x="10" y="48" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Acyclic connected hierarchy down every level.</text>
+      <text x="10" y="64" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Powers DOM trees, ASTs, and file systems.</text>
+    </g>
+  </g>
+
+  <!-- Panel 2: BST (Middle) -->
+  <g transform="translate(334, 86)">
+    <rect width="292" height="314" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="292" height="36" rx="8" fill="var(--diagram-blue-surface)"/>
+    <rect y="28" width="292" height="8" fill="var(--diagram-blue-surface)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+
+    <!-- Header with 60px+ gap to badge -->
+    <text x="12" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-blue)">Binary Search Tree</text>
+    <rect x="214" y="8" width="66" height="20" rx="3" fill="var(--diagram-blue)"/>
+    <text x="247" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-blue-text)">BST O(log n)</text>
+
+    <!-- Subtitle chip -->
+    <rect x="12" y="44" width="118" height="16" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="0.8"/>
+    <text x="71" y="56" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">Dual Sorting Chute</text>
+
+    <!-- Visual Binary Search Chute -->
+    <g transform="translate(146, 68)">
+      <!-- Root Node [50] -->
+      <circle cx="0" cy="18" r="14" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue)" stroke-width="2"/>
+      <text x="0" y="22" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="800" fill="var(--diagram-blue)">50</text>
+
+      <!-- Branches to Left [30] and Right [70] -->
+      <line x1="-10" y1="28" x2="-45" y2="58" stroke="var(--diagram-blue)" stroke-width="1.6"/>
+      <text x="-38" y="40" class="font-sans" font-size="7.5" font-weight="700" fill="var(--diagram-blue)">&lt; 50</text>
+
+      <line x1="10" y1="28" x2="45" y2="58" stroke="var(--diagram-blue)" stroke-width="1.6"/>
+      <text x="24" y="40" class="font-sans" font-size="7.5" font-weight="700" fill="var(--diagram-blue)">&gt; 50</text>
+
+      <!-- Left Child [30] -->
+      <circle cx="-50" cy="68" r="13" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-blue)" stroke-width="1.5"/>
+      <text x="-50" y="72" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">30</text>
+
+      <!-- Right Child [70] -->
+      <circle cx="50" cy="68" r="13" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-blue)" stroke-width="1.5"/>
+      <text x="50" y="72" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">70</text>
+
+      <!-- Branches to Leaves -->
+      <line x1="-58" y1="78" x2="-78" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <line x1="-42" y1="78" x2="-22" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <line x1="42" y1="78" x2="22" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <line x1="58" y1="78" x2="78" y2="104" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+      <!-- Leaves -->
+      <circle cx="-80" cy="114" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="-80" y="117.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-text)">20</text>
+      <!-- Inserted Target 40 Shelf -->
+      <circle cx="-20" cy="114" r="10" fill="var(--diagram-green-surface)" stroke="var(--diagram-green)" stroke-width="1.8"/><text x="-20" y="117.5" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="var(--diagram-green)">40</text>
+      <circle cx="20" cy="114" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="20" y="117.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-text)">60</text>
+      <circle cx="80" cy="114" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="80" y="117.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-text)">80</text>
+
+      <!-- Routing Dash Arrow for Value 40 -->
+      <path d="M 0 -8 L 0 4 L -38 48 L -20 102" fill="none" stroke="var(--diagram-green)" stroke-width="1.8" marker-end="url(#arr-b)" class="dash-route"/>
+    </g>
+
+    <!-- Context Card -->
+    <g transform="translate(10, 222)">
+      <rect width="272" height="80" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">The Metaphor in Motion:</text>
+      <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text)">Smaller goes left, bigger goes right.</text>
+      <text x="10" y="48" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Routes down chutes until landing on free shelf.</text>
+      <text x="10" y="64" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">In-order traversal yields strictly sorted keys.</text>
+    </g>
+  </g>
+
+  <!-- Panel 3: Heap & Priority Queue (Right) -->
+  <g transform="translate(644, 86)">
+    <rect width="292" height="314" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-amber-border)" stroke-width="1.5"/>
+    <rect width="292" height="36" rx="8" fill="var(--diagram-amber-surface)"/>
+    <rect y="28" width="292" height="8" fill="var(--diagram-amber-surface)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+
+    <!-- Header with 100px+ gap to badge -->
+    <text x="12" y="23" class="font-sans" font-size="13" font-weight="700" fill="var(--diagram-amber)">Heap &amp; Triage</text>
+    <rect x="214" y="8" width="66" height="20" rx="3" fill="var(--diagram-amber)"/>
+    <text x="247" y="22" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--badge-amber-text)">TRIAGE DESK</text>
+
+    <!-- Subtitle chip -->
+    <rect x="12" y="44" width="108" height="16" rx="3" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="0.8"/>
+    <text x="66" y="56" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-amber)">King of the Hill</text>
+
+    <!-- Visual Heap Summit and Triage -->
+    <g transform="translate(146, 68)">
+      <!-- Summit King of the Hill -->
+      <circle cx="0" cy="18" r="15" fill="var(--diagram-amber)" stroke="var(--diagram-title)" stroke-width="1"/>
+      <text x="0" y="22" text-anchor="middle" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-amber-text)">99</text>
+      <rect x="-45" y="-8" width="90" height="15" rx="3" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="0.8"/>
+      <text x="0" y="3" text-anchor="middle" class="font-sans" font-size="7.5" font-weight="700" fill="var(--diagram-amber)">MAX AT TOP O(1)</text>
+
+      <!-- Heap branches -->
+      <line x1="-10" y1="28" x2="-45" y2="58" stroke="var(--diagram-amber)" stroke-width="1.5"/>
+      <line x1="10" y1="28" x2="45" y2="58" stroke="var(--diagram-amber)" stroke-width="1.5"/>
+
+      <!-- Children -->
+      <circle cx="-50" cy="68" r="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-amber)" stroke-width="1.2"/>
+      <text x="-50" y="71.5" text-anchor="middle" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-title)">85</text>
+
+      <circle cx="50" cy="68" r="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-amber)" stroke-width="1.2"/>
+      <text x="50" y="71.5" text-anchor="middle" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-title)">72</text>
+
+      <!-- Sub-branches -->
+      <line x1="-58" y1="78" x2="-78" y2="104" stroke="var(--diagram-border)" stroke-width="1"/>
+      <line x1="-42" y1="78" x2="-22" y2="104" stroke="var(--diagram-border)" stroke-width="1"/>
+      
+      <!-- Sift-Up Bubble Ascent -->
+      <circle cx="-80" cy="114" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/><text x="-80" y="117.5" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-text)">45</text>
+      <!-- New Urgent Node 92 Sifting Up -->
+      <circle cx="-20" cy="114" r="10" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber)" stroke-width="2"/><text x="-20" y="117.5" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="800" fill="var(--diagram-amber)">92</text>
+      
+      <!-- Sift-up climb arrow -->
+      <path d="M -12 102 L -42 78" fill="none" stroke="var(--diagram-amber)" stroke-width="2" marker-end="url(#arr-a)" class="dash-route"/>
+      <rect x="-10" y="82" width="54" height="14" rx="2" fill="var(--diagram-amber)"/>
+      <text x="17" y="92" text-anchor="middle" class="font-sans" font-size="7.5" font-weight="700" fill="var(--badge-amber-text)">SIFT-UP</text>
+    </g>
+
+    <!-- Context Card -->
+    <g transform="translate(10, 222)">
+      <rect width="272" height="80" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-title)">The Metaphor in Motion:</text>
+      <text x="10" y="34" class="font-sans" font-size="9" fill="var(--diagram-text)">The biggest always climbs to top of pile.</text>
+      <text x="10" y="48" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Urgent emergency cases cut straight to front.</text>
+      <text x="10" y="64" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Powers Dijkstra, task schedulers, and heap sort.</text>
+    </g>
+  </g>
+</svg>

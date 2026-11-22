@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title-ll desc-ll" preserveAspectRatio="xMidYMid meet">
+  <title id="title-ll">Linked List Re-linking: Modifying Pointer Couplers Without Shifting Memory</title>
+  <desc id="desc-ll">Visual architectural diagram demonstrating linked list pointer rewiring using the coupled train carriage metaphor, showing how an intermediate node is spliced between two existing nodes in O(1) time by reassigning next and previous pointers without moving surrounding memory cells.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-red: #DC2626;
+        --diagram-red-surface: #FEF2F2;
+        --diagram-red-border: #FECACA;
+        --badge-teal-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-subtle: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #115E59;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-surface: #172554;
+          --diagram-blue-border: #1E40AF;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-red: #F87171;
+          --diagram-red-surface: #450A0A;
+          --diagram-red-border: #991B1B;
+          --badge-teal-text: #042F2E;
+          --badge-blue-text: #0F172A;
+          --badge-amber-text: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-subtle: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-teal-border: #115E59;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-surface: #172554;
+        --diagram-blue-border: #1E40AF;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-red: #F87171;
+        --diagram-red-surface: #450A0A;
+        --diagram-red-border: #991B1B;
+        --badge-teal-text: #042F2E;
+        --badge-blue-text: #0F172A;
+        --badge-amber-text: #451A03;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-red: #DC2626;
+        --diagram-red-surface: #FEF2F2;
+        --diagram-red-border: #FECACA;
+        --badge-teal-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .dash-flow {
+        stroke-dasharray: 6 4;
+        animation: linkDash 2.2s linear infinite;
+      }
+      @keyframes linkDash {
+        to { stroke-dashoffset: -20; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dash-flow { animation: none; }
+      }
+    </style>
+    <marker id="m-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 2 L8 5 L1 8" fill="none" stroke="var(--diagram-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="10" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Top Title Banner -->
+  <g transform="translate(24, 18)">
+    <rect width="200" height="20" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+    <text x="100" y="14" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-teal)">POINTER-LINKED CHAINS</text>
+    <text x="0" y="42" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Linked List Re-linking: The Train Carriage Metaphor</text>
+    <text x="0" y="60" class="font-sans" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Carriages coupled in a chain; insert or splice nodes by re-linking pointer references in O(1) without shifting memory.</text>
+  </g>
+
+  <!-- Main Workstation: Splicing Demonstration with 50px+ clean clearance -->
+  <g transform="translate(24, 84)">
+    <rect width="912" height="200" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-teal-border)" stroke-width="1.5"/>
+    <rect width="912" height="32" rx="8" fill="var(--diagram-teal-surface)"/>
+    <rect y="24" width="912" height="8" fill="var(--diagram-teal-surface)"/>
+    <line x1="0" y1="32" x2="912" y2="32" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+
+    <text x="14" y="21" class="font-sans" font-size="12" font-weight="700" fill="var(--diagram-teal)">In-Place Insertion: Splicing Carriage [X] Between Carriage [A] and Carriage [B]</text>
+    <rect x="784" y="7" width="114" height="18" rx="3" fill="var(--diagram-teal)"/>
+    <text x="841" y="19" text-anchor="middle" class="font-sans" font-size="9" font-weight="700" fill="var(--badge-teal-text)">O(1) RE-LINK OPERATION</text>
+
+    <!-- Node A (Carriage A) -->
+    <g transform="translate(30, 48)">
+      <rect width="130" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <!-- Value compartment -->
+      <rect x="0" width="75" height="54" rx="6" fill="var(--diagram-surface-subtle)"/>
+      <rect x="65" width="10" height="54" fill="var(--diagram-surface-subtle)"/>
+      <line x1="75" y1="0" x2="75" y2="54" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="37" y="26" text-anchor="middle" class="font-mono" font-size="14" font-weight="800" fill="var(--diagram-title)">Node A</text>
+      <text x="37" y="42" text-anchor="middle" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">@0x20A0</text>
+      <!-- Pointer compartment -->
+      <text x="102" y="26" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-teal)">next</text>
+      <circle cx="102" cy="38" r="4" fill="var(--diagram-teal)"/>
+    </g>
+
+    <!-- Severed Link (Moved up to y=72 with badge above it at y=48) -->
+    <g transform="translate(160, 72)">
+      <path d="M 0 0 L 550 0" fill="none" stroke="var(--diagram-red)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+      <circle cx="275" cy="0" r="10" fill="var(--diagram-red-surface)" stroke="var(--diagram-red)" stroke-width="1"/>
+      <text x="275" y="4" text-anchor="middle" class="font-sans" font-size="11" font-weight="800" fill="var(--diagram-red)">×</text>
+      <!-- Severed badge safely above the line -->
+      <rect x="223" y="-24" width="104" height="16" rx="3" fill="var(--diagram-red-surface)" stroke="var(--diagram-red-border)" stroke-width="1"/>
+      <text x="275" y="-12" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-red)">Old Link Severed</text>
+    </g>
+
+    <!-- New Node X (Moved safely DOWN to y=126; no floating badge!) -->
+    <g transform="translate(380, 124)">
+      <rect width="150" height="58" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue)" stroke-width="2"/>
+      <rect x="0" width="85" height="58" rx="6" fill="var(--diagram-blue-surface)"/>
+      <rect x="75" width="10" height="58" fill="var(--diagram-blue-surface)"/>
+      <line x1="85" y1="0" x2="85" y2="58" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text x="42" y="26" text-anchor="middle" class="font-mono" font-size="13" font-weight="800" fill="var(--diagram-blue)">Node X</text>
+      <text x="42" y="44" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">HEAP CARRIAGE</text>
+      <!-- Pointer compartment -->
+      <text x="117" y="26" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-blue)">next</text>
+      <circle cx="117" cy="40" r="4" fill="var(--diagram-blue)"/>
+    </g>
+
+    <!-- Rewired Path 1: A.next -> X -->
+    <path d="M 140 86 Q 230 152 380 152" fill="none" stroke="var(--diagram-teal)" stroke-width="2.2" marker-end="url(#m-teal)" class="dash-flow"/>
+    <rect x="220" y="132" width="116" height="18" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+    <text x="278" y="144" text-anchor="middle" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-teal)">1. A.next = &amp;X</text>
+
+    <!-- Rewired Path 2: X.next -> B -->
+    <path d="M 530 152 Q 640 152 710 86" fill="none" stroke="var(--diagram-blue)" stroke-width="2.2" marker-end="url(#m-blue)" class="dash-flow"/>
+    <rect x="586" y="132" width="116" height="18" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text x="644" y="144" text-anchor="middle" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-blue)">2. X.next = &amp;B</text>
+
+    <!-- Node B (Carriage B) -->
+    <g transform="translate(720, 48)">
+      <rect width="130" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+      <!-- Value compartment -->
+      <rect x="0" width="75" height="54" rx="6" fill="var(--diagram-surface-subtle)"/>
+      <rect x="65" width="10" height="54" fill="var(--diagram-surface-subtle)"/>
+      <line x1="75" y1="0" x2="75" y2="54" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="37" y="26" text-anchor="middle" class="font-mono" font-size="14" font-weight="800" fill="var(--diagram-title)">Node B</text>
+      <text x="37" y="42" text-anchor="middle" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">@0x78F0</text>
+      <!-- Pointer compartment -->
+      <text x="102" y="26" text-anchor="middle" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-teal)">next</text>
+      <circle cx="102" cy="38" r="4" fill="var(--diagram-teal)"/>
+    </g>
+  </g>
+
+  <!-- Bottom Comparison Cards (3 columns) -->
+  <g transform="translate(24, 296)">
+    <!-- Card 1: Singly Linked List -->
+    <g transform="translate(0, 0)">
+      <rect width="292" height="104" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-title)">Singly Linked: Minimal Overhead</text>
+      <rect x="220" y="8" width="60" height="16" rx="3" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+      <text x="250" y="20" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="var(--diagram-teal)">1 Pointer</text>
+      <text x="12" y="38" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Node stores payload + single forward pointer.</text>
+      <text x="12" y="54" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Forward-only traversal. Low memory overhead per node.</text>
+      <text x="12" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">O(1) prepend at head; cannot traverse backward.</text>
+      <text x="12" y="88" class="font-mono" font-size="8.5" fill="var(--diagram-teal)">Head -&gt; [A] -&gt; [X] -&gt; [B] -&gt; null</text>
+    </g>
+
+    <!-- Card 2: Doubly Linked List -->
+    <g transform="translate(310, 0)">
+      <rect width="292" height="104" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="20" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-title)">Doubly Linked: Bi-Directional</text>
+      <rect x="214" y="8" width="66" height="16" rx="3" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text x="247" y="20" text-anchor="middle" class="font-mono" font-size="8.5" font-weight="700" fill="var(--diagram-blue)">2 Pointers</text>
+      <text x="12" y="38" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Node stores forward (next) and reverse (prev) links.</text>
+      <text x="12" y="54" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">O(1) deletion given node handle (no predecessor search).</text>
+      <text x="12" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Powers LRU cache node unlinking and double-ended queues.</text>
+      <text x="12" y="88" class="font-mono" font-size="8.5" fill="var(--diagram-blue)">null &lt;- [A] &lt;=&gt; [X] &lt;=&gt; [B] -&gt; null</text>
+    </g>
+
+    <!-- Card 3: Cache Trade-Off vs Array -->
+    <g transform="translate(620, 0)">
+      <rect width="292" height="104" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+      <text x="12" y="20" class="font-sans" font-size="11" font-weight="700" fill="var(--diagram-amber)">Hardware Reality: Pointer Chasing</text>
+      <rect x="220" y="8" width="60" height="16" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-amber)" stroke-width="1"/>
+      <text x="250" y="20" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="700" fill="var(--diagram-amber)">Trade-off</text>
+      <text x="12" y="38" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Zero shifting memory, but poor cache locality:</text>
+      <text x="12" y="54" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Nodes scatter across fragmented heap pages.</text>
+      <text x="12" y="70" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Pointer overhead: 8-16 bytes per node in 64-bit systems.</text>
+      <text x="12" y="88" class="font-sans" font-size="9" font-weight="600" fill="var(--diagram-amber)">Use when O(1) splicing outweighs traversal cache.</text>
+    </g>
+  </g>
+</svg>
