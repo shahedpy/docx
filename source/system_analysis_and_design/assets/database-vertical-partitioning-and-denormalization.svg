@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 450" width="100%" height="100%" role="img" aria-labelledby="title-vp desc-vp" preserveAspectRatio="xMidYMid meet">
+  <title id="title-vp">Vertical Partitioning vs. Strategic Denormalization</title>
+  <desc id="desc-vp">Architectural comparison of vertical partitioning splitting wide tables to increase buffer pool page density versus strategic denormalization pre-joining tables into redundant read models to eliminate JOIN latency.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-strong: #172B4D;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --badge-accent-text: #0B1120;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-strong: #172B4D;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --badge-accent-text: #0B1120;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @keyframes flowDotted {
+        to { stroke-dashoffset: -16; }
+      }
+
+      .pulse-flow {
+        stroke-dasharray: 4 4;
+        animation: flowDotted 2s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-flow {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <marker id="vp-arrow" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="denorm-arrow" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1040" height="450" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(35, 22)">
+    <text x="0" y="16" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" letter-spacing="1.2" fill="var(--diagram-accent)">STORAGE &amp; SCHEMA REFACTORING / OPTIMIZATION</text>
+    <text x="0" y="42" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Vertical Partitioning vs. Strategic Denormalization</text>
+    <text x="970" y="42" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Maximizing buffer cache density and eliminating multi-table joins</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: VERTICAL PARTITIONING ==================== -->
+  <g transform="translate(35, 82)">
+    <rect width="470" height="300" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 458 0 Q 470 0 470 12 L 470 36 L 0 36 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="36" x2="470" y2="36" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">VERTICAL PARTITIONING (COLUMN SPLITTING)</text>
+    <rect x="350" y="9" width="106" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="403" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">BUFFER DENSITY</text>
+
+    <!-- Original Monolithic Table -->
+    <g transform="translate(18, 50)">
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Original Table: Users (Monolithic &amp; Wide)</text>
+
+      <g transform="translate(0, 20)">
+        <rect width="434" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <!-- Columns -->
+        <rect x="2" y="2" width="60" height="22" rx="3" fill="var(--diagram-accent-surface)"/>
+        <text x="32" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">user_id</text>
+
+        <rect x="64" y="2" width="65" height="22" rx="3" fill="var(--diagram-accent-surface)"/>
+        <text x="96" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">name</text>
+
+        <rect x="131" y="2" width="70" height="22" rx="3" fill="var(--diagram-accent-surface)"/>
+        <text x="166" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">email</text>
+
+        <!-- Cold columns -->
+        <rect x="203" y="2" width="65" height="22" rx="3" fill="var(--diagram-surface)"/>
+        <text x="235" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">dob</text>
+
+        <rect x="270" y="2" width="75" height="22" rx="3" fill="var(--diagram-surface)"/>
+        <text x="307" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">address</text>
+
+        <rect x="347" y="2" width="85" height="22" rx="3" fill="var(--diagram-surface)"/>
+        <text x="389" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">profile_pic</text>
+      </g>
+      <text x="2" y="58" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-danger)">
+        <tspan x="2" dy="0">• 2,500 bytes/row. An 8KB buffer page fits only 3 rows!</tspan>
+        <tspan x="2" dy="12">• Buffer pool cache gets polluted with cold profile BLOBs.</tspan>
+      </text>
+    </g>
+
+    <!-- Partitioning Flow Connectors -->
+    <path d="M 125 125 L 125 145" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#vp-arrow)"/>
+    <path d="M 335 125 L 335 145" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#vp-arrow)"/>
+
+    <!-- Split Tables -->
+    <g transform="translate(18, 150)">
+      <!-- Hot Core Table -->
+      <g>
+        <rect width="206" height="72" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+        <rect x="6" y="6" width="194" height="20" rx="3" fill="var(--diagram-success)"/>
+        <text x="103" y="19" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-success-text)" text-anchor="middle">Users_Core (Hot Data)</text>
+
+        <g transform="translate(6, 30)">
+          <rect width="60" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="30" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">user_id</text>
+
+          <rect x="64" width="60" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="94" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="var(--diagram-title)" text-anchor="middle">name</text>
+
+          <rect x="128" width="66" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="161" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="var(--diagram-title)" text-anchor="middle">email</text>
+        </g>
+        <text x="103" y="63" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">80 bytes/row → 100 rows per 8KB page!</text>
+      </g>
+
+      <!-- Cold Profile Table -->
+      <g transform="translate(228, 0)">
+        <rect width="206" height="72" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+        <rect x="6" y="6" width="194" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="103" y="19" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">Users_Profile (Cold Data)</text>
+
+        <g transform="translate(6, 30)">
+          <rect width="45" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="22" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">user_id</text>
+
+          <rect x="49" width="40" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="69" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">dob</text>
+
+          <rect x="93" width="48" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="117" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">address</text>
+
+          <rect x="145" width="49" height="18" rx="2" fill="var(--diagram-surface)"/>
+          <text x="169" y="13" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">pic</text>
+        </g>
+        <text x="103" y="63" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Loaded only on explicit profile visits</text>
+      </g>
+    </g>
+
+    <!-- Key Advantage Footer -->
+    <g transform="translate(18, 236)">
+      <rect width="434" height="48" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)">ENGINEERING IMPACT</text>
+      <text x="10" y="32" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">Buffer pool memory holds 33x more active users in RAM cache.</tspan>
+        <tspan x="10" dy="12">Sequential scans on user list run 33x faster with 97% lower disk I/O.</tspan>
+      </text>
+    </g>
+
+    <rect width="470" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: STRATEGIC DENORMALIZATION ==================== -->
+  <g transform="translate(535, 82)">
+    <rect width="470" height="300" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 458 0 Q 470 0 470 12 L 470 36 L 0 36 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="36" x2="470" y2="36" stroke="var(--diagram-success-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-success)">STRATEGIC DENORMALIZATION (READ MODELS)</text>
+    <rect x="365" y="9" width="91" height="18" rx="4" fill="var(--diagram-success)"/>
+    <text x="410" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-success-text)" text-anchor="middle">ZERO JOINS</text>
+
+    <!-- Normalized Source Tables -->
+    <g transform="translate(18, 50)">
+      <text x="0" y="12" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Normalized 3NF Entities</text>
+
+      <g transform="translate(0, 20)">
+        <rect width="138" height="32" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="69" y="16" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Customers</text>
+        <text x="69" y="27" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">id, name, tier</text>
+
+        <rect y="40" width="138" height="32" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="69" y="56" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Products</text>
+        <text x="69" y="67" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">id, title, price</text>
+
+        <rect y="80" width="138" height="32" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="69" y="96" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Orders</text>
+        <text x="69" y="107" font-family="ui-monospace,Menlo,monospace" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">id, cust_id, prod_id</text>
+      </g>
+    </g>
+
+    <!-- Connectors showing merge into single table -->
+    <path d="M 166 86 L 220 105" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#denorm-arrow)"/>
+    <path d="M 166 126 L 220 126" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#denorm-arrow)"/>
+    <path d="M 166 166 L 220 145" fill="none" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#denorm-arrow)"/>
+
+    <!-- Denormalized Consolidated Table -->
+    <g transform="translate(230, 60)">
+      <rect width="222" height="162" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+      <rect x="6" y="6" width="210" height="22" rx="3" fill="var(--diagram-warning)"/>
+      <text x="111" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">Customer_Orders (Read Model)</text>
+
+      <g transform="translate(10, 34)">
+        <rect width="202" height="20" rx="3" fill="var(--diagram-surface)"/>
+        <text x="10" y="14" font-family="ui-monospace,Menlo,monospace" font-size="8.5" font-weight="700" fill="var(--diagram-title)">order_id (PK)</text>
+
+        <rect y="24" width="202" height="20" rx="3" fill="var(--diagram-surface)"/>
+        <text x="10" y="38" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="var(--diagram-title)">customer_id &amp; name</text>
+
+        <rect y="48" width="202" height="20" rx="3" fill="var(--diagram-surface)"/>
+        <text x="10" y="62" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="var(--diagram-title)">product_id &amp; product_name</text>
+
+        <rect y="72" width="202" height="20" rx="3" fill="var(--diagram-surface)"/>
+        <text x="10" y="86" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="var(--diagram-title)">order_quantity &amp; total_price</text>
+
+        <rect y="96" width="202" height="20" rx="3" fill="var(--diagram-surface)"/>
+        <text x="10" y="110" font-family="ui-monospace,Menlo,monospace" font-size="8.5" fill="var(--diagram-title)">ordered_at_timestamp</text>
+      </g>
+    </g>
+
+    <!-- Trade-off / Implementation Callout -->
+    <g transform="translate(18, 236)">
+      <rect width="434" height="48" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)">ARCHITECTURAL TRADE-OFF</text>
+      <text x="10" y="32" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">Eliminates CPU-heavy 3-table JOINs on read paths (0.5ms point lookup).</tspan>
+        <tspan x="10" dy="12">Requires async event-driven sync (CDC / Outbox) to prevent stale anomalies.</tspan>
+      </text>
+    </g>
+
+    <rect width="470" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== BOTTOM PRINCIPLE BANNER ==================== -->
+  <g transform="translate(35, 394)">
+    <rect width="970" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="118" height="24" rx="4" fill="var(--diagram-accent)"/>
+    <text x="71" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CORE PRINCIPLE</text>
+    <text x="145" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">
+      <tspan x="145" dy="0">• Vertical partitioning isolates hot columns, multiplying memory buffer pool row density.</tspan>
+      <tspan x="145" dy="14">• Strategic denormalization trades write amplification to eliminate multi-table JOIN latency.</tspan>
+    </text>
+  </g>
+</svg>

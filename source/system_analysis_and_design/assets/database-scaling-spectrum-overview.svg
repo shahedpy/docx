@@ -1,0 +1,430 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%" role="img" aria-labelledby="title-ds desc-ds" preserveAspectRatio="xMidYMid meet">
+  <title id="title-ds">Database Scaling Strategies: Architecture, Lifecycle, and Taxonomy</title>
+  <desc id="desc-ds">Architectural overview mapping 10 database scaling techniques across four progressive operational tiers: Engine and Query Optimizations, Single-Node Resource Sizing, Schema and Storage Refactoring, and Distributed Topology Scaling.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-strong: #172B4D;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #7C3AED;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #0B1120;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #1E1B4B;
+          --badge-danger-text: #450A0A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-strong: #172B4D;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #7C3AED;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #0B1120;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #1E1B4B;
+        --badge-danger-text: #450A0A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @keyframes streamPulse {
+        0% { stroke-dashoffset: 24; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      .flow-pulse {
+        stroke-dasharray: 6 6;
+        animation: streamPulse 2.8s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-flow" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="520" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(40, 24)">
+    <text x="0" y="16" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" letter-spacing="1.2" fill="var(--diagram-accent)">SYSTEM ARCHITECTURE / DATABASE SCALING TAXONOMY</text>
+    <text x="0" y="44" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="800" fill="var(--diagram-title)">Database Scaling Strategies &amp; Architectural Spectrum</text>
+    <text x="1120" y="44" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Progressive scaling from internal engine tuning to distributed partitioning</text>
+  </g>
+
+  <!-- ==================== TIER 1: ENGINE & QUERY OPTIMIZATION ==================== -->
+  <g transform="translate(40, 88)">
+    <!-- Base Card Fill -->
+    <rect width="265" height="354" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background (Square bottom corners via path) -->
+    <path d="M 0 12 Q 0 0 12 0 L 253 0 Q 265 0 265 12 L 265 38 L 0 38 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="38" x2="265" y2="38" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">1. ENGINE &amp; QUERY TUNING</text>
+    <rect x="195" y="10" width="56" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="223" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">TIER 1</text>
+
+    <!-- Content Items -->
+    <!-- Technique 1: Indexing -->
+    <g transform="translate(14, 52)">
+      <rect width="237" height="92" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="10" y="10" width="18" height="18" rx="4" fill="var(--diagram-accent)"/>
+      <text x="19" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+      <text x="36" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Strategic Indexing</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">B-Tree, Partial, Covering &amp; Hash.</tspan>
+        <tspan x="10" dy="14">Replaces linear O(N) table scans with</tspan>
+        <tspan x="10" dy="14">logarithmic O(log N) tree navigations.</tspan>
+      </text>
+      <text x="10" y="82" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="650" fill="var(--diagram-accent)">Trade-off: Write amplification &amp; RAM bloat</text>
+    </g>
+
+    <!-- Technique 6: Query Optimization -->
+    <g transform="translate(14, 154)">
+      <rect width="237" height="92" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="10" y="10" width="18" height="18" rx="4" fill="var(--diagram-accent)"/>
+      <text x="19" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">6</text>
+      <text x="36" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Query Optimization</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">EXPLAIN ANALYZE execution tuning.</tspan>
+        <tspan x="10" dy="14">Eliminates N+1 loops, forces index</tspan>
+        <tspan x="10" dy="14">usage, and optimizes join algorithms.</tspan>
+      </text>
+      <text x="10" y="82" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="650" fill="var(--diagram-accent)">Impact: 10x–100x speedup with zero DDL cost</text>
+    </g>
+
+    <!-- Pillar Metric / Footer -->
+    <g transform="translate(14, 256)">
+      <rect width="237" height="84" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-accent)">PRIMARY EFFICIENCY TARGET</text>
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">• Maximize disk I/O reduction</tspan>
+        <tspan x="12" dy="15">• Always execute first before scaling</tspan>
+        <tspan x="12" dy="15">• Highest ROI per engineering hour</tspan>
+      </text>
+    </g>
+
+    <!-- Top Border Overlay (Keeps borders in front) -->
+    <rect width="265" height="354" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== TIER 2: SINGLE-NODE & RESOURCE SIZING ==================== -->
+  <g transform="translate(325, 88)">
+    <rect width="265" height="354" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 253 0 Q 265 0 265 12 L 265 38 L 0 38 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="38" x2="265" y2="38" stroke="var(--diagram-success-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-success)">2. SINGLE-NODE SIZING</text>
+    <rect x="195" y="10" width="56" height="18" rx="4" fill="var(--diagram-success)"/>
+    <text x="223" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-success-text)" text-anchor="middle">TIER 2</text>
+
+    <!-- Technique 2: Vertical Scaling -->
+    <g transform="translate(14, 52)">
+      <rect width="237" height="92" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="10" y="10" width="18" height="18" rx="4" fill="var(--diagram-success)"/>
+      <text x="19" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">2</text>
+      <text x="36" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Vertical Scaling (Scale-Up)</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">Upgrade vCPU, RAM &amp; NVMe IOPS.</tspan>
+        <tspan x="10" dy="14">Expands buffer pool memory so entire</tspan>
+        <tspan x="10" dy="14">working set resides in RAM cache.</tspan>
+      </text>
+      <text x="10" y="82" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="650" fill="var(--diagram-success)">Limit: Hardware ceiling &amp; exponential costs</text>
+    </g>
+
+    <!-- Technique 7: Connection Pooling -->
+    <g transform="translate(14, 154)">
+      <rect width="237" height="92" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="10" y="10" width="18" height="18" rx="4" fill="var(--diagram-success)"/>
+      <text x="19" y="23" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">7</text>
+      <text x="36" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="750" fill="var(--diagram-title)">Connection Pooling</text>
+
+      <text x="10" y="44" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">PgBouncer, HikariCP multiplexing.</tspan>
+        <tspan x="10" dy="14">Reuses backend processes; prevents</tspan>
+        <tspan x="10" dy="14">OS thread context thrashing &amp; crashes.</tspan>
+      </text>
+      <text x="10" y="82" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="650" fill="var(--diagram-success)">Metric: 90% memory overhead reduction</text>
+    </g>
+
+    <!-- Pillar Metric / Footer -->
+    <g transform="translate(14, 256)">
+      <rect width="237" height="84" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-success)">PRIMARY EFFICIENCY TARGET</text>
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">• Prevent process/memory exhaustion</tspan>
+        <tspan x="12" dy="15">• Fits monolithic models without change</tspan>
+        <tspan x="12" dy="15">• Zero distributed state complexities</tspan>
+      </text>
+    </g>
+
+    <rect width="265" height="354" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== TIER 3: SCHEMA & STORAGE REFACTORING ==================== -->
+  <g transform="translate(610, 88)">
+    <rect width="265" height="354" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 253 0 Q 265 0 265 12 L 265 38 L 0 38 Z" fill="var(--diagram-warning-surface)"/>
+    <line x1="0" y1="38" x2="265" y2="38" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-warning)">3. SCHEMA REFACTORING</text>
+    <rect x="195" y="10" width="56" height="18" rx="4" fill="var(--diagram-warning)"/>
+    <text x="223" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-warning-text)" text-anchor="middle">TIER 3</text>
+
+    <!-- Technique 8: Vertical Partitioning -->
+    <g transform="translate(14, 48)">
+      <rect width="237" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--diagram-warning)"/>
+      <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">8</text>
+      <text x="30" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Vertical Partitioning</text>
+      <text x="8" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="8" dy="0">Split hot columns vs cold BLOBs.</tspan>
+        <tspan x="8" dy="13">Multiplies page buffer density 4x–8x.</tspan>
+      </text>
+    </g>
+
+    <!-- Technique 9: Denormalization -->
+    <g transform="translate(14, 114)">
+      <rect width="237" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--diagram-warning)"/>
+      <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">9</text>
+      <text x="30" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Strategic Denormalization</text>
+      <text x="8" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="8" dy="0">Pre-join attributes in read models.</tspan>
+        <tspan x="8" dy="13">Eliminates multi-table JOIN latency.</tspan>
+      </text>
+    </g>
+
+    <!-- Technique 10: Materialized Views -->
+    <g transform="translate(14, 180)">
+      <rect width="237" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--diagram-warning)"/>
+      <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">10</text>
+      <text x="30" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Materialized Views</text>
+      <text x="8" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="8" dy="0">Precompute analytical aggregations.</tspan>
+        <tspan x="8" dy="13">Serves rollups in sub-milliseconds.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar Metric / Footer -->
+    <g transform="translate(14, 256)">
+      <rect width="237" height="84" rx="8" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-warning)">PRIMARY EFFICIENCY TARGET</text>
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">• Maximize memory cache locality</tspan>
+        <tspan x="12" dy="15">• Accelerates read-heavy workloads</tspan>
+        <tspan x="12" dy="15">• Trade-off: Requires sync maintenance</tspan>
+      </text>
+    </g>
+
+    <rect width="265" height="354" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== TIER 4: DISTRIBUTED TOPOLOGY SCALING ==================== -->
+  <g transform="translate(895, 88)">
+    <rect width="265" height="354" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 253 0 Q 265 0 265 12 L 265 38 L 0 38 Z" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="38" x2="265" y2="38" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="24" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-purple)">4. DISTRIBUTED TOPOLOGY</text>
+    <rect x="195" y="10" width="56" height="18" rx="4" fill="var(--diagram-purple)"/>
+    <text x="223" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-purple-text)" text-anchor="middle">TIER 4</text>
+
+    <!-- Technique 3: Caching -->
+    <g transform="translate(14, 48)">
+      <rect width="237" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--diagram-purple)"/>
+      <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">3</text>
+      <text x="30" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Application Caching Tier</text>
+      <text x="8" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="8" dy="0">Redis / Memcached cache-aside.</tspan>
+        <tspan x="8" dy="13">Offloads 80%–95% of read queries.</tspan>
+      </text>
+    </g>
+
+    <!-- Technique 5: Replication -->
+    <g transform="translate(14, 114)">
+      <rect width="237" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--diagram-purple)"/>
+      <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">5</text>
+      <text x="30" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Database Replication</text>
+      <text x="8" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="8" dy="0">Primary writes + Read Replicas.</tspan>
+        <tspan x="8" dy="13">Horizontal read scale &amp; HA failover.</tspan>
+      </text>
+    </g>
+
+    <!-- Technique 4: Sharding -->
+    <g transform="translate(14, 180)">
+      <rect width="237" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="16" height="16" rx="3" fill="var(--diagram-purple)"/>
+      <text x="16" y="20" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">4</text>
+      <text x="30" y="20" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" fill="var(--diagram-title)">Horizontal Sharding</text>
+      <text x="8" y="36" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="8" dy="0">Partition data across server nodes.</tspan>
+        <tspan x="8" dy="13">Scales writes &amp; multi-TB datasets.</tspan>
+      </text>
+    </g>
+
+    <!-- Pillar Metric / Footer -->
+    <g transform="translate(14, 256)">
+      <rect width="237" height="84" rx="8" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text x="12" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-purple)">PRIMARY EFFICIENCY TARGET</text>
+      <text x="12" y="38" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">• Massive scale (>100k QPS, >10TB)</tspan>
+        <tspan x="12" dy="15">• Eliminates single points of failure</tspan>
+        <tspan x="12" dy="15">• Highest operational maintenance cost</tspan>
+      </text>
+    </g>
+
+    <rect width="265" height="354" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== BOTTOM TAKEAWAY BANNER ==================== -->
+  <g transform="translate(40, 456)">
+    <rect width="1120" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="102" height="24" rx="4" fill="var(--diagram-accent)"/>
+    <text x="63" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">BEST PRACTICE</text>
+    <text x="128" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">
+      <tspan x="128" dy="0">• Exhaust Tier 1 (Engine Tuning) &amp; Tier 2 (Connection Pooling) before altering schema layouts or distributed topology.</tspan>
+      <tspan x="128" dy="14">• Only introduce horizontal sharding (Tier 4) when dataset volume or write throughput exceeds single-node physical limits.</tspan>
+    </text>
+  </g>
+</svg>

@@ -80,7 +80,7 @@ copies of the same guidance.
    * - Database models and indexing
      - :doc:`Database <database>` and :ref:`SQL indexes <sql-indexes>`
    * - Database scaling and sharding
-     - :ref:`Sharding <system-design-sharding>`
+     - :ref:`Database scaling strategies <database-scaling-strategies>` and :ref:`Sharding <system-design-sharding>`
    * - Consistency models and the CAP theorem
      - :ref:`Consistency Models and CAP <system-design-consistency-models>`
    * - Concurrency control, locking primitives, and idempotency

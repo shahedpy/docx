@@ -743,6 +743,28 @@ Every text block must have a defined safe zone.
         - OR anchor the secondary text at the right edge with `text-anchor="end"` and enforce at least $16\text{px}$ inner padding: `x = container_width - 16px`, verifying that `x - (char_count * 5.5px) > x_left + (left_chars * 6.5px) + 24px`.
         - Never place long parentheticals or explanations on the same horizontal row without measuring text length against the remaining width.
 
+20. **Bottom Takeaway, Core Principle, and Formula Banner Standards (Zero Banner Boundary Blowout)**:
+    - In horizontal bottom summary rails or principle banners (typically spanning $w = 890\text{px}–1,120\text{px}$ with a leading badge such as `CORE PRINCIPLE`, `BEST PRACTICE`, or `SIZING FORMULA`):
+      - **Strict Prohibition of Single-Line Sentences $>75$ Characters**: Never place an unmetered, descriptive prose sentence longer than $70–75$ characters on a single `<text>` line beside a leading pill.
+      - **The Blowout Mechanism**: At `font-size="11.5"` and `font-weight="600"`, characters average $7.0\text{px}–7.5\text{px}$ wide. A 150-character sentence occupies $\approx 1,080\text{px}$. When placed beside a 140px badge ($x_{\text{text}} \ge 160\text{px}$), the total horizontal span exceeds $1,240\text{px}$, blowing through the right container boundary ($970\text{px}$) and escaping past the canvas edge ($1,040\text{px}$) by over 200 pixels!
+      - **Mandatory 2-Line Structured `<tspan>` Layout**: Whenever a takeaway, principle, or formula description exceeds 75 characters:
+        1. Set the banner container height to at least $h \ge 44\text{px}$ (e.g. $44\text{px}–48\text{px}$).
+        2. Center the leading badge vertically ($y = 10\text{px}$, $h = 24\text{px}$, $rx = 4\text{px}$, font size $9.5\text{px}$).
+        3. Structure the explanation into two distinct vertical lines using `<tspan x="..." dy="...">`:
+           - Line 1: `dy="0"` at $y = 19\text{px}$ (font size $10\text{px}$ or $10.5\text{px}$, max 85 characters).
+           - Line 2: `dy="14"` at $y = 33\text{px}$ (font size $10\text{px}$ or $10.5\text{px}$, max 85 characters).
+        4. Use bullet points (`•`) or logical sentence breaks between lines.
+      - **Mandatory $\ge 60\text{px}$ Right-Edge Clearance**:
+        Verify programmatically and visually:
+        $$x_{\text{start}} + (\text{char\_count}_{\text{longest\_line}} \times 6.5\text{px}) \le \text{banner\_width} - 60\text{px}$$
+        Never allow banner text to approach closer than 40px to the right border.
+
+21. **Candidate Plan, Decision Node, and Inner Diagnostic Cards**:
+    - Inside inner diagnostic boxes, candidate execution plans (e.g., `REJECTED` vs. `SELECTED`), or comparison rows ($w \approx 380\text{px}–430\text{px}$):
+      - Single-line metric and status summaries (such as cost, row counts, and latency) must strictly budget text length to **$\le 55–60$ characters** at `font-size="9"`.
+      - Never place full diagnostic strings (e.g. `Inspects 10,000,000 rows. Cost: 245,000 | Latency: 9,200 ms | Heavy Disk I/O.`) on an unmetered single line without measuring against inner container padding.
+      - Use concise tokens: `Full scan: 10M rows | Cost: 245,000 | Latency: 9,200 ms (High Disk I/O)` ($\le 350\text{px}$ width) to preserve at least $40\text{px}–60\text{px}$ of clean breathing space before the card's right border.
+
 #### Final Text-Fit Gate
 
 SVG <text> does not wrap automatically. Before accepting a new or edited
@@ -1010,7 +1032,22 @@ In bottom takeaway, principle, or diagnostic summary banners:
   <tspan x="215" fill="var(--diagram-text, #1E293B)">Routers match the longest destination prefix in the FIB table, decrement TTL, and forward packets toward next hops.</tspan>
 </text>
 ```
-3. **Safe right margin:** Ensure `column_offset + description_width <= banner_width - 24px` to guarantee breathing room before the right border.
+3. **Safe right margin:** Ensure `column_offset + description_width <= banner_width - 60px` to guarantee breathing room before the right border.
+4. **Mandatory 2-Line `<tspan>` Structure for Long Explanations ($\ge 75$ Characters):**
+   - Never place a single sentence longer than $70–75$ characters beside a leading badge (such as `CORE PRINCIPLE` or `BEST PRACTICE`).
+   - Split long explanations into two structured vertical lines ($y=19$ and $y=33$ inside $h=44\text{px}$ banner, font-size $10\text{px}$ or $10.5\text{px}$):
+```xml
+<g transform="translate(35, 394)">
+  <rect width="970" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <rect x="12" y="10" width="118" height="24" rx="4" fill="var(--diagram-accent)"/>
+  <text x="71" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CORE PRINCIPLE</text>
+  <text x="145" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">
+    <tspan x="145" dy="0">• Query optimization eliminates runtime execution waste by selecting optimal access paths.</tspan>
+    <tspan x="145" dy="14">• Materialized views trade disk space to eliminate recurring multi-table aggregation compute.</tspan>
+  </text>
+</g>
+```
+5. **Zero Boundary Blowout Verification:** The longest line's rightmost pixel coordinate $x + w$ must terminate at least $60\text{px}–100\text{px}$ before the banner card's right boundary.
 
 ---
 

@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="100%" height="100%" role="img" aria-labelledby="title-cp desc-cp" preserveAspectRatio="xMidYMid meet">
+  <title id="title-cp">Database Connection Pooling Architecture: Direct vs. Pooled Multiplexing</title>
+  <desc id="desc-cp">Comparison between unpooled client connections causing OS process memory exhaustion and connection pooler multiplexing maintaining bounded server worker processes.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-strong: #172B4D;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --badge-accent-text: #0B1120;
+          --badge-success-text: #022C22;
+          --badge-danger-text: #450A0A;
+          --badge-warning-text: #451A03;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-strong: #172B4D;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --badge-accent-text: #0B1120;
+        --badge-success-text: #022C22;
+        --badge-danger-text: #450A0A;
+        --badge-warning-text: #451A03;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @keyframes packetFlow {
+        from { stroke-dashoffset: 20; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      .flow-danger {
+        stroke: var(--diagram-danger);
+        stroke-dasharray: 4 4;
+        animation: packetFlow 1.6s linear infinite;
+      }
+
+      .flow-success {
+        stroke: var(--diagram-success);
+        stroke-dasharray: 4 4;
+        animation: packetFlow 2.2s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-danger, .flow-success {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <marker id="arrow-danger" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-danger)"/>
+    </marker>
+    <marker id="arrow-success" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="420" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(35, 22)">
+    <text x="0" y="16" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" letter-spacing="1.2" fill="var(--diagram-accent)">RESOURCE SCALING / CONNECTION MANAGEMENT</text>
+    <text x="0" y="42" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Database Connection Pooling Architecture</text>
+    <text x="890" y="42" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Direct unpooled exhaustion vs. multiplexed pool efficiency</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: UNPOOLED (DANGER) ==================== -->
+  <g transform="translate(35, 82)">
+    <rect width="435" height="270" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 423 0 Q 435 0 435 12 L 435 36 L 0 36 Z" fill="var(--diagram-danger-surface)"/>
+    <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-danger)">UNPOOLED DIRECT CONNECTIONS</text>
+    <rect x="305" y="9" width="116" height="18" rx="4" fill="var(--diagram-danger)"/>
+    <text x="363" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-danger-text)" text-anchor="middle">RESOURCE COLLAPSE</text>
+
+    <!-- App Clients Column -->
+    <g transform="translate(18, 52)">
+      <rect width="104" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="52" y="18" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client 1</text>
+
+      <rect y="38" width="104" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="52" y="56" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client 2</text>
+
+      <rect y="76" width="104" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="52" y="94" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client 3</text>
+
+      <rect y="114" width="104" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="52" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-text-muted)" text-anchor="middle">Client 1,000+</text>
+    </g>
+
+    <!-- Direct Connector Lines with animated danger flow -->
+    <!-- Line 1: from x=122 y=66 to x=270 y=85 -->
+    <path d="M 122 66 L 270 85" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8" marker-end="url(#arrow-danger)"/>
+    <path d="M 122 66 L 270 85" fill="none" class="flow-danger" stroke-width="1.8"/>
+
+    <!-- Line 2: from x=122 y=104 to x=270 y=110 -->
+    <path d="M 122 104 L 270 110" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8" marker-end="url(#arrow-danger)"/>
+    <path d="M 122 104 L 270 110" fill="none" class="flow-danger" stroke-width="1.8"/>
+
+    <!-- Line 3: from x=122 y=142 to x=270 y=135 -->
+    <path d="M 122 142 L 270 135" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8" marker-end="url(#arrow-danger)"/>
+    <path d="M 122 142 L 270 135" fill="none" class="flow-danger" stroke-width="1.8"/>
+
+    <!-- Line 4: from x=122 y=180 to x=270 y=160 -->
+    <path d="M 122 180 L 270 160" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8" marker-end="url(#arrow-danger)"/>
+    <path d="M 122 180 L 270 160" fill="none" class="flow-danger" stroke-width="1.8"/>
+
+    <!-- Direct Database Node (Saturated) -->
+    <g transform="translate(270, 52)">
+      <rect width="145" height="142" rx="8" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1.5"/>
+
+      <!-- Cylinder icon top -->
+      <path d="M 72 16 C 50 16 35 20 35 25 C 35 30 50 34 72 34 C 94 34 109 30 109 25 C 109 20 94 16 72 16 Z" fill="var(--diagram-danger)" opacity="0.3"/>
+      <path d="M 35 25 L 35 48 C 35 53 50 57 72 57 C 94 57 109 53 109 48 L 109 25" fill="none" stroke="var(--diagram-danger)" stroke-width="1.8"/>
+      <ellipse cx="72" cy="25" rx="37" ry="9" fill="var(--diagram-surface)" stroke="var(--diagram-danger)" stroke-width="1.8"/>
+
+      <text x="72" y="74" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-danger)" text-anchor="middle">DB Engine Saturated</text>
+      <text x="72" y="92" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">1,000 backend workers</text>
+      <text x="72" y="106" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">~10GB RAM consumed</text>
+
+      <rect x="10" y="115" width="125" height="20" rx="4" fill="var(--diagram-danger)"/>
+      <text x="72" y="129" font-family="ui-monospace,Menlo,monospace" font-size="8.5" font-weight="700" fill="var(--badge-danger-text)" text-anchor="middle">FATAL: out of clients</text>
+    </g>
+
+    <!-- Failure Analysis Callout -->
+    <g transform="translate(18, 204)">
+      <rect width="397" height="54" rx="6" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-danger)">OPERATIONAL PITFALL</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">PostgreSQL spawns 1 OS process per connection (~10MB RAM).</tspan>
+        <tspan x="12" dy="13">High concurrency causes severe CPU context switching and crashes.</tspan>
+      </text>
+    </g>
+
+    <rect width="435" height="270" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: POOLED (SUCCESS) ==================== -->
+  <g transform="translate(490, 82)">
+    <rect width="435" height="270" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 423 0 Q 435 0 435 12 L 435 36 L 0 36 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="36" x2="435" y2="36" stroke="var(--diagram-success-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-success)">CONNECTION POOLING (PG_BOUNCER / HIKARICP)</text>
+    <rect x="330" y="9" width="91" height="18" rx="4" fill="var(--diagram-success)"/>
+    <text x="375" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-success-text)" text-anchor="middle">OPTIMAL SCALE</text>
+
+    <!-- App Clients Column -->
+    <g transform="translate(14, 52)">
+      <rect width="88" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="44" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client 1</text>
+
+      <rect y="38" width="88" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="44" y="56" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client 2</text>
+
+      <rect y="76" width="88" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="44" y="94" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client 3</text>
+
+      <rect y="114" width="88" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="44" y="132" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="650" fill="var(--diagram-text-muted)" text-anchor="middle">1,000+ Apps</text>
+    </g>
+
+    <!-- Arrows from Clients to Pooler -->
+    <path d="M 102 66 L 148 95" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+    <path d="M 102 104 L 148 110" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+    <path d="M 102 142 L 148 125" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+    <path d="M 102 180 L 148 140" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+
+    <!-- Central Connection Pooler Box -->
+    <g transform="translate(148, 52)">
+      <rect width="138" height="142" rx="8" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+      <rect x="10" y="10" width="118" height="20" rx="4" fill="var(--diagram-accent)"/>
+      <text x="69" y="24" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CONNECTION POOL</text>
+
+      <g transform="translate(10, 38)">
+        <rect width="118" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+        <text x="8" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-accent)">Active Pool:</text>
+        <text x="110" y="17" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)" text-anchor="end">32</text>
+
+        <rect y="32" width="118" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+        <text x="8" y="49" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success)">Idle Pool:</text>
+        <text x="110" y="49" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)" text-anchor="end">8</text>
+
+        <rect y="64" width="118" height="26" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+        <text x="8" y="81" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-warning)">Waiting Queue:</text>
+        <text x="110" y="81" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)" text-anchor="end">12</text>
+      </g>
+    </g>
+
+    <!-- Arrow from Pooler to DB with smooth animated success flow -->
+    <path d="M 286 123 L 318 123" fill="none" stroke="var(--diagram-success)" stroke-width="2.5" marker-end="url(#arrow-success)"/>
+    <path d="M 286 123 L 318 123" fill="none" class="flow-success" stroke-width="2.5"/>
+
+    <!-- Database Node (Healthy & Bounded) -->
+    <g transform="translate(318, 52)">
+      <rect width="102" height="142" rx="8" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.5"/>
+
+      <path d="M 51 16 C 36 16 24 19 24 24 C 24 29 36 32 51 32 C 66 32 78 29 78 24 C 78 19 66 16 51 16 Z" fill="var(--diagram-success)" opacity="0.3"/>
+      <path d="M 24 24 L 24 45 C 24 50 36 53 51 53 C 66 53 78 50 78 45 L 78 24" fill="none" stroke="var(--diagram-success)" stroke-width="1.8"/>
+      <ellipse cx="51" cy="24" rx="27" ry="8" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.8"/>
+
+      <text x="51" y="72" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" fill="var(--diagram-success)" text-anchor="middle">DB Engine</text>
+      <text x="51" y="88" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">40 Workers</text>
+      <text x="51" y="103" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">&lt;400MB RAM</text>
+
+      <rect x="8" y="115" width="86" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="51" y="129" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--badge-success-text)" text-anchor="middle">100% HEALTH</text>
+    </g>
+
+    <!-- Operational Advantage Callout -->
+    <g transform="translate(14, 204)">
+      <rect width="407" height="54" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-success)">ARCHITECTURAL ADVANTAGE</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Transaction pooling allows thousands of app threads to share 40</tspan>
+        <tspan x="12" dy="13">physical workers, eliminating idle process bloat and stabilizing latency.</tspan>
+      </text>
+    </g>
+
+    <rect width="435" height="270" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== BOTTOM FORMULA BANNER ==================== -->
+  <g transform="translate(35, 362)">
+    <rect width="890" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="124" height="24" rx="4" fill="var(--diagram-accent)"/>
+    <text x="74" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">SIZING FORMULA</text>
+    <text x="150" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">
+      <tspan x="150" dy="0">• Optimal Pool Size ≈ (CPU Cores × 2) + Disk Spindle Count.</tspan>
+      <tspan x="150" dy="14">• Adding connections beyond hardware capacity causes CPU context thrashing and degrades throughput.</tspan>
+    </text>
+  </g>
+</svg>

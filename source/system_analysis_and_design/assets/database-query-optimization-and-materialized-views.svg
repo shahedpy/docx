@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 450" width="100%" height="100%" role="img" aria-labelledby="title-qm desc-qm" preserveAspectRatio="xMidYMid meet">
+  <title id="title-qm">Query Optimization and Materialized Views</title>
+  <desc id="desc-qm">Visual architecture illustrating the Cost-Based Optimizer selecting efficient physical execution plans alongside Materialized Views persisting precomputed analytical aggregations to disk for sub-millisecond retrieval.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-surface-strong: #172B4D;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #60A5FA;
+          --diagram-accent-surface: #1E3A8A;
+          --diagram-accent-border: #2563EB;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-danger-border: #DC2626;
+          --badge-accent-text: #0B1120;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg,
+      html[data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-surface-strong: #172B4D;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #60A5FA;
+        --diagram-accent-surface: #1E3A8A;
+        --diagram-accent-border: #2563EB;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-danger-border: #DC2626;
+        --badge-accent-text: #0B1120;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg,
+      html[data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-surface-strong: #EFF6FF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #2563EB;
+        --diagram-accent-surface: #EFF6FF;
+        --diagram-accent-border: #BFDBFE;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-danger-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.08);
+      }
+
+      @keyframes queryPulse {
+        from { stroke-dashoffset: 16; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      .flow-query {
+        stroke-dasharray: 4 4;
+        animation: queryPulse 1.8s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-query {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <marker id="qo-arrow" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="mv-arrow" viewBox="-2 -2 14 12" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-warning)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1040" height="450" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(35, 22)">
+    <text x="0" y="16" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="750" letter-spacing="1.2" fill="var(--diagram-accent)">ENGINE TUNING &amp; ANALYTICAL CACHING</text>
+    <text x="0" y="42" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="800" fill="var(--diagram-title)">Query Optimization &amp; Materialized Views</text>
+    <text x="970" y="42" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="500" fill="var(--diagram-text-muted)" text-anchor="end">Cost-based plan selection vs. precalculated analytical storage</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: QUERY OPTIMIZATION ==================== -->
+  <g transform="translate(35, 82)">
+    <rect width="470" height="300" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 458 0 Q 470 0 470 12 L 470 36 L 0 36 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="36" x2="470" y2="36" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-accent)">QUERY OPTIMIZER (COST-BASED PLANNING)</text>
+    <rect x="350" y="9" width="106" height="18" rx="4" fill="var(--diagram-accent)"/>
+    <text x="403" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-accent-text)" text-anchor="middle">EXPLAIN ANALYZE</text>
+
+    <!-- SQL Input Pill -->
+    <g transform="translate(18, 50)">
+      <rect width="434" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="17" font-family="ui-monospace,Menlo,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)">
+        SELECT * FROM orders WHERE user_id = 42 AND status = 'paid';
+      </text>
+    </g>
+
+    <!-- Connector to Optimizer -->
+    <path d="M 235 76 L 235 96" fill="none" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#qo-arrow)"/>
+
+    <!-- Optimizer Decision Engine -->
+    <g transform="translate(18, 98)">
+      <rect width="434" height="126" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+      <!-- Plan A (Bad) -->
+      <g transform="translate(10, 10)">
+        <rect width="414" height="48" rx="4" fill="var(--diagram-danger-surface)" stroke="var(--diagram-danger-border)" stroke-width="1"/>
+        <rect x="8" y="8" width="65" height="16" rx="3" fill="var(--diagram-danger)"/>
+        <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">REJECTED</text>
+        <text x="82" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Seq Scan on orders (Full Table Scan)</text>
+        <text x="10" y="38" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+          Full scan: 10M rows | Cost: 245,000 | Latency: 9,200 ms (High Disk I/O)
+        </text>
+      </g>
+
+      <!-- Plan B (Optimal) -->
+      <g transform="translate(10, 66)">
+        <rect width="414" height="48" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+        <rect x="8" y="8" width="65" height="16" rx="3" fill="var(--diagram-success)"/>
+        <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">SELECTED</text>
+        <text x="82" y="20" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Index Scan using idx_orders_user_status</text>
+        <text x="10" y="38" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+          B-Tree tree navigation (3 page reads) | Cost: 4.8 | Latency: 0.7 ms
+        </text>
+      </g>
+    </g>
+
+    <!-- Key Optimization Pillars -->
+    <g transform="translate(18, 234)">
+      <rect width="434" height="50" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)">CRITICAL QUERY PATTERNS</text>
+      <text x="10" y="32" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">Use SARGable predicates, replace SELECT * with exact columns,</tspan>
+        <tspan x="10" dy="12">and eliminate ORM N+1 query loops using eager batch prefetching.</tspan>
+      </text>
+    </g>
+
+    <rect width="470" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: MATERIALIZED VIEWS ==================== -->
+  <g transform="translate(535, 82)">
+    <rect width="470" height="300" rx="12" fill="var(--diagram-surface)"/>
+
+    <!-- Header Background -->
+    <path d="M 0 12 Q 0 0 12 0 L 458 0 Q 470 0 470 12 L 470 36 L 0 36 Z" fill="var(--diagram-warning-surface)"/>
+    <line x1="0" y1="36" x2="470" y2="36" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+
+    <!-- Header Text -->
+    <text x="14" y="23" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--diagram-warning)">MATERIALIZED VIEWS (PRECOMPUTED DISK ROLLUPS)</text>
+    <rect x="375" y="9" width="81" height="18" rx="4" fill="var(--diagram-warning)"/>
+    <text x="415" y="22" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--badge-warning-text)" text-anchor="middle">SUB-MS READS</text>
+
+    <!-- Virtual View vs Materialized View Comparison -->
+    <g transform="translate(18, 50)">
+      <!-- Dynamic Virtual View Box -->
+      <g>
+        <rect width="206" height="74" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <rect x="6" y="6" width="194" height="20" rx="3" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="103" y="19" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)" text-anchor="middle">Standard Virtual View</text>
+        <text x="10" y="42" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+          <tspan x="10" dy="0">• Stored SQL query alias only</tspan>
+          <tspan x="10" dy="13">• Recalculates joins on every read</tspan>
+          <tspan x="10" dy="13">• Latency: 14,000 ms per query</tspan>
+        </text>
+      </g>
+
+      <!-- Materialized View Box -->
+      <g transform="translate(228, 0)">
+        <rect width="206" height="74" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2"/>
+        <rect x="6" y="6" width="194" height="20" rx="3" fill="var(--diagram-success)"/>
+        <text x="103" y="19" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--badge-success-text)" text-anchor="middle">Materialized View (On Disk)</text>
+        <text x="10" y="42" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+          <tspan x="10" dy="0">• Query result saved as physical table</tspan>
+          <tspan x="10" dy="13">• Has its own B-Tree clustered indexes</tspan>
+          <tspan x="10" dy="13">• Latency: 0.9 ms point lookup!</tspan>
+        </text>
+      </g>
+    </g>
+
+    <!-- Refresh Strategy Architecture -->
+    <g transform="translate(18, 134)">
+      <rect width="434" height="88" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="12" y="18" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--diagram-title)">Background Refresh Architecture</text>
+
+      <g transform="translate(10, 28)">
+        <rect width="128" height="46" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text x="64" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Base Tables</text>
+        <text x="64" y="32" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Continuous OLTP writes</text>
+
+        <!-- Arrow to Refresh worker -->
+        <path d="M 128 23 L 158 23" fill="none" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#mv-arrow)"/>
+
+        <rect x="158" width="128" height="46" rx="4" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+        <text x="222" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">Refresh Worker</text>
+        <text x="222" y="32" font-family="ui-monospace,Menlo,monospace" font-size="7.5" fill="var(--diagram-title)" text-anchor="middle">REFRESH CONCURRENTLY</text>
+
+        <!-- Arrow to Mat View -->
+        <path d="M 286 23 L 316 23" fill="none" stroke="var(--diagram-warning)" stroke-width="2" marker-end="url(#mv-arrow)"/>
+
+        <rect x="316" width="98" height="46" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1"/>
+        <text x="365" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">Mat View</text>
+        <text x="365" y="32" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Fast dashboard reads</text>
+      </g>
+    </g>
+
+    <!-- Operational Trade-off Footer -->
+    <g transform="translate(18, 234)">
+      <rect width="434" height="50" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+      <text x="10" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)">OPERATIONAL CONSIDERATION</text>
+      <text x="10" y="32" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">Trades data freshness for extreme sub-millisecond query performance.</tspan>
+        <tspan x="10" dy="12">REFRESH CONCURRENTLY prevents read locks at the cost of transient disk work.</tspan>
+      </text>
+    </g>
+
+    <rect width="470" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1.5"/>
+  </g>
+
+  <!-- ==================== BOTTOM PRINCIPLE BANNER ==================== -->
+  <g transform="translate(35, 394)">
+    <rect width="970" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="118" height="24" rx="4" fill="var(--diagram-accent)"/>
+    <text x="71" y="26" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CORE PRINCIPLE</text>
+    <text x="145" y="19" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="600" fill="var(--diagram-title)">
+      <tspan x="145" dy="0">• Query optimization eliminates runtime execution waste by selecting optimal access paths.</tspan>
+      <tspan x="145" dy="14">• Materialized views trade disk space to eliminate recurring multi-table aggregation compute.</tspan>
+    </text>
+  </g>
+</svg>
