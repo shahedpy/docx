@@ -20,5 +20,5 @@ with the fundamentals, then open the guide that matches your design question.
    mechanistic_interpretability
    world_models
 
-Related practical guides: :doc:`../ai_paradigms`, :doc:`../prompt_engineering`,
-:doc:`../production_rag/index`, and :doc:`../agents`.
+Related practical guides: :doc:`../ai_paradigms`, :doc:`../core_ai_concepts`,
+:doc:`../prompt_engineering`, :doc:`../production_rag/index`, and :doc:`../agents`.

@@ -109,6 +109,7 @@ Recommended learning path
     :doc:`DevOps learning repositories <devops/learning_resources>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
     backend path, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
+    master the :doc:`8 Core AI Concepts and Model Mechanisms <ai/core_ai_concepts>`,
     follow the sequential :doc:`AI Learning Path <ai/index>`,
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, multi-source request lifecycles, LLM gateway caching, and monitoring, see

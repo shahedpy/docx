@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="temp-title temp-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="temp-title">Temperature: The Sampling and Creativity Dial</title>
+  <desc id="temp-desc">Illustrates how temperature controls softmax token probability distributions: sharp low-entropy predictions at T=0.2 versus flattened creative distributions at higher temperatures.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-rose: #E11D48;
+        --gauge-bg: #E2E8F0;
+        --gauge-safe: #0284C7;
+        --gauge-mid: #F59E0B;
+        --gauge-wild: #E11D48;
+        --needle-color: #0F172A;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-amber: #FBBF24;
+          --accent-amber-surface: rgba(120, 53, 15, 0.35);
+          --accent-amber-border: #D97706;
+          --accent-cyan: #38BDF8;
+          --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+          --accent-cyan-border: #0284C7;
+          --accent-rose: #FB7185;
+          --gauge-bg: #334155;
+          --gauge-safe: #38BDF8;
+          --gauge-mid: #FBBF24;
+          --gauge-wild: #FB7185;
+          --needle-color: #F8FAFC;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-amber: #FBBF24;
+        --accent-amber-surface: rgba(120, 53, 15, 0.35);
+        --accent-amber-border: #D97706;
+        --accent-cyan: #38BDF8;
+        --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+        --accent-cyan-border: #0284C7;
+        --accent-rose: #FB7185;
+        --gauge-bg: #334155;
+        --gauge-safe: #38BDF8;
+        --gauge-mid: #FBBF24;
+        --gauge-wild: #FB7185;
+        --needle-color: #F8FAFC;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-rose: #E11D48;
+        --gauge-bg: #E2E8F0;
+        --gauge-safe: #0284C7;
+        --gauge-mid: #F59E0B;
+        --gauge-wild: #E11D48;
+        --needle-color: #0F172A;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes needleSweep {
+        0%, 100% { transform: rotate(-55deg); }
+        40%, 60% { transform: rotate(-8deg); }
+      }
+
+      @keyframes barBreathe {
+        0%, 100% { height: 106px; y: 48px; }
+        40%, 60% { height: 55px; y: 99px; }
+      }
+
+      .animated-needle {
+        transform-origin: 100px 100px;
+        animation: needleSweep 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      .animated-bar {
+        animation: barBreathe 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-needle, .animated-bar { animation: none !important; }
+      }
+    </style>
+    <filter id="temp-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-amber)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">03</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">Temperature: The Sampling Entropy and Creativity Dial</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: Sticking to your reliable daily order vs. taking a risk and trying something completely adventurous</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#temp-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Left Subpanel: Prompt & Probability Distribution (X=30 to X=490) -->
+    <g transform="translate(30, 20)">
+      <text x="0" y="14" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)">
+        Prompt: <tspan fill="var(--accent-cyan)">"The sky is ______"</tspan>
+      </text>
+
+      <!-- Distribution Comparison Key -->
+      <g transform="translate(260, 2)">
+        <rect width="180" height="22" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <circle cx="12" cy="11" r="3.5" fill="var(--accent-cyan)"/>
+        <text x="22" y="14" class="font-sans" font-size="9.5" font-weight="600" fill="var(--text-primary)">T=0.2 (Peak)</text>
+        <circle cx="95" cy="11" r="3.5" fill="var(--accent-amber)" stroke-dasharray="2 2"/>
+        <text x="105" y="14" class="font-sans" font-size="9.5" font-weight="600" fill="var(--text-muted)">T=0.8 (Flat)</text>
+      </g>
+
+      <!-- Baseline axis -->
+      <line x1="0" y1="154" x2="440" y2="154" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+      <!-- Bar 1: "blue" (99% probability at low temp, generous 14px space above 99%) -->
+      <g transform="translate(20, 0)">
+        <text x="35" y="40" class="font-mono" font-size="11.5" font-weight="800" fill="var(--accent-cyan)" text-anchor="middle">99%</text>
+        <rect x="10" y="48" width="50" height="106" rx="4" fill="var(--accent-cyan)" class="animated-bar"/>
+        <text x="35" y="172" class="font-sans" font-size="12" font-weight="700" fill="var(--text-primary)" text-anchor="middle">blue</text>
+      </g>
+
+      <!-- Bar 2: "clear" (1% -> 25%) -->
+      <g transform="translate(105, 126)">
+        <text x="30" y="-4" class="font-mono" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">1%</text>
+        <rect x="12" y="6" width="36" height="22" rx="2" fill="var(--diagram-border)"/>
+        <text x="30" y="46" class="font-sans" font-size="11" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">clear</text>
+      </g>
+
+      <!-- Bar 3: "dark" -->
+      <g transform="translate(185, 138)">
+        <text x="30" y="-4" class="font-mono" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">0%</text>
+        <rect x="12" y="6" width="36" height="10" rx="2" fill="var(--diagram-border-subtle)"/>
+        <text x="30" y="34" class="font-sans" font-size="11" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">dark</text>
+      </g>
+
+      <!-- Bar 4: "falling" -->
+      <g transform="translate(265, 142)">
+        <text x="30" y="-4" class="font-mono" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">0%</text>
+        <rect x="12" y="6" width="36" height="6" rx="2" fill="var(--diagram-border-subtle)"/>
+        <text x="30" y="30" class="font-sans" font-size="11" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">falling</text>
+      </g>
+
+      <!-- Bar 5: "pizza" -->
+      <g transform="translate(345, 144)">
+        <text x="30" y="-4" class="font-mono" font-size="9.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">0%</text>
+        <rect x="12" y="6" width="36" height="4" rx="1" fill="var(--diagram-border-subtle)"/>
+        <text x="30" y="28" class="font-sans" font-size="11" font-weight="500" fill="var(--text-secondary)" text-anchor="middle">pizza</text>
+      </g>
+
+      <text x="10" y="196" class="font-sans" font-size="10">
+        <tspan font-weight="700" fill="var(--text-primary)">Effect: </tspan>
+        <tspan fill="var(--text-secondary)">Low temp concentrates probability onto peak tokens;</tspan>
+        <tspan x="10" dy="15" fill="var(--text-secondary)">high temp flattens entropy across exploratory tokens.</tspan>
+      </text>
+    </g>
+
+    <!-- Vertical Divider -->
+    <line x1="490" y1="20" x2="490" y2="220" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Right Subpanel: Dial Speedometer Gauge (X=520 to X=860) -->
+    <g transform="translate(540, 24)">
+      <text x="150" y="14" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Sampling Temperature Dial</text>
+
+      <!-- Speedometer Arc (Center at 150, 110) -->
+      <g transform="translate(50, 15)">
+        <path d="M 30 100 A 70 70 0 0 1 170 100" fill="none" stroke="var(--gauge-bg)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 30 100 A 70 70 0 0 1 76 43" fill="none" stroke="var(--gauge-safe)" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 76 43 A 70 70 0 0 1 124 43" fill="none" stroke="var(--gauge-mid)" stroke-width="14"/>
+        <path d="M 124 43 A 70 70 0 0 1 170 100" fill="none" stroke="var(--gauge-wild)" stroke-width="14" stroke-linecap="round"/>
+
+        <!-- Tick Labels -->
+        <text x="24" y="122" class="font-sans" font-size="11" font-weight="700" fill="var(--gauge-safe)" text-anchor="middle">Safe (0.0)</text>
+        <text x="100" y="28" class="font-sans" font-size="10" font-weight="600" fill="var(--text-muted)" text-anchor="middle">Balanced (0.7)</text>
+        <text x="176" y="122" class="font-sans" font-size="11" font-weight="700" fill="var(--gauge-wild)" text-anchor="middle">Wild (1.5+)</text>
+
+        <!-- Speedometer Animated Needle (Origin at exact center: 100, 100) -->
+        <g class="animated-needle">
+          <line x1="100" y1="100" x2="100" y2="46" stroke="var(--needle-color)" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- Gauge Base Center Hub (Fixed at 100, 100, perfectly matched with tachometer arc) -->
+        <circle cx="100" cy="100" r="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="2"/>
+        <circle cx="100" cy="100" r="4" fill="var(--accent-amber)"/>
+      </g>
+
+      <!-- Digital Readout Pill (Expanded to 230px, generous horizontal space for 'temperature = 0.2 – 0.7') -->
+      <g transform="translate(150, 165)">
+        <rect x="-115" y="0" width="230" height="32" rx="16" fill="var(--accent-amber-surface)" stroke="var(--accent-amber)" stroke-width="1.5"/>
+        <text x="0" y="20.5" class="font-mono" font-size="12" font-weight="800" fill="var(--accent-amber)" text-anchor="middle">temperature = 0.2 – 0.7</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Technical Mechanics Banner (Structured 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">Scaling logits zᵢ by T before softmax controls prediction randomness. Low temperatures (0.0–0.2)</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      ensure deterministic code and factual extraction, while higher temperatures (0.7–1.0) increase diversity.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-amber)">
+      P(wᵢ) = exp(zᵢ / T) / ∑ exp(zⱼ / T) | Combine with Top-P (Nucleus) and Min-P to eliminate hallucinatory tails.
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-labelledby="overview-title overview-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="overview-title">8 Core AI Architecture Concepts and Mechanics</title>
+  <desc id="overview-desc">Architectural overview of 8 fundamental AI concepts: Attention, KV Cache, Temperature, Mixture of Experts, Quantization, LoRA, Knowledge Distillation, and Agent Harness.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --text-inverse: #FFFFFF;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-emerald: #059669;
+        --accent-emerald-surface: #ECFDF5;
+        --accent-emerald-border: #6EE7B7;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --accent-purple: #7C3AED;
+        --accent-purple-surface: #FAF5FF;
+        --accent-purple-border: #D8B4FE;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --text-inverse: #0F172A;
+          --accent-blue: #60A5FA;
+          --accent-blue-surface: rgba(30, 58, 138, 0.35);
+          --accent-blue-border: #3B82F6;
+          --accent-cyan: #38BDF8;
+          --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+          --accent-cyan-border: #0284C7;
+          --accent-emerald: #34D399;
+          --accent-emerald-surface: rgba(6, 78, 59, 0.35);
+          --accent-emerald-border: #059669;
+          --accent-amber: #FBBF24;
+          --accent-amber-surface: rgba(120, 53, 15, 0.35);
+          --accent-amber-border: #D97706;
+          --accent-purple: #A78BFA;
+          --accent-purple-surface: rgba(88, 28, 135, 0.35);
+          --accent-purple-border: #7C3AED;
+          --accent-rose: #FB7185;
+          --accent-rose-surface: rgba(136, 19, 55, 0.35);
+          --accent-rose-border: #E11D48;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --text-inverse: #0F172A;
+        --accent-blue: #60A5FA;
+        --accent-blue-surface: rgba(30, 58, 138, 0.35);
+        --accent-blue-border: #3B82F6;
+        --accent-cyan: #38BDF8;
+        --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+        --accent-cyan-border: #0284C7;
+        --accent-emerald: #34D399;
+        --accent-emerald-surface: rgba(6, 78, 59, 0.35);
+        --accent-emerald-border: #059669;
+        --accent-amber: #FBBF24;
+        --accent-amber-surface: rgba(120, 53, 15, 0.35);
+        --accent-amber-border: #D97706;
+        --accent-purple: #A78BFA;
+        --accent-purple-surface: rgba(88, 28, 135, 0.35);
+        --accent-purple-border: #7C3AED;
+        --accent-rose: #FB7185;
+        --accent-rose-surface: rgba(136, 19, 55, 0.35);
+        --accent-rose-border: #E11D48;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --text-inverse: #FFFFFF;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-emerald: #059669;
+        --accent-emerald-surface: #ECFDF5;
+        --accent-emerald-border: #6EE7B7;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --accent-purple: #7C3AED;
+        --accent-purple-surface: #FAF5FF;
+        --accent-purple-border: #D8B4FE;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.9; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.02); }
+      }
+
+      .pulse-chip { transform-origin: center; animation: pulseGlow 4s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-chip { animation: none !important; }
+      }
+    </style>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="580" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Outer Frame -->
+  <rect x="16" y="16" width="928" height="548" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header Section -->
+  <g transform="translate(36, 36)">
+    <rect x="0" y="0" width="888" height="64" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="16" y="14" width="76" height="22" rx="4" fill="var(--accent-blue)"/>
+    <text x="54" y="29" class="font-sans" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">8 PILLARS</text>
+    <text x="104" y="30" class="font-sans" font-size="16.5" font-weight="800" fill="var(--text-primary)">Core AI Architecture Concepts and Systems Mechanics</text>
+    <text x="16" y="52" class="font-sans" font-size="10.5" fill="var(--text-muted)">From self-attention weights to autonomous agent harnesses: essential engineering mental models and systems trade-offs</text>
+  </g>
+
+  <!-- GRID: 8 CONCEPTS (4 Columns x 2 Rows) -->
+  <!-- Card Dimensions: width = 210, height = 186; dx = 226, dy = 196 -->
+  <!-- Row 1: Y = 116 -->
+  <!-- Row 2: Y = 312 -->
+
+  <!-- CARD 01: Attention -->
+  <g transform="translate(36, 116)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-cyan)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-cyan-surface)" stroke="var(--accent-cyan-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-cyan)" text-anchor="middle">01</text>
+    <text x="46" y="28" class="font-sans" font-size="14" font-weight="700" fill="var(--text-primary)">Attention</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-cyan)">Which words matter most</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Dynamic relevance weighting:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-cyan)">softmax(Q·Kᵀ / √d) · V</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Highlighting key</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">words in a long sentence.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-cyan)">O(N²) quadratic compute</text>
+  </g>
+
+  <!-- CARD 02: KV Cache -->
+  <g transform="translate(262, 116)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-blue)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-blue-surface)" stroke="var(--accent-blue-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-blue)" text-anchor="middle">02</text>
+    <text x="46" y="28" class="font-sans" font-size="14" font-weight="700" fill="var(--text-primary)">KV Cache</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-blue)">Reuse earlier work</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Skip recomputing K &amp; V:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-blue)">15 units work → 5 units</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Using study notes</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">instead of rereading book.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-blue)">Trades VRAM for latency</text>
+  </g>
+
+  <!-- CARD 03: Temperature -->
+  <g transform="translate(488, 116)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-amber)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-amber-surface)" stroke="var(--accent-amber-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-amber)" text-anchor="middle">03</text>
+    <text x="46" y="28" class="font-sans" font-size="14" font-weight="700" fill="var(--text-primary)">Temperature</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-amber)">The creativity dial</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Controls logit distribution:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-amber)">P(w) ∝ exp(zᵢ / T)</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Usual daily order</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">vs. adventurous new dish.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-amber)">0.0 code; 0.8+ creative</text>
+  </g>
+
+  <!-- CARD 04: Mixture of Experts (MoE) -->
+  <g transform="translate(714, 116)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-emerald)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">04</text>
+    <text x="46" y="28" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)">Mixture of Experts</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-emerald)">Only a few experts run</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Top-K sparse routing:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-emerald)">Mixtral: 2 of 8 run</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Hospital desk</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">routing to specialists.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-emerald)">Big capacity, sparse FLOPs</text>
+  </g>
+
+  <!-- CARD 05: Quantization -->
+  <g transform="translate(36, 312)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-purple)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-purple-surface)" stroke="var(--accent-purple-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-purple)" text-anchor="middle">05</text>
+    <text x="46" y="28" class="font-sans" font-size="14" font-weight="700" fill="var(--text-primary)">Quantization</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-purple)">Fewer bits, less memory</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Lower bit precision:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-purple)">16-bit (28G) → 4-bit (7G)</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Photo compression:</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">smaller file, same image.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-purple)">~4× less VRAM footprint</text>
+  </g>
+
+  <!-- CARD 06: LoRA -->
+  <g transform="translate(262, 312)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-rose)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-rose-surface)" stroke="var(--accent-rose-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-rose)" text-anchor="middle">06</text>
+    <text x="46" y="28" class="font-sans" font-size="14" font-weight="700" fill="var(--text-primary)">LoRA</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-rose)">Tiny trainable add-on</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Freeze base; train B·A:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-rose)">&lt; 1% weights trained</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Sticky notes</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">on book, not full rewrite.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-rose)">Fast modular adapters</text>
+  </g>
+
+  <!-- CARD 07: Distillation -->
+  <g transform="translate(488, 312)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-cyan)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-cyan-surface)" stroke="var(--accent-cyan-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-cyan)" text-anchor="middle">07</text>
+    <text x="46" y="28" class="font-sans" font-size="14" font-weight="700" fill="var(--text-primary)">Distillation</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-cyan)">Teacher trains student</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Match soft output targets:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-cyan)">KL Divergence (T_soft)</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Staff engineer</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">mentoring a junior dev.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-cyan)">Small, fast student model</text>
+  </g>
+
+  <!-- CARD 08: Agent Harness -->
+  <g transform="translate(714, 312)" filter="url(#shadow)">
+    <rect width="210" height="186" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+    <rect x="1" y="1" width="208" height="4" rx="2" fill="var(--accent-blue)"/>
+    <rect x="12" y="14" width="26" height="18" rx="4" fill="var(--accent-blue-surface)" stroke="var(--accent-blue-border)" stroke-width="1"/>
+    <text x="25" y="27" class="font-mono" font-size="10" font-weight="700" fill="var(--accent-blue)" text-anchor="middle">08</text>
+    <text x="46" y="28" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)">Agent Harness</text>
+    <text x="12" y="48" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-blue)">Everything around model</text>
+    <rect x="12" y="58" width="186" height="52" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <text x="18" y="76" class="font-sans" font-size="9" fill="var(--text-secondary)">Context, Tools, Memory:</text>
+    <text x="18" y="94" class="font-mono" font-size="8.5" font-weight="700" fill="var(--accent-blue)">think → act → [check]</text>
+    <text x="12" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Analogy: </tspan>
+      <tspan fill="var(--text-muted)">Model is engine,</tspan>
+    </text>
+    <text x="12" y="144" class="font-sans" font-size="9.5" fill="var(--text-muted)">harness is complete car.</text>
+    <line x1="12" y1="156" x2="198" y2="156" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="12" y="172" class="font-sans" font-size="9" font-weight="600" fill="var(--accent-blue)">Loop, tool &amp; memory runtime</text>
+  </g>
+
+  <!-- Bottom Takeaway Banner (2-line structure, safe margin) -->
+  <g transform="translate(36, 512)">
+    <rect x="0" y="0" width="888" height="42" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="16" y="17" class="font-sans" font-size="10">
+      <tspan font-weight="700" fill="var(--text-primary)">Architectural Insight: </tspan>
+      <tspan fill="var(--text-secondary)">Generative AI engineering balances internal weights (attention, temperature, quantization, MoE, LoRA)</tspan>
+    </text>
+    <text x="16" y="32" class="font-sans" font-size="10" fill="var(--text-secondary)">
+      with external runtime systems (KV caching, knowledge distillation, and autonomous agent harness execution loops).
+    </text>
+  </g>
+</svg>

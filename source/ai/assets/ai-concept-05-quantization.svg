@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="quant-title quant-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="quant-title">Model Quantization: Precision and Memory Footprint</title>
+  <desc id="quant-desc">Visual comparison of weight precision reduction from 16-bit to 4-bit, compressing a 14B parameter model from 28 GB down to 7 GB of GPU VRAM.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-purple: #7C3AED;
+        --accent-purple-surface: #FAF5FF;
+        --accent-purple-border: #D8B4FE;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-purple: #A78BFA;
+          --accent-purple-surface: rgba(88, 28, 135, 0.35);
+          --accent-purple-border: #7C3AED;
+          --accent-rose: #FB7185;
+          --accent-rose-surface: rgba(136, 19, 55, 0.35);
+          --accent-rose-border: #E11D48;
+          --accent-cyan: #38BDF8;
+          --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+          --accent-cyan-border: #0284C7;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-purple: #A78BFA;
+        --accent-purple-surface: rgba(88, 28, 135, 0.35);
+        --accent-purple-border: #7C3AED;
+        --accent-rose: #FB7185;
+        --accent-rose-surface: rgba(136, 19, 55, 0.35);
+        --accent-rose-border: #E11D48;
+        --accent-cyan: #38BDF8;
+        --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+        --accent-cyan-border: #0284C7;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-purple: #7C3AED;
+        --accent-purple-surface: #FAF5FF;
+        --accent-purple-border: #D8B4FE;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes shimmer {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(124, 58, 237, 0.4)); opacity: 0.95; }
+        50% { filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.8)); opacity: 1; }
+      }
+
+      @keyframes bitPulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      .shimmer-glow {
+        animation: shimmer 3s ease-in-out infinite;
+      }
+
+      .pulse-cell {
+        transform-origin: center;
+        animation: bitPulse 3s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .shimmer-glow, .pulse-cell { animation: none !important; }
+      }
+    </style>
+    <filter id="quant-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-purple)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">05</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">Quantization: Lower-Bit Precision Weight Representation</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: Compressing a photo to a smaller file size while keeping visual details sharp and recognizable</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#quant-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Left Column: Single Weight Precision (X=36 to X=250) -->
+    <g transform="translate(36, 22)">
+      <text x="0" y="14" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)">Single Weight Value</text>
+      <text x="0" y="30" class="font-sans" font-size="10.5" fill="var(--text-muted)">Continuous to discrete INT4</text>
+
+      <!-- Numerical Value Display -->
+      <g transform="translate(0, 44)">
+        <rect width="180" height="50" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="90" y="26" class="font-mono" font-size="19" font-weight="800" fill="var(--accent-purple)" text-anchor="middle">0.79</text>
+        <text x="90" y="42" class="font-mono" font-size="9" font-weight="600" fill="var(--text-secondary)" text-anchor="middle">4-bit INT quantization</text>
+      </g>
+
+      <!-- Grid Visual (4-bit active vs 12-bit ghosted) -->
+      <g transform="translate(36, 110)">
+        <!-- 4-bit active block (4 cells) -->
+        <g class="pulse-cell">
+          <rect x="0" y="0" width="48" height="48" rx="4" fill="var(--accent-purple-surface)" stroke="var(--accent-purple)" stroke-width="2"/>
+          <line x1="24" y1="0" x2="24" y2="48" stroke="var(--accent-purple-border)" stroke-width="1"/>
+          <line x1="0" y1="24" x2="48" y2="24" stroke="var(--accent-purple-border)" stroke-width="1"/>
+          <text x="24" y="64" class="font-mono" font-size="9" font-weight="700" fill="var(--accent-purple)" text-anchor="middle">4 bits</text>
+        </g>
+
+        <!-- 12 unused bits (Ghosted) -->
+        <g opacity="0.35" transform="translate(58, 0)">
+          <rect width="48" height="48" rx="4" fill="none" stroke="var(--text-muted)" stroke-dasharray="3 3"/>
+          <text x="24" y="27" class="font-sans" font-size="9" fill="var(--text-muted)" text-anchor="middle">-12 bits</text>
+          <text x="24" y="64" class="font-mono" font-size="9" fill="var(--text-muted)" text-anchor="middle">saved</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Vertical Divider -->
+    <line x1="260" y1="20" x2="260" y2="220" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Right Column: 14B Parameter Model Memory Comparison (X=290 to X=860, Available width: 570px) -->
+    <g transform="translate(290, 22)">
+      <text x="0" y="14" class="font-sans" font-size="14" font-weight="800" fill="var(--text-primary)">
+        14B-Parameter Model GPU Memory Footprint
+      </text>
+
+      <!-- BAR 1: 16-bit FP16 (28 GB) -->
+      <g transform="translate(0, 32)">
+        <text x="0" y="18" class="font-mono" font-size="11.5" font-weight="700" fill="var(--accent-rose)">16-bit:</text>
+        <!-- Bar: Width 280px -->
+        <rect x="70" y="2" width="280" height="26" rx="4" fill="var(--accent-rose-surface)" stroke="var(--accent-rose-border)" stroke-width="1.5"/>
+        <text x="210" y="19" class="font-mono" font-size="11.5" font-weight="800" fill="var(--accent-rose)" text-anchor="middle">28 GB VRAM</text>
+        <text x="365" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--text-muted)">(Requires 40GB GPU)</text>
+      </g>
+
+      <!-- BAR 2: 4-bit INT4 (7 GB) - 4X REDUCTION -->
+      <g transform="translate(0, 72)">
+        <text x="0" y="18" class="font-mono" font-size="11.5" font-weight="700" fill="var(--accent-purple)">4-bit:</text>
+        <!-- Bar: Width 70px (1/4 of 280px) -->
+        <rect x="70" y="2" width="70" height="26" rx="4" fill="var(--accent-purple)" class="shimmer-glow"/>
+        <text x="105" y="19" class="font-mono" font-size="11" font-weight="800" fill="var(--badge-text)" text-anchor="middle">7 GB</text>
+        <!-- 4x badge -->
+        <g transform="translate(152, 2)">
+          <rect width="105" height="26" rx="4" fill="var(--accent-purple-surface)" stroke="var(--accent-purple-border)" stroke-width="1"/>
+          <text x="52" y="17" class="font-sans" font-size="10" font-weight="800" fill="var(--accent-purple)" text-anchor="middle">4× Less VRAM</text>
+        </g>
+        <text x="270" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--text-muted)">Fits on consumer GPU</text>
+      </g>
+
+      <!-- Summary Callout Box (Width: 550px) -->
+      <g transform="translate(0, 116)">
+        <rect width="550" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+        <text x="14" y="20" class="font-sans" font-size="10.5">
+          <tspan font-weight="700" fill="var(--accent-purple)">Memory Savings: </tspan>
+          <tspan fill="var(--text-secondary)">Shrinks VRAM by ~75% and removes the memory bandwidth</tspan>
+        </text>
+        <text x="14" y="38" class="font-sans" font-size="10" fill="var(--text-muted)">
+          bottleneck on inference generation, with minimal perplexity loss when calibrated.
+        </text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Technical Mechanics Banner (Structured 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">Weights are mapped to lower precision (FP16 → INT8/INT4/NF4), shrinking VRAM by ~75% and removing</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      the memory-bandwidth transfer bottleneck so large models run efficiently on consumer cards and edge runtimes.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-purple)">
+      Weight Memory ≈ Parameters × (Bits / 8) | Formats: AWQ (activation-aware), GPTQ (second-order), GGUF (llama.cpp/Ollama).
+    </text>
+  </g>
+</svg>

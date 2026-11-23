@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="lora-title lora-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="lora-title">LoRA: Low-Rank Adaptation of Foundation Models</title>
+  <desc id="lora-desc">Architecture of Low-Rank Adaptation (LoRA) showing a frozen base model paired with low-rank trainable adapter matrices B and A (&lt; 1% weights trained), enabling modular task swapping.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --accent-emerald: #059669;
+        --accent-emerald-surface: #ECFDF5;
+        --accent-emerald-border: #6EE7B7;
+        --frozen-bg: #F1F5F9;
+        --frozen-border: #94A3B8;
+        --adapter-bg: #ECFDF5;
+        --adapter-border: #059669;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-rose: #FB7185;
+          --accent-rose-surface: rgba(136, 19, 55, 0.35);
+          --accent-rose-border: #E11D48;
+          --accent-emerald: #34D399;
+          --accent-emerald-surface: rgba(6, 78, 59, 0.35);
+          --accent-emerald-border: #059669;
+          --frozen-bg: #0F172A;
+          --frozen-border: #475569;
+          --adapter-bg: rgba(6, 78, 59, 0.45);
+          --adapter-border: #34D399;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-rose: #FB7185;
+        --accent-rose-surface: rgba(136, 19, 55, 0.35);
+        --accent-rose-border: #E11D48;
+        --accent-emerald: #34D399;
+        --accent-emerald-surface: rgba(6, 78, 59, 0.35);
+        --accent-emerald-border: #059669;
+        --frozen-bg: #0F172A;
+        --frozen-border: #475569;
+        --adapter-bg: rgba(6, 78, 59, 0.45);
+        --adapter-border: #34D399;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --accent-emerald: #059669;
+        --accent-emerald-surface: #ECFDF5;
+        --accent-emerald-border: #6EE7B7;
+        --frozen-bg: #F1F5F9;
+        --frozen-border: #94A3B8;
+        --adapter-bg: #ECFDF5;
+        --adapter-border: #059669;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes pulseAdapterFlow {
+        0% { stroke-dashoffset: 24; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes loraGlow {
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(5, 150, 105, 0.3)); }
+        50% { filter: drop-shadow(0 0 8px rgba(5, 150, 105, 0.7)); }
+      }
+
+      .flow-pulse {
+        stroke-dasharray: 6 4;
+        animation: pulseAdapterFlow 2s linear infinite;
+      }
+
+      .glow-box {
+        animation: loraGlow 3s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse, .glow-box { animation: none !important; }
+      }
+    </style>
+    <filter id="lora-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-rose)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">06</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">LoRA: Parameter-Efficient Low-Rank Adaptation</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: Adding focused sticky notes inside a textbook instead of rewriting and reprinting all 500 pages</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#lora-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Left: Base Model (Frozen) (X=40 to X=320) -->
+    <g transform="translate(40, 24)">
+      <!-- Base Model Outer Container -->
+      <rect width="280" height="154" rx="8" fill="var(--frozen-bg)" stroke="var(--frozen-border)" stroke-width="1.8"/>
+      <!-- Textbook spine lines -->
+      <line x1="20" y1="36" x2="260" y2="36" stroke="var(--diagram-border-subtle)" stroke-width="1.5"/>
+      <line x1="20" y1="56" x2="260" y2="56" stroke="var(--diagram-border-subtle)" stroke-width="1.5"/>
+      <line x1="20" y1="76" x2="260" y2="76" stroke="var(--diagram-border-subtle)" stroke-width="1.5"/>
+      <line x1="20" y1="96" x2="260" y2="96" stroke="var(--diagram-border-subtle)" stroke-width="1.5"/>
+
+      <text x="140" y="74" class="font-sans" font-size="18" font-weight="800" fill="var(--text-primary)" text-anchor="middle">Base Model W₀</text>
+
+      <!-- Lock Icon & Frozen Label -->
+      <g transform="translate(140, 115)">
+        <rect x="-42" y="-14" width="84" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--frozen-border)" stroke-width="1"/>
+        <!-- Lock icon -->
+        <rect x="-30" y="-5" width="12" height="10" rx="2" fill="var(--text-muted)"/>
+        <path d="M -27 -5 L -27 -9 A 3 3 0 0 1 -21 -9 L -21 -5" fill="none" stroke="var(--text-muted)" stroke-width="1.5"/>
+        <text x="2" y="3" class="font-sans" font-size="10" font-weight="700" fill="var(--text-muted)">FROZEN</text>
+      </g>
+
+      <text x="140" y="172" class="font-sans" font-size="10" fill="var(--text-muted)" text-anchor="middle">Weights untouched (0% gradients)</text>
+    </g>
+
+    <!-- Plus Sign Connector -->
+    <text x="350" y="112" class="font-sans" font-size="28" font-weight="800" fill="var(--text-muted)" text-anchor="middle">+</text>
+
+    <!-- Middle: Trainable Low-Rank Adapter (B x A) -->
+    <g transform="translate(380, 24)" class="glow-box">
+      <!-- Adapter Container (Sticky Note style) -->
+      <rect width="180" height="154" rx="8" fill="var(--adapter-bg)" stroke="var(--adapter-border)" stroke-width="2"/>
+      <rect x="0" y="0" width="180" height="8" rx="4" fill="var(--accent-emerald)"/>
+
+      <text x="90" y="32" class="font-sans" font-size="14" font-weight="800" fill="var(--accent-emerald)" text-anchor="middle">Code Adapter</text>
+      <text x="90" y="48" class="font-mono" font-size="10" font-weight="600" fill="var(--accent-emerald)" text-anchor="middle">ΔW = B · A</text>
+
+      <!-- Matrix representation boxes -->
+      <g transform="translate(30, 58)">
+        <!-- Matrix A (down projection) -->
+        <rect x="0" y="4" width="40" height="50" rx="3" fill="var(--diagram-surface)" stroke="var(--accent-emerald)" stroke-width="1.2"/>
+        <text x="20" y="32" class="font-mono" font-size="11" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">A</text>
+        <text x="50" y="32" class="font-sans" font-size="12" fill="var(--text-muted)">×</text>
+        <!-- Matrix B (up projection) -->
+        <rect x="62" y="4" width="55" height="50" rx="3" fill="var(--diagram-surface)" stroke="var(--accent-emerald)" stroke-width="1.2"/>
+        <text x="90" y="32" class="font-mono" font-size="11" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">B</text>
+      </g>
+
+      <!-- Rank Callout -->
+      <g transform="translate(90, 130)">
+        <rect x="-55" y="-12" width="110" height="22" rx="11" fill="var(--accent-emerald)"/>
+        <text x="0" y="3" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-text)" text-anchor="middle">&lt; 1% TRAINED</text>
+      </g>
+
+      <text x="90" y="172" class="font-sans" font-size="10" font-weight="600" fill="var(--accent-emerald)" text-anchor="middle">Rank r = 8 or 16</text>
+    </g>
+
+    <!-- Arrow to Task Switching -->
+    <line x1="575" y1="102" x2="625" y2="102" stroke="var(--diagram-border)" stroke-width="2" class="flow-pulse"/>
+    <polygon points="625,102 617,97 617,107" fill="var(--diagram-border)"/>
+
+    <!-- Right: Swappable Multi-Task Adapters (X=640 to X=860) -->
+    <g transform="translate(640, 24)">
+      <text x="0" y="14" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)">Swappable Adapters</text>
+      <text x="0" y="30" class="font-sans" font-size="10.5" fill="var(--text-muted)">Hot-swap per task on same base</text>
+
+      <!-- Adapter 1: Active Code -->
+      <g transform="translate(0, 42)">
+        <rect width="200" height="34" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald)" stroke-width="1.8"/>
+        <circle cx="16" cy="17" r="4" fill="var(--accent-emerald)"/>
+        <text x="28" y="21" class="font-sans" font-size="11" font-weight="700" fill="var(--accent-emerald)">Code Adapter</text>
+        <text x="185" y="21" class="font-mono" font-size="10" fill="var(--text-muted)" text-anchor="end">48 MB</text>
+      </g>
+
+      <!-- Adapter 2: Legal -->
+      <g transform="translate(0, 84)">
+        <rect width="200" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+        <circle cx="16" cy="17" r="4" fill="var(--text-muted)"/>
+        <text x="28" y="21" class="font-sans" font-size="11" font-weight="600" fill="var(--text-secondary)">Legal Adapter</text>
+        <text x="185" y="21" class="font-mono" font-size="10" fill="var(--text-muted)" text-anchor="end">52 MB</text>
+      </g>
+
+      <!-- Adapter 3: Medical -->
+      <g transform="translate(0, 126)">
+        <rect width="200" height="34" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1.2"/>
+        <circle cx="16" cy="17" r="4" fill="var(--text-muted)"/>
+        <text x="28" y="21" class="font-sans" font-size="11" font-weight="600" fill="var(--text-secondary)">Medical Adapter</text>
+        <text x="185" y="21" class="font-mono" font-size="10" fill="var(--text-muted)" text-anchor="end">45 MB</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Technical Mechanics Banner (Structured 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">Full fine-tuning requires copying huge base weights. LoRA freezes W₀ and injects trainable rank decomposition</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      matrices B and A, slashing GPU training VRAM by ~80% and allowing multi-tenant serving via swappable adapters.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-rose)">
+      h = W₀x + (α / r) · B·A·x | Combine with 4-bit NormalFloat (QLoRA) to fine-tune 70B models on a single GPU.
+    </text>
+  </g>
+</svg>

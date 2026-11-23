@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="dist-title dist-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dist-title">Knowledge Distillation: Teacher-Student Compression</title>
+  <desc id="dist-desc">Illustrates knowledge distillation where a large, slow teacher model transfers soft logit probability distributions to train a small, fast student model.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --teacher-bg: #FFE4E6;
+        --teacher-border: #FDA4AF;
+        --teacher-text: #9F1239;
+        --student-bg: #E0F2FE;
+        --student-border: #7DD3FC;
+        --student-text: #0369A1;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-cyan: #38BDF8;
+          --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+          --accent-cyan-border: #0284C7;
+          --accent-rose: #FB7185;
+          --accent-rose-surface: rgba(136, 19, 55, 0.35);
+          --accent-rose-border: #E11D48;
+          --teacher-bg: rgba(136, 19, 55, 0.4);
+          --teacher-border: #FB7185;
+          --teacher-text: #FECDD3;
+          --student-bg: rgba(7, 89, 133, 0.4);
+          --student-border: #38BDF8;
+          --student-text: #BAE6FD;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-cyan: #38BDF8;
+        --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+        --accent-cyan-border: #0284C7;
+        --accent-rose: #FB7185;
+        --accent-rose-surface: rgba(136, 19, 55, 0.35);
+        --accent-rose-border: #E11D48;
+        --teacher-bg: rgba(136, 19, 55, 0.4);
+        --teacher-border: #FB7185;
+        --teacher-text: #FECDD3;
+        --student-bg: rgba(7, 89, 133, 0.4);
+        --student-border: #38BDF8;
+        --student-text: #BAE6FD;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --teacher-bg: #FFE4E6;
+        --teacher-border: #FDA4AF;
+        --teacher-text: #9F1239;
+        --student-bg: #E0F2FE;
+        --student-border: #7DD3FC;
+        --student-text: #0369A1;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes waveTransfer {
+        0% { stroke-dashoffset: 40; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      @keyframes progressGrow {
+        0% { width: 0px; }
+        70%, 100% { width: 280px; }
+      }
+
+      @keyframes studentAbsorb {
+        0%, 100% { filter: drop-shadow(0 0 2px var(--student-border)); opacity: 0.95; }
+        50% { filter: drop-shadow(0 0 10px var(--accent-blue)); opacity: 1; }
+      }
+
+      .transfer-wave {
+        stroke-dasharray: 8 6;
+        animation: waveTransfer 2s linear infinite;
+      }
+
+      .animated-progress {
+        animation: progressGrow 5s ease-out infinite;
+      }
+
+      .student-pulse {
+        transform-origin: 720px 105px;
+        animation: studentAbsorb 3s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .transfer-wave, .animated-progress, .student-pulse { animation: none !important; }
+      }
+    </style>
+    <filter id="dist-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-cyan)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">07</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">Distillation: Teacher-Student Model Compression</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: Senior engineer mentoring an apprentice on practical decisions rather than memorizing textbooks</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#dist-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Left: Teacher Model (Large Circle, Radius 60, Center at 180, 105) -->
+    <g transform="translate(180, 105)">
+      <circle r="64" fill="var(--teacher-bg)" stroke="var(--teacher-border)" stroke-width="2.5"/>
+      <text x="0" y="-10" class="font-sans" font-size="17" font-weight="800" fill="var(--teacher-text)" text-anchor="middle">teacher</text>
+      <text x="0" y="12" class="font-sans" font-size="11" font-weight="600" fill="var(--text-muted)" text-anchor="middle">big and slow</text>
+      <text x="0" y="28" class="font-mono" font-size="10" fill="var(--teacher-text)" text-anchor="middle">70B parameters</text>
+    </g>
+
+    <!-- Center: Knowledge Transfer Stream (X=260 to X=620) -->
+    <g transform="translate(260, 105)">
+      <!-- Wave lines -->
+      <path d="M 0 -20 Q 90 -40, 180 -20 T 360 -20" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" class="transfer-wave"/>
+      <path d="M 0 0 Q 90 -15, 180 0 T 360 0" fill="none" stroke="var(--accent-cyan)" stroke-width="2" class="transfer-wave" opacity="0.6"/>
+      <path d="M 0 20 Q 90 5, 180 20 T 360 20" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5" class="transfer-wave"/>
+
+      <!-- Label Pill in Center -->
+      <g transform="translate(180, -28)">
+        <rect x="-70" y="-12" width="140" height="24" rx="12" fill="var(--diagram-surface)" stroke="var(--accent-cyan)" stroke-width="1.5"/>
+        <text x="0" y="4" class="font-sans" font-size="11" font-weight="700" fill="var(--accent-cyan)" text-anchor="middle">soft logits &amp; answers</text>
+      </g>
+      <text x="180" y="38" class="font-mono" font-size="9.5" fill="var(--text-muted)" text-anchor="middle">KL Divergence Loss (T_soft)</text>
+    </g>
+
+    <!-- Right: Student Model (Compact Circle, Radius 44, Center at 720, 105) -->
+    <g transform="translate(720, 105)" class="student-pulse">
+      <circle r="46" fill="var(--student-bg)" stroke="var(--student-border)" stroke-width="2.5"/>
+      <text x="0" y="-8" class="font-sans" font-size="15" font-weight="800" fill="var(--student-text)" text-anchor="middle">student</text>
+      <text x="0" y="10" class="font-sans" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">small, fast</text>
+      <text x="0" y="24" class="font-mono" font-size="9.5" fill="var(--student-text)" text-anchor="middle">3B parameters</text>
+    </g>
+
+    <!-- Bottom: Interactive Progress Bar "Learned Knowledge" -->
+    <g transform="translate(460, 184)">
+      <text x="-16" y="14" class="font-sans" font-size="11" font-weight="700" fill="var(--text-primary)" text-anchor="end">learned</text>
+      <!-- Track (Width: 320px) -->
+      <rect x="0" y="2" width="320" height="16" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <!-- Animated Progress Bar -->
+      <rect x="2" y="4" width="280" height="12" rx="2" fill="var(--accent-cyan)" class="animated-progress"/>
+      <text x="330" y="14" class="font-mono" font-size="10.5" font-weight="800" fill="var(--accent-cyan)">88% ✓</text>
+    </g>
+  </g>
+
+  <!-- Technical Mechanics Banner (Structured 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">A compact student model is trained on softened teacher probability distributions ("dark knowledge"),</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      retaining 85–90% of the reasoning quality while delivering 10× higher throughput at a fraction of serving costs.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-cyan)">
+      Loss = α · L_hard(y, ŷ) + (1 - α) · T² · KL(P_teacher^T ∥ P_student^T) | Ideal for low-latency production microservices.
+    </text>
+  </g>
+</svg>

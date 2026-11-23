@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="harness-title harness-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="harness-title">Agent Harness: Runtime Architecture Surrounding the Model</title>
+  <desc id="harness-desc">Architecture of an autonomous AI agent harness: the foundation model serves as the central engine, enclosed by context orchestration, memory, tool execution, and permission guardrails.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --model-bg: #E0F2FE;
+        --model-border: #0284C7;
+        --model-text: #0369A1;
+        --card-border: #0F172A;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-blue: #60A5FA;
+          --accent-blue-surface: rgba(30, 58, 138, 0.35);
+          --accent-blue-border: #3B82F6;
+          --accent-amber: #FBBF24;
+          --accent-amber-surface: rgba(120, 53, 15, 0.35);
+          --accent-amber-border: #D97706;
+          --model-bg: rgba(7, 89, 133, 0.45);
+          --model-border: #38BDF8;
+          --model-text: #BAE6FD;
+          --card-border: #94A3B8;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-blue: #60A5FA;
+        --accent-blue-surface: rgba(30, 58, 138, 0.35);
+        --accent-blue-border: #3B82F6;
+        --accent-amber: #FBBF24;
+        --accent-amber-surface: rgba(120, 53, 15, 0.35);
+        --accent-amber-border: #D97706;
+        --model-bg: rgba(7, 89, 133, 0.45);
+        --model-border: #38BDF8;
+        --model-text: #BAE6FD;
+        --card-border: #94A3B8;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --model-bg: #E0F2FE;
+        --model-border: #0284C7;
+        --model-text: #0369A1;
+        --card-border: #0F172A;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes orbitFlow {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: 48; }
+      }
+
+      @keyframes enginePulse {
+        0%, 100% { filter: drop-shadow(0 0 2px var(--model-border)); opacity: 0.95; }
+        50% { filter: drop-shadow(0 0 12px var(--accent-blue)); opacity: 1; }
+      }
+
+      .orbit-line {
+        stroke-dasharray: 8 6;
+        animation: orbitFlow 6s linear infinite;
+      }
+
+      .engine-glow {
+        transform-origin: 444px 118px;
+        animation: enginePulse 3.5s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .orbit-line, .engine-glow { animation: none !important; }
+      }
+    </style>
+    <filter id="harness-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-blue)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">08</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">Agent Harness: The Operational Runtime Surrounding the Model</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: The model is the engine; the harness is the complete car with chassis, steering, and brakes</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#harness-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Orbital Loop Track (Ellipse: rx=270, ry=82, Center at 444, 118) -->
+    <ellipse cx="444" cy="118" rx="270" ry="82" fill="none" stroke="var(--accent-blue)" stroke-width="2.5" class="orbit-line" opacity="0.8"/>
+
+    <!-- Execution Cycle Loop Badge -->
+    <g transform="translate(720, 26)">
+      <rect x="-8" y="-12" width="144" height="22" rx="4" fill="var(--accent-blue-surface)" stroke="var(--accent-blue-border)" stroke-width="1"/>
+      <text x="64" y="3" class="font-mono" font-size="10.5" font-weight="800" fill="var(--accent-blue)" text-anchor="middle">think → act → [check]</text>
+    </g>
+
+    <!-- CENTER CORE: FOUNDATION MODEL (The Engine) -->
+    <g transform="translate(444, 118)" class="engine-glow">
+      <circle r="48" fill="var(--model-bg)" stroke="var(--model-border)" stroke-width="2.5"/>
+      <text x="0" y="-8" class="font-sans" font-size="15" font-weight="800" fill="var(--model-text)" text-anchor="middle">model</text>
+      <text x="0" y="12" class="font-sans" font-size="10.5" font-weight="600" fill="var(--text-muted)" text-anchor="middle">the engine</text>
+      <text x="0" y="26" class="font-mono" font-size="9" fill="var(--model-text)" text-anchor="middle">reasoning core</text>
+    </g>
+
+    <!-- HARNESS PERIMETER SUBSYSTEMS -->
+    <!-- Top Box: Tools & MCP (Center at 444, 36) -->
+    <g transform="translate(364, 16)">
+      <rect width="160" height="40" rx="6" fill="var(--accent-amber-surface)" stroke="var(--accent-amber)" stroke-width="2"/>
+      <text x="80" y="25" class="font-sans" font-size="13" font-weight="800" fill="var(--accent-amber)" text-anchor="middle">Tools &amp; MCP</text>
+    </g>
+
+    <!-- Right Box: Memory (Center at 714, 118) -->
+    <g transform="translate(634, 98)">
+      <rect width="160" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--card-border)" stroke-width="1.8"/>
+      <text x="80" y="25" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Memory</text>
+    </g>
+
+    <!-- Bottom Box: Permissions & Sandboxing (Center at 444, 200) -->
+    <g transform="translate(364, 180)">
+      <rect width="160" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--card-border)" stroke-width="1.8"/>
+      <text x="80" y="25" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Permissions</text>
+    </g>
+
+    <!-- Left Box: Context & Prompts (Center at 174, 118) -->
+    <g transform="translate(94, 98)">
+      <rect width="160" height="40" rx="6" fill="var(--diagram-surface)" stroke="var(--card-border)" stroke-width="1.8"/>
+      <text x="80" y="25" class="font-sans" font-size="13" font-weight="700" fill="var(--text-primary)" text-anchor="middle">Context</text>
+    </g>
+  </g>
+
+  <!-- Technical Mechanics Banner (Structured 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">Foundation models predict tokens; agent harnesses build reliable systems. The harness supplies tools,</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      sandboxed permissions, working scratchpads, and iterative feedback loops to drive real-world actions safely.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-blue)">
+      Loop: State = Perceive(Env) → Plan(Model) → Action(Tools) → Eval(Guardrails) | Same model + superior harness = better agent.
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="att-title att-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="att-title">Attention Mechanism: Dynamic Contextual Relevance</title>
+  <desc id="att-desc">How self-attention decides which earlier words matter most: the pronoun 'it' paying 70% attention weight to the noun 'cat' across the sequence.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --token-bg: #FFFFFF;
+        --token-border: #0F172A;
+        --token-text: #0F172A;
+        --future-bg: #F8FAFC;
+        --future-border: #CBD5E1;
+        --future-text: #94A3B8;
+        --arc-active: #0284C7;
+        --arc-secondary: #94A3B8;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+        --packet-glow: #0284C7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-cyan: #38BDF8;
+          --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+          --accent-cyan-border: #0284C7;
+          --accent-amber: #FBBF24;
+          --accent-amber-surface: rgba(120, 53, 15, 0.35);
+          --accent-amber-border: #D97706;
+          --token-bg: #1E293B;
+          --token-border: #64748B;
+          --token-text: #F8FAFC;
+          --future-bg: #0F172A;
+          --future-border: #334155;
+          --future-text: #64748B;
+          --arc-active: #38BDF8;
+          --arc-secondary: #475569;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+          --packet-glow: #38BDF8;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-cyan: #38BDF8;
+        --accent-cyan-surface: rgba(7, 89, 133, 0.35);
+        --accent-cyan-border: #0284C7;
+        --accent-amber: #FBBF24;
+        --accent-amber-surface: rgba(120, 53, 15, 0.35);
+        --accent-amber-border: #D97706;
+        --token-bg: #1E293B;
+        --token-border: #64748B;
+        --token-text: #F8FAFC;
+        --future-bg: #0F172A;
+        --future-border: #334155;
+        --future-text: #64748B;
+        --arc-active: #38BDF8;
+        --arc-secondary: #475569;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+        --packet-glow: #38BDF8;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #F0F9FF;
+        --accent-cyan-border: #7DD3FC;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --token-bg: #FFFFFF;
+        --token-border: #0F172A;
+        --token-text: #0F172A;
+        --future-bg: #F8FAFC;
+        --future-border: #CBD5E1;
+        --future-text: #94A3B8;
+        --arc-active: #0284C7;
+        --arc-secondary: #94A3B8;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+        --packet-glow: #0284C7;
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      /* Packet travel along dominant arc from 'it' (start, s=0) to 'cat' (end, s=371.4) */
+      @keyframes packetTravel {
+        0% { stroke-dashoffset: 45; }
+        100% { stroke-dashoffset: -385; }
+      }
+
+      /* Synchronized query launch glow on 'it' (starts at 0%, fades as packet moves) */
+      @keyframes queryPulse {
+        0%, 20% {
+          opacity: 0.95;
+          stroke-width: 2.5px;
+          filter: drop-shadow(0 0 6px var(--accent-amber));
+        }
+        50%, 100% {
+          opacity: 0.15;
+          stroke-width: 1.5px;
+          filter: none;
+        }
+      }
+
+      /* Synchronized target receive glow on 'cat' outer halo */
+      @keyframes targetPulse {
+        0%, 65% {
+          opacity: 0.15;
+          stroke-width: 1.5px;
+          filter: none;
+        }
+        75%, 95% {
+          opacity: 0.95;
+          stroke-width: 2.5px;
+          filter: drop-shadow(0 0 8px var(--accent-cyan));
+        }
+        100% {
+          opacity: 0.15;
+          stroke-width: 1.5px;
+          filter: none;
+        }
+      }
+
+      /* Arrowhead stays ALWAYS 100% visible, subtle brightness boost on arrival */
+      @keyframes arrowGlow {
+        0%, 65% {
+          filter: drop-shadow(0 0 2px var(--accent-cyan-border));
+        }
+        75%, 95% {
+          filter: drop-shadow(0 0 8px var(--accent-cyan));
+        }
+        100% {
+          filter: drop-shadow(0 0 2px var(--accent-cyan-border));
+        }
+      }
+
+      .animated-packet-glow {
+        stroke-dasharray: 45 385;
+        animation: packetTravel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      .animated-packet-core {
+        stroke-dasharray: 45 385;
+        animation: packetTravel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      .query-halo {
+        animation: queryPulse 2.4s ease-in-out infinite;
+      }
+
+      .target-halo {
+        animation: targetPulse 2.4s ease-in-out infinite;
+      }
+
+      .arrow-target {
+        animation: arrowGlow 2.4s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .animated-packet-glow,
+        .animated-packet-core,
+        .query-halo,
+        .target-halo,
+        .arrow-target {
+          animation: none !important;
+        }
+      }
+    </style>
+    <filter id="att-card-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+    <linearGradient id="arc-gradient" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="var(--accent-amber)"/>
+      <stop offset="25%" stop-color="var(--accent-cyan)"/>
+      <stop offset="100%" stop-color="var(--accent-cyan)"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-cyan)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">01</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">Attention: Deciding Which Earlier Words Matter Most</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: Highlighting key words in a sentence so the model knows ambiguous pronouns refer to specific entities</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#att-card-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- Prompt Context Pill (Width 320, clear 12px inner text clearance from amber circle) -->
+    <g transform="translate(444, 26)">
+      <rect x="-160" y="-12" width="320" height="24" rx="12" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="-142" cy="0" r="4" fill="var(--accent-amber)"/>
+      <text x="-130" y="4" class="font-sans" font-size="11.5" font-weight="600" fill="var(--text-primary)" text-anchor="start">Looking back from token "it" (Query Token)</text>
+    </g>
+
+    <!-- ATTENTION ARCS -->
+
+    <!-- Weak secondary arc to "The" (5%, Token 1, X=115) -->
+    <path d="M 535 145 C 535 95, 115 95, 115 137" fill="none" stroke="var(--arc-secondary)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.45"/>
+    <path d="M 110 137 L 115 145 L 120 137 Z" fill="var(--arc-secondary)"/>
+
+    <!-- Weak secondary arc to "sat" (15%, Token 3, X=305) -->
+    <path d="M 535 145 C 535 105, 305 105, 305 137" fill="none" stroke="var(--arc-secondary)" stroke-width="1.8" opacity="0.55"/>
+    <path d="M 300 137 L 305 145 L 310 137 Z" fill="var(--arc-secondary)"/>
+
+    <!-- Weak secondary arc to "because" (10%, Token 4, X=420) -->
+    <path d="M 535 145 C 535 115, 420 115, 420 137" fill="none" stroke="var(--arc-secondary)" stroke-width="1.6" opacity="0.5"/>
+    <path d="M 415 137 L 420 145 L 425 137 Z" fill="var(--arc-secondary)"/>
+
+    <!-- DOMINANT ACTIVE ARC: "it" -> "cat" (70%) -->
+    <!-- Base Guide Track (ends at Y=135 into the arrowhead notch) -->
+    <path d="M 535 145 C 535 60, 210 60, 210 135" fill="none" stroke="var(--accent-cyan-surface)" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 535 145 C 535 60, 210 60, 210 135" fill="none" stroke="url(#arc-gradient)" stroke-width="4.5"/>
+
+    <!-- Glowing Outer Halo Pulse -->
+    <path d="M 535 145 C 535 60, 210 60, 210 135" fill="none" stroke="var(--packet-glow)" stroke-width="7" stroke-linecap="round" opacity="0.55" class="animated-packet-glow"/>
+    <!-- Luminous Core Beam Traveling from "it" to "cat" -->
+    <path d="M 535 145 C 535 60, 210 60, 210 135" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" class="animated-packet-core"/>
+
+    <!-- Origin Node at Query Token "it" -->
+    <circle cx="535" cy="145" r="4.5" fill="var(--accent-amber)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+
+    <!-- Prominent Directional Arrowhead pointing down into Target "cat" (ALWAYS 100% VISIBLE) -->
+    <path d="M 202 131 L 210 145 L 218 131 L 210 135 Z" fill="var(--accent-cyan)" stroke="var(--accent-cyan)" stroke-width="1.5" stroke-linejoin="round" class="arrow-target"/>
+
+    <!-- Dominant Weight Pill Anchored to Arc Peak (Apex at X=372.5, Y=80) -->
+    <g transform="translate(372, 64)">
+      <line x1="0" y1="12" x2="0" y2="16" stroke="var(--accent-cyan)" stroke-width="2"/>
+      <rect x="-30" y="-12" width="60" height="24" rx="12" fill="var(--accent-cyan)" stroke="var(--diagram-surface)" stroke-width="2"/>
+      <text x="0" y="4.5" class="font-mono" font-size="12" font-weight="800" fill="var(--badge-text)" text-anchor="middle">70%</text>
+    </g>
+
+    <!-- TOKEN CARDS ROW (Y=145, Height=46) -->
+    <!-- Token 1: "The" (X=80, W=70) -->
+    <g transform="translate(80, 145)">
+      <rect width="70" height="46" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.8"/>
+      <text x="35" y="28" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">The</text>
+      <text x="35" y="60" class="font-mono" font-size="10" fill="var(--text-muted)" text-anchor="middle">5%</text>
+    </g>
+
+    <!-- Token 2: "cat" (X=175, W=70) - HIGHLIGHTED TARGET KEY -->
+    <g transform="translate(175, 145)">
+      <!-- Animated Receiving Halo (Synchronized with packet arrival, zero transform shift) -->
+      <rect class="target-halo" x="-3" y="-3" width="76" height="52" rx="9" fill="none" stroke="var(--accent-cyan)" stroke-width="2"/>
+      <rect width="70" height="46" rx="6" fill="var(--accent-cyan-surface)" stroke="var(--accent-cyan)" stroke-width="2.5"/>
+      <text x="35" y="28" class="font-sans" font-size="14" font-weight="800" fill="var(--accent-cyan)" text-anchor="middle">cat</text>
+      <text x="35" y="60" class="font-mono" font-size="11" font-weight="800" fill="var(--accent-cyan)" text-anchor="middle">70% ✓</text>
+    </g>
+
+    <!-- Token 3: "sat" (X=270, W=70) -->
+    <g transform="translate(270, 145)">
+      <rect width="70" height="46" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.8"/>
+      <text x="35" y="28" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">sat</text>
+      <text x="35" y="60" class="font-mono" font-size="10" fill="var(--text-muted)" text-anchor="middle">15%</text>
+    </g>
+
+    <!-- Token 4: "because" (X=365, W=110) -->
+    <g transform="translate(365, 145)">
+      <rect width="110" height="46" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.8"/>
+      <text x="55" y="28" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">because</text>
+      <text x="55" y="60" class="font-mono" font-size="10" fill="var(--text-muted)" text-anchor="middle">10%</text>
+    </g>
+
+    <!-- Token 5: "it" (X=500, W=70) - QUERY ANCHOR -->
+    <g transform="translate(500, 145)">
+      <!-- Animated Query Launch Halo (Synchronized with packet launch, zero transform shift) -->
+      <rect class="query-halo" x="-3" y="-3" width="76" height="52" rx="9" fill="none" stroke="var(--accent-amber)" stroke-width="2"/>
+      <rect width="70" height="46" rx="6" fill="var(--accent-amber-surface)" stroke="var(--accent-amber)" stroke-width="2.5"/>
+      <text x="35" y="28" class="font-sans" font-size="14" font-weight="800" fill="var(--accent-amber)" text-anchor="middle">it</text>
+      <text x="35" y="60" class="font-sans" font-size="10" font-weight="700" fill="var(--accent-amber)" text-anchor="middle">Query Q</text>
+    </g>
+
+    <!-- Token 6: "was" (X=600, W=70) - FUTURE (CAUSAL MASK) -->
+    <g transform="translate(600, 145)">
+      <rect width="70" height="46" rx="6" fill="var(--future-bg)" stroke="var(--future-border)" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <text x="35" y="28" class="font-sans" font-size="13" font-weight="500" fill="var(--future-text)" text-anchor="middle">was</text>
+      <text x="35" y="60" class="font-sans" font-size="9" fill="var(--future-text)" text-anchor="middle">Masked</text>
+    </g>
+
+    <!-- Token 7: "tired" (X=695, W=85) - FUTURE (CAUSAL MASK) -->
+    <g transform="translate(695, 145)">
+      <rect width="85" height="46" rx="6" fill="var(--future-bg)" stroke="var(--future-border)" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <text x="42" y="28" class="font-sans" font-size="13" font-weight="500" fill="var(--future-text)" text-anchor="middle">tired</text>
+      <text x="42" y="60" class="font-sans" font-size="9" fill="var(--future-text)" text-anchor="middle">Masked</text>
+    </g>
+
+    <!-- Bottom Takeaway Badge inside card -->
+    <text x="444" y="224" class="font-sans" font-size="11.5" font-weight="700" fill="var(--text-primary)" text-anchor="middle">
+      "it" pays 70% attention to "cat" — resolving ambiguous coreference dynamically across the context window
+    </text>
+  </g>
+
+  <!-- Technical Mechanics Banner (Safe Margins, 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">Tokens compute Query (Q) against all Key (K) vectors to yield a normalized softmax attention matrix,</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      allowing foundation models to resolve ambiguous pronoun references across arbitrary sequence positions.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-cyan)">
+      Attention(Q, K, V) = softmax(Q·Kᵀ / √dₖ) · V | Causal masking enforces autoregressive ordering.
+    </text>
+  </g>
+</svg>

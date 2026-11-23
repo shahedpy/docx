@@ -36,7 +36,8 @@ The Databases and Data Analysis learning path builds from data preparation to
 machine learning, :doc:`data and model training pipelines <data_analytics/machine_learning/data_and_model_training>`,
 and model evaluation.
 The AI learning path introduces :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
-alongside the sequential :doc:`AI Learning Path <ai/index>`,
+alongside the :doc:`8 core AI concepts and model mechanisms <ai/core_ai_concepts>`,
+the sequential :doc:`AI Learning Path <ai/index>`,
 :doc:`practical prompting <ai/prompt_engineering>`,
 :doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,
 language models, embeddings, vector search,

@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="kv-title kv-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="kv-title">KV Cache: Autoregressive State Reuse</title>
+  <desc id="kv-desc">Comparison of LLM token generation with and without KV cache, showing how caching prior Key and Value states cuts redundant work from 15 to 5 units.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-emerald: #059669;
+        --accent-emerald-surface: #ECFDF5;
+        --accent-emerald-border: #6EE7B7;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --token-bg: #FFFFFF;
+        --token-border: #0F172A;
+        --token-text: #0F172A;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #1E293B;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-blue: #60A5FA;
+          --accent-blue-surface: rgba(30, 58, 138, 0.35);
+          --accent-blue-border: #3B82F6;
+          --accent-emerald: #34D399;
+          --accent-emerald-surface: rgba(6, 78, 59, 0.35);
+          --accent-emerald-border: #059669;
+          --accent-rose: #FB7185;
+          --accent-rose-surface: rgba(136, 19, 55, 0.35);
+          --accent-rose-border: #E11D48;
+          --token-bg: #1E293B;
+          --token-border: #64748B;
+          --token-text: #F8FAFC;
+          --badge-text: #0F172A;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #1E293B;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-blue: #60A5FA;
+        --accent-blue-surface: rgba(30, 58, 138, 0.35);
+        --accent-blue-border: #3B82F6;
+        --accent-emerald: #34D399;
+        --accent-emerald-surface: rgba(6, 78, 59, 0.35);
+        --accent-emerald-border: #059669;
+        --accent-rose: #FB7185;
+        --accent-rose-surface: rgba(136, 19, 55, 0.35);
+        --accent-rose-border: #E11D48;
+        --token-bg: #1E293B;
+        --token-border: #64748B;
+        --token-text: #F8FAFC;
+        --badge-text: #0F172A;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-emerald: #059669;
+        --accent-emerald-surface: #ECFDF5;
+        --accent-emerald-border: #6EE7B7;
+        --accent-rose: #E11D48;
+        --accent-rose-surface: #FFF1F2;
+        --accent-rose-border: #FDA4AF;
+        --token-bg: #FFFFFF;
+        --token-border: #0F172A;
+        --token-text: #0F172A;
+        --badge-text: #FFFFFF;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 2px var(--accent-emerald-border)); }
+        50% { opacity: 1; filter: drop-shadow(0 0 8px var(--accent-emerald)); }
+      }
+
+      @keyframes flowLine {
+        0% { stroke-dashoffset: 24; }
+        100% { stroke-dashoffset: 0; }
+      }
+
+      .pulse-chip {
+        transform-origin: center;
+        animation: pulseGlow 3s ease-in-out infinite;
+      }
+
+      .animated-flow {
+        stroke-dasharray: 6 4;
+        animation: flowLine 2s linear infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-chip, .animated-flow { animation: none !important; }
+      }
+    </style>
+    <filter id="kv-shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="32" height="20" rx="4" fill="var(--accent-blue)"/>
+    <text x="16" y="14" class="font-mono" font-size="11" font-weight="700" fill="var(--badge-text)" text-anchor="middle">02</text>
+    <text x="42" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">KV Cache: Reusing Earlier Work to Accelerate Generation</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Analogy: Keeping detailed notes on earlier pages instead of rereading the entire book for every new sentence</text>
+  </g>
+
+  <!-- Main Canvas Card -->
+  <g transform="translate(36, 76)" filter="url(#kv-shadow)">
+    <rect width="888" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+
+    <!-- SECTION 1: WITHOUT KV CACHE (Top Row) -->
+    <g transform="translate(24, 18)">
+      <text x="0" y="14" class="font-sans" font-size="12" font-weight="700" fill="var(--accent-rose)">Without KV Cache (Recomputing entire prompt history every step):</text>
+      <!-- Tokens Row (all re-evaluated) -->
+      <g transform="translate(0, 26)">
+        <!-- Token 1 -->
+        <rect x="0" y="0" width="82" height="38" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.5"/>
+        <text x="41" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">The</text>
+        <!-- Token 2 -->
+        <rect x="94" y="0" width="82" height="38" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.5"/>
+        <text x="135" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">sky</text>
+        <!-- Token 3 -->
+        <rect x="188" y="0" width="82" height="38" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.5"/>
+        <text x="229" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">is</text>
+        <!-- Token 4 -->
+        <rect x="282" y="0" width="82" height="38" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.5"/>
+        <text x="323" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">so</text>
+        <!-- Token 5 -->
+        <rect x="376" y="0" width="82" height="38" rx="6" fill="var(--token-bg)" stroke="var(--token-border)" stroke-width="1.5"/>
+        <text x="417" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">blue</text>
+
+        <!-- Work Metric Box (Red) -->
+        <g transform="translate(530, 2)">
+          <rect width="280" height="34" rx="6" fill="var(--accent-rose-surface)" stroke="var(--accent-rose-border)" stroke-width="1"/>
+          <circle cx="18" cy="17" r="4" fill="var(--accent-rose)"/>
+          <text x="30" y="22" class="font-sans" font-size="12" font-weight="700" fill="var(--accent-rose)">Work: 15 Operations (1+2+3+4+5)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Divider Line -->
+    <line x1="24" y1="102" x2="864" y2="102" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- SECTION 2: WITH KV CACHE (Bottom Row) -->
+    <g transform="translate(24, 114)">
+      <text x="0" y="14" class="font-sans" font-size="12" font-weight="700" fill="var(--accent-emerald)">With KV Cache (Prior K &amp; V states stored in GPU VRAM):</text>
+      <!-- Tokens Row (prior tokens saved, only last evaluated) -->
+      <g transform="translate(0, 26)">
+        <!-- Token 1 (Saved) -->
+        <rect x="0" y="0" width="82" height="38" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+        <text x="41" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">The</text>
+        <text x="41" y="50" class="font-mono" font-size="9.5" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">SAVED</text>
+
+        <!-- Token 2 (Saved) -->
+        <rect x="94" y="0" width="82" height="38" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+        <text x="135" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">sky</text>
+        <text x="135" y="50" class="font-mono" font-size="9.5" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">SAVED</text>
+
+        <!-- Token 3 (Saved) -->
+        <rect x="188" y="0" width="82" height="38" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+        <text x="229" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">is</text>
+        <text x="229" y="50" class="font-mono" font-size="9.5" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">SAVED</text>
+
+        <!-- Token 4 (Saved) -->
+        <rect x="282" y="0" width="82" height="38" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald)" stroke-width="1.5"/>
+        <text x="323" y="24" class="font-sans" font-size="13" font-weight="700" fill="var(--token-text)" text-anchor="middle">so</text>
+        <text x="323" y="50" class="font-mono" font-size="9.5" font-weight="700" fill="var(--accent-emerald)" text-anchor="middle">SAVED</text>
+
+        <!-- Flow Line into Current Token -->
+        <path d="M 41 56 L 41 68 L 417 68 L 417 48" fill="none" stroke="var(--accent-emerald)" stroke-width="1.5" class="animated-flow"/>
+
+        <!-- Token 5 (Active Current Token) -->
+        <g transform="translate(376, 0)">
+          <rect width="82" height="38" rx="6" fill="var(--accent-blue-surface)" stroke="var(--accent-blue)" stroke-width="2.5"/>
+          <text x="41" y="24" class="font-sans" font-size="13" font-weight="800" fill="var(--accent-blue)" text-anchor="middle">blue</text>
+          <text x="41" y="50" class="font-mono" font-size="9.5" font-weight="700" fill="var(--accent-blue)" text-anchor="middle">COMPUTED</text>
+        </g>
+
+        <!-- Work Metric Box (Green, Animated) -->
+        <g transform="translate(530, 2)" class="pulse-chip">
+          <rect width="280" height="34" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald-border)" stroke-width="1.5"/>
+          <circle cx="18" cy="17" r="4" fill="var(--accent-emerald)"/>
+          <text x="30" y="22" class="font-sans" font-size="12" font-weight="800" fill="var(--accent-emerald)">Work: 5 Operations (3× Reduction)</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- Comparison Conclusion Banner inside Card -->
+    <text x="444" y="224" class="font-sans" font-size="11.5" font-weight="700" fill="var(--text-primary)" text-anchor="middle">
+      15 units of compute vs. 5 units — the latency gap widens quadratically with every generated word!
+    </text>
+  </g>
+
+  <!-- Technical Mechanics Banner (Safe Margins, 3-line format) -->
+  <g transform="translate(36, 332)">
+    <rect width="888" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="20" class="font-sans" font-size="10.5">
+      <tspan font-weight="700" fill="var(--text-primary)">Why It Matters: </tspan>
+      <tspan fill="var(--text-secondary)">Autoregressive inference splits into Prefill and Token Decoding. Storing previous Key and Value</tspan>
+    </text>
+    <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      tensors in GPU VRAM eliminates redundant O(N²) quadratic compute, enabling high-speed text streaming.
+    </text>
+    <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-blue)">
+      VRAM = 2 · 2 · n_layers · n_heads · d_head · seq_len | PagedAttention solves VRAM fragmentation.
+    </text>
+  </g>
+</svg>
