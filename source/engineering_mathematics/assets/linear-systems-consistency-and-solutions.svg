@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Linear System Solvability and the Rouché-Capelli Theorem</title>
+  <desc id="desc">Decision flowchart and geometric classifications for linear systems Ax = b, comparing rank of coefficient matrix A and augmented matrix [A|b] to classify unique solutions, infinitely many solutions, or inconsistency.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">LINEAR SYSTEM CONSISTENCY &amp; GEOMETRIC STRUCTURE</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">ROUCHÉ-CAPELLI THEOREM • Ax = b • Ax = 0</text>
+  </g>
+
+  <!-- Root Evaluation Node -->
+  <g transform="translate(300, 55)" filter="url(#card-shadow)">
+    <rect width="360" height="50" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+    <text class="t-sans" x="180" y="20" font-size="11" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">ROUCHÉ-CAPELLI EVALUATION CRITERION</text>
+    <text class="t-mono" x="180" y="38" font-size="14" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Compare: rank(A)  vs  rank([A | b])</text>
+  </g>
+
+  <!-- Decision Branches Connectors -->
+  <path d="M380,105 L160,145" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arrow-muted)"/>
+  <path d="M480,105 L480,145" fill="none" stroke="var(--diagram-blue)" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <path d="M580,105 L800,145" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- Case 1: Inconsistent (Left) -->
+  <g transform="translate(24, 150)" filter="url(#card-shadow)">
+    <rect width="280" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.5"/>
+    <rect width="280" height="32" rx="8" fill="var(--diagram-surface-amber)"/>
+    <rect y="22" width="280" height="10" fill="var(--diagram-surface-amber)"/>
+    <text class="t-sans" x="14" y="21" font-size="12" font-weight="700" fill="var(--diagram-accent)">CASE 1: INCONSISTENT</text>
+
+    <g transform="translate(14, 45)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="12" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">rank(A) &lt; rank([A | b])</text>
+    </g>
+
+    <g transform="translate(14, 95)">
+      <text class="t-sans" x="0" y="15" font-size="11" font-weight="600" fill="var(--diagram-title)">Contradictory Row in REF:</text>
+      <text class="t-mono" x="0" y="34" font-size="12" font-weight="600" fill="var(--diagram-accent)">[ 0  0 ... 0 | c ], c ≠ 0</text>
+      <text class="t-sans" x="0" y="56" font-size="11" fill="var(--diagram-text-muted)">Represents impossible statement: 0 = c</text>
+    </g>
+
+    <g transform="translate(14, 165)">
+      <rect width="252" height="60" rx="6" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-accent)">Geometric Interpretation</text>
+      <text class="t-sans" x="12" y="36" font-size="11" fill="var(--diagram-text)">Parallel planes with no common point.</text>
+      <text class="t-mono" x="12" y="52" font-size="11" font-weight="600" fill="var(--diagram-text)">Solution Set = ∅</text>
+    </g>
+  </g>
+
+  <!-- Case 2: Unique Solution (Middle) -->
+  <g transform="translate(340, 150)" filter="url(#card-shadow)">
+    <rect width="280" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="280" height="32" rx="8" fill="var(--diagram-surface-blue)"/>
+    <rect y="22" width="280" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="14" y="21" font-size="12" font-weight="700" fill="var(--diagram-blue)">CASE 2: UNIQUE SOLUTION</text>
+
+    <g transform="translate(14, 45)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="12" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">rank(A) = rank([A|b]) = n</text>
+    </g>
+
+    <g transform="translate(14, 95)">
+      <text class="t-sans" x="0" y="15" font-size="11" font-weight="600" fill="var(--diagram-title)">Full Pivot Condition:</text>
+      <text class="t-sans" x="0" y="34" font-size="11" fill="var(--diagram-text-muted)">Every variable has an associated pivot.</text>
+      <text class="t-mono" x="0" y="54" font-size="12" font-weight="600" fill="var(--diagram-blue)">Free Variables: n - r = 0</text>
+    </g>
+
+    <g transform="translate(14, 165)">
+      <rect width="252" height="60" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-blue)">Geometric Interpretation</text>
+      <text class="t-sans" x="12" y="36" font-size="11" fill="var(--diagram-text)">Hyperplanes intersect at exactly one</text>
+      <text class="t-mono" x="12" y="52" font-size="11" font-weight="600" fill="var(--diagram-title)">single point x* = A⁻¹b</text>
+    </g>
+  </g>
+
+  <!-- Case 3: Infinitely Many Solutions (Right) -->
+  <g transform="translate(656, 150)" filter="url(#card-shadow)">
+    <rect width="280" height="240" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="280" height="32" rx="8" fill="var(--diagram-surface-purple)"/>
+    <rect y="22" width="280" height="10" fill="var(--diagram-surface-purple)"/>
+    <text class="t-sans" x="14" y="21" font-size="12" font-weight="700" fill="var(--diagram-purple)">CASE 3: INFINITE SOLUTIONS</text>
+
+    <g transform="translate(14, 45)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="12" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">rank(A) = rank([A|b]) = r &lt; n</text>
+    </g>
+
+    <g transform="translate(14, 95)">
+      <text class="t-sans" x="0" y="15" font-size="11" font-weight="600" fill="var(--diagram-title)">Underdetermined Structure:</text>
+      <text class="t-sans" x="0" y="34" font-size="10.5" fill="var(--diagram-text-muted)">Non-pivot columns become free parameters.</text>
+      <text class="t-mono" x="0" y="54" font-size="12" font-weight="600" fill="var(--diagram-purple)">Free Parameters = n - r</text>
+    </g>
+
+    <g transform="translate(14, 165)">
+      <rect width="252" height="60" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-purple)">Affine Nullspace Translate</text>
+      <text class="t-mono" x="12" y="36" font-size="10.5" font-weight="600" fill="var(--diagram-title)">x = x_particular + x_homogeneous</text>
+      <text class="t-sans" x="12" y="52" font-size="11" fill="var(--diagram-text-muted)">Forms a line, plane, or k-dim subspace</text>
+    </g>
+  </g>
+</svg>

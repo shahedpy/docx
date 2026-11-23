@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Linear Transformation Spaces and the Rank-Nullity Theorem</title>
+  <desc id="desc">Geometric mapping between domain vector space V and codomain vector space W under linear map T(x) = Ax, visualizing the kernel collapsing to the zero vector, the image subspace, and the dimension balance of Rank-Nullity.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">LINEAR TRANSFORMATIONS &amp; SUB-SPACE GEOMETRY</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">KERNEL • IMAGE • RANK-NULLITY THEOREM</text>
+  </g>
+
+  <!-- Domain Space V (Left) -->
+  <g transform="translate(24, 60)" filter="url(#card-shadow)">
+    <rect width="360" height="270" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="360" height="34" rx="10" fill="var(--diagram-surface-blue)"/>
+    <rect y="24" width="360" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="16" y="22" font-size="13" font-weight="700" fill="var(--diagram-blue)">DOMAIN SPACE V = ℝⁿ (dim = n)</text>
+
+    <!-- Subspace 1: Row Space (Orthogonal Complement) -->
+    <g transform="translate(20, 50)">
+      <rect width="320" height="90" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-blue)">Row Space: (ker T)⟂</text>
+      <text class="t-sans" x="14" y="42" font-size="11" fill="var(--diagram-text)">Basis vectors e₁, e₂ map injectively to image.</text>
+      <text class="t-mono" x="14" y="60" font-size="11" fill="var(--diagram-title)">T(e₁) = col₁(A),  T(e₂) = col₂(A)</text>
+      <text class="t-mono" x="14" y="78" font-size="11" font-weight="700" fill="var(--diagram-blue)">dim((ker T)⟂) = rank(A)</text>
+    </g>
+
+    <!-- Subspace 2: Kernel ker(T) -->
+    <g transform="translate(20, 155)">
+      <rect width="320" height="90" rx="6" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-accent)">Kernel: ker(T) / Nullspace N(A)</text>
+      <text class="t-mono" x="14" y="42" font-size="11" fill="var(--diagram-title)">ker(T) = { x ∈ V | T(x) = 0 }</text>
+      <text class="t-sans" x="14" y="60" font-size="10.5" fill="var(--diagram-text-muted)">All vectors compressed down to zero vector in W.</text>
+      <text class="t-mono" x="14" y="78" font-size="11" font-weight="700" fill="var(--diagram-accent)">dim(ker T) = nullity(A)</text>
+    </g>
+  </g>
+
+  <!-- Connected Linear Transformation Mapping Center -->
+  <g id="mapping-corridor">
+    <!-- Top Track: Injective Isomorphism (Row Space -> Image) -->
+    <path d="M383,155 L577,155" fill="none" stroke="var(--diagram-blue)" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+    <rect x="420" y="124" width="120" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text class="t-mono" x="480" y="139" font-size="12" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">T(x) = Ax</text>
+    <text class="t-sans" x="480" y="116" font-size="9" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">INJECTIVE ISOMORPHISM</text>
+
+    <!-- Bottom Track: Kernel Collapse Connected Directly (Kernel -> Zero Vector) -->
+    <path d="M383,260 L577,260" fill="none" stroke="var(--diagram-accent)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-accent)"/>
+    <rect x="415" y="249" width="130" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <text class="t-sans" x="480" y="264" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">ker(T) ↦ 0 ∈ W</text>
+    <text class="t-sans" x="480" y="240" font-size="9" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">KERNEL COLLAPSE</text>
+  </g>
+
+  <!-- Codomain Space W (Right) -->
+  <g transform="translate(576, 60)" filter="url(#card-shadow)">
+    <rect width="360" height="270" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="360" height="34" rx="10" fill="var(--diagram-surface-green)"/>
+    <rect y="24" width="360" height="10" fill="var(--diagram-surface-green)"/>
+    <text class="t-sans" x="16" y="22" font-size="13" font-weight="700" fill="var(--diagram-green)">CODOMAIN SPACE W = ℝᵐ (dim = m)</text>
+
+    <!-- Image Subspace -->
+    <g transform="translate(20, 50)">
+      <rect width="320" height="100" rx="6" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+      <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-green)">Image: im(T) / Column Space Col(A)</text>
+      <text class="t-mono" x="14" y="42" font-size="12" fill="var(--diagram-title)">im(T) = { y ∈ W | y = Ax for x ∈ V }</text>
+      <text class="t-sans" x="14" y="62" font-size="11" fill="var(--diagram-text-muted)">Subspace spanned by the columns of matrix A.</text>
+      <text class="t-mono" x="14" y="82" font-size="12" font-weight="700" fill="var(--diagram-green)">dim(im T) = rank(A)</text>
+    </g>
+
+    <!-- Origin point callout -->
+    <g transform="translate(20, 165)">
+      <rect width="320" height="80" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <circle cx="28" cy="40" r="8" fill="var(--diagram-accent)"/>
+      <text class="t-mono" x="28" y="44" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">0</text>
+      <text class="t-sans" x="48" y="32" font-size="11" font-weight="700" fill="var(--diagram-title)">Zero Vector: 0 ∈ W</text>
+      <text class="t-sans" x="48" y="50" font-size="11" fill="var(--diagram-text-muted)">Target of all vectors in ker(T).</text>
+      <text class="t-sans" x="48" y="66" font-size="10" fill="var(--diagram-text-muted)">Linearity requires T(0) = 0.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Banner: Rank-Nullity Theorem Statement -->
+  <g transform="translate(24, 345)" filter="url(#card-shadow)">
+    <rect width="912" height="60" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <text class="t-sans" x="24" y="20" font-size="10.5" font-weight="700" fill="var(--diagram-purple)">FUNDAMENTAL RANK-NULLITY THEOREM</text>
+    <text class="t-mono" x="24" y="38" font-size="13" font-weight="700" fill="var(--diagram-title)">dim(ker T) + dim(im T) = dim(V)   ⟺   nullity(A) + rank(A) = n</text>
+    <text class="t-sans" x="24" y="52" font-size="10" fill="var(--diagram-text-muted)">Dimensions lost to kernel + dimensions preserved in image = total input dimension n.</text>
+  </g>
+</svg>

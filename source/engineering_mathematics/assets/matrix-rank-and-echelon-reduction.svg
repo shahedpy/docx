@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Matrix Rank, Echelon Form, and Gauss-Jordan Inversion</title>
+  <desc id="desc">Step-by-step transformation from raw matrix through elementary row operations to Row Echelon Form, identifying pivot columns to determine matrix rank, and augmented elimination for matrix inverse.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">MATRIX RANK &amp; ROW REDUCTION MECHANICS</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">ELEMENTARY ROW OPERATIONS • PIVOTS • INVERSES</text>
+  </g>
+
+  <!-- Left Card: Original Matrix A -->
+  <g transform="translate(24, 60)" filter="url(#card-shadow)">
+    <rect width="270" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <rect width="270" height="34" rx="8" fill="var(--diagram-surface-muted)"/>
+    <rect y="24" width="270" height="10" fill="var(--diagram-surface-muted)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-title)">STEP 1: INITIAL MATRIX A</text>
+
+    <!-- Matrix Box -->
+    <g transform="translate(25, 55)">
+      <!-- Brackets -->
+      <path d="M15,10 L5,10 L5,120 L15,120" fill="none" stroke="var(--diagram-title)" stroke-width="2"/>
+      <path d="M205,10 L215,10 L215,120 L205,120" fill="none" stroke="var(--diagram-title)" stroke-width="2"/>
+
+      <!-- Matrix Elements -->
+      <text class="t-mono" x="40" y="45" font-size="15" font-weight="600" fill="var(--diagram-title)">1</text>
+      <text class="t-mono" x="110" y="45" font-size="15" font-weight="600" fill="var(--diagram-title)">2</text>
+      <text class="t-mono" x="180" y="45" font-size="15" font-weight="600" fill="var(--diagram-title)">1</text>
+
+      <text class="t-mono" x="40" y="80" font-size="15" font-weight="600" fill="var(--diagram-title)">2</text>
+      <text class="t-mono" x="110" y="80" font-size="15" font-weight="600" fill="var(--diagram-title)">4</text>
+      <text class="t-mono" x="180" y="80" font-size="15" font-weight="600" fill="var(--diagram-title)">2</text>
+
+      <text class="t-mono" x="40" y="115" font-size="15" font-weight="600" fill="var(--diagram-title)">1</text>
+      <text class="t-mono" x="110" y="115" font-size="15" font-weight="600" fill="var(--diagram-title)">1</text>
+      <text class="t-mono" x="180" y="115" font-size="15" font-weight="600" fill="var(--diagram-title)">0</text>
+    </g>
+
+    <!-- Row Op Pills -->
+    <g transform="translate(14, 205)">
+      <rect width="242" height="32" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-mono" x="121" y="21" font-size="11" font-weight="600" fill="var(--diagram-blue)" text-anchor="middle">R₂ ← R₂ - 2R₁</text>
+    </g>
+    <g transform="translate(14, 245)">
+      <rect width="242" height="32" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-mono" x="121" y="21" font-size="11" font-weight="600" fill="var(--diagram-blue)" text-anchor="middle">R₃ ← R₃ - R₁</text>
+    </g>
+
+    <text class="t-sans" x="135" y="305" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Linear dependency: Row 2 = 2 × Row 1</text>
+  </g>
+
+  <!-- Center Arrow -->
+  <path d="M302,225 L338,225" fill="none" stroke="var(--diagram-blue)" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+
+  <!-- Middle Card: Reduced Row Echelon Form (RREF) -->
+  <g transform="translate(346, 60)" filter="url(#card-shadow)">
+    <rect width="270" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="270" height="34" rx="8" fill="var(--diagram-surface-blue)"/>
+    <rect y="24" width="270" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-blue)">STEP 2: ECHELON FORM &amp; RANK</text>
+
+    <!-- Matrix Box -->
+    <g transform="translate(25, 55)">
+      <!-- Brackets -->
+      <path d="M15,10 L5,10 L5,120 L15,120" fill="none" stroke="var(--diagram-title)" stroke-width="2"/>
+      <path d="M205,10 L215,10 L215,120 L205,120" fill="none" stroke="var(--diagram-title)" stroke-width="2"/>
+
+      <!-- Pivot 1 highlight -->
+      <rect x="30" y="26" width="26" height="26" rx="4" fill="var(--diagram-blue)" opacity="0.2"/>
+      <text class="t-mono" x="43" y="45" font-size="15" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">1</text>
+      <text class="t-mono" x="110" y="45" font-size="15" font-weight="600" fill="var(--diagram-title)">0</text>
+      <text class="t-mono" x="180" y="45" font-size="15" font-weight="600" fill="var(--diagram-title)">-1</text>
+
+      <!-- Pivot 2 highlight -->
+      <rect x="97" y="61" width="26" height="26" rx="4" fill="var(--diagram-blue)" opacity="0.2"/>
+      <text class="t-mono" x="40" y="80" font-size="15" font-weight="600" fill="var(--diagram-title)">0</text>
+      <text class="t-mono" x="110" y="80" font-size="15" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">1</text>
+      <text class="t-mono" x="180" y="80" font-size="15" font-weight="600" fill="var(--diagram-title)">1</text>
+
+      <!-- Zero Row -->
+      <rect x="25" y="96" width="170" height="26" rx="4" fill="var(--diagram-surface-muted)" opacity="0.6"/>
+      <text class="t-mono" x="40" y="115" font-size="15" font-weight="600" fill="var(--diagram-text-muted)">0</text>
+      <text class="t-mono" x="110" y="115" font-size="15" font-weight="600" fill="var(--diagram-text-muted)">0</text>
+      <text class="t-mono" x="180" y="115" font-size="15" font-weight="600" fill="var(--diagram-text-muted)">0</text>
+    </g>
+
+    <!-- Rank Metrics -->
+    <g transform="translate(14, 205)">
+      <rect width="242" height="68" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="14" y="24" font-size="12" font-weight="700" fill="var(--diagram-blue)">Pivots Count = 2</text>
+      <text class="t-mono" x="14" y="44" font-size="13" font-weight="700" fill="var(--diagram-title)">rank(A) = 2 &lt; min(3,3)</text>
+      <text class="t-sans" x="14" y="60" font-size="10" fill="var(--diagram-text-muted)">1 Zero row indicates rank deficiency</text>
+    </g>
+
+    <text class="t-sans" x="135" y="305" font-size="11" fill="var(--diagram-text-muted)" text-anchor="middle">Rank = Number of linearly independent rows</text>
+  </g>
+
+  <!-- Right Arrow -->
+  <path d="M624,225 L660,225" fill="none" stroke="var(--diagram-green)" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Right Card: Gauss-Jordan Inverse Formulation -->
+  <g transform="translate(668, 60)" filter="url(#card-shadow)">
+    <rect width="268" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="268" height="34" rx="8" fill="var(--diagram-surface-green)"/>
+    <rect y="24" width="268" height="10" fill="var(--diagram-surface-green)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-green)">STEP 3: GAUSS-JORDAN INVERSE</text>
+
+    <!-- Augmented Matrix [A | I] -->
+    <g transform="translate(20, 55)">
+      <rect width="228" height="42" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-sans" x="14" y="16" font-size="10" font-weight="600" fill="var(--diagram-text-muted)">AUGMENTED SETUP</text>
+      <text class="t-mono" x="14" y="33" font-size="13" font-weight="700" fill="var(--diagram-title)">[ A | I ]  →  [ I | A⁻¹ ]</text>
+    </g>
+
+    <!-- Concrete 2x2 Gauss-Jordan Example -->
+    <g transform="translate(20, 108)">
+      <rect width="228" height="85" rx="6" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-green)">2×2 INVERSION EXAMPLE</text>
+      <text class="t-mono" x="12" y="38" font-size="11" fill="var(--diagram-title)">A = [2 1; 1 1]</text>
+      <text class="t-mono" x="12" y="56" font-size="11" fill="var(--diagram-title)">[A | I] → [I | [1 -1; -1 2]]</text>
+      <text class="t-mono" x="12" y="74" font-size="12" font-weight="700" fill="var(--diagram-green)">A⁻¹ = [ 1  -1 ; -1  2 ]</text>
+    </g>
+
+    <!-- Verification badge -->
+    <g transform="translate(20, 205)">
+      <rect width="228" height="68" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="20" font-size="11" font-weight="700" fill="var(--diagram-title)">Verification Rule</text>
+      <text class="t-mono" x="12" y="38" font-size="12" font-weight="600" fill="var(--diagram-green)">A × A⁻¹ = I</text>
+      <text class="t-sans" x="12" y="56" font-size="9" fill="var(--diagram-text-muted)">If left cannot reach I, A is singular.</text>
+    </g>
+
+    <text class="t-sans" x="134" y="305" font-size="9.5" fill="var(--diagram-text-muted)" text-anchor="middle">Full rank (det ≠ 0) required for inverse</text>
+  </g>
+</svg>

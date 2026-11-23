@@ -13,7 +13,9 @@ Recommended learning path
    in :doc:`Languages and Core Concepts <programming/index>` and explore core computer
    systems in :doc:`Operating System <operating_system/index>` (covering processes,
    memory layouts, CPU scheduling, and deadlocks), along with developer vocabulary,
-   Python, Go, :doc:`Java <programming/java>`, Swift, and programming language domains.
+   Python, Go, :doc:`Java <programming/java>`, Swift, programming language domains,
+   and foundational :doc:`Engineering Mathematics <engineering_mathematics/index>`
+   (covering linear algebra, systems, eigensystems, differential equations, and Laplace transforms).
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
@@ -125,6 +127,8 @@ Browse by goal
 
    * :doc:`Write code and master algorithms <programming/index>`
      Programming paradigms, developer vocabulary, Python, Go, Swift, language domains, code quality, and data structures.
+   * :doc:`Apply engineering mathematics and operational transforms <engineering_mathematics/index>`
+     Matrix rank, echelon form, Gauss-Jordan inverse, linear systems, transformations, eigensystems, quadratic forms, first-order ODEs, circuits, cooling, CF and PI superposition, Cauchy-Euler, and Laplace transforms.
    * :doc:`Understand operating systems and processes <operating_system/index>`
      System software, process lifecycle, virtual memory layout, CPU scheduling (FCFS, SRTF), and deadlock prevention.
    * :doc:`Track revisions and collaborate <git/index>`
@@ -250,6 +254,8 @@ Reference and further reading
   comparative execution models, ARC vs. GC, and flagship applications for Python, JavaScript, and Swift across AI, web, mobile, server-side, IoT, and automation.
 - :doc:`Swift Programming Language <programming/swift>`:
   compiled systems and application development, ARC memory determinism, value types, SwiftPM, and structured concurrency.
+- :doc:`Engineering Mathematics Foundations <engineering_mathematics/index>`:
+  theoretical principles and engineering applications across linear algebra (rank, inverses, Rouché-Capelli consistency, linear transformations, spectral theory, and quadratic form definiteness), differential equations (integrating factors, Bernoulli equations, exact fields, cooling and RL circuits, CF and PI superposition, variation of parameters, Cauchy-Euler, and Legendre equations), and Laplace transforms (s-domain pairs, frequency and time shifts, periodic waves, derivative transforms, IVPs, inverse transforms, and convolution).
 - :doc:`Tools and resources <resources/index>`
   and :doc:`LinkedIn Profile Optimization <resources/linkedin_profile_optimization>`:
   vetted tools, learning portals, utilities, public datasets, and technical career presence.

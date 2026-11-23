@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Laplace Transform Architecture and Initial Value Problem Resolution</title>
+  <desc id="desc">Deconstructs the mapping between the time domain and complex frequency s-domain, listing standard transform pairs, operational derivative rules, and the algebraic resolution of differential initial value problems.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">LAPLACE TRANSFORMS &amp; s-DOMAIN ALGEBRAIC SOLUTIONS</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">F(s) = ∫ e⁻ˢᵗ f(t) dt • DERIVATIVE RULES • IVP SOLVING</text>
+  </g>
+
+  <!-- Left Card: Transform Definition & Standard Pairs -->
+  <g transform="translate(24, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-blue)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-blue)">1. DEFINITION &amp; STANDARD PAIRS</text>
+
+    <!-- Definition formula -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="10.5" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">L{f(t)} = F(s) = ∫₀^∞ e⁻ˢᵗ f(t) dt</text>
+    </g>
+
+    <!-- Table of Pairs -->
+    <g transform="translate(14, 98)">
+      <!-- Row 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="252" height="28" rx="4" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+        <text class="t-mono" x="12" y="18" font-size="11" fill="var(--diagram-title)">f(t) = 1</text>
+        <text class="t-mono" x="240" y="18" font-size="11" font-weight="700" fill="var(--diagram-blue)" text-anchor="end">F(s) = 1 / s</text>
+      </g>
+      <!-- Row 2 -->
+      <g transform="translate(0, 34)">
+        <rect width="252" height="28" rx="4" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+        <text class="t-mono" x="12" y="18" font-size="11" fill="var(--diagram-title)">f(t) = tⁿ</text>
+        <text class="t-mono" x="240" y="18" font-size="11" font-weight="700" fill="var(--diagram-blue)" text-anchor="end">F(s) = n! / sⁿ⁺¹</text>
+      </g>
+      <!-- Row 3 -->
+      <g transform="translate(0, 68)">
+        <rect width="252" height="28" rx="4" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+        <text class="t-mono" x="12" y="18" font-size="11" fill="var(--diagram-title)">f(t) = eᵃᵗ</text>
+        <text class="t-mono" x="240" y="18" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="end">F(s) = 1 / (s - a)</text>
+      </g>
+      <!-- Row 4 -->
+      <g transform="translate(0, 102)">
+        <rect width="252" height="28" rx="4" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+        <text class="t-mono" x="12" y="18" font-size="11" fill="var(--diagram-title)">f(t) = sin at</text>
+        <text class="t-mono" x="240" y="18" font-size="11" font-weight="700" fill="var(--diagram-green)" text-anchor="end">F(s) = a / (s² + a²)</text>
+      </g>
+      <!-- Row 5 -->
+      <g transform="translate(0, 136)">
+        <rect width="252" height="28" rx="4" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+        <text class="t-mono" x="12" y="18" font-size="11" fill="var(--diagram-title)">f(t) = cos at</text>
+        <text class="t-mono" x="240" y="18" font-size="11" font-weight="700" fill="var(--diagram-green)" text-anchor="end">F(s) = s / (s² + a²)</text>
+      </g>
+    </g>
+
+    <g transform="translate(14, 275)">
+      <text class="t-sans" x="126" y="16" font-size="10" fill="var(--diagram-text-muted)" text-anchor="middle">Powers of t transform into powers of 1/s.</text>
+      <text class="t-mono" x="126" y="34" font-size="11" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">L{3 + 2t} = 3/s + 2/s²</text>
+    </g>
+  </g>
+
+  <!-- Middle Card: Operational Calculus & Derivative Rules -->
+  <g transform="translate(328, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-purple)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-purple)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-purple)">2. DERIVATIVE &amp; INTEGRAL RULES</text>
+
+    <!-- Derivative 1 -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="48" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="17" font-size="10" font-weight="700" fill="var(--diagram-purple)">FIRST DERIVATIVE TRANSFORM</text>
+      <text class="t-mono" x="12" y="37" font-size="11" font-weight="700" fill="var(--diagram-title)">L{f'} = s F(s) - f(0)</text>
+    </g>
+
+    <!-- Derivative 2 -->
+    <g transform="translate(14, 106)">
+      <rect width="252" height="48" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="17" font-size="10" font-weight="700" fill="var(--diagram-purple)">SECOND DERIVATIVE TRANSFORM</text>
+      <text class="t-mono" x="12" y="37" font-size="10" font-weight="700" fill="var(--diagram-title)">L{f''} = s² F(s) - s f(0) - f'(0)</text>
+    </g>
+
+    <!-- Integral Transform -->
+    <g transform="translate(14, 164)">
+      <rect width="252" height="48" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="17" font-size="10" font-weight="700" fill="var(--diagram-blue)">INTEGRAL TRANSFORM</text>
+      <text class="t-mono" x="12" y="37" font-size="12" font-weight="700" fill="var(--diagram-title)">L{ ∫₀ᵗ f(τ) dτ } = F(s) / s</text>
+    </g>
+
+    <!-- Strategic takeaway -->
+    <g transform="translate(14, 222)">
+      <rect width="252" height="85" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Initial Values Injected Automatically</text>
+      <text class="t-sans" x="12" y="36" font-size="11" fill="var(--diagram-text-muted)">Unlike classical CF + PI integration,</text>
+      <text class="t-sans" x="12" y="52" font-size="11" fill="var(--diagram-text-muted)">Laplace incorporates initial conditions</text>
+      <text class="t-sans" x="12" y="68" font-size="9.5" font-weight="600" fill="var(--diagram-purple)">f(0), f'(0) directly into the transform.</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Closed-Loop IVP Solution Pipeline -->
+  <g transform="translate(632, 60)" filter="url(#card-shadow)">
+    <rect width="304" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="304" height="34" rx="8" fill="var(--diagram-surface-green)"/>
+    <rect y="24" width="304" height="10" fill="var(--diagram-surface-green)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-green)">3. CLOSED-LOOP IVP WORKFLOW</text>
+
+    <!-- Pipeline step 1: ODE Setup -->
+    <g transform="translate(14, 48)">
+      <rect width="276" height="42" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="15" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">PHYSICAL ODE &amp; INITIAL CONDITION</text>
+      <text class="t-mono" x="10" y="33" font-size="12" font-weight="700" fill="var(--diagram-title)">y' + 2y = 1,   y(0) = 0</text>
+    </g>
+
+    <!-- Transform arrow -->
+    <path d="M152,94 L152,106" fill="none" stroke="var(--diagram-green)" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <!-- Pipeline step 2: Algebraic s-domain -->
+    <g transform="translate(14, 110)">
+      <rect width="276" height="50" rx="4" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="15" font-size="9" font-weight="700" fill="var(--diagram-green)">s-DOMAIN ALGEBRAIC EQUATION</text>
+      <text class="t-mono" x="10" y="32" font-size="11" font-weight="700" fill="var(--diagram-title)">s Y(s) + 2Y(s) = 1/s</text>
+      <text class="t-mono" x="10" y="46" font-size="10" fill="var(--diagram-text-muted)">Y(s) = 1 / [ s(s + 2) ]</text>
+    </g>
+
+    <!-- Partial fractions arrow -->
+    <path d="M152,164 L152,176" fill="none" stroke="var(--diagram-green)" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <!-- Pipeline step 3: Partial fractions -->
+    <g transform="translate(14, 180)">
+      <rect width="276" height="42" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="15" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">PARTIAL FRACTION DECOMPOSITION</text>
+      <text class="t-mono" x="10" y="33" font-size="11" font-weight="700" fill="var(--diagram-title)">Y(s) = 1/2 [ 1/s - 1/(s + 2) ]</text>
+    </g>
+
+    <!-- Inverse arrow -->
+    <path d="M152,226 L152,238" fill="none" stroke="var(--diagram-green)" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+    <!-- Pipeline step 4: Time-domain solution -->
+    <g transform="translate(14, 242)">
+      <rect width="276" height="58" rx="6" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="16" font-size="9" font-weight="700" fill="var(--diagram-green)">INVERSE LAPLACE RESOLUTION L⁻¹</text>
+      <text class="t-mono" x="10" y="36" font-size="13" font-weight="700" fill="var(--diagram-title)">y(t) = 1/2 [ 1 - e⁻²ᵗ ]</text>
+      <text class="t-sans" x="10" y="52" font-size="10" fill="var(--diagram-text-muted)">Verified: y(0)=0 and y'+2y=1</text>
+    </g>
+  </g>
+</svg>

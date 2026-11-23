@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Higher-Order Linear ODEs and Variable-Coefficient Transformations</title>
+  <desc id="desc">Operator mechanics for higher-order differential equations showing Complementary Function root types, Particular Integral drivers, Variation of Parameters Wronskian integration, and logarithmic transformations for Cauchy-Euler and Legendre forms.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">HIGHER-ORDER ODES &amp; VARIABLE-COEFFICIENT TRANSFORMS</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">F(D)y = R(x) • CF + PI • CAUCHY-EULER • LEGENDRE</text>
+  </g>
+
+  <!-- Left Card: CF + PI Superposition -->
+  <g transform="translate(24, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-blue)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-blue)">1. SUPERPOSITION: y = CF + PI</text>
+
+    <!-- Master Formula -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="11.5" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">F(D) y = R(x)  ⟹  y = y_c + y_p</text>
+    </g>
+
+    <!-- Auxiliary roots classification -->
+    <g transform="translate(14, 98)">
+      <text class="t-sans" x="0" y="15" font-size="11" font-weight="700" fill="var(--diagram-title)">Complementary Function F(m) = 0:</text>
+
+      <!-- Real distinct -->
+      <g transform="translate(0, 24)">
+        <rect width="252" height="32" rx="4" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="20" font-size="11" fill="var(--diagram-blue)">m₁, m₂: C₁ e^(m₁x) + C₂ e^(m₂x)</text>
+      </g>
+
+      <!-- Repeated -->
+      <g transform="translate(0, 62)">
+        <rect width="252" height="32" rx="4" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="20" font-size="11" fill="var(--diagram-purple)">m, m: (C₁ + C₂ x) e^(mx)</text>
+      </g>
+
+      <!-- Complex -->
+      <g transform="translate(0, 100)">
+        <rect width="252" height="32" rx="4" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="20" font-size="9" fill="var(--diagram-green)">α ± iβ: e^(αx) [C₁ cos βx + C₂ sin βx]</text>
+      </g>
+    </g>
+
+    <!-- PI Exponential rule -->
+    <g transform="translate(14, 245)">
+      <rect width="252" height="60" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Particular Integral PI for e^(ax)</text>
+      <text class="t-mono" x="12" y="38" font-size="12" font-weight="700" fill="var(--diagram-blue)">PI = e^(ax) / F(a),  F(a) ≠ 0</text>
+      <text class="t-sans" x="12" y="52" font-size="9.5" fill="var(--diagram-text-muted)">If F(a) = 0, resonance: x·e^(ax) / F'(a)</text>
+    </g>
+  </g>
+
+  <!-- Middle Card: Variation of Parameters -->
+  <g transform="translate(328, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-purple)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-purple)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-purple)">2. VARIATION OF PARAMETERS</text>
+
+    <!-- Wronskian Definition -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="52" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-purple)">WRONSKIAN DETERMINANT</text>
+      <text class="t-mono" x="12" y="38" font-size="11" font-weight="700" fill="var(--diagram-title)">W(y₁, y₂) = y₁ y₂' - y₂ y₁' ≠ 0</text>
+    </g>
+
+    <!-- Integral formula for yp -->
+    <g transform="translate(14, 110)">
+      <rect width="252" height="90" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-purple)">GENERAL PARTICULAR SOLUTION</text>
+      <text class="t-mono" x="12" y="42" font-size="12" font-weight="700" fill="var(--diagram-title)">y_p = -y₁ ∫ (y₂ g / W) dx</text>
+      <text class="t-mono" x="48" y="62" font-size="12" font-weight="700" fill="var(--diagram-title)">+ y₂ ∫ (y₁ g / W) dx</text>
+      <text class="t-sans" x="12" y="80" font-size="9" fill="var(--diagram-text-muted)">Works for non-polynomial RHS (e.g. tan x)</text>
+    </g>
+
+    <!-- Applicability note -->
+    <g transform="translate(14, 215)">
+      <rect width="252" height="90" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Integration Advantages</text>
+      <text class="t-sans" x="12" y="36" font-size="11" fill="var(--diagram-text-muted)">Unlike undetermined coefficients,</text>
+      <text class="t-sans" x="12" y="52" font-size="11" fill="var(--diagram-text-muted)">Variation of Parameters solves ODEs</text>
+      <text class="t-sans" x="12" y="68" font-size="10" fill="var(--diagram-text-muted)">with tan x, sec x, 1/x, and ln x.</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Variable-Coefficient Transforms -->
+  <g transform="translate(632, 60)" filter="url(#card-shadow)">
+    <rect width="304" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="304" height="34" rx="8" fill="var(--diagram-surface-green)"/>
+    <rect y="24" width="304" height="10" fill="var(--diagram-surface-green)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-green)">3. VARIABLE → CONSTANT COEFFICIENTS</text>
+
+    <!-- Transform 1: Cauchy-Euler -->
+    <g transform="translate(14, 48)">
+      <rect width="276" height="110" rx="6" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-green)">Cauchy-Euler Equation (Equidimensional)</text>
+      <text class="t-mono" x="12" y="38" font-size="11" font-weight="700" fill="var(--diagram-title)">x² y'' + a x y' + b y = g(x),  x &gt; 0</text>
+      <text class="t-sans" x="12" y="56" font-size="11" fill="var(--diagram-text)">Substitution: t = ln x  ⟹  x = eᵗ</text>
+      <text class="t-mono" x="12" y="74" font-size="11" fill="var(--diagram-text-muted)">x y' = Y',   x² y'' = Y'' - Y'</text>
+      <text class="t-mono" x="12" y="94" font-size="11" font-weight="700" fill="var(--diagram-green)">Y'' + (a-1)Y' + bY = G(t)</text>
+    </g>
+
+    <!-- Transform 2: Legendre Linear Equation -->
+    <g transform="translate(14, 170)">
+      <rect width="276" height="135" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-blue)">Legendre Linear Form (Affine Shift)</text>
+      <text class="t-mono" x="12" y="38" font-size="10" font-weight="700" fill="var(--diagram-title)">(ax+b)² y'' + p₁(ax+b) y' + p₂ y = X(x)</text>
+      <text class="t-sans" x="12" y="56" font-size="11" fill="var(--diagram-text)">Substitution: z = ln(ax + b), ax + b &gt; 0</text>
+      <text class="t-mono" x="12" y="76" font-size="11" fill="var(--diagram-text-muted)">(ax+b) y' = a Y'</text>
+      <text class="t-mono" x="12" y="94" font-size="11" fill="var(--diagram-text-muted)">(ax+b)² y'' = a² (Y'' - Y')</text>
+      <text class="t-sans" x="12" y="118" font-size="10" font-weight="600" fill="var(--diagram-blue)">Reduces directly to constant-coeff in z</text>
+    </g>
+  </g>
+</svg>

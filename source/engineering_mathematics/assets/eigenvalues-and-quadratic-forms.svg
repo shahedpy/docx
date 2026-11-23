@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Eigenvalues, Cayley-Hamilton Theorem, and Quadratic Form Definiteness</title>
+  <desc id="desc">Deconstructs eigenvalue transformation action Av = lambda v, the Cayley-Hamilton matrix identity for analytical inverse calculation, and the geometric definiteness classifications of quadratic forms.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">SPECTRAL THEORY &amp; QUADRATIC FORMS</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Av = λv • CAYLEY-HAMILTON • q(x) = xᵀAx</text>
+  </g>
+
+  <!-- Left Card: Eigenvalue Mechanism -->
+  <g transform="translate(24, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-blue)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-blue)">1. EIGENVALUE ACTION</text>
+
+    <!-- Definition formula -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="14" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">A v = λ v,  v ≠ 0</text>
+    </g>
+
+    <!-- Geometric insight -->
+    <g transform="translate(14, 100)">
+      <text class="t-sans" x="0" y="15" font-size="11" font-weight="700" fill="var(--diagram-title)">Direction Invariance:</text>
+      <text class="t-sans" x="0" y="32" font-size="11" fill="var(--diagram-text-muted)">The matrix acts as a pure scalar stretch along</text>
+      <text class="t-sans" x="0" y="48" font-size="11" fill="var(--diagram-text-muted)">eigenvector axes, with zero rotation.</text>
+    </g>
+
+    <!-- Characteristic equation box -->
+    <g transform="translate(14, 160)">
+      <rect width="252" height="70" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-blue)">CHARACTERISTIC POLYNOMIAL</text>
+      <text class="t-mono" x="12" y="38" font-size="12" font-weight="700" fill="var(--diagram-title)">det(A - λI) = 0</text>
+      <text class="t-mono" x="12" y="56" font-size="11" fill="var(--diagram-text-muted)">λ₁ + λ₂ = tr(A),  λ₁λ₂ = det(A)</text>
+    </g>
+
+    <!-- Symmetric matrix callout -->
+    <g transform="translate(14, 245)">
+      <rect width="252" height="60" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="11" font-weight="700" fill="var(--diagram-title)">Real Symmetric Property</text>
+      <text class="t-sans" x="12" y="36" font-size="10" fill="var(--diagram-text-muted)">A = Aᵀ guarantees real eigenvalues and</text>
+      <text class="t-sans" x="12" y="50" font-size="10" font-weight="600" fill="var(--diagram-blue)">orthogonal eigenvectors: v₁ ⟂ v₂</text>
+    </g>
+  </g>
+
+  <!-- Middle Card: Cayley-Hamilton Theorem -->
+  <g transform="translate(328, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-purple)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-purple)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-purple)">2. CAYLEY-HAMILTON THEOREM</text>
+
+    <!-- Definition formula -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="126" y="25" font-size="11" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">p(A) = 0  (Characteristic Eq.)</text>
+    </g>
+
+    <!-- 2x2 identity -->
+    <g transform="translate(14, 100)">
+      <text class="t-sans" x="0" y="15" font-size="11" font-weight="700" fill="var(--diagram-title)">Matrix Polynomial Substitution:</text>
+      <text class="t-mono" x="0" y="34" font-size="12" font-weight="600" fill="var(--diagram-title)">A² - tr(A)·A + det(A)·I = 0</text>
+      <text class="t-sans" x="0" y="56" font-size="11" fill="var(--diagram-text-muted)">Every square matrix annihilates its own</text>
+      <text class="t-sans" x="0" y="72" font-size="11" fill="var(--diagram-text-muted)">characteristic equation.</text>
+    </g>
+
+    <!-- Inverse calculation box -->
+    <g transform="translate(14, 185)">
+      <rect width="252" height="85" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-purple)">ANALYTIC INVERSE RECOVERY</text>
+      <text class="t-sans" x="12" y="36" font-size="11" fill="var(--diagram-text)">Multiply by A⁻¹ and isolate:</text>
+      <text class="t-mono" x="12" y="56" font-size="12" font-weight="700" fill="var(--diagram-purple)">A⁻¹ = [ tr(A)·I - A ] / det(A)</text>
+      <text class="t-sans" x="12" y="74" font-size="9.5" fill="var(--diagram-text-muted)">Computes A⁻¹ without computing det(A).</text>
+    </g>
+
+    <text class="t-sans" x="140" y="310" font-size="10" fill="var(--diagram-text-muted)" text-anchor="middle">Valid whenever det(A) ≠ 0</text>
+  </g>
+
+  <!-- Right Card: Quadratic Forms & Definiteness -->
+  <g transform="translate(632, 60)" filter="url(#card-shadow)">
+    <rect width="304" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="304" height="34" rx="8" fill="var(--diagram-surface-green)"/>
+    <rect y="24" width="304" height="10" fill="var(--diagram-surface-green)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-green)">3. QUADRATIC FORM DEFINITENESS</text>
+
+    <!-- Quadratic form expression -->
+    <g transform="translate(14, 48)">
+      <rect width="276" height="40" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-mono" x="138" y="25" font-size="13" font-weight="700" fill="var(--diagram-green)" text-anchor="middle">q(x) = xᵀ A x = Σ λᵢ uᵢ²</text>
+    </g>
+
+    <!-- Definiteness Rows -->
+    <g transform="translate(14, 100)">
+      <!-- Row 1: Positive Definite -->
+      <g transform="translate(0, 0)">
+        <rect width="276" height="36" rx="4" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="22" font-size="11" font-weight="700" fill="var(--diagram-green)">λ &gt; 0: Positive Definite</text>
+        <text class="t-sans" x="266" y="22" font-size="10" fill="var(--diagram-text-muted)" text-anchor="end">q(x) &gt; 0, Bowl</text>
+      </g>
+
+      <!-- Row 2: Negative Definite -->
+      <g transform="translate(0, 42)">
+        <rect width="276" height="36" rx="4" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="22" font-size="11" font-weight="700" fill="var(--diagram-blue)">λ &lt; 0: Negative Definite</text>
+        <text class="t-sans" x="266" y="22" font-size="10" fill="var(--diagram-text-muted)" text-anchor="end">q(x) &lt; 0, Dome</text>
+      </g>
+
+      <!-- Row 3: Indefinite -->
+      <g transform="translate(0, 84)">
+        <rect width="276" height="36" rx="4" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="22" font-size="11" font-weight="700" fill="var(--diagram-accent)">Mixed λ: Indefinite</text>
+        <text class="t-sans" x="266" y="22" font-size="10" fill="var(--diagram-text-muted)" text-anchor="end">q(x) ±, Saddle</text>
+      </g>
+
+      <!-- Row 4: Semidefinite / Degenerate -->
+      <g transform="translate(0, 126)">
+        <rect width="276" height="36" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+        <text class="t-mono" x="10" y="22" font-size="11" font-weight="700" fill="var(--diagram-title)">λ ≥ 0 / λ = 0: Semidef / Degen</text>
+        <text class="t-sans" x="266" y="22" font-size="10" fill="var(--diagram-text-muted)" text-anchor="end">Valley / Ridge</text>
+      </g>
+    </g>
+
+    <!-- Diagonalization transform -->
+    <g transform="translate(14, 275)">
+      <text class="t-sans" x="138" y="16" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="middle">Orthogonal diagonalization decouples cross-terms:</text>
+      <text class="t-mono" x="138" y="34" font-size="11" font-weight="700" fill="var(--diagram-green)" text-anchor="middle">Qᵀ A Q = D  ⟹  q = λ₁u² + λ₂v²</text>
+    </g>
+  </g>
+</svg>

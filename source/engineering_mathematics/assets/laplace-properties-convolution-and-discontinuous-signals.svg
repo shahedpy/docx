@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operational Laplace Properties, Discontinuous Inputs, and Convolution</title>
+  <desc id="desc">Visualizes frequency and time shifts, periodic wave transforms, the Convolution Theorem, Heaviside unit step, Dirac delta impulse, and delayed switching responses.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .t-sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .t-mono { font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace; }
+      .flow-pulse { pointer-events: none; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-pulse { display: none !important; }
+        animate, animateMotion { dur: 0s !important; repeatCount: 0 !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1.5 L8.5,5 L1,8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+  </defs>
+  <!-- Background -->
+  <rect width="960" height="420" fill="var(--diagram-bg)" rx="12"/>
+
+  <!-- Top Title -->
+  <g transform="translate(24, 20)">
+    <text class="t-sans" x="0" y="20" font-size="16" font-weight="700" fill="var(--diagram-title)">OPERATIONAL LAPLACE PROPERTIES &amp; DISCONTINUOUS SIGNALS</text>
+    <text class="t-sans" x="912" y="20" font-size="12" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">SHIFTS • PERIODIC WAVES • CONVOLUTION • u(t-a) • δ(t-a)</text>
+  </g>
+
+  <!-- Left Card: Shift Theorems & Periodic Functions -->
+  <g transform="translate(24, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-blue)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-blue)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-blue)">1. SHIFTS &amp; PERIODIC WAVES</text>
+
+    <!-- First Shift (s-shift) -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="48" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="17" font-size="10" font-weight="700" fill="var(--diagram-blue)">FIRST SHIFT (FREQUENCY TRANSLATION)</text>
+      <text class="t-mono" x="12" y="37" font-size="12" font-weight="700" fill="var(--diagram-title)">L{ eᵃᵗ f(t) } = F(s - a)</text>
+    </g>
+
+    <!-- Second Shift (t-delay) -->
+    <g transform="translate(14, 106)">
+      <rect width="252" height="48" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="17" font-size="10" font-weight="700" fill="var(--diagram-purple)">SECOND SHIFT (TIME DELAY)</text>
+      <text class="t-mono" x="12" y="37" font-size="10.5" font-weight="700" fill="var(--diagram-title)">L{ u(t - a) f(t - a) } = e⁻ᵃˢ F(s)</text>
+    </g>
+
+    <!-- Periodic Function Transform -->
+    <g transform="translate(14, 164)">
+      <rect width="252" height="142" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-title)">PERIODIC WAVE TRANSFORM (PERIOD T)</text>
+      <text class="t-mono" x="126" y="37" font-size="9.5" font-weight="700" fill="var(--diagram-blue)" text-anchor="middle">L{ f(t) } = ∫₀ᵀ e⁻ˢᵗ f dt / (1 - e⁻ˢᵀ)</text>
+
+      <!-- Mini periodic square wave plot -->
+      <g transform="translate(12, 50)">
+        <line x1="0" y1="40" x2="225" y2="40" stroke="var(--diagram-text-muted)" stroke-width="1"/>
+        <line x1="0" y1="10" x2="0" y2="40" stroke="var(--diagram-text-muted)" stroke-width="1"/>
+
+        <!-- Period 1 -->
+        <path d="M0,40 L0,15 L50,15 L50,40 L100,40" fill="none" stroke="var(--diagram-blue)" stroke-width="1.8"/>
+        <!-- Period 2 -->
+        <path d="M100,40 L100,15 L150,15 L150,40 L200,40" fill="none" stroke="var(--diagram-blue)" stroke-width="1.8"/>
+
+        <text class="t-mono" x="50" y="52" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">T/2</text>
+        <text class="t-mono" x="100" y="52" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">T</text>
+        <text class="t-mono" x="200" y="52" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">2T</text>
+        <text class="t-mono" x="-5" y="18" font-size="9" fill="var(--diagram-blue)" text-anchor="end">1</text>
+      </g>
+
+      <text class="t-mono" x="126" y="128" font-size="9.5" font-weight="600" fill="var(--diagram-title)" text-anchor="middle">F(s) = (1 - e⁻ˢᵀ/²) / [ s(1 - e⁻ˢᵀ) ]</text>
+    </g>
+  </g>
+
+  <!-- Middle Card: Convolution & Impulses -->
+  <g transform="translate(328, 60)" filter="url(#card-shadow)">
+    <rect width="280" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.5"/>
+    <rect width="280" height="34" rx="8" fill="var(--diagram-surface-purple)"/>
+    <rect y="24" width="280" height="10" fill="var(--diagram-surface-purple)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-purple)">2. CONVOLUTION &amp; IMPULSES</text>
+
+    <!-- Convolution Theorem -->
+    <g transform="translate(14, 48)">
+      <rect width="252" height="75" rx="6" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-purple)">CONVOLUTION THEOREM</text>
+      <text class="t-mono" x="12" y="38" font-size="12" font-weight="700" fill="var(--diagram-title)">(f * g)(t) = ∫₀ᵗ f(τ) g(t - τ) dτ</text>
+      <text class="t-mono" x="12" y="58" font-size="12" font-weight="700" fill="var(--diagram-purple)">L{ f * g } = F(s) · G(s)</text>
+    </g>
+
+    <!-- Heaviside Step -->
+    <g transform="translate(14, 133)">
+      <rect width="252" height="75" rx="6" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-blue)">HEAVISIDE UNIT STEP u(t - a)</text>
+      <text class="t-mono" x="12" y="38" font-size="12" font-weight="700" fill="var(--diagram-title)">L{ u(t - a) } = e⁻ᵃˢ / s</text>
+      <text class="t-sans" x="12" y="56" font-size="10" fill="var(--diagram-text-muted)">Switches a constant input ON at t = a.</text>
+    </g>
+
+    <!-- Dirac Delta Impulse -->
+    <g transform="translate(14, 218)">
+      <rect width="252" height="85" rx="6" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+      <text class="t-sans" x="12" y="18" font-size="10" font-weight="700" fill="var(--diagram-accent)">DIRAC DELTA IMPULSE δ(t - a)</text>
+      <text class="t-mono" x="12" y="38" font-size="12" font-weight="700" fill="var(--diagram-title)">L{ δ(t - a) } = e⁻ᵃˢ</text>
+      <text class="t-sans" x="12" y="56" font-size="9.5" fill="var(--diagram-text-muted)">Instantaneous impulse shock at t = a.</text>
+      <text class="t-mono" x="12" y="72" font-size="11" font-weight="700" fill="var(--diagram-accent)">L{ δ(t) } = 1  (Flat spectrum)</text>
+    </g>
+  </g>
+
+  <!-- Right Card: Delayed Switch Dynamic Response -->
+  <g transform="translate(632, 60)" filter="url(#card-shadow)">
+    <rect width="304" height="330" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-green-border)" stroke-width="1.5"/>
+    <rect width="304" height="34" rx="8" fill="var(--diagram-surface-green)"/>
+    <rect y="24" width="304" height="10" fill="var(--diagram-surface-green)"/>
+    <text class="t-sans" x="14" y="22" font-size="12" font-weight="700" fill="var(--diagram-green)">3. DELAYED SWITCH DYNAMICS</text>
+
+    <!-- Problem setup -->
+    <g transform="translate(14, 48)">
+      <rect width="276" height="50" rx="4" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="16" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">DELAYED INITIAL VALUE PROBLEM</text>
+      <text class="t-mono" x="10" y="34" font-size="12" font-weight="700" fill="var(--diagram-title)">y' + y = u(t - 2),   y(0) = 0</text>
+    </g>
+
+    <!-- Solution formula -->
+    <g transform="translate(14, 108)">
+      <rect width="276" height="60" rx="6" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="16" font-size="9" font-weight="700" fill="var(--diagram-green)">s-DOMAIN &amp; TIME SOLUTION</text>
+      <text class="t-mono" x="10" y="34" font-size="11" font-weight="600" fill="var(--diagram-title)">Y(s) = e⁻²ˢ / [ s(s + 1) ]</text>
+      <text class="t-mono" x="10" y="50" font-size="11" font-weight="700" fill="var(--diagram-green)">y(t) = u(t - 2) [ 1 - e⁻⁽ᵗ⁻²⁾ ]</text>
+    </g>
+
+    <!-- Mini transient curve plot -->
+    <g transform="translate(14, 180)">
+      <rect width="276" height="125" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text class="t-sans" x="10" y="16" font-size="10" font-weight="700" fill="var(--diagram-title)">Transient Response Curve</text>
+
+      <g transform="translate(25, 25)">
+        <line x1="0" y1="65" x2="230" y2="65" stroke="var(--diagram-text-muted)" stroke-width="1"/>
+        <line x1="0" y1="10" x2="0" y2="65" stroke="var(--diagram-text-muted)" stroke-width="1"/>
+
+        <!-- Flat until t=2 -->
+        <line x1="0" y1="65" x2="60" y2="65" stroke="var(--diagram-green)" stroke-width="2.5"/>
+        <circle cx="60" cy="65" r="3" fill="var(--diagram-green)"/>
+
+        <!-- Exponential rise starting at t=2 -->
+        <path d="M60,65 Q110,25 220,18" fill="none" stroke="var(--diagram-green)" stroke-width="2.5"/>
+        <line x1="0" y1="15" x2="225" y2="15" stroke="var(--diagram-blue)" stroke-width="1" stroke-dasharray="2 2"/>
+
+        <text class="t-mono" x="60" y="78" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">t = 2</text>
+        <text class="t-mono" x="-6" y="19" font-size="9" fill="var(--diagram-blue)" text-anchor="end">1</text>
+        <text class="t-sans" x="140" y="35" font-size="9" fill="var(--diagram-text-muted)">rises toward 1</text>
+      </g>
+    </g>
+  </g>
+</svg>

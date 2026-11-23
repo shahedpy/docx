@@ -57,7 +57,9 @@ design through integration and API checks to system and release evidence, then
 :doc:`user and acceptance testing <software_testing/user_acceptance_testing>`
 and automation. Programming Fundamentals covers core system architecture,
 clean coding, and :doc:`Operating System <operating_system/index>` concepts
-such as process lifecycles, memory layout, CPU scheduling, and deadlocks.
+such as process lifecycles, memory layout, CPU scheduling, and deadlocks,
+alongside :doc:`Engineering Mathematics Foundations <engineering_mathematics/index>`
+(covering linear algebra, matrix rank, eigensystems, differential equations, and Laplace transforms).
 
 .. include:: _includes/table-of-contents.inc
 
@@ -70,6 +72,7 @@ such as process lifecycles, memory layout, CPU scheduling, and deadlocks.
    operating_system/index
    git/index
    dsa/index
+   engineering_mathematics/index
 
 .. toctree::
    :caption: Software Engineering and Governance
