@@ -434,6 +434,7 @@ Choosing a Pattern
 Related Topics
 --------------
 
+- :doc:`Core Algorithmic Topics <core_algorithmic_topics>`
 - :doc:`Data Structures <data_structures>`
 - :doc:`Searching Algorithms <searching>`
 - :doc:`Graph Algorithms <graph_algorithms>`

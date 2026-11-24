@@ -18,6 +18,7 @@ Data Structures and Algorithms
 
    data_structures
    hidden_data_structures_in_everyday_software
+   core_algorithmic_topics
    recursion
    searching
    sorting
@@ -46,9 +47,9 @@ Study Order
    minimum spanning trees.
 6. Apply reusable techniques from :doc:`problem_solving_patterns` to arrays,
    linked lists, intervals, and grids.
-
-Divide and conquer and dynamic programming remain useful next topics for
-further study.
+7. Explore the comprehensive taxonomy of challenges across all nine computational
+   domains in :doc:`core_algorithmic_topics` to test your understanding from
+   foundational operations to complex dynamic programming and backtracking constraints.
 
 Practice Workflow
 -----------------
@@ -64,6 +65,7 @@ For each topic:
 Related Topics
 --------------
 
+- :doc:`Core Algorithmic Topics <core_algorithmic_topics>`
 - :doc:`Programming Fundamentals <../programming/fundamentals>`
 - :doc:`System Design <../system_analysis_and_design/system_design>`
 

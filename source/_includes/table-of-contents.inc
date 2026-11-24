@@ -21,8 +21,8 @@ Recommended learning path
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
    <git/github>`.
 3. **Data Structures and Algorithms**: Master memory representations, algorithmic
-   complexity (Big O), recursion, sorting, searching, graph traversal, and reusable
-   patterns in :doc:`Data Structures and Algorithms <dsa/index>`, and explore
+   complexity (Big O), recursion, sorting, searching, graph traversal, reusable
+   patterns, and a structured catalog of 500 computational challenges across nine domains in :doc:`Data Structures and Algorithms <dsa/index>`, :doc:`Core Algorithmic Topics <dsa/core_algorithmic_topics>`, and explore
    :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`.
 4. **Software Engineering and Quality Assurance**: Learn development lifecycles
    and customer-facing delivery in :doc:`Software Engineering
@@ -251,6 +251,8 @@ Reference and further reading
   classical tripartite framework from LESSON 1 covering planning, scheduling, and controlling, paired with deliverable-based vs. phase-based scope decomposition, the 100% rule roll-up, granularity limits, and parallel team execution.
 - :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`:
   how tries, dual stacks, B-trees, hash tables, heaps, graphs, and DAGs power autocomplete, browser navigation, database indexing, caching, schedulers, maps, and CI/CD pipelines.
+- :doc:`Core Algorithmic Topics and Problem-Solving Challenges <dsa/core_algorithmic_topics>`:
+  structured taxonomy of 500 computational challenges across nine domains (arrays, strings, linked lists, stacks and queues, trees, graphs, dynamic programming, greedy algorithms, and recursion/backtracking), with state invariants, asymptotic bounds, and production system analogues.
 - :doc:`Programming Language Domains and Ecosystems <programming/programming_language_domains>`:
   comparative execution models, ARC vs. GC, and flagship applications for Python, JavaScript, and Swift across AI, web, mobile, server-side, IoT, and automation.
 - :doc:`Swift Programming Language <programming/swift>`:
