@@ -25,9 +25,9 @@ Choose a path
    * :doc:`Learn the request path <../networking/server_request_lifecycle>`
      Understand how frameworks,
      application logic, data stores, and infrastructure cooperate.
-   * :doc:`Design an API <api>`
-     Work with resources, methods, status codes,
-     authentication, pagination, and errors.
+   * :doc:`API Engineering Roadmap <api>`
+     Master the 8-stage progression across API foundations, protocols, security,
+     design patterns, documentation, testing, gateways, and implementation frameworks.
    * :doc:`Choose a framework <overview>`
      Compare server runtimes,
      data access, and framework responsibilities.
@@ -51,8 +51,8 @@ problem, jump directly to the relevant guide.
    :doc:`networking <../networking/index>`, and :doc:`Git <../git/index>`.
 2. Learn :doc:`SQL <../sql/index>` and :doc:`PostgreSQL <../postgres/index>`
    before working through ORM-backed examples.
-3. Trace the :doc:`backend request path <overview>`, learn
-   :doc:`API fundamentals <api>`, and refine contracts with
+3. Trace the :doc:`backend request path <overview>`, follow the
+   :doc:`API Engineering Roadmap <api>`, and refine contracts with
    :doc:`REST design patterns <rest_api_design_patterns>`.
 4. Understand :doc:`authentication and authorization <../authentication/index>`
    and common :doc:`backend security vulnerabilities <web_security_threats>`. Build working

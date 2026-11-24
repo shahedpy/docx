@@ -9,8 +9,9 @@ For machine learning infrastructure, GPU memory sizing, and 24/7 inference servi
 :doc:`Machine Learning and MLOps Fundamentals for DevOps <devops/machine_learning_for_devops>`.
 For external DevOps roadmaps, tutorials, and operations case studies, see
 :doc:`DevOps Learning Repositories <devops/learning_resources>`.
-For a concise review of API fundamentals, REST, and HTTP semantics, see
-:doc:`API Architecture Reference <backend/api_architecture>`.
+For the end-to-end 8-stage progression from foundations and protocols to security, design patterns, testing, gateways, and frameworks, follow the
+:doc:`API Engineering Roadmap <backend/api>`, alongside the
+:doc:`API Architecture Reference <backend/api_architecture>` for HTTP semantics.
 System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`,
 and :doc:`Core Concepts <system_analysis_and_design/system_design_concepts>`

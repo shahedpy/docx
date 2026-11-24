@@ -149,9 +149,9 @@ Browse by goal
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
      Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
-     API design, authentication, token vaults, Django, FastAPI, and release checklists.
-     Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for REST and HTTP fundamentals.
-     For Django layout choices, see :doc:`application organization <backend/django/application_directory>`.
+     Follow the :doc:`API Engineering Roadmap <backend/api>` through architectures, security, gateways, and frameworks.
+     Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for REST and HTTP fundamentals,
+     and consult :doc:`REST design patterns <backend/rest_api_design_patterns>` and release checklists.
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
      :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling <devops/aws/elastic_load_balancing_and_auto_scaling>`,
