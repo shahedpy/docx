@@ -60,36 +60,42 @@ Follow this structured sequence to build hands-on mastery:
    :doc:`RAGAS evaluation, scaling, and PII privacy <production_rag/operations>`, and
    :doc:`end-to-end system design scenarios <production_rag/system_design_scenarios>`.
 
-8. **Autonomous AI Agents:**
+8. **Cache-Augmented Generation (CAG) and RAG Comparison:**
+   Learn when to bypass runtime search by preloading bounded, stable corpora
+   into a reusable KV cache in
+   :doc:`Cache-Augmented Generation (CAG) <cache_augmented_generation>`, and
+   compare RAG vs. CAG latency, memory, freshness, and hybrid trade-offs.
+
+9. **Autonomous AI Agents:**
    Build systems that reason and execute actions in :doc:`AI Agents <agents>`:
    perception-reasoning-action loops, the ReAct pattern, short-term and episodic memory,
    and human-in-the-loop safety controls.
 
-9. **Agent Protocols and Tool Connectivity:**
-   Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
-   function calling, Model Context Protocol (MCP) clients and servers, and permission sandboxes.
+10. **Agent Protocols and Tool Connectivity:**
+    Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
+    function calling, Model Context Protocol (MCP) clients and servers, and permission sandboxes.
 
-10. **Agentic, Adaptive, and Self-Correcting RAG:**
+11. **Agentic, Adaptive, and Self-Correcting RAG:**
     Combine multi-step agent reasoning, Adaptive routing, Corrective RAG (CRAG),
     Self-RAG reflection, and multi-hop retrieval in :doc:`Agentic RAG <agentic_rag>`.
 
-11. **AI Evaluation and Observability:**
+12. **AI Evaluation and Observability:**
     Measure and safeguard quality in :doc:`AI Evaluation and Observability <evaluation_and_observability>`:
     automated evaluation suites, LLM-as-a-judge rubrics, hallucination detection,
     and OpenTelemetry distributed tracing for latency (TTFT) and token spend.
 
-12. **Production Architecture and Deployment:**
+13. **Production Architecture and Deployment:**
     Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
     decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
     system design capacity planning, and engineering proof-of-work standards.
 
-13. **Local Model Runtimes and Serving:**
+14. **Local Model Runtimes and Serving:**
     Run and serve models on private hardware with :doc:`Ollama <ollama>`.
 
-14. **Tools and References:**
+15. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
-15. **Foundations and Systems Architecture:**
+16. **Foundations and Systems Architecture:**
     Master language model mechanics and enterprise system design in
     :doc:`Generative AI and LLM Foundations Guide <llm_foundations>`,
     covering the :ref:`13 Core LLM Foundations Topics <llm-foundations-13-questions>`
@@ -107,6 +113,7 @@ Follow this structured sequence to build hands-on mastery:
    practical_ai_workflows
    vector_database/index
    production_rag/index
+   cache_augmented_generation
    agents
    agent_protocols/index
    agentic_rag

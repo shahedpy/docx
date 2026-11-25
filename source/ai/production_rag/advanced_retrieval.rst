@@ -271,9 +271,14 @@ not mutually exclusive. Use long-context models when analyzing one self-containe
 artifact (for example, auditing a single 80-page contract), and use **RAG + Long
 Context** at enterprise scale—using retrieval to narrow millions of chunks down
 to the top 20–40k tokens of authorized, high-signal evidence for deep synthesis.
+When a bounded, stable knowledge base is queried repeatedly and its KV cache can
+be precomputed across requests, see :doc:`../cache_augmented_generation` for the
+**Cache-Augmented Generation (CAG)** pattern and full RAG vs. CAG comparison.
 
 Related Topics
 --------------
+
+* :doc:`../cache_augmented_generation` compares query-time RAG retrieval against precomputed KV-cache grounding (CAG) and hybrid patterns.
 
 * :doc:`retrieval_and_generation` covers BM25, hybrid search, RRF, MMR, cross-encoder reranking, and synthesis chains.
 * :doc:`chunking_strategies` covers parent-document (small-to-big) retrieval and contextual chunk grounding.

@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="100%" height="100%" role="img" aria-labelledby="rag-cag-title rag-cag-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="rag-cag-title">RAG vs. CAG: Query-Time Retrieval vs. Precomputed KV Cache</title>
+  <desc id="rag-cag-desc">Architectural comparison contrasting Retrieval-Augmented Generation (RAG), which embeds queries and searches a vector database per request, against Cache-Augmented Generation (CAG), which precomputes a KV cache from curated knowledge offline and answers live queries with zero retrieval.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-sky-label: #0369A1;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-indigo-label: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-emerald-label: #047857;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-amber-label: #B45309;
+        --badge-accent-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-sky-label: #38BDF8;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-emerald-label: #34D399;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-amber-label: #FBBF24;
+          --badge-accent-text: #082F49;
+          --badge-indigo-text: #0F172A;
+          --badge-success-text: #022C22;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-sky-label: #38BDF8;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-emerald-label: #34D399;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-amber-label: #FBBF24;
+        --badge-accent-text: #082F49;
+        --badge-indigo-text: #0F172A;
+        --badge-success-text: #022C22;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-sky-label: #0369A1;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-indigo-label: #4338CA;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-emerald-label: #047857;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-amber-label: #B45309;
+        --badge-accent-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-rc" x="-3%" y="-4%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color, #0F172A)" flood-opacity="var(--diagram-shadow-opacity, .06)"/>
+    </filter>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent, #0284C7)"/>
+    </marker>
+    <marker id="arr-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-indigo, #4F46E5)"/>
+    </marker>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="456" rx="14" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="32" y="16" width="244" height="22" rx="5" fill="var(--diagram-accent-surface, #E0F2FE)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+    <text x="154" y="31" class="font-sans" font-size="9.5" font-weight="800" letter-spacing="0.4" fill="var(--diagram-sky-label, #0369A1)" text-anchor="middle">KNOWLEDGE GROUNDING PARADIGMS</text>
+
+    <rect x="668" y="16" width="260" height="22" rx="5" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+    <text x="798" y="31" class="font-sans" font-size="9.5" font-weight="750" fill="var(--diagram-indigo-label, #4338CA)" text-anchor="middle">Query-Time Search vs. KV Preload</text>
+
+    <text x="32" y="57" class="font-sans" font-size="18.5" font-weight="800" fill="var(--diagram-title, #0F172A)">RAG vs. CAG: Two Ways to Ground LLM Answers</text>
+    <text x="32" y="75" class="font-sans" font-size="11" fill="var(--diagram-text-muted, #526176)">Compare dynamic query-time vector retrieval (RAG) against precomputed KV-cache context loading (CAG).</text>
+  </g>
+
+  <!-- ==================== LANE 1: RAG ==================== -->
+  <g id="lane-rag" filter="url(#shadow-rc)">
+    <rect x="32" y="90" width="896" height="136" rx="10" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 32 100 Q 32 90 42 90 L 918 90 Q 928 90 928 100 L 928 118 L 32 118 Z" fill="var(--diagram-accent-surface, #E0F2FE)"/>
+    <line x1="32" y1="118" x2="928" y2="118" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1"/>
+
+    <!-- RAG Header Badge & Title -->
+    <rect x="46" y="95" width="48" height="18" rx="4" fill="var(--diagram-accent, #0284C7)"/>
+    <text x="70" y="108" class="font-sans" font-size="9.5" font-weight="800" fill="var(--badge-accent-text, #FFFFFF)" text-anchor="middle">RAG</text>
+    <text x="104" y="108" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)">Retrieval-Augmented Generation</text>
+    <text x="912" y="108" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-sky-label, #0369A1)" text-anchor="end">Retrieves relevant chunks on every query</text>
+
+    <!-- Phase Label -->
+    <rect x="48" y="124" width="234" height="16" rx="4" fill="var(--diagram-surface-strong, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="165" y="135" class="font-sans" font-size="8" font-weight="750" letter-spacing="0.3" fill="var(--diagram-sky-label, #0369A1)" text-anchor="middle">PER-QUERY ONLINE PIPELINE (EVERY REQUEST)</text>
+
+    <!-- RAG Continuous Rail & Connectors (Declared before cards) -->
+    <path id="rag-flow-rail" d="M 110 170 L 850 170" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.5"/>
+    <line x1="172" y1="170" x2="195" y2="170" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-sky)"/>
+    <line x1="320" y1="170" x2="343" y2="170" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-sky)"/>
+    <line x1="468" y1="170" x2="491" y2="170" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-sky)"/>
+    <line x1="616" y1="170" x2="639" y2="170" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-sky)"/>
+    <line x1="764" y1="170" x2="787" y2="170" stroke="var(--diagram-accent, #0284C7)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-sky)"/>
+
+    <!-- RAG Packet Dot -->
+    <circle r="3.5" fill="var(--diagram-accent, #0284C7)" class="flow-packet">
+      <animateMotion dur="3.4s" repeatCount="indefinite">
+        <mpath href="#rag-flow-rail"/>
+      </animateMotion>
+    </circle>
+
+    <!-- RAG Step 1: User Query -->
+    <g transform="translate(48, 144)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">1. User Query</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Incoming prompt</tspan>
+        <tspan x="62" dy="11">+ user scope</tspan>
+      </text>
+    </g>
+
+    <!-- RAG Step 2: Embed Query -->
+    <g transform="translate(196, 144)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">2. Embed Query</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Encode question</tspan>
+        <tspan x="62" dy="11">to dense vector</tspan>
+      </text>
+    </g>
+
+    <!-- RAG Step 3: Vector Search -->
+    <g transform="translate(344, 144)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-accent-surface, #E0F2FE)" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.2"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-sky-label, #0369A1)" text-anchor="middle">3. Vector Search</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">
+        <tspan x="62" dy="0">Top-K hybrid</tspan>
+        <tspan x="62" dy="11">similarity lookup</tspan>
+      </text>
+    </g>
+
+    <!-- RAG Step 4: Rerank / Filter -->
+    <g transform="translate(492, 144)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">4. Rerank / Filter</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Cross-encoder &amp;</tspan>
+        <tspan x="62" dy="11">RBAC pruning</tspan>
+      </text>
+    </g>
+
+    <!-- RAG Step 5: Build Prompt -->
+    <g transform="translate(640, 144)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">5. Build Prompt</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Assemble query</tspan>
+        <tspan x="62" dy="11">+ top-K chunks</tspan>
+      </text>
+    </g>
+
+    <!-- RAG Step 6: LLM Generate -->
+    <g transform="translate(788, 144)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-emerald-label, #047857)" text-anchor="middle">6. LLM Generate</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">
+        <tspan x="62" dy="0">Prefill &amp; decode</tspan>
+        <tspan x="62" dy="11">cited answer</tspan>
+      </text>
+    </g>
+
+    <!-- RAG Summary Strip -->
+    <text x="48" y="213" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+      <tspan font-weight="700" fill="var(--diagram-sky-label, #0369A1)">Best for:</tspan> Large, rapidly changing corpora &amp; multi-tenant ACLs   •   <tspan font-weight="700" fill="var(--diagram-amber-label, #B45309)">Trade-off:</tspan> Retrieval latency &amp; vector index complexity
+    </text>
+
+    <!-- Topmost Lane Border -->
+    <rect x="32" y="90" width="896" height="136" rx="10" fill="none" stroke="var(--diagram-accent-border, #BAE6FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== LANE 2: CAG ==================== -->
+  <g id="lane-cag" filter="url(#shadow-rc)">
+    <rect x="32" y="238" width="896" height="144" rx="10" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 32 248 Q 32 238 42 238 L 918 238 Q 928 238 928 248 L 928 266 L 32 266 Z" fill="var(--diagram-indigo-surface, #EEF2FF)"/>
+    <line x1="32" y1="266" x2="928" y2="266" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+
+    <!-- CAG Header Badge & Title -->
+    <rect x="46" y="243" width="48" height="18" rx="4" fill="var(--diagram-indigo, #4F46E5)"/>
+    <text x="70" y="256" class="font-sans" font-size="9.5" font-weight="800" fill="var(--badge-indigo-text, #FFFFFF)" text-anchor="middle">CAG</text>
+    <text x="104" y="256" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)">Cache-Augmented Generation</text>
+    <text x="912" y="256" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-indigo-label, #4338CA)" text-anchor="end">Preloads static knowledge into KV cache</text>
+
+    <!-- Phase Sub-headers -->
+    <rect x="48" y="274" width="212" height="16" rx="4" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+    <text x="154" y="285" class="font-sans" font-size="8" font-weight="750" letter-spacing="0.3" fill="var(--diagram-indigo-label, #4338CA)" text-anchor="middle">1. OFFLINE PRECOMPUTATION (ONCE)</text>
+
+    <rect x="492" y="274" width="218" height="16" rx="4" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="601" y="285" class="font-sans" font-size="8" font-weight="750" letter-spacing="0.3" fill="var(--diagram-emerald-label, #047857)" text-anchor="middle">2. LIVE QUERY PATH (NO RETRIEVAL)</text>
+
+    <!-- CAG Connectors (Declared before cards) -->
+    <!-- Offline preload arrows -->
+    <line x1="172" y1="322" x2="195" y2="322" stroke="var(--diagram-indigo, #4F46E5)" stroke-width="1.8" marker-end="url(#arr-ind)"/>
+    <line x1="320" y1="322" x2="343" y2="322" stroke="var(--diagram-indigo, #4F46E5)" stroke-width="1.8" marker-end="url(#arr-ind)"/>
+    <!-- Handoff bridge from Offline KV Cache to Live Query -->
+    <line x1="468" y1="322" x2="491" y2="322" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arr-em)"/>
+    <!-- Online fast-path rail & arrows -->
+    <path id="cag-live-rail" d="M 554 322 L 850 322" fill="none" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.5"/>
+    <line x1="616" y1="322" x2="639" y2="322" stroke="var(--diagram-success, #059669)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-em)"/>
+    <line x1="764" y1="322" x2="787" y2="322" stroke="var(--diagram-success, #059669)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-em)"/>
+
+    <!-- CAG Fast-Path Packet Dot -->
+    <circle r="3.5" fill="var(--diagram-success, #059669)" class="flow-packet">
+      <animateMotion dur="1.7s" repeatCount="indefinite">
+        <mpath href="#cag-live-rail"/>
+      </animateMotion>
+    </circle>
+
+    <!-- CAG Step 1: Curate Corpus -->
+    <g transform="translate(48, 296)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">1. Curate Corpus</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Static, bounded</tspan>
+        <tspan x="62" dy="11">reference docs</tspan>
+      </text>
+    </g>
+
+    <!-- CAG Step 2: Preload Context -->
+    <g transform="translate(196, 296)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">2. Preload Context</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Format full corpus</tspan>
+        <tspan x="62" dy="11">as system prefix</tspan>
+      </text>
+    </g>
+
+    <!-- CAG Step 3: Build KV Cache -->
+    <g transform="translate(344, 296)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1.2"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-indigo-label, #4338CA)" text-anchor="middle">3. Build KV Cache</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">
+        <tspan x="62" dy="0">Precompute &amp;</tspan>
+        <tspan x="62" dy="11">store K, V tensors</tspan>
+      </text>
+    </g>
+
+    <!-- CAG Step 4: User Query -->
+    <g transform="translate(492, 296)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-surface-subtle, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">4. User Query</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text-muted, #526176)" text-anchor="middle">
+        <tspan x="62" dy="0">Append prompt</tspan>
+        <tspan x="62" dy="11">after cached prefix</tspan>
+      </text>
+    </g>
+
+    <!-- CAG Step 5: Reuse KV State -->
+    <g transform="translate(640, 296)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-indigo-surface, #EEF2FF)" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1.2"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-indigo-label, #4338CA)" text-anchor="middle">5. Load KV State</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">
+        <tspan x="62" dy="0">Skip corpus prefill;</tspan>
+        <tspan x="62" dy="11">prefill query only</tspan>
+      </text>
+    </g>
+
+    <!-- CAG Step 6: Fast Generate -->
+    <g transform="translate(788, 296)">
+      <rect width="124" height="52" rx="6" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1.2"/>
+      <text x="62" y="18" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-emerald-label, #047857)" text-anchor="middle">6. LLM Generate</text>
+      <text x="62" y="32" class="font-sans" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">
+        <tspan x="62" dy="0">Low-latency answer</tspan>
+        <tspan x="62" dy="11">(zero search)</tspan>
+      </text>
+    </g>
+
+    <!-- CAG Summary Strip -->
+    <text x="48" y="368" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted, #526176)">
+      <tspan font-weight="700" fill="var(--diagram-indigo-label, #4338CA)">Best for:</tspan> Stable, bounded knowledge needing fast &amp; consistent replies   •   <tspan font-weight="700" fill="var(--diagram-amber-label, #B45309)">Trade-off:</tspan> Context window, VRAM footprint &amp; cache refresh
+    </text>
+
+    <!-- Topmost Lane Border -->
+    <rect x="32" y="238" width="896" height="144" rx="10" fill="none" stroke="var(--diagram-indigo-border, #C7D2FE)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ==================== BOTTOM DECISION RULE BANNER ==================== -->
+  <g id="decision-banner" transform="translate(32, 394)">
+    <rect width="896" height="48" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" filter="url(#shadow-rc)"/>
+    <rect x="14" y="12" width="128" height="24" rx="5" fill="var(--diagram-success-surface, #ECFDF5)" stroke="var(--diagram-success-border, #A7F3D0)" stroke-width="1"/>
+    <text x="78" y="27.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--diagram-emerald-label, #047857)" text-anchor="middle">DECISION RULE</text>
+    <text x="158" y="20" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text, #1E293B)">
+      <tspan x="158" dy="0">• Use RAG when data exceeds context limits, updates often, or needs per-user RBAC.</tspan>
+      <tspan x="158" dy="15">• Use CAG when bounded, stable knowledge fits in context and low latency matters.</tspan>
+    </text>
+  </g>
+</svg>

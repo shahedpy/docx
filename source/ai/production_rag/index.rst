@@ -161,6 +161,8 @@ source provenance, tenant authorization, answer validation, and operational
 monitoring.
 
 Start with :doc:`../vector_database/index` for vector search fundamentals. For
+precomputed KV-cache grounding of bounded, static corpora and RAG vs. CAG
+trade-offs, see :doc:`../cache_augmented_generation`. For
 agent-led multi-hop retrieval workflows, see :doc:`../agentic_rag`. For a
 structured learning progression from software foundations to production AI systems, see
 the :doc:`Artificial Intelligence curriculum <../index>`.
