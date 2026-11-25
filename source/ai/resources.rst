@@ -107,6 +107,7 @@ dedicated sections further down this page.
 
 * `AutoGPT <https://autogpt.net/>`__ — open-source autonomous agent framework.
 * `Anything.ai <https://www.anything.ai/>`__ — autonomous AI agents for high-stakes workflows.
+* `Blueprint <https://www.blueprint.io/>`__ — AI-powered hardware design and prototyping platform that converts natural-language prompts into bills of materials (BOMs), wiring diagrams, 3D CAD enclosure renders, and step-by-step assembly guides.
 * `ChatGPT <https://chatgpt.com/>`__ — conversational AI from OpenAI.
 * `DeepL Translator <https://www.deepl.com/en>`__ — neural machine translation.
 * `Formula Bot <https://formulabot.com/>`__ — AI-generated spreadsheet formulas.
