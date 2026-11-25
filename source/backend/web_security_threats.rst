@@ -31,6 +31,64 @@ password hashing algorithms, see :doc:`Authentication and Authorization
 <../authentication/index>`. For production launch audit checks, see
 :doc:`Production Launch Checklist <production_launch_checklist>`.
 
+.. _owasp-api-security-top-10:
+
+OWASP API Security Top 10 (2023)
+--------------------------------
+
+The `OWASP API Security Top 10 <https://owasp.org/API-Security/>`__ catalogs the
+most critical risks unique to modern APIs—where business logic, object
+identifiers, and machine-readable contracts are exposed directly:
+
+.. list-table:: OWASP API Security Top 10 (2023) Summary and Mitigations
+   :header-rows: 1
+   :widths: 12 28 32 28
+
+   * - ID
+     - Risk Category
+     - Attack Mechanism
+     - Primary Mitigation
+   * - **API1**
+     - Broken Object Level Authorization (BOLA / IDOR)
+     - Caller alters object IDs (``/orders/4242``) to read or mutate another tenant's records.
+     - Enforce object ownership/tenant scoping on every query (:ref:`web-security-bola`).
+   * - **API2**
+     - Broken Authentication
+     - Credential stuffing, weak JWT validation (``alg: "none"``), unrotated tokens.
+     - MFA, login rate limits, strict JWT validation, refresh token rotation (:doc:`../authentication/index`).
+   * - **API3**
+     - Broken Object Property Level Authorization
+     - Excessive data exposure in responses or **mass assignment** updating protected fields like ``role``.
+     - Separate request/response DTOs with explicit field allowlists (:ref:`web-security-mass-assignment`).
+   * - **API4**
+     - Unrestricted Resource Consumption
+     - Unbounded pagination, missing payload size caps, or expensive queries exhausting CPU/memory.
+     - Enforce rate limits, max ``limit`` caps, timeouts, and query cost budgets.
+   * - **API5**
+     - Broken Function Level Authorization (BFLA)
+     - Standard user invokes privileged admin routes (``DELETE /admin/users/9``).
+     - Centralize deny-by-default RBAC/ABAC checks on every route handler.
+   * - **API6**
+     - Unrestricted Access to Sensitive Business Flows
+     - Automated bots scalp inventory, spam referrals, or abuse checkout flows at scale.
+     - Device/behavioral signals, step-up verification, and per-flow throttling.
+   * - **API7**
+     - Server-Side Request Forgery (SSRF)
+     - Attacker supplies internal or cloud metadata URLs (``169.254.169.254``) to server fetchers.
+     - Scheme/host allowlists, DNS resolution checks, private CIDR blocks, egress proxy (:ref:`web-security-ssrf`).
+   * - **API8**
+     - Security Misconfiguration
+     - Permissive CORS wildcards, verbose stack traces, missing TLS/HSTS, open debug endpoints.
+     - Hardened security headers, explicit CORS origins, generic error envelopes.
+   * - **API9**
+     - Improper Inventory Management
+     - Forgotten shadow, beta, or unpatched legacy API versions (``/v1``) left exposed.
+     - Maintain an authoritative OpenAPI inventory, gateway routing governance, and formal retirement.
+   * - **API10**
+     - Unsafe Consumption of APIs
+     - Blindly trusting data or redirects from third-party APIs or webhooks without validation.
+     - Validate third-party payloads against schemas, enforce TLS, verify webhook signatures, and set timeouts.
+
 SQL Injection (SQLi)
 --------------------
 
@@ -170,6 +228,8 @@ Authentication and Sessions Defenses
    passwords (TOTP) or FIDO2/WebAuthn for sensitive operations and account
    access.
 
+.. _web-security-bola:
+
 Broken Object Level Authorization (IDOR / BOLA)
 -----------------------------------------------
 
@@ -247,6 +307,8 @@ Object Authorization Defenses
 4. **Return HTTP 404 instead of 403 on missing authorization:** Masking
    unauthorized records with a 404 response prevents resource enumeration,
    denying attackers confirmation that a resource identifier exists.
+
+.. _web-security-ssrf:
 
 Server-Side Request Forgery (SSRF)
 ----------------------------------
@@ -339,6 +401,8 @@ SSRF Defenses
    ``301``/``302`` redirects blindly, an attacker can supply an allowed public
    URL that redirects internally to ``http://169.254.169.254/``. Always re-validate
    the destination on every redirect hop.
+
+.. _web-security-mass-assignment:
 
 Mass Assignment (Object Binding Vulnerabilities)
 ------------------------------------------------
@@ -834,6 +898,60 @@ defense-in-depth measure, it does not stop either threat on its own:
    while pairing them with strict **context-aware output encoding** and **CSP** to neutralize
    XSS, and **CSRF synchronizer tokens** to neutralize CSRF.
 
+.. _api-cors:
+
+Cross-Origin Resource Sharing (CORS) and Browser Access Control
+---------------------------------------------------------------
+
+By default, web browsers enforce the **Same-Origin Policy (SOP)**: JavaScript
+running on ``https://app.example.com`` cannot read HTTP responses from a
+different origin (scheme + host + port, such as ``https://api.other.com``) unless
+the target server explicitly permits it. SOP protects users from malicious
+websites silently reading authenticated cross-origin responses using ambient
+browser cookies.
+
+**Cross-Origin Resource Sharing (CORS)** is an HTTP header mechanism that lets a
+server opt specific origins into reading its responses:
+
+* **Simple Requests vs. Preflight Requests:** Standard ``GET``/``HEAD`` or plain
+  ``POST`` requests without custom headers (such as ``Authorization`` or
+  ``Content-Type: application/json``) are sent directly, and the browser checks
+  ``Access-Control-Allow-Origin`` on the response. Requests using ``PUT``,
+  ``PATCH``, ``DELETE``, ``Authorization`` headers, or ``application/json``
+  trigger an automatic ``OPTIONS`` **preflight** request first:
+
+  .. code-block:: http
+
+     OPTIONS /v1/orders HTTP/1.1
+     Origin: https://app.example.com
+     Access-Control-Request-Method: POST
+     Access-Control-Request-Headers: Authorization, Content-Type
+
+  .. code-block:: http
+
+     HTTP/1.1 204 No Content
+     Access-Control-Allow-Origin: https://app.example.com
+     Access-Control-Allow-Methods: GET, POST, PATCH, DELETE
+     Access-Control-Allow-Headers: Authorization, Content-Type
+     Access-Control-Allow-Credentials: true
+     Access-Control-Max-Age: 86400
+     Vary: Origin
+
+**Critical CORS Rules and Misconfigurations:**
+
+1. **Never combine ``Access-Control-Allow-Origin: *`` with credentials:** Browsers
+   reject wildcard origins when ``Access-Control-Allow-Credentials: true`` is
+   present. Always match against an explicit allowlist of trusted origins and
+   set ``Vary: Origin``.
+2. **Never blindly echo the incoming ``Origin`` header:** Reflecting any
+   received ``Origin`` into ``Access-Control-Allow-Origin`` effectively disables
+   SOP protection for every site on the internet.
+3. **CORS is not API authentication or CSRF defense:** ``curl``, mobile apps,
+   and server-side scripts ignore CORS headers completely, and browsers still
+   dispatch simple cross-origin ``POST`` requests before checking response
+   headers. Always enforce server-side authentication, authorization, and CSRF
+   protections independently of CORS.
+
 Backend Vulnerability Cheat Sheet
 ---------------------------------
 
@@ -897,8 +1015,13 @@ Production Hardening Checklist
   ``@PreAuthorize("hasRole('ADMIN')")`` in Spring Security), rather than
   relying on UI visibility alone.
 - Validate schemas and bounds strictly at entry points (Bean Validation DTOs,
-  Pydantic models, or DRF serializers) and return generic error envelopes
-  externally instead of stack traces or SQL errors.
+  Pydantic models, or DRF serializers), enforce ``Content-Type`` checks, reject
+  unexpected fields, and return generic error envelopes externally instead of
+  stack traces or SQL errors.
+- Apply the **public API security baseline** on every internet-facing service:
+  TLS 1.2+ with HSTS, header-based authentication, per-endpoint object and
+  function authorization, rate limiting and payload size limits, strict schema
+  validation, and redacted structured audit logging.
 - Configure explicit **CORS** origins rather than ``Access-Control-Allow-Origin: *``
   with credentials.
 - Enable **rate limiting** and structured security audit logging on login,

@@ -143,6 +143,68 @@ Best Practices:
 * Introduce a new version instead.
 * Deprecate older versions before removing them.
 
+.. _api-backward-compatible-evolution:
+
+Backward-Compatible API Evolution
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Most API changes should evolve existing versions safely without forcing all
+consumers to migrate immediately:
+
+* **Non-Breaking (Safe) Changes:**
+
+  * Adding new endpoints or optional query parameters.
+  * Adding new optional fields to response payloads (assuming clients ignore
+    unknown fields, following the *Tolerant Reader* pattern).
+  * Adding new optional request fields with backward-compatible defaults.
+
+* **Breaking Changes (Require a New Version or Expand-and-Contract Migration):**
+
+  * Removing or renaming fields, endpoints, or HTTP methods.
+  * Changing a field's data type, format, or semantic meaning (e.g., string ID to
+    integer, or cents to dollars).
+  * Tightening validation rules (making an optional request field required) or
+    changing error codes clients switch on.
+  * Removing enum values from responses or adding unexpected enum values that strict
+    client deserializers reject without testing.
+
+To rename or restructure a field without breaking active clients, apply the
+**expand-and-contract** pattern: add the new field alongside the old one,
+migrate consumers while monitoring usage, and remove the legacy field only in
+the next major version. Automate compatibility checks in CI by diffing OpenAPI
+specifications (for example, using ``oasdiff``).
+
+.. _api-deprecation-and-retirement:
+
+API Deprecation and Version Retirement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Retiring an API version requires explicit communication, observability, and
+controlled cutover rather than abruptly shutting down endpoints:
+
+1. **Signal Deprecation in Headers:** Return standard ``Deprecation`` and
+   ``Sunset`` (`RFC 8594 <https://www.rfc-editor.org/rfc/rfc8594.html>`__)
+   headers alongside a migration link on legacy version responses:
+
+   .. code-block:: http
+
+      Deprecation: @1767225600
+      Sunset: Wed, 01 Jul 2027 00:00:00 GMT
+      Link: <https://api.example.com/docs/migrations/v1-to-v2>; rel="sunset"
+
+2. **Measure Legacy Consumer Traffic:** Instrument gateway logs and metrics by
+   API key, client ID, and endpoint version so you know which specific callers
+   still depend on the deprecated contract and can notify them proactively.
+3. **Publish Clear Migration Guides:** Document field mappings, behavioral
+   differences, and executable request/response examples between versions.
+4. **Run Scheduled Brownouts:** Before permanent removal, schedule announced,
+   short-duration brownout windows (for example, returning ``410 Gone`` or
+   ``503 Service Unavailable`` for 15 minutes during low-traffic windows) so
+   unmonitored integrations surface before final cutover.
+5. **Retire Cleanly:** Once legacy traffic reaches zero (or the sunset date passes),
+   return ``410 Gone`` with a JSON pointer to the replacement version rather than
+   leaving ambiguous ``404 Not Found`` or stale unpatched behavior.
+
 3. Use HTTP Methods Correctly
 -----------------------------
 
@@ -178,7 +240,7 @@ Guidelines:
 
 Every error response should follow the same structure.
 
-Example:
+Custom Envelope Example:
 
 .. code-block:: json
 
@@ -189,10 +251,46 @@ Example:
      "requestId": "abc123"
    }
 
+.. _api-problem-details-rfc9457:
+
+Standardized Error Contracts: Problem Details (RFC 9457 / RFC 7807)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Rather than inventing an ad-hoc error envelope per service, many HTTP APIs
+standardize on **Problem Details for HTTP APIs** (`RFC 9457 <https://www.rfc-editor.org/rfc/rfc9457.html>`__,
+updating `RFC 7807 <https://www.rfc-editor.org/rfc/rfc7807.html>`__), served with
+``Content-Type: application/problem+json``:
+
+.. code-block:: http
+
+   HTTP/1.1 422 Unprocessable Content
+   Content-Type: application/problem+json
+
+   {
+     "type": "https://api.example.com/errors/validation-failed",
+     "title": "Your request parameters did not validate.",
+     "status": 422,
+     "detail": "Two fields failed schema validation.",
+     "instance": "/v1/orders",
+     "traceId": "01J9XK2M8P4Q7R9T1V3W5Y7Z9A",
+     "errors": [
+       { "field": "quantity", "reason": "Must be at least 1." },
+       { "field": "currency", "reason": "Must be a valid ISO-4217 code." }
+     ]
+   }
+
+Core standard members include ``type`` (stable URI identifying the problem
+category), ``title`` (short human-readable summary), ``status`` (matching HTTP
+status code), ``detail`` (occurrence-specific explanation), and ``instance``
+(URI reference for the specific occurrence), alongside domain extension members
+such as ``traceId`` and ``errors``.
+
 Best Practices:
 
-* Always include status, message, and error code.
-* Include a request ID for debugging.
+* Always include a machine-readable error code or ``type`` URI, status, and safe
+  human-readable message.
+* Include a ``requestId`` or ``traceId`` for log correlation without exposing
+  stack traces, SQL statements, or internal file paths.
 * Never return ``200 OK`` when an operation failed.
 
 5. Paginate Every List Endpoint
@@ -450,6 +548,22 @@ Benefits:
   dynamically omits the ``payment`` and ``cancel`` links and returns a
   ``tracking`` link instead, preventing illegal state transitions.
 
+HATEOAS Trade-Offs and Practical Adoption
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Full HATEOAS maturity is not free, and most modern REST APIs adopt hypermedia
+selectively rather than dogmatically:
+
+* **When HATEOAS Adds Value:** Complex state-machine workflows (payments, multi-step
+  approvals, order fulfillment), pagination navigation links (``next``, ``prev``),
+  and long-running job polling (``status``, ``cancel``) where valid next actions
+  depend dynamically on server state.
+* **Practical Costs:** Increases payload size, adds serialization complexity, and
+  still requires clients to understand link relation semantics (e.g., what
+  ``payment`` expects in its body). When teams already generate typed SDKs from
+  OpenAPI schemas, full hypermedia links across simple CRUD endpoints add little
+  practical decoupling.
+
 14. Provide Clear API Documentation
 -----------------------------------
 
@@ -482,19 +596,42 @@ Follow these principles to build APIs that are:
 
 Well-designed APIs reduce integration friction and provide a better developer experience for everyone.
 
-Filtering and Sorting
----------------------
+Filtering, Sorting, and Partial Responses
+------------------------------------------
 
-Use query parameters for filtering and sorting collection endpoints.
+Collection endpoints should let callers narrow results on the server rather than
+downloading large datasets for client-side filtering.
 
-.. code-block:: text
-     :linenos:
+* **Filtering:** Use explicit query parameters and documented range operators:
 
-     GET /cars?color=red
-     GET /cars?sort=-manufacturer,model
+  .. code-block:: text
 
-These example conventions filter cars by color and sort by manufacturer
-descending, then model ascending. Document your API's own sort syntax.
+     GET /v1/orders?status=paid&currency=USD
+     GET /v1/orders?created_at[gte]=2026-01-01T00:00:00Z&total_cents[lte]=50000
+
+* **Multi-Field Sorting:** Prefix descending fields with ``-`` and separate
+  multiple fields with commas. Include a deterministic tie-breaker (such as
+  ``id``) so paginated results stay stable:
+
+  .. code-block:: text
+
+     GET /v1/cars?color=red&sort=-manufacturer,model,id
+
+* **Partial Responses (Sparse Fieldsets):** Allow clients (especially mobile apps
+  on constrained bandwidth) to request only required fields via ``fields``:
+
+  .. code-block:: text
+
+     GET /v1/users/42?fields=id,name,avatar_url
+
+* **Safety and Performance Guardrails:**
+  * Validate filter, sort, and ``fields`` names against an explicit **server-side
+    allowlist**; never interpolate client-supplied field names directly into SQL
+    ``ORDER BY`` or ``SELECT`` clauses.
+  * Restrict sorting and range filters to **indexed columns** so arbitrary client
+    queries cannot trigger full-table scans.
+  * Return ``400 Bad Request`` or ``422 Unprocessable Content`` for unrecognized
+    filter keys or unsupported sort fields rather than silently ignoring them.
 
 Versioning Strategy
 -------------------

@@ -80,7 +80,10 @@ Recommended learning path
     services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
     or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
     Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for concise guidance on
-    API basics, REST constraints, and HTTP method semantics.
+    API basics, REST constraints, and HTTP method semantics, :doc:`API performance and asynchronous operations <backend/api_performance_and_async_workflows>`
+    for tail latency, N+1 mitigation, large uploads, ``202 Accepted`` jobs, and production latency triage, and
+    :doc:`production API design case studies <backend/api_design_case_studies>` for e-commerce orders,
+    idempotent payments, and scalable webhook delivery.
     After Quick Start, use Django → Project Structure and Best Practices →
     :doc:`Organizing Django Applications Using an apps/ Directory
     <backend/django/application_directory>` to choose a layout and move apps safely,
@@ -196,7 +199,11 @@ Reference and further reading
 - :doc:`Designing a Reusable Django Base Model <backend/django/model_base>`:
   Django Model Design, atomic version checks, and soft-deletion policies.
 - :doc:`REST API Design Patterns <backend/rest_api_design_patterns>`:
-  10 essential best practices, versioning, pagination, rate limiting, idempotency keys, HATEOAS, and structured errors.
+  10 essential best practices, versioning, pagination, filtering, sparse fieldsets, RFC 9457 Problem Details, rate limiting, idempotency keys, HATEOAS, and version retirement.
+- :doc:`API Performance, Large Payloads, and Asynchronous Operations <backend/api_performance_and_async_workflows>`:
+  p99 tail latency, N+1 query elimination, pre-signed and multipart uploads, ``202 Accepted`` job workflows, and slow endpoint triage.
+- :doc:`Production API Design Case Studies <backend/api_design_case_studies>`:
+  end-to-end API designs for an e-commerce orders service, idempotent payments, and scalable webhook delivery.
 - :doc:`Backend Concurrency and Synchronization <backend/concurrency>`:
   hardware time-slicing vs parallelism, race condition mitigation, mutexes, deadlocks, semaphores, CAS, thread pools, event loops, optimistic/pessimistic locking, distributed fencing tokens, and API idempotency keys.
 - :doc:`API Architecture Reference: Fundamentals and HTTP Semantics <backend/api_architecture>`:

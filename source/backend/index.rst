@@ -77,6 +77,8 @@ Browse backend guides
    api
    api_architecture
    rest_api_design_patterns
+   api_performance_and_async_workflows
+   api_design_case_studies
    concurrency
    ../authentication/index
    web_security_threats
@@ -90,6 +92,8 @@ Browse backend guides
 Related Guides
 --------------
 
+- :doc:`API Performance, Large Payloads, and Asynchronous Operations <api_performance_and_async_workflows>`
+- :doc:`Production API Design Case Studies <api_design_case_studies>`
 - :doc:`Backend Concurrency and Synchronization <concurrency>`
 - :doc:`Production Launch Checklist <production_launch_checklist>`
 - :doc:`Shipping Checklist <shipping_checklist>`

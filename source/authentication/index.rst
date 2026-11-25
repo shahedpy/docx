@@ -214,6 +214,85 @@ provider. Single Sign-On centralizes login across multiple applications and
 reduces repeated password prompts, but each application still needs its own
 authorization rules.
 
+.. _authentication-api-keys-vs-oauth-vs-jwt:
+
+Comparing API Keys, OAuth 2.0, and JWT
+--------------------------------------
+
+Engineers frequently compare API keys, OAuth 2.0, and JWT as alternatives, even
+though they operate at different layers: **API keys** are credentials identifying
+a project or application, **OAuth 2.0** is a delegated authorization protocol,
+and **JWT** is a signed token format often issued *by* an OAuth 2.0 server.
+
+.. list-table:: API Keys vs. OAuth 2.0 vs. JWT
+   :header-rows: 1
+   :widths: 18 27 27 28
+
+   * - Dimension
+     - API Key
+     - OAuth 2.0
+     - JWT (RFC 7519)
+   * - **What It Is**
+     - Opaque secret string identifying a calling application or developer account.
+     - Authorization framework for issuing scoped, time-bound access tokens.
+     - Self-contained, signed JSON token format (``Header.Payload.Signature``).
+   * - **Primary Identity**
+     - Application, project, or billing tenant (not typically an individual end user).
+     - End user + client application (or service-to-service client).
+     - Any principal and claims encoded by the issuer.
+   * - **Delegated Consent & Scopes**
+     - Coarse project-level permissions; no per-user consent screen.
+     - Native user consent and fine-grained scopes (e.g., ``read:orders``).
+     - Encodes scopes/roles as claims inside the payload.
+   * - **Revocation & Rotation**
+     - Revoked immediately in key store; manual rotation unless automated.
+     - Short-lived access tokens + revocable refresh tokens (RTR).
+     - Valid until ``exp`` unless backed by short TTLs, denylists, or token versions.
+   * - **Best Fit**
+     - Public developer metering, server-to-server SaaS webhooks/SDKs, quota billing.
+     - Third-party integrations, user-delegated APIs, SPAs, and mobile apps.
+     - Stateless verification of short-lived claims across distributed microservices.
+
+.. _authentication-oauth2-grant-selection:
+
+Selecting an OAuth 2.0 / OAuth 2.1 Grant Flow
+---------------------------------------------
+
+Choosing the right OAuth grant depends on whether a human user is present and
+whether the client can keep a client secret confidential:
+
+.. list-table:: OAuth 2.0 / 2.1 grant selection guide
+   :header-rows: 1
+   :widths: 26 28 46
+
+   * - Grant Flow
+     - Client Type
+     - When to Use
+   * - **Authorization Code + PKCE**
+     - SPAs, native mobile apps, and confidential server-side web apps
+     - Default flow for all user-facing logins and delegated API access. PKCE
+       (Proof Key for Code Exchange) prevents authorization code interception
+       even on public clients without a client secret.
+   * - **Client Credentials**
+     - Confidential backend services, daemons, CLI automation
+     - Machine-to-machine (M2M) communication where no end user is involved and
+       the client authenticates directly with its own credentials or assertion.
+   * - **Device Authorization**
+     - Smart TVs, IoT devices, headless CLIs
+     - Input-constrained devices lacking a full browser; displays a short URL and
+       user code to complete login on a secondary device.
+   * - **Refresh Token Grant**
+     - Confidential clients and SPAs/mobile (with rotation)
+     - Renews short-lived access tokens silently without re-prompting the user.
+
+.. warning::
+
+   **Deprecated Legacy Grants:** Under **OAuth 2.1**, both the **Implicit Grant**
+   (which exposes access tokens directly in browser URL fragments) and the
+   **Resource Owner Password Credentials (ROPC)** grant (which collects raw user
+   passwords directly in third-party apps) are removed. Always use **Authorization
+   Code with PKCE** instead.
+
 .. _authentication-jwt-architecture:
 
 JSON Web Tokens (JWT) Architecture
@@ -998,6 +1077,49 @@ Apply these rules at the server boundary:
   another user's object.
 - Log policy failures with enough context to investigate them, without logging
   credentials or sensitive object content.
+
+.. _authentication-service-to-service:
+
+Service-to-Service (Machine-to-Machine) Authentication
+------------------------------------------------------
+
+Internal microservices, background workers, and automated integrations need to
+verify caller identity without human login prompts or static long-lived secrets:
+
+.. list-table:: Service-to-service authentication patterns
+   :header-rows: 1
+   :widths: 24 38 38
+
+   * - Pattern
+     - Mechanism
+     - Trade-offs and Best Fit
+   * - **Mutual TLS (mTLS)**
+     - Both client and server present X.509 certificates during the TLS handshake,
+       often automated with short-lived SPIFFE/SPIRE identities in a service mesh
+       (Istio, Linkerd).
+     - Strong cryptographic workload identity and encrypted transport; adds
+       PKI/certificate rotation or mesh operational overhead.
+   * - **OAuth 2.0 Client Credentials + JWT**
+     - Calling service authenticates to an Identity Provider (using client secret
+       or ``private_key_jwt``) and receives a short-lived scoped JWT verified via
+       JWKS at receiving APIs.
+     - Separates service identity from fine-grained scopes and avoids distributing
+       shared secrets across every target service.
+   * - **HMAC Request Signing**
+     - Caller hashes the HTTP method, path, timestamp, and body with a shared
+       secret (used by AWS SigV4 and webhook signatures) to prevent tampering and
+       replay.
+     - Works over plain HTTP calls without an IdP round trip; requires secure
+       per-client secret distribution and clock-skew tolerance.
+   * - **Cloud Workload Identity (OIDC Federation)**
+     - Platform runtime (Kubernetes ServiceAccount, AWS IAM Role, GitHub Actions)
+       exchanges a signed platform JWT for short-lived cloud or API tokens.
+     - Eliminates static secrets in environment variables and repositories.
+
+Combine **transport identity** (mTLS or private VPC boundaries) with
+**application-level authorization** (OAuth scopes or service allowlists) so a
+compromised low-privilege service cannot call sensitive administrative endpoints
+on another internal service.
 
 References
 ----------

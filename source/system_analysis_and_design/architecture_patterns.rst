@@ -219,6 +219,34 @@ retry only safe failures, and protect state-changing operations with
 gateways, reverse proxies, and load balancers, see
 :doc:`Load Balancing and Reverse Proxies <../networking/load_balancing>`.
 
+.. _architecture-bff:
+
+Backend-for-Frontend (BFF) Pattern
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A single generic API gateway or one-size-fits-all REST endpoint often forces
+web SPAs, native mobile apps, and third-party partners to make multiple
+round-trips or download oversized payloads. The **Backend-for-Frontend (BFF)**
+pattern introduces a dedicated gateway/aggregation service tailored to each
+client experience (for example, a Web BFF and a Mobile BFF):
+
+- **Payload Shaping and Aggregation:** Each BFF combines calls to downstream
+  domain microservices in parallel and returns exactly the fields and shapes its
+  client view requires, minimizing mobile bandwidth and round-trips.
+- **Browser Security Boundary (Token Handler):** For browser SPAs, a Web BFF
+  keeps OAuth 2.0 client secrets, access tokens, and refresh tokens strictly on
+  the server side, exposing only hardened ``HttpOnly; Secure; SameSite=Lax``
+  session cookies to the browser so JavaScript never touches raw tokens.
+- **Independent UI Iteration:** Frontend teams can evolve view-specific
+  aggregations without modifying shared domain microservices or breaking mobile
+  versions.
+
+**Trade-Offs:** BFFs prevent a central API gateway from turning into a bloated
+monolith of client-specific logic, but add extra deployable services and risk
+duplicating common cross-cutting policies (rate limiting, auth validation) unless
+those stay at an upstream edge gateway. Keep domain business rules and database
+writes inside the owning domain services, not inside the BFF.
+
 .. _architecture-cqrs:
 
 Command Query Responsibility Segregation (CQRS)
@@ -351,9 +379,42 @@ count with exponential backoff and jitter, and stop when the request budget is
 exhausted. Do not retry validation errors or other permanent failures. Make
 repeated writes idempotent before retrying them.
 
+- **Retryable vs. Non-Retryable HTTP Outcomes:** Safely retry network timeouts,
+  connection resets, ``429 Too Many Requests`` (honoring ``Retry-After``), and
+  transient upstream errors (``502 Bad Gateway``, ``503 Service Unavailable``,
+  ``504 Gateway Timeout``). Do **not** retry ``400``, ``401``, ``403``, ``404``,
+  or ``422`` responses, which will fail identically on every attempt.
+- **Retry Budgets:** Cap total retries across a service (for example, at most
+  10%–20% extra retry traffic above normal request volume) so simultaneous client
+  retries cannot amplify a partial outage into a **retry storm**.
+
 Retries at several layers can multiply traffic. Choose one layer to own a
 retry policy where possible, and monitor retry volume and dependency health to
 avoid retry storms.
+
+Overload Protection, Load Shedding, and Backpressure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Per-client :doc:`rate limiting <rate_limiting>` prevents individual callers from
+abusing quotas, but a backend can still collapse when aggregate legitimate traffic
+spikes above total capacity or a downstream database slows down:
+
+- **Bounded Queues:** Never leave thread pools, worker queues, or connection pools
+  unbounded. An unbounded queue increases queuing latency until all callers hit
+  their timeouts, wasting CPU on work whose clients have already disconnected.
+- **Load Shedding:** When CPU, memory, or in-flight request concurrency crosses a
+  safety threshold, immediately reject excess low-priority requests at the edge
+  with ``503 Service Unavailable`` and a ``Retry-After`` header rather than
+  degrading latency for every active request.
+- **Priority Tiers:** Shed background analytics, batch exports, or non-critical
+  enrichment calls before shedding core checkout, login, or payment traffic.
+- **Adaptive Concurrency Limits:** Dynamically adjust max concurrent in-flight
+  requests using observed latency gradients (AIMD / Little's Law, as used in
+  Envoy and Netflix Concurrency Limits) so the service keeps throughput high
+  without building deep queues when downstream latency rises.
+- **Backpressure:** When streaming or ingesting asynchronous jobs, signal
+  producers to slow down (via HTTP ``429``/``503``, gRPC flow control, or queue
+  depth watermarks) instead of buffering unbounded payloads in memory.
 
 Bulkhead isolation
 ~~~~~~~~~~~~~~~~~~

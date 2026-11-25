@@ -88,6 +88,9 @@ Common status codes
    * - ``201 Created``
      - Resource was created
      - Return after successful ``POST``
+   * - ``202 Accepted``
+     - Request accepted for asynchronous processing
+     - Return when a long-running job or background task is queued
    * - ``204 No Content``
      - Request succeeded without a body
      - Return after delete or update operations that do not need a body
@@ -188,6 +191,128 @@ that sends a JSON body should identify it with ``Content-Type:
 application/json``. These headers describe the representation but do not
 validate its contents. Treat credentials and cookie values as secrets; do not
 paste them into public logs or support requests.
+
+.. _http-caching-and-conditional-requests:
+
+HTTP Caching and Conditional Requests
+-------------------------------------
+
+HTTP includes built-in caching semantics so browsers, CDNs, and reverse proxies
+can reuse safe responses (primarily ``GET`` and ``HEAD``) without repeating full
+origin computation or network transfers.
+
+Cache-Control Directives
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``Cache-Control`` header governs who may store a response, for how long,
+and whether revalidation is required:
+
+.. list-table:: Common Cache-Control directives
+   :header-rows: 1
+   :widths: 28 72
+
+   * - Directive
+     - Behavior
+   * - ``public``
+     - Response may be cached by shared caches (CDNs, proxies) as well as browsers.
+   * - ``private``
+     - Response is user-specific; only the end client's browser cache may store it.
+   * - ``no-store``
+     - Prohibits caching anywhere; required for sensitive credentials, tokens, or PII.
+   * - ``no-cache``
+     - Allows storing the response, but requires revalidation with the origin before reuse.
+   * - ``max-age=<seconds>``
+     - Maximum duration a response is considered fresh by browsers and shared caches.
+   * - ``s-maxage=<seconds>``
+     - Overrides ``max-age`` specifically for shared caches such as CDNs.
+   * - ``stale-while-revalidate=<seconds>``
+     - Permits serving a slightly stale response immediately while fetching a fresh copy asynchronously.
+   * - ``must-revalidate``
+     - Prohibits serving stale responses once ``max-age`` expires without origin confirmation.
+
+Conditional Requests with ETag and Last-Modified
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When a cached response becomes stale (or uses ``Cache-Control: no-cache``), the
+client sends a **conditional request** to verify whether its copy is still valid:
+
+1. **Initial Response:** The server attaches an ``ETag`` (an opaque hash or version
+   identifier for the representation) and/or ``Last-Modified`` timestamp:
+
+   .. code-block:: http
+
+      HTTP/1.1 200 OK
+      Cache-Control: private, max-age=60
+      ETag: "v42-9f8a2c"
+
+2. **Revalidation Request:** After 60 seconds, the client sends the validator back
+   using ``If-None-Match`` (for ``ETag``) or ``If-Modified-Since``:
+
+   .. code-block:: http
+
+      GET /v1/products/42 HTTP/1.1
+      If-None-Match: "v42-9f8a2c"
+
+3. **Validation Outcome:** If the resource has not changed, the server returns
+   ``304 Not Modified`` with an empty body, saving bandwidth and serialization cost.
+   If the resource changed, the server returns ``200 OK`` with the updated body
+   and a new ``ETag``.
+
+   * **Strong vs. Weak ETags:** A strong ETag (``"9f8a2c"``) guarantees byte-for-byte
+     identity. A weak ETag (``W/"9f8a2c"``) indicates semantic equivalence (ignoring
+     minor metadata or gzip differences).
+   * **Vary Header:** Always specify ``Vary`` (such as ``Vary: Accept-Encoding, Authorization``)
+     when response bodies depend on request headers, preventing caches from serving
+     compressed or user-scoped payloads to mismatched clients.
+
+.. _http-versions-comparison:
+
+HTTP Protocol Versions: HTTP/1.1, HTTP/2, and HTTP/3
+----------------------------------------------------
+
+Although HTTP semantics (methods, status codes, headers) remain consistent across
+versions, the underlying wire framing and transport behavior differ substantially:
+
+.. list-table:: Comparison of HTTP/1.1, HTTP/2, and HTTP/3
+   :header-rows: 1
+   :widths: 18 27 27 28
+
+   * - Dimension
+     - HTTP/1.1
+     - HTTP/2
+     - HTTP/3
+   * - **Transport Protocol**
+     - TCP (+ optional TLS)
+     - TCP + TLS 1.2/1.3 (ALPN)
+     - QUIC over UDP (built-in TLS 1.3)
+   * - **Wire Format**
+     - Plaintext ASCII messages
+     - Binary framing layer
+     - Binary QUIC frames
+   * - **Concurrency**
+     - One active request/response at a time per TCP connection (pipelining rarely used)
+     - Multiplexed streams over a single TCP connection
+     - Independent multiplexed streams over one QUIC connection
+   * - **Head-of-Line (HOL) Blocking**
+     - Both HTTP-level and TCP-level HOL blocking; browsers open ~6 TCP connections per origin
+     - Eliminates HTTP-level HOL blocking, but **TCP-level HOL blocking** stalls all streams on packet loss
+     - Eliminates both HTTP and TCP HOL blocking (packet loss affects only the affected stream)
+   * - **Header Compression**
+     - Uncompressed text headers repeated on every request
+     - HPACK stateful header compression
+     - QPACK compression designed for out-of-order QUIC streams
+   * - **Connection Setup & Mobility**
+     - TCP 3-way handshake + TLS handshake; breaks when switching Wi-Fi to cellular
+     - TCP + TLS handshake (1-RTT TLS 1.3); IP change breaks connection
+     - Combined transport + TLS 1.3 setup (1-RTT, or 0-RTT on resume); QUIC Connection IDs survive IP changes
+
+**Architectural Implications:**
+
+* **Use HTTP/2** for internal service-to-service communication (required by gRPC) and
+  standard web APIs behind TLS load balancers to eliminate multi-connection TCP overhead.
+* **Use HTTP/3** at the public CDN or edge layer when serving mobile or high-packet-loss
+  networks, where eliminating TCP head-of-line blocking and preserving connections
+  across Wi-Fi/cellular handoffs measurably reduces tail latency.
 
 Inspect response headers with ``curl``:
 
