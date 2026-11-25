@@ -357,8 +357,9 @@ The usual states are:
    Protect an unhealthy dependency while allowing controlled recovery probes.
 
 Circuit breakers reduce pressure on an unhealthy dependency and help prevent
-cascading failures. They should be combined with timeouts, bounded retries,
-fallbacks, and useful metrics.
+cascading failures. Libraries such as **Resilience4j** and service meshes such as
+**Istio** (via Envoy outlier detection) implement this state machine alongside
+timeouts, bounded retries, fallbacks, and useful metrics.
 
 .. _architecture-resilience-patterns:
 
@@ -372,12 +373,14 @@ failure.
 Timeouts and retries
 ~~~~~~~~~~~~~~~~~~~~
 
-Set a deadline for each dependency call so a slow operation cannot hold a
-request open indefinitely. Keep the dependency timeout within the caller's
+Set a deadline for each outgoing dependency call so a slow operation never holds
+worker threads or connection pools open indefinitely; failing fast frees
+resources for healthy requests. Keep the dependency timeout within the caller's
 remaining deadline. Retry only transient failures, use a small maximum attempt
-count with exponential backoff and jitter, and stop when the request budget is
-exhausted. Do not retry validation errors or other permanent failures. Make
-repeated writes idempotent before retrying them.
+count with exponential backoff and jitter (for example, ``1s``, ``2s``, ``4s``
+plus randomized jitter), and stop when the request budget is exhausted. Do not
+retry validation errors or other permanent failures. Make repeated writes
+idempotent before retrying them.
 
 - **Retryable vs. Non-Retryable HTTP Outcomes:** Safely retry network timeouts,
   connection resets, ``429 Too Many Requests`` (honoring ``Retry-After``), and

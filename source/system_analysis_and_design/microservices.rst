@@ -340,28 +340,30 @@ resumes its own processing without waiting for the recipient:
 For deeper coverage of delivery guarantees, topic partitions, and the transactional outbox
 pattern, see :doc:`event_driven_systems`.
 
-.. list-table:: Synchronous vs. Asynchronous communication comparison
+.. list-table:: Service Communication Patterns Comparison
    :header-rows: 1
-   :widths: 20 40 40
+   :widths: 16 28 28 28
 
    * - Aspect
      - Synchronous (REST / gRPC)
-     - Asynchronous (Kafka / RabbitMQ)
+     - Asynchronous Queue (RabbitMQ / SQS)
+     - Event-Driven (Kafka / SNS / EventBridge)
    * - Execution Model
      - Blocking request-reply; caller waits for result.
-     - Non-blocking fire-and-forget; caller resumes immediately.
-   * - Temporal Coupling
-     - Both services must be online simultaneously.
-     - Producer and consumer operate completely independently in time.
-   * - Failure Blast Radius
-     - Downstream latency or failure directly affects caller.
-     - Messages buffer durably in broker if consumer is down.
+     - Producer drops a task in a queue and continues; one worker processes it later.
+     - Producer emits a domain event (e.g., ``OrderPlaced``); interested consumers react independently.
+   * - Coupling
+     - Both services must be online; if downstream is slow, caller slows down.
+     - Decoupled in time; queue buffers spikes and survives downstream downtime.
+     - Fully decoupled; producer does not know which services are listening.
    * - Data Consistency
      - Immediate consistency within the call chain.
-     - Eventual consistency across downstream services.
+     - Eventual consistency once the worker finishes.
+     - Eventual consistency across independent downstream projections.
    * - Primary Use Cases
-     - Real-time queries, search lookups, user authentication.
-     - State transitions, order processing, email notifications, audit trails.
+     - Login checks, payment authorization, real-time lookups.
+     - Email delivery, video encoding, invoice and report generation.
+     - Fan-out workflows where Email, Inventory, and Analytics react to one action.
 
 Choosing the Right Communication Pattern
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

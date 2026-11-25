@@ -78,12 +78,14 @@ copies of the same guidance.
      - :doc:`Caching <caching>`
    * - Redis architecture, data structures, and operations
      - :doc:`Redis Architecture and Data Structures <redis>`
-   * - CDN and edge caching
-     - :doc:`CDNs <../networking/cdn>` and :doc:`Caching <caching>`
+   * - CDN, edge caching, and edge computing
+     - :doc:`CDNs and Edge Computing <../networking/cdn>` and :doc:`Caching <caching>`
    * - Database models and indexing
      - :doc:`Database <database>` and :ref:`SQL indexes <sql-indexes>`
-   * - Database scaling and sharding
-     - :ref:`Database scaling strategies <database-scaling-strategies>` and :ref:`Sharding <system-design-sharding>`
+   * - Database scaling, partitioning, and sharding
+     - :ref:`Database scaling strategies <database-scaling-strategies>`,
+       :ref:`Table Partitioning <database-table-partitioning>`, and
+       :ref:`Sharding <system-design-sharding>`
    * - Consistency models and the CAP theorem
      - :ref:`Consistency Models and CAP <system-design-consistency-models>`
    * - Concurrency control, locking primitives, and idempotency

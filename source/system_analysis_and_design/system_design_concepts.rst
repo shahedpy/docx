@@ -86,9 +86,9 @@ before architectural design reviews or production system implementations.
      - Defines operational guarantees during network splits
      - Physical network partitions force choosing between stale reads or service errors
    * - **5. Consistency Models**
-     - Strong (linearizable) vs. eventual convergence
-     - Synchronous locks vs. asynchronous replication
-     - Strong adds sync latency; eventual requires apps to tolerate stale reads
+     - Strong, causal, and eventual ordering guarantees
+     - Synchronous locks vs. causal tokens vs. async convergence
+     - Strong adds sync latency; causal tracks dependencies; eventual allows stale reads
    * - **6. DNS Resolution**
      - Hierarchical domain-to-IP resolution with TTL
      - Decouples memorable domain names from IP routing
@@ -162,6 +162,13 @@ Architecture & Diagram
   behind a :doc:`load balancer <../networking/load_balancing>`. Incoming HTTP requests are
   distributed across instances. Servers must be stateless; user session state is externalized
   into a shared cache (such as :doc:`Redis <redis>`) or a database cluster.
+
+- **Auto Scaling (Elastic Capacity)**: Automatically adds or removes instances based on
+  observed metrics such as CPU utilization (e.g., ``CPU > 70%``), memory pressure, request
+  rate, or queue depth. Tools such as **AWS Auto Scaling** and **Kubernetes Horizontal Pod
+  Autoscaler (HPA)** handle unpredictable traffic spikes (flash sales, product launches) while
+  reclaiming idle capacity during quiet hours. See :ref:`system-design-auto-scaling` and
+  :doc:`../devops/aws/elastic_load_balancing_and_auto_scaling`.
 
 Engineering Trade-offs
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -467,6 +474,10 @@ Real-Life Analogy
 - **Strong Consistency**: A live television sports broadcast. Every viewer watching in
   different homes sees the goal at the exact same physical second.
 
+- **Causal Consistency**: A threaded group conversation. Everyone sees a question before its
+  reply (cause before effect), even if two unrelated side conversations arrive in different
+  orders on different phones.
+
 - **Eventual Consistency**: Word-of-mouth news. When an event happens, someone tells a friend,
   who tells another friend. Eventually everyone knows, but during the propagation period, people
   in different rooms hear the update at different times.
@@ -478,6 +489,11 @@ Architecture & Diagram
   synchronously replicates the change to a quorum of followers before returning 200 OK.
   Any subsequent read from any replica is mathematically guaranteed to return x = 5.
 
+- **Causal Consistency**: Preserves the ordering of causally related operations (if write A
+  leads to write B, every node observes A before B—for example, a comment always appears before
+  its reply) using logical clocks, version vectors, or causal session tokens. Unrelated,
+  concurrent writes may be observed in any order without global synchronization.
+
 - **Eventual Consistency**: The leader accepts x = 5, returns 200 OK immediately, and
   enqueues the update for asynchronous background replication. During the replication window,
   a client reading from Follower B reads stale data (x = 4). Once replication catches up,
@@ -488,20 +504,25 @@ Engineering Trade-offs
 
 Strong consistency prevents race conditions, dirty reads, and stale data, but introduces
 cross-replica network round-trip latency on every write and reduces write availability if
-follower nodes are sluggish. Eventual consistency enables sub-millisecond write performance
-and high availability, but forces client applications to tolerate transient staleness.
+follower nodes are sluggish. Causal consistency preserves logical cause-and-effect order
+for conversations and collaborative state while remaining available during partitions, at the
+cost of tracking causal metadata. Eventual consistency enables sub-millisecond write performance
+and high availability, but forces client applications to tolerate transient staleness and
+out-of-order updates.
 
 Architectural Deep Dive & Practical Scenario
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Practical Scenario**: *For a social media platform, should follower counts and bank account balances use the same consistency model?*
+**Practical Scenario**: *For a social media platform, how should bank balances, threaded comment replies, and follower counts choose consistency models?*
 
-**Analysis**: Absolutely not. System design requires choosing consistency *per operation*,
-not per application. Bank account balances require strong consistency (or serializable
-transactions) because stale reads lead to overdrafts. Follower counts, video view counters,
-and post likes should use eventual consistency: if a follower count shows 1,420 instead
-of 1,421 for two seconds, user experience is unaffected, and eventual consistency shields
-the database from catastrophic write locking.
+**Analysis**: System design requires choosing consistency *per operation*, not per application.
+Bank account balances require **strong consistency** (or serializable transactions) because
+stale reads lead to overdrafts. Threaded discussions and chat replies benefit from **causal
+consistency** so a reply never renders before the parent comment it references, without paying
+the latency cost of global linearizable locks. Follower counts, video view counters, and post
+likes should use **eventual consistency**: if a follower count shows 1,420 instead of 1,421 for
+two seconds, user experience is unaffected, and eventual consistency shields the database from
+catastrophic write locking.
 
 Real-World Adoption
 ~~~~~~~~~~~~~~~~~~~
@@ -646,6 +667,12 @@ Architecture & Diagram
 
 - *Cache Miss*: The edge server proxies the request back to the central origin server, streams
   the response to the user, and caches a local copy for future users based on ``Cache-Control`` headers.
+
+- *Edge Computing*: Beyond caching static files, edge platforms (**Cloudflare Workers**,
+  **AWS Lambda@Edge**, **Fastly Compute**) run lightweight application logic close to the user—such
+  as authentication token validation, geographic redirects, A/B testing, and personalization—cutting
+  round-trips to the origin server. See :ref:`networking-edge-computing` in
+  :doc:`CDNs and Edge Computing <../networking/cdn>`.
 
 Engineering Trade-offs
 ~~~~~~~~~~~~~~~~~~~~~~

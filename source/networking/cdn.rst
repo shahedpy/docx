@@ -49,3 +49,59 @@ Example
    Edge node (Mumbai) cache hit
    Served in 12 ms
    Origin server not contacted
+
+.. _networking-edge-computing:
+
+Edge Computing
+--------------
+
+Edge computing runs programmable application logic directly on globally
+distributed edge servers close to users, rather than only caching static files.
+
+Common edge computing workloads include:
+
+- Validating authentication tokens or session cookies before forwarding traffic.
+- Executing geographic redirects, URL rewrites, and feature-flag routing.
+- Running A/B tests and lightweight response personalization.
+- Rate limiting, bot filtering, and pre-processing IoT or telemetry payloads.
+
+Examples include **Cloudflare Workers**, **AWS Lambda@Edge**, **CloudFront
+Functions**, and **Fastly Compute**. Running logic at the edge eliminates
+round-trips to a central origin server for lightweight decisions, though edge
+runtimes typically impose stricter CPU, memory, and execution-time budgets and
+must still reach central or replicated data stores when strong consistency is
+required.
+
+DNS vs. CDN vs. Edge Computing
+------------------------------
+
+Before and during a request, DNS, CDNs, and edge compute layers solve different
+problems:
+
+.. list-table:: Comparing DNS, CDN, and Edge Computing
+   :header-rows: 1
+   :widths: 18 30 28 24
+
+   * - Layer
+     - Primary Role
+     - Typical Workloads
+     - Representative Tools
+   * - **DNS**
+     - Resolves domain names to IP addresses (cached by TTL).
+     - Hostname lookup, health-checked failover, geo-DNS routing.
+     - Amazon Route 53, Cloudflare DNS, CoreDNS
+   * - **CDN**
+     - Caches and delivers static and cacheable responses near users.
+     - Images, video segments, JS/CSS bundles, public cacheable APIs.
+     - Cloudflare, Akamai, AWS CloudFront, Fastly
+   * - **Edge Computing**
+     - Executes custom code at edge PoPs near the user.
+     - Auth checks, redirects, A/B testing, personalization, IoT filtering.
+     - Cloudflare Workers, AWS Lambda@Edge, Fastly Compute
+
+Related Topics
+--------------
+
+- :doc:`Domain Name System (DNS) <dns>`
+- :doc:`Caching Strategies and Architecture <../system_analysis_and_design/caching>`
+- :doc:`System Design Core Concepts <../system_analysis_and_design/system_design_concepts>`

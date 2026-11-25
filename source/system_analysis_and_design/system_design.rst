@@ -345,6 +345,27 @@ balancer <../networking/load_balancing>` to distribute traffic:
   instances to be stateless. Session state, temporary uploads, and background
   jobs must be stored externally in shared caches, object stores, or databases.
 
+.. _system-design-auto-scaling:
+
+Auto Scaling
+~~~~~~~~~~~~
+
+Auto scaling automatically adjusts the number of running compute instances or
+containers in response to measured demand rather than relying on manual
+capacity changes:
+
+- **Metric and schedule triggers**: Scale-out and scale-in policies evaluate
+  thresholds such as average CPU utilization (for example, ``CPU > 70%``),
+  memory pressure, request rate per target, or worker queue depth.
+- **Scale-out vs. scale-in stability**: Use warm-up periods, readiness health
+  checks, and scale-in cooldown windows so transient spikes do not trigger
+  rapid provisioning and termination oscillation ("flapping").
+- **Common platforms**: Cloud scaling groups (**AWS Auto Scaling**) and
+  container orchestrators (**Kubernetes Horizontal Pod Autoscaler**) handle
+  unpredictable burst workloads such as flash sales and product launches while
+  keeping idle baseline costs low. For target tracking and multi-AZ setups, see
+  :doc:`../devops/aws/elastic_load_balancing_and_auto_scaling`.
+
 .. _system-design-data-scaling-and-partitioning:
 
 Data Scaling and Partitioning
@@ -750,10 +771,12 @@ verify them for the selected product and operation.
      - Supports availability and local reads at the cost of temporary
        inconsistency.
    * - Causal
-     - Updates that depend on one another are observed in causal order; truly
-       concurrent updates need not have one global order.
-     - Requires tracking causal relationships and does not provide global
-       ordering for unrelated writes.
+     - Updates that depend on one another are observed in causal order (for
+       example, a parent comment is always visible before a reply that
+       references it); truly concurrent, unrelated updates need not have one
+       global order.
+     - Requires tracking causal relationships (such as version vectors or
+       causal tokens) and does not provide global ordering for unrelated writes.
    * - Read-after-write (session)
      - A client sees its own completed write on subsequent reads in that
        session.
@@ -825,6 +848,14 @@ checks.
 
 Architecture and distributed behavior
 -------------------------------------
+
+Services coordinate using three primary communication modes: **synchronous**
+request-response calls (REST, gRPC) when an immediate result is required,
+**asynchronous** point-to-point message queues (RabbitMQ, Amazon SQS) to buffer
+and smooth background work, and **event-driven** publish/subscribe or streaming
+backbones (Apache Kafka, Amazon SNS, EventBridge) when multiple independent
+consumers react to domain events. Choose service boundaries and communication
+styles using the guides below:
 
 .. toctree::
    :maxdepth: 1

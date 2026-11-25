@@ -90,7 +90,7 @@ The Four NoSQL Architectural Archetypes
      - Simple hash-table lookup by partition key with sub-millisecond latency.
      - Session management, caching, user shopping carts, token registries.
    * - **Document Database**
-     - MongoDB, Couchbase, AWS DocumentDB
+     - MongoDB, Couchbase, AWS DocumentDB, Google Cloud Firestore
      - Hierarchical, self-describing semi-structured documents (JSON, BSON).
      - User profiles, e-commerce product catalogs, content management.
    * - **Wide-Column Store**
@@ -414,6 +414,58 @@ Production Failure Analysis: Replication Lag & "Read-Your-Own-Writes"
     short cooldown window (e.g., 5 seconds) after any update.
   - Alternatively, track the transaction commit Log Sequence Number (LSN) in the user's session token;
     route reads to replicas only if ``replica_lsn >= session_lsn``, falling back to the primary if the replica lags.
+
+
+.. _database-table-partitioning:
+
+Horizontal Table Partitioning (Single-Server)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Before distributing tables across separate physical database servers, databases can
+split a single huge table into smaller, manageable physical **partitions** on the
+same database server (for example, PostgreSQL declarative partitioning by date range,
+list, or hash):
+
+.. code-block:: sql
+
+   CREATE TABLE orders (
+       order_id BIGINT NOT NULL,
+       created_at DATE NOT NULL,
+       total_cents INT NOT NULL
+   ) PARTITION BY RANGE (created_at);
+
+   CREATE TABLE orders_2025 PARTITION OF orders
+       FOR VALUES FROM ('2025-01-01') TO ('2026-01-01');
+   CREATE TABLE orders_2026 PARTITION OF orders
+       FOR VALUES FROM ('2026-01-01') TO ('2027-01-01');
+
+* **Partition Pruning**: Queries filtering on the partition key (e.g.,
+  ``WHERE created_at >= '2026-01-01'``) automatically scan only the matching partition
+  instead of the entire multi-year table.
+* **Operational Maintenance**: Archiving or purging old records becomes an instant
+  metadata operation (``DROP TABLE orders_2024``) rather than an expensive multi-million-row
+  ``DELETE`` that fragments B-Trees and causes vacuum bloat.
+
+.. list-table:: Replication vs. Table Partitioning vs. Sharding
+   :header-rows: 1
+   :widths: 18 28 28 26
+
+   * - Strategy
+     - What It Does
+     - Primary Bottleneck Solved
+     - Key Trade-off
+   * - **Replication**
+     - Copies the complete dataset to read replicas.
+     - Read throughput and high availability (failover).
+     - Replication lag can serve slightly stale reads.
+   * - **Partitioning**
+     - Splits one large table into smaller parts on one server (e.g., by year or region).
+     - Giant table scan latency and index/archival bloat.
+     - Still constrained by a single server's CPU, RAM, and write IOPS.
+   * - **Sharding**
+     - Distributes disjoint subsets of rows across multiple independent DB servers.
+     - Massive storage volume and write throughput beyond one machine.
+     - Cross-shard joins, distributed transactions, and hot-shard keys.
 
 
 .. _database-horizontal-sharding:

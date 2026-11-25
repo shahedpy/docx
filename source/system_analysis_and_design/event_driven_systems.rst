@@ -96,9 +96,32 @@ independent consumers.
 Messaging Systems Comparison
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Choosing a broker depends on whether a workload needs flexible per-message routing,
-managed operational simplicity, JMS enterprise compatibility, or high-throughput
-partitioned log replay:
+Messaging topologies serve three distinct delivery patterns:
+
+.. list-table:: Message Queue vs. Pub/Sub vs. Event Streaming
+   :header-rows: 1
+   :widths: 18 28 30 24
+
+   * - Pattern
+     - Delivery Model
+     - Retention & Replay
+     - Representative Tools
+   * - **Message Queue**
+     - Point-to-point: each message is processed by **one** competing worker sharing the load.
+     - Message is deleted once acknowledged; built for background tasks.
+     - RabbitMQ, Amazon SQS
+   * - **Pub/Sub**
+     - Fan-out: publisher sends to a topic and **every** active subscriber receives its own copy.
+     - Typically transient or per-subscription delivery without shared log replay.
+     - Google Cloud Pub/Sub, Amazon SNS
+   * - **Event Streaming**
+     - Append-only log: producers write ordered records; consumer groups track independent offsets.
+     - Durable retention lets consumers read at their own pace and replay history.
+     - Apache Kafka, AWS Kinesis
+
+Choosing a specific broker or streaming platform depends on whether a workload needs
+flexible per-message routing, managed operational simplicity, JMS compatibility, or
+high-throughput partitioned log replay:
 
 .. list-table::
    :header-rows: 1
@@ -116,6 +139,14 @@ partitioned log replay:
      - Distributed append-only commit log
      - Pull-based consumer groups with independent offsets; disk retention enables replay across independent pipelines
      - High-volume telemetry, event streaming, CDC, microservices event backbone
+   * - **AWS Kinesis**
+     - Managed partitioned data stream
+     - Shard-based ordered ingestion with configurable retention window and AWS Lambda / analytics integrations
+     - Real-time clickstream ingestion, log analytics, AWS-native streaming pipelines
+   * - **Google Cloud Pub/Sub & Amazon SNS**
+     - Managed topic fan-out messaging
+     - Decoupled one-to-many event broadcast to HTTP webhooks, queues (SQS), and serverless functions
+     - Cross-service notifications, event fan-out, alert broadcasting
    * - **ActiveMQ**
      - Classic JMS broker (queues & topics)
      - Native JMS API compatibility with OpenWire, AMQP, and STOMP protocol support
