@@ -49,6 +49,10 @@ Quick-Reference Glossary
      - Agents & Protocols
      - Outer runtime code wrapping a model—managing context, tools, memory, stopping rules, and permissions.
      - :ref:`concept-agent-harness`
+   * - **Agent Orchestration**
+     - Agents & Protocols
+     - Coordination layer managing execution order, context scoping, failure recovery, guardrails, and human gates across multiple agents.
+     - :ref:`ai-agent-orchestration`
    * - **Agent Skills**
      - Agents & Protocols
      - Packaged task instructions, examples, and scripts that an agent loads on demand for repeatable workflows.
@@ -144,7 +148,7 @@ Quick-Reference Glossary
    * - **Multi-Agent System**
      - Agents & Protocols
      - Coordinating multiple specialized agents—via orchestrators, handoffs, or parallel fan-out—to divide complex work.
-     - :ref:`ai-multi-agent-systems`
+     - :ref:`ai-agent-orchestration`
    * - **Observability**
      - Reliability & Safety
      - Distributed tracing and telemetry capturing every model call, tool invocation, token count, cost, and latency span.
@@ -242,6 +246,7 @@ Agents, Context, and Protocols
 
 * **Core Runtime:** :ref:`Agent <ai-agents>`,
   :ref:`Agent Harness <concept-agent-harness>`,
+  :ref:`Agent Orchestration <ai-agent-orchestration>`,
   :ref:`Agent Skills <ai-reusable-skills>`,
   :ref:`Memory <ai-agent-memory>`, and
   :ref:`Multi-Agent System <ai-multi-agent-systems>`.
@@ -272,5 +277,6 @@ Related Guides
 * :doc:`core_ai_concepts` — Deep architectural walkthrough of the 8 core model and runtime mechanisms.
 * :doc:`llm_foundations` — End-to-end foundations, mathematical formulations, and production triage matrix.
 * :doc:`agents` — Agent architectures, loops, memory, skills, coding, computer use, sandboxes, and HITL.
+* :doc:`agent_orchestration` — Multi-agent coordination topologies, failure cascades, reliability controls, and frameworks.
 * :doc:`production_rag/index` — Production retrieval, chunking, hybrid search, reranking, and LLM gateways.
 * :doc:`evaluation_and_observability` — Automated evals, LLM-as-a-judge, guardrails, and OpenTelemetry tracing.

@@ -1,0 +1,421 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" role="img" aria-labelledby="orch-pat-title orch-pat-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="orch-pat-title">Six Agent Orchestration Topologies and Routing Patterns</title>
+  <desc id="orch-pat-desc">Six work-routing topologies for multi-agent systems: Sequential, Parallel, and Router patterns in the top row for focused flows, followed by Supervisor plus Workers, Hierarchy, and Peer-to-Peer patterns in the bottom row for complex or open-ended workloads.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-rose: #DC2626;
+        --diagram-rose-surface: #FEF2F2;
+        --diagram-rose-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --badge-rose-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-rose-label: #B91C1C;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --diagram-rose: #F87171;
+          --diagram-rose-surface: #450A0A;
+          --diagram-rose-border: #B91C1C;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --badge-rose-text: #450A0A;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-rose-label: #FCA5A5;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --diagram-rose: #F87171;
+        --diagram-rose-surface: #450A0A;
+        --diagram-rose-border: #B91C1C;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --badge-rose-text: #450A0A;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-rose-label: #FCA5A5;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-rose: #DC2626;
+        --diagram-rose-surface: #FEF2F2;
+        --diagram-rose-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --badge-rose-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-rose-label: #B91C1C;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="pat-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arr-p-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arr-p-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="arr-p-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-indigo)"/>
+    </marker>
+    <marker id="arr-p-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-warning)"/>
+    </marker>
+    <marker id="arr-p-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-rose)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="450" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="28" y="20" width="204" height="19" rx="4" fill="var(--diagram-indigo)"/>
+  <text x="130" y="33" class="font-mono" font-size="9" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">WORK-ROUTING TOPOLOGIES</text>
+  <text x="932" y="34" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Start with simple flows; adopt hierarchy only when needed</text>
+  <text x="28" y="59" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Six Agent Orchestration Patterns and Trade-Offs</text>
+
+  <!-- ROW 1: Simple Foundations (y=74, h=166) -->
+  <!-- Pattern 1: Sequential -->
+  <g transform="translate(28, 74)" filter="url(#pat-shadow)">
+    <rect width="290" height="166" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 28 L 0 28 Z" fill="var(--diagram-accent-surface)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--diagram-accent-border)" stroke-width="1"/>
+    <circle cx="20" cy="14" r="9" fill="var(--diagram-accent)"/>
+    <text x="20" y="17.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+    <text x="36" y="18" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-sky-label)">Sequential Pipeline</text>
+
+    <!-- Graph -->
+    <line x1="77" y1="64" x2="130" y2="64" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arr-p-sky)"/>
+    <line x1="157" y1="64" x2="210" y2="64" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arr-p-sky)"/>
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="2.4s" repeatCount="indefinite"/>
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 65 64 L 225 64"/>
+    </circle>
+    <circle cx="65" cy="64" r="12" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <text x="65" y="67.5" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">A</text>
+    <circle cx="145" cy="64" r="12" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <text x="145" y="67.5" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">B</text>
+    <circle cx="225" cy="64" r="12" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
+    <text x="225" y="67.5" class="font-mono" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">C</text>
+
+    <!-- Copy -->
+    <text x="16" y="104" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Agents execute in a fixed, ordered chain.</text>
+    <text x="16" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-emerald-label)">+ </tspan>
+      <tspan fill="var(--diagram-text-muted)">Easy to trace, check, and reproduce</tspan>
+    </text>
+    <text x="16" y="146" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-rose-label)">− </tspan>
+      <tspan fill="var(--diagram-text-muted)">Every sequential stage adds latency</tspan>
+    </text>
+    <rect width="290" height="166" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pattern 2: Parallel -->
+  <g transform="translate(335, 74)" filter="url(#pat-shadow)">
+    <rect width="290" height="166" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 28 L 0 28 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <circle cx="20" cy="14" r="9" fill="var(--diagram-success)"/>
+    <text x="20" y="17.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">2</text>
+    <text x="36" y="18" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-emerald-label)">Parallel Fan-Out / Join</text>
+
+    <!-- Graph -->
+    <line x1="66" y1="64" x2="132" y2="42" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-p-em)"/>
+    <line x1="66" y1="64" x2="132" y2="64" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-p-em)"/>
+    <line x1="66" y1="64" x2="132" y2="86" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-p-em)"/>
+    <line x1="156" y1="42" x2="222" y2="62" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-p-em)"/>
+    <line x1="156" y1="64" x2="222" y2="64" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-p-em)"/>
+    <line x1="156" y1="86" x2="222" y2="66" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-p-em)"/>
+    <circle class="flow-packet" r="3" fill="var(--diagram-success)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="2s" repeatCount="indefinite"/>
+      <animateMotion dur="2s" repeatCount="indefinite" path="M 55 64 L 145 42 L 235 64"/>
+    </circle>
+    <circle class="flow-packet" r="3" fill="var(--diagram-success)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="2s" repeatCount="indefinite"/>
+      <animateMotion dur="2s" repeatCount="indefinite" path="M 55 64 L 145 86 L 235 64"/>
+    </circle>
+    <circle cx="55" cy="64" r="11" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="2"/>
+    <circle cx="145" cy="42" r="9" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.8"/>
+    <circle cx="145" cy="64" r="9" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.8"/>
+    <circle cx="145" cy="86" r="9" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="1.8"/>
+    <circle cx="235" cy="64" r="11" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="2"/>
+
+    <text x="16" y="106" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Independent tasks run concurrently, then merge.</text>
+    <text x="16" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-emerald-label)">+ </tspan>
+      <tspan fill="var(--diagram-text-muted)">Lower wall-clock latency for wide tasks</tspan>
+    </text>
+    <text x="16" y="146" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-rose-label)">− </tspan>
+      <tspan fill="var(--diagram-text-muted)">Harder to debug &amp; reconcile conflicts</tspan>
+    </text>
+    <rect width="290" height="166" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pattern 3: Router -->
+  <g transform="translate(642, 74)" filter="url(#pat-shadow)">
+    <rect width="290" height="166" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 28 L 0 28 Z" fill="var(--diagram-indigo-surface)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--diagram-indigo-border)" stroke-width="1"/>
+    <circle cx="20" cy="14" r="9" fill="var(--diagram-indigo)"/>
+    <text x="20" y="17.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">3</text>
+    <text x="36" y="18" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-indigo-label)">Router Triage</text>
+
+    <!-- Graph -->
+    <line x1="80" y1="64" x2="202" y2="64" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="80" y1="64" x2="202" y2="86" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="80" y1="64" x2="200" y2="42" stroke="var(--diagram-indigo)" stroke-width="2.2" marker-end="url(#arr-p-ind)"/>
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-indigo)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="1.9s" repeatCount="indefinite"/>
+      <animateMotion dur="1.9s" repeatCount="indefinite" path="M 68 64 L 214 42"/>
+    </circle>
+    <circle cx="68" cy="64" r="13" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo)" stroke-width="2"/>
+    <text x="68" y="67.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--diagram-indigo-label)" text-anchor="middle">R</text>
+    <circle cx="214" cy="42" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-indigo)" stroke-width="2"/>
+    <circle cx="214" cy="64" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+    <circle cx="214" cy="86" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5"/>
+
+    <text x="16" y="106" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Classifies input and dispatches one specialist.</text>
+    <text x="16" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-emerald-label)">+ </tspan>
+      <tspan fill="var(--diagram-text-muted)">Simple, fast, and low token overhead</tspan>
+    </text>
+    <text x="16" y="146" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-rose-label)">− </tspan>
+      <tspan fill="var(--diagram-text-muted)">Misclassification sends task to wrong path</tspan>
+    </text>
+    <rect width="290" height="166" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- ROW 2: Scale & Open-Ended (y=254, h=166) -->
+  <!-- Pattern 4: Supervisor + Workers -->
+  <g transform="translate(28, 254)" filter="url(#pat-shadow)">
+    <rect width="290" height="166" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 28 L 0 28 Z" fill="var(--diagram-warning-surface)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--diagram-warning-border)" stroke-width="1"/>
+    <circle cx="20" cy="14" r="9" fill="var(--diagram-warning)"/>
+    <text x="20" y="17.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">4</text>
+    <text x="36" y="18" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-amber-label)">Supervisor + Workers</text>
+
+    <!-- Graph -->
+    <line x1="130" y1="48" x2="82" y2="78" stroke="var(--diagram-warning)" stroke-width="1.8" marker-end="url(#arr-p-amb)"/>
+    <line x1="145" y1="53" x2="145" y2="75" stroke="var(--diagram-warning)" stroke-width="1.8" marker-end="url(#arr-p-amb)"/>
+    <line x1="160" y1="48" x2="208" y2="78" stroke="var(--diagram-warning)" stroke-width="1.8" marker-end="url(#arr-p-amb)"/>
+    <circle class="flow-packet" r="3" fill="var(--diagram-warning)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="2s" repeatCount="indefinite"/>
+      <animateMotion dur="2s" repeatCount="indefinite" path="M 145 44 L 74 84"/>
+    </circle>
+    <circle class="flow-packet" r="3" fill="var(--diagram-warning)" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.88;1" dur="2s" begin="0.7s" repeatCount="indefinite"/>
+      <animateMotion dur="2s" begin="0.7s" repeatCount="indefinite" path="M 145 44 L 216 84"/>
+    </circle>
+    <ellipse cx="145" cy="44" rx="22" ry="11" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="2"/>
+    <text x="145" y="47" class="font-mono" font-size="8" font-weight="800" fill="var(--diagram-amber-label)" text-anchor="middle">LEAD</text>
+    <circle cx="74" cy="84" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.8"/>
+    <circle cx="145" cy="84" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.8"/>
+    <circle cx="216" cy="84" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="1.8"/>
+
+    <text x="16" y="108" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Lead agent splits goal, delegates, joins results.</text>
+    <text x="16" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-emerald-label)">+ </tspan>
+      <tspan fill="var(--diagram-text-muted)">Most common pattern in production apps</tspan>
+    </text>
+    <text x="16" y="146" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-rose-label)">− </tspan>
+      <tspan fill="var(--diagram-text-muted)">More coordinator round-trips &amp; token cost</tspan>
+    </text>
+    <rect width="290" height="166" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pattern 5: Hierarchy -->
+  <g transform="translate(335, 254)" filter="url(#pat-shadow)">
+    <rect width="290" height="166" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 28 L 0 28 Z" fill="var(--diagram-indigo-surface)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--diagram-indigo-border)" stroke-width="1"/>
+    <circle cx="20" cy="14" r="9" fill="var(--diagram-indigo)"/>
+    <text x="20" y="17.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">5</text>
+    <text x="36" y="18" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-indigo-label)">Hierarchical Teams</text>
+
+    <!-- Graph -->
+    <line x1="145" y1="40" x2="100" y2="60" stroke="var(--diagram-indigo)" stroke-width="1.6" marker-end="url(#arr-p-ind)"/>
+    <line x1="145" y1="40" x2="190" y2="60" stroke="var(--diagram-indigo)" stroke-width="1.6" marker-end="url(#arr-p-ind)"/>
+    <line x1="95" y1="64" x2="66" y2="83" stroke="var(--diagram-indigo)" stroke-width="1.4" marker-end="url(#arr-p-ind)"/>
+    <line x1="95" y1="64" x2="122" y2="83" stroke="var(--diagram-indigo)" stroke-width="1.4" marker-end="url(#arr-p-ind)"/>
+    <line x1="195" y1="64" x2="168" y2="83" stroke="var(--diagram-indigo)" stroke-width="1.4" marker-end="url(#arr-p-ind)"/>
+    <line x1="195" y1="64" x2="224" y2="83" stroke="var(--diagram-indigo)" stroke-width="1.4" marker-end="url(#arr-p-ind)"/>
+
+    <circle cx="145" cy="40" r="8" fill="var(--diagram-indigo)"/>
+    <circle cx="95" cy="64" r="8" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo)" stroke-width="1.8"/>
+    <circle cx="195" cy="64" r="8" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo)" stroke-width="1.8"/>
+    <circle cx="64" cy="87" r="7" fill="var(--diagram-surface)" stroke="var(--diagram-indigo)" stroke-width="1.5"/>
+    <circle cx="124" cy="87" r="7" fill="var(--diagram-surface)" stroke="var(--diagram-indigo)" stroke-width="1.5"/>
+    <circle cx="166" cy="87" r="7" fill="var(--diagram-surface)" stroke="var(--diagram-indigo)" stroke-width="1.5"/>
+    <circle cx="226" cy="87" r="7" fill="var(--diagram-surface)" stroke="var(--diagram-indigo)" stroke-width="1.5"/>
+
+    <text x="16" y="108" class="font-sans" font-size="9.5" fill="var(--diagram-text)">Supervisors govern nested sub-supervisors.</text>
+    <text x="16" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-emerald-label)">+ </tspan>
+      <tspan fill="var(--diagram-text-muted)">Scales to large, multi-domain workflows</tspan>
+    </text>
+    <text x="16" y="146" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-rose-label)">− </tspan>
+      <tspan fill="var(--diagram-text-muted)">High latency and complex failure tracing</tspan>
+    </text>
+    <rect width="290" height="166" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pattern 6: Peer-to-Peer -->
+  <g transform="translate(642, 254)" filter="url(#pat-shadow)">
+    <rect width="290" height="166" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 28 L 0 28 Z" fill="var(--diagram-rose-surface)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--diagram-rose-border)" stroke-width="1"/>
+    <circle cx="20" cy="14" r="9" fill="var(--diagram-rose)"/>
+    <text x="20" y="17.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-rose-text)" text-anchor="middle">6</text>
+    <text x="36" y="18" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-rose-label)">Peer-to-Peer Handoff</text>
+
+    <!-- Graph -->
+    <g stroke="var(--diagram-rose)" stroke-width="1.6" opacity="0.8">
+      <line x1="92" y1="45" x2="198" y2="45"/>
+      <line x1="92" y1="85" x2="198" y2="85"/>
+      <line x1="92" y1="45" x2="92" y2="85"/>
+      <line x1="198" y1="45" x2="198" y2="85"/>
+      <line x1="92" y1="45" x2="198" y2="85"/>
+      <line x1="198" y1="45" x2="92" y2="85"/>
+    </g>
+    <circle cx="92" cy="45" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-rose)" stroke-width="1.8"/>
+    <circle cx="198" cy="45" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-rose)" stroke-width="1.8"/>
+    <circle cx="92" cy="85" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-rose)" stroke-width="1.8"/>
+    <circle cx="198" cy="85" r="10" fill="var(--diagram-surface)" stroke="var(--diagram-rose)" stroke-width="1.8"/>
+
+    <text x="16" y="108" class="font-sans" font-size="9.5" fill="var(--diagram-text)">No central boss; agents debate or hand off.</text>
+    <text x="16" y="128" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-emerald-label)">+ </tspan>
+      <tspan fill="var(--diagram-text-muted)">Effective for open-ended exploration</tspan>
+    </text>
+    <text x="16" y="146" class="font-sans" font-size="9.5">
+      <tspan font-weight="800" fill="var(--diagram-rose-label)">− </tspan>
+      <tspan fill="var(--diagram-text-muted)">Hard to bound; risks ping-pong loops</tspan>
+    </text>
+    <rect width="290" height="166" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+</svg>

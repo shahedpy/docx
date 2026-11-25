@@ -65,31 +65,38 @@ Follow this structured sequence to build hands-on mastery:
    perception-reasoning-action loops, the ReAct pattern, short-term and episodic memory,
    and human-in-the-loop safety controls.
 
-9. **Agent Protocols and Tool Connectivity:**
-   Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
-   function calling, Model Context Protocol (MCP) clients and servers, and permission sandboxes.
+9. **Agent Orchestration and Multi-Agent Workflows:**
+   Coordinate teams of specialized agents in :doc:`Agent Orchestration <agent_orchestration>`:
+   hub vs. mesh topologies, six work-routing patterns (sequential, parallel, router,
+   supervisor–worker, hierarchical, peer-to-peer), silent error mitigation, durable state,
+   spend caps, and incremental adoption.
 
-10. **Agentic, Adaptive, and Self-Correcting RAG:**
+10. **Agent Protocols and Tool Connectivity:**
+    Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
+    function calling, Model Context Protocol (MCP) clients and servers, Agent2Agent (A2A),
+    and permission sandboxes.
+
+11. **Agentic, Adaptive, and Self-Correcting RAG:**
     Combine multi-step agent reasoning, Adaptive routing, Corrective RAG (CRAG),
     Self-RAG reflection, and multi-hop retrieval in :doc:`Agentic RAG <agentic_rag>`.
 
-11. **AI Evaluation and Observability:**
+12. **AI Evaluation and Observability:**
     Measure and safeguard quality in :doc:`AI Evaluation and Observability <evaluation_and_observability>`:
     automated evaluation suites, LLM-as-a-judge rubrics, hallucination detection,
     and OpenTelemetry distributed tracing for latency (TTFT) and token spend.
 
-12. **Production Architecture and Deployment:**
+13. **Production Architecture and Deployment:**
     Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
     decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
     system design capacity planning, and engineering proof-of-work standards.
 
-13. **Local Model Runtimes and Serving:**
+14. **Local Model Runtimes and Serving:**
     Run and serve models on private hardware with :doc:`Ollama <ollama>`.
 
-14. **Tools and References:**
+15. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
-15. **Foundations and Systems Architecture:**
+16. **Foundations and Systems Architecture:**
     Master language model mechanics and enterprise system design in
     :doc:`Generative AI and LLM Foundations Guide <llm_foundations>`,
     covering the :ref:`13 Core LLM Foundations Topics <llm-foundations-13-questions>`
@@ -108,6 +115,7 @@ Follow this structured sequence to build hands-on mastery:
    vector_database/index
    production_rag/index
    agents
+   agent_orchestration
    agent_protocols/index
    agentic_rag
    evaluation_and_observability
