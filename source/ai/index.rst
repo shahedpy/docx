@@ -34,6 +34,7 @@ Follow this structured sequence to build hands-on mastery:
 3. **Core AI Engineering Concepts:**
    Master model mechanics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`:
    tokens, embeddings, self-attention, :doc:`deep learning pipelines <ai_engineering_concepts/deep_learning_pipeline>`,
+   :doc:`convolutional neural networks (CNNs) <ai_engineering_concepts/convolutional_neural_networks>`,
    :doc:`network resilience and Pydantic data contracts <ai_engineering_concepts/resilience_and_contracts>`,
    context window budgeting, and output reliability.
 

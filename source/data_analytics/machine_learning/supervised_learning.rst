@@ -1859,7 +1859,9 @@ Weights and biases are updated iteratively:
    w := w - \eta \frac{\partial \text{Loss}}{\partial w}
 
 Modern networks employ optimizers such as **AdamW** with adaptive learning
-rates, momentum, and decoupled weight decay regularization.
+rates, momentum, and decoupled weight decay regularization. For grid-structured
+data such as images where spatial locality and weight sharing are required, see
+:ref:`ai-convolutional-neural-networks`.
 
 Implementation Example
 ~~~~~~~~~~~~~~~~~~~~~~

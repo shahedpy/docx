@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="cnn-mech-title cnn-mech-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="cnn-mech-title">2D Convolution Kernel Arithmetic and Max Pooling Downsampling</title>
+  <desc id="cnn-mech-desc">Detailed numerical mechanics of a CNN: left panel shows 2D cross-correlation of a 5x5 input patch with a 3x3 Sobel vertical edge kernel producing a feature response; right panel shows 2x2 stride-2 max pooling downsampling a 4x4 matrix [[0,0,9,8],[0,2,9,4],[0,5,9,0],[0,7,9,0]] into [[2,9],[7,9]].</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F3E8FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6D28D9;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6D28D9;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F3E8FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 4 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-purple)" />
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="390" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="16" width="190" height="22" rx="5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="131" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle" letter-spacing="0.5">MATHEMATICAL MECHANICS</text>
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">2D Convolution Arithmetic and Max Pooling</text>
+    <text x="36" y="77" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Sliding kernels compute local weighted sums to detect edges; max pooling preserves dominant responses per 2×2 window.</text>
+  </g>
+
+  <!-- ==================== LEFT PANEL: 2D CONVOLUTION ==================== -->
+  <g id="panel-conv" filter="url(#shadow)">
+    <rect x="36" y="96" width="464" height="222" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 106 A 10 10 0 0 1 46 96 L 490 96 A 10 10 0 0 1 500 106 L 500 124 L 36 124 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="36" y1="124" x2="500" y2="124" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="52" y="114" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-purple)">2D CONVOLUTION (VERTICAL EDGE KERNEL K)</text>
+
+    <!-- Input 4x4 Patch I (x=54, y=144, cell=26x26 -> 104x104) -->
+    <g transform="translate(54, 144)">
+      <text x="52" y="-7" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Input Patch I (4×4)</text>
+      <!-- Vertical bright bar at col 2 (value 2) against 0 background -> vertical edge! -->
+      <rect x="0" y="0" width="52" height="104" fill="var(--diagram-surface-strong)" />
+      <rect x="52" y="0" width="26" height="104" fill="var(--diagram-accent-surface)" />
+      <rect x="78" y="0" width="26" height="104" fill="var(--diagram-surface-strong)" />
+      <!-- Active 3x3 Window (top-left 78x78) -->
+      <rect x="0" y="0" width="78" height="78" fill="var(--diagram-danger)" fill-opacity="0.10" stroke="var(--diagram-danger)" stroke-width="2" />
+      <!-- Grid lines -->
+      <path d="M 26 0 V 104 M 52 0 V 104 M 78 0 V 104 M 0 26 H 104 M 0 52 H 104 M 0 78 H 104" stroke="var(--diagram-border)" stroke-width="0.9" />
+      <rect width="104" height="104" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+      <!-- Numbers -->
+      <g font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" text-anchor="middle">
+        <text x="13" y="17" fill="var(--diagram-text-muted)">0</text><text x="39" y="17" fill="var(--diagram-text-muted)">0</text><text x="65" y="17" fill="var(--diagram-accent)">2</text><text x="91" y="17" fill="var(--diagram-text-muted)">0</text>
+        <text x="13" y="43" fill="var(--diagram-text-muted)">0</text><text x="39" y="43" fill="var(--diagram-text-muted)">0</text><text x="65" y="43" fill="var(--diagram-accent)">2</text><text x="91" y="43" fill="var(--diagram-text-muted)">0</text>
+        <text x="13" y="69" fill="var(--diagram-text-muted)">0</text><text x="39" y="69" fill="var(--diagram-text-muted)">0</text><text x="65" y="69" fill="var(--diagram-accent)">2</text><text x="91" y="69" fill="var(--diagram-text-muted)">0</text>
+        <text x="13" y="95" fill="var(--diagram-text-muted)">0</text><text x="39" y="95" fill="var(--diagram-text-muted)">0</text><text x="65" y="95" fill="var(--diagram-accent)">2</text><text x="91" y="95" fill="var(--diagram-text-muted)">0</text>
+      </g>
+    </g>
+
+    <!-- Multiply symbol -->
+    <text x="174" y="201" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">*</text>
+
+    <!-- 3x3 Sobel Kernel K (x=192, y=157, cell=26x26 -> 78x78) -->
+    <g transform="translate(192, 157)">
+      <text x="39" y="-9" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Kernel K (3×3)</text>
+      <rect width="78" height="78" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-purple)" stroke-width="1.5" />
+      <path d="M 26 0 V 78 M 52 0 V 78 M 0 26 H 78 M 0 52 H 78" stroke="var(--diagram-purple-border)" stroke-width="0.9" />
+      <g font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" text-anchor="middle">
+        <text x="13" y="17" fill="var(--diagram-danger)">-1</text><text x="39" y="17" fill="var(--diagram-text-muted)">0</text><text x="65" y="17" fill="var(--diagram-accent)">1</text>
+        <text x="13" y="43" fill="var(--diagram-danger)">-2</text><text x="39" y="43" fill="var(--diagram-text-muted)">0</text><text x="65" y="43" fill="var(--diagram-accent)">2</text>
+        <text x="13" y="69" fill="var(--diagram-danger)">-1</text><text x="39" y="69" fill="var(--diagram-text-muted)">0</text><text x="65" y="69" fill="var(--diagram-accent)">1</text>
+      </g>
+    </g>
+
+    <!-- Animated flow arrow: Kernel (x=274, y=196) -> Output (x=316, y=196) -->
+    <line x1="276" y1="196" x2="314" y2="196" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+    <circle r="3.5" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.1s" />
+      <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.1s" path="M 276 196 L 312 196" />
+    </circle>
+
+    <!-- Output Feature Map S (2x2 for 4x4 input with 3x3 kernel, stride 1, pad 0) -->
+    <g transform="translate(324, 166)">
+      <text x="30" y="-10" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Feature Map S</text>
+      <rect width="60" height="60" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.2" />
+      <rect x="0" y="0" width="30" height="30" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1.5" />
+      <line x1="30" y1="0" x2="30" y2="60" stroke="var(--diagram-border)" stroke-width="0.9" />
+      <line x1="0" y1="30" x2="60" y2="30" stroke="var(--diagram-border)" stroke-width="0.9" />
+      <g font-family="ui-monospace,monospace" font-size="11" font-weight="800" text-anchor="middle">
+        <text x="15" y="19" fill="var(--diagram-warning)">8</text>
+        <text x="45" y="19" fill="var(--diagram-text-muted)">0</text>
+        <text x="15" y="49" fill="var(--diagram-warning)">8</text>
+        <text x="45" y="49" fill="var(--diagram-text-muted)">0</text>
+      </g>
+    </g>
+
+    <!-- Calculation callout -->
+    <text x="438" y="182" font-family="ui-monospace,monospace" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="438" dy="0">0(-1)+0(0)+2(1)</tspan>
+      <tspan x="438" dy="13">+0(-2)+0(0)+2(2)</tspan>
+      <tspan x="438" dy="13">+0(-1)+0(0)+2(1)</tspan>
+      <tspan x="438" dy="15" font-weight="800" fill="var(--diagram-warning)">= 8 (edge!)</tspan>
+    </text>
+
+    <!-- Formula Pill inside Left Panel -->
+    <g transform="translate(54, 268)">
+      <rect width="428" height="34" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="214" y="21" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">S(i, j) = Σₘ Σₙ I(i + m, j + n) · K(m, n)</text>
+    </g>
+
+    <rect x="36" y="96" width="464" height="222" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== RIGHT PANEL: 2x2 MAX POOLING ==================== -->
+  <g id="panel-pool" filter="url(#shadow)">
+    <rect x="520" y="96" width="404" height="222" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 520 106 A 10 10 0 0 1 530 96 L 914 96 A 10 10 0 0 1 924 106 L 924 124 L 520 124 Z" fill="var(--diagram-success-surface)" />
+    <line x1="520" y1="124" x2="924" y2="124" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="536" y="114" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)">2×2 MAX POOLING (STRIDE = 2)</text>
+
+    <!-- 4x4 Input Activation Matrix (x=548, y=148, cell=26x26 -> 104x104) -->
+    <g transform="translate(548, 148)">
+      <text x="52" y="-8" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Feature Map (4×4)</text>
+      <!-- 4 Quadrants -->
+      <rect x="0" y="0" width="52" height="52" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.4" />
+      <rect x="52" y="0" width="52" height="52" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.4" />
+      <rect x="0" y="52" width="52" height="52" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1.4" />
+      <rect x="52" y="52" width="52" height="52" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.4" />
+      <!-- Sub-grid lines -->
+      <path d="M 26 0 V 104 M 78 0 V 104 M 0 26 H 104 M 0 78 H 104" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <!-- Values matching 01-video.mp4: [[0,0,9,8],[0,2,9,4],[0,5,9,0],[0,7,9,0]] -->
+      <g font-family="ui-monospace,monospace" font-size="11" text-anchor="middle">
+        <text x="13" y="17" fill="var(--diagram-text-muted)">0</text><text x="39" y="17" fill="var(--diagram-text-muted)">0</text>
+        <text x="65" y="17" font-weight="800" fill="var(--diagram-purple)">9</text><text x="91" y="17" fill="var(--diagram-text-muted)">8</text>
+
+        <text x="13" y="43" fill="var(--diagram-text-muted)">0</text><text x="39" y="43" font-weight="800" fill="var(--diagram-accent)">2</text>
+        <text x="65" y="43" fill="var(--diagram-text-muted)">9</text><text x="91" y="43" fill="var(--diagram-text-muted)">4</text>
+
+        <text x="13" y="69" fill="var(--diagram-text-muted)">0</text><text x="39" y="69" fill="var(--diagram-text-muted)">5</text>
+        <text x="65" y="69" font-weight="800" fill="var(--diagram-success)">9</text><text x="91" y="69" fill="var(--diagram-text-muted)">0</text>
+
+        <text x="13" y="95" fill="var(--diagram-text-muted)">0</text><text x="39" y="95" font-weight="800" fill="var(--diagram-warning)">7</text>
+        <text x="65" y="95" fill="var(--diagram-text-muted)">9</text><text x="91" y="95" fill="var(--diagram-text-muted)">0</text>
+      </g>
+    </g>
+
+    <!-- Animated Arrow (x=662 -> x=734, y=200) -->
+    <line x1="664" y1="200" x2="732" y2="200" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+    <text x="698" y="188" font-family="ui-monospace,monospace" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">max(·)</text>
+    <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.4s" />
+      <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 664 200 L 730 200" />
+    </circle>
+
+    <!-- 2x2 Pooled Output (x=746, y=166, cell=34x34 -> 68x68) -->
+    <g transform="translate(746, 166)">
+      <text x="34" y="-10" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Pooled (2×2)</text>
+      <rect x="0" y="0" width="34" height="34" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.4" />
+      <rect x="34" y="0" width="34" height="34" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.4" />
+      <rect x="0" y="34" width="34" height="34" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1.4" />
+      <rect x="34" y="34" width="34" height="34" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.4" />
+      <g font-family="ui-monospace,monospace" font-size="13" font-weight="800" text-anchor="middle">
+        <text x="17" y="22" fill="var(--diagram-accent)">2</text>
+        <text x="51" y="22" fill="var(--diagram-purple)">9</text>
+        <text x="17" y="56" fill="var(--diagram-warning)">7</text>
+        <text x="51" y="56" fill="var(--diagram-success)">9</text>
+      </g>
+    </g>
+
+    <!-- Right-side Pool Benefits -->
+    <text x="866" y="182" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="866" dy="0" font-weight="700" fill="var(--diagram-title)">4× Downsample</tspan>
+      <tspan x="866" dy="14">16 → 4 values</tspan>
+      <tspan x="866" dy="14">0 learnable</tspan>
+      <tspan x="866" dy="13">parameters</tspan>
+    </text>
+
+    <!-- Formula Pill inside Right Panel -->
+    <g transform="translate(548, 268)">
+      <rect width="348" height="34" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="174" y="21" font-family="ui-monospace,monospace" font-size="10" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">O = floor((W − K + 2P) / S) + 1</text>
+    </g>
+
+    <rect x="520" y="96" width="404" height="222" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM BANNER ==================== -->
+  <g id="bottom-banner" transform="translate(36, 330)">
+    <rect width="888" height="44" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="20" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5">
+      <tspan font-weight="750" fill="var(--diagram-purple)">Cross-Correlation Note:</tspan>
+      <tspan x="175" fill="var(--diagram-text)">Deep learning frameworks (PyTorch Conv2d) compute cross-correlation without flipping K; weights are learned via backprop.</tspan>
+    </text>
+    <text x="20" y="35" font-family="Inter,Arial,sans-serif" font-size="9.5">
+      <tspan font-weight="750" fill="var(--diagram-success)">Modern Alternative:</tspan>
+      <tspan x="175" fill="var(--diagram-text)">Strided convolutions (stride=2) and Global Average Pooling (GAP) often replace MaxPool + large Flatten heads.</tspan>
+    </text>
+  </g>
+</svg>

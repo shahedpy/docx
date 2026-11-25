@@ -1,0 +1,508 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-labelledby="cnn-pipe-title cnn-pipe-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="cnn-pipe-title">Convolutional Neural Network (CNN) Forward-Pass Architecture</title>
+  <desc id="cnn-pipe-desc">End-to-end convolutional neural network pipeline showing an input pixel grid with a 3x3 receptive field, convolution and ReLU feature maps, 2x2 max pooling, fully connected dense layers, and softmax class probabilities (Cat 95%, Dog 3%, Bird 2%).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F3E8FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --pixel-dark: #1E293B;
+        --pixel-mid: #94A3B8;
+        --pixel-light: #E2E8F0;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #6D28D9;
+          --diagram-danger: #F87171;
+          --diagram-danger-surface: #450A0A;
+          --pixel-dark: #CBD5E1;
+          --pixel-mid: #64748B;
+          --pixel-light: #0F172A;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #6D28D9;
+        --diagram-danger: #F87171;
+        --diagram-danger-surface: #450A0A;
+        --pixel-dark: #CBD5E1;
+        --pixel-mid: #64748B;
+        --pixel-light: #0F172A;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F3E8FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-danger: #DC2626;
+        --diagram-danger-surface: #FEF2F2;
+        --pixel-dark: #1E293B;
+        --pixel-mid: #94A3B8;
+        --pixel-light: #E2E8F0;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+
+      .flow-stream {
+        stroke-dasharray: 4 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -16; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-purple)" />
+    </marker>
+    <marker id="arr-warning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-warning)" />
+    </marker>
+    <marker id="arr-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="960" height="410" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-group">
+    <rect x="36" y="16" width="232" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="152" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle" letter-spacing="0.5">SPATIAL FEATURE EXTRACTION</text>
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="var(--diagram-title)">Convolutional Neural Network (CNN) Forward Pass</text>
+    <text x="36" y="77" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="400" fill="var(--diagram-text-muted)">Shared sliding kernels extract local edges into feature maps, pooling downsamples spatial resolution, and dense layers classify.</text>
+  </g>
+
+  <!-- FLOW CONNECTORS (Declared before cards so moving packets pass behind card borders) -->
+  <!-- Stage 1 (x=182) -> Stage 2 (x=208) -->
+  <line x1="182" y1="211" x2="206" y2="211" stroke="var(--diagram-accent)" stroke-width="2" class="flow-stream" marker-end="url(#arr-accent)" />
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.0s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.0s" path="M 182 211 L 204 211" />
+  </circle>
+
+  <!-- Stage 2 (x=378) -> Stage 3 (x=404) -->
+  <line x1="378" y1="211" x2="402" y2="211" stroke="var(--diagram-purple)" stroke-width="2" class="flow-stream" marker-end="url(#arr-purple)" />
+  <circle r="3.5" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="0.6s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.6s" path="M 378 211 L 400 211" />
+  </circle>
+
+  <!-- Stage 3 (x=550) -> Stage 4 (x=576) -->
+  <line x1="550" y1="211" x2="574" y2="211" stroke="var(--diagram-warning)" stroke-width="2" class="flow-stream" marker-end="url(#arr-warning)" />
+  <circle r="3.5" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.2s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.2s" path="M 550 211 L 572 211" />
+  </circle>
+
+  <!-- Stage 4 (x=740) -> Stage 5 (x=766) -->
+  <line x1="740" y1="211" x2="764" y2="211" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-success)" />
+  <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <set attributeName="opacity" to="1" begin="1.8s" />
+    <animateMotion dur="2.4s" repeatCount="indefinite" begin="1.8s" path="M 740 211 L 762 211" />
+  </circle>
+
+  <!-- ==================== STAGE 1: INPUT PIXEL TENSOR ==================== -->
+  <g id="stage-input" filter="url(#shadow)">
+    <rect x="36" y="98" width="146" height="226" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 108 A 10 10 0 0 1 46 98 L 172 98 A 10 10 0 0 1 182 108 L 182 126 L 36 126 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="36" y1="126" x2="182" y2="126" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="109" y="116" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-accent)" text-anchor="middle">1. INPUT TENSOR</text>
+
+    <!-- 9x9 Pixelated Cat Grid (72x72 at x=73, y=138, cell=8x8) -->
+    <g transform="translate(73, 138)">
+      <rect width="72" height="72" fill="var(--pixel-light)" stroke="var(--diagram-border)" stroke-width="1" />
+      <!-- Cat ears & head pixels -->
+      <rect x="8" y="8" width="8" height="8" fill="var(--pixel-dark)" />
+      <rect x="56" y="8" width="8" height="8" fill="var(--pixel-dark)" />
+      <rect x="8" y="16" width="16" height="8" fill="var(--pixel-dark)" />
+      <rect x="48" y="16" width="16" height="8" fill="var(--pixel-dark)" />
+      <rect x="8" y="24" width="56" height="8" fill="var(--pixel-dark)" />
+      <rect x="8" y="32" width="8" height="8" fill="var(--pixel-dark)" />
+      <rect x="24" y="32" width="24" height="8" fill="var(--pixel-dark)" />
+      <rect x="56" y="32" width="8" height="8" fill="var(--pixel-dark)" />
+      <!-- Eyes -->
+      <rect x="16" y="32" width="8" height="8" fill="var(--diagram-accent)" />
+      <rect x="48" y="32" width="8" height="8" fill="var(--diagram-accent)" />
+      <!-- Cheeks & Nose -->
+      <rect x="8" y="40" width="24" height="8" fill="var(--pixel-dark)" />
+      <rect x="32" y="40" width="8" height="8" fill="var(--pixel-mid)" />
+      <rect x="40" y="40" width="24" height="8" fill="var(--pixel-dark)" />
+      <!-- Chin -->
+      <rect x="16" y="48" width="40" height="8" fill="var(--pixel-dark)" />
+      <rect x="24" y="56" width="24" height="8" fill="var(--pixel-dark)" />
+      <!-- Grid lines -->
+      <path d="M 8 0 V 72 M 16 0 V 72 M 24 0 V 72 M 32 0 V 72 M 40 0 V 72 M 48 0 V 72 M 56 0 V 72 M 64 0 V 72 M 0 8 H 72 M 0 16 H 72 M 0 24 H 72 M 0 32 H 72 M 0 40 H 72 M 0 48 H 72 M 0 56 H 72 M 0 64 H 72" stroke="var(--diagram-surface)" stroke-width="0.6" opacity="0.55" />
+      <!-- Highlighted 3x3 Receptive Field Window -->
+      <rect x="0" y="0" width="24" height="24" fill="var(--diagram-danger)" fill-opacity="0.18" stroke="var(--diagram-danger)" stroke-width="1.8" />
+    </g>
+
+    <!-- Shape Pill -->
+    <g transform="translate(56, 224)">
+      <rect width="106" height="22" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="53" y="15" font-family="ui-monospace,monospace" font-size="9.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">H × W × C</text>
+    </g>
+
+    <text x="109" y="268" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="109" dy="0">Pixel intensity matrix</tspan>
+      <tspan x="109" dy="13">with 3×3 local receptive</tspan>
+      <tspan x="109" dy="13">field sliding window</tspan>
+    </text>
+
+    <rect x="36" y="98" width="146" height="226" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STAGE 2: CONVOLUTION & FEATURE MAPS ==================== -->
+  <g id="stage-conv" filter="url(#shadow)">
+    <rect x="208" y="98" width="170" height="226" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 208 108 A 10 10 0 0 1 218 98 L 368 98 A 10 10 0 0 1 378 108 L 378 126 L 208 126 Z" fill="var(--diagram-purple-surface)" />
+    <line x1="208" y1="126" x2="378" y2="126" stroke="var(--diagram-purple-border)" stroke-width="1" />
+    <text x="293" y="116" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-purple)" text-anchor="middle">2. CONVOLUTION + RELU</text>
+
+    <!-- 3x3 Kernel Matrix K -->
+    <g transform="translate(222, 148)">
+      <rect width="48" height="48" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-purple)" stroke-width="1.2" />
+      <line x1="16" y1="0" x2="16" y2="48" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <line x1="32" y1="0" x2="32" y2="48" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <line x1="0" y1="16" x2="48" y2="16" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <line x1="0" y1="32" x2="48" y2="32" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <text x="8" y="12" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">-1</text>
+      <text x="24" y="12" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">0</text>
+      <text x="40" y="12" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1</text>
+      <text x="8" y="28" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">-2</text>
+      <text x="24" y="28" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">0</text>
+      <text x="40" y="28" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">2</text>
+      <text x="8" y="44" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-text)" text-anchor="middle">-1</text>
+      <text x="24" y="44" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">0</text>
+      <text x="40" y="44" font-family="ui-monospace,monospace" font-size="7.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1</text>
+      <text x="24" y="66" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">Kernel K</text>
+    </g>
+
+    <!-- Local Arrow -->
+    <line x1="274" y1="172" x2="294" y2="172" stroke="var(--diagram-purple)" stroke-width="1.6" marker-end="url(#arr-purple)" />
+
+    <!-- Stacked Feature Maps (3 sheets) -->
+    <g transform="translate(300, 140)">
+      <rect x="14" y="0" width="48" height="48" rx="3" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple-border)" stroke-width="1.1" />
+      <rect x="7" y="7" width="48" height="48" rx="3" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.1" />
+      <rect x="0" y="14" width="48" height="48" rx="3" fill="var(--diagram-surface-strong)" stroke="var(--diagram-purple)" stroke-width="1.3" />
+      <!-- Stylized vertical edge activation trace inside front map -->
+      <path d="M 10 22 L 10 48 M 38 22 L 38 48 M 16 32 L 22 32 M 26 32 L 32 32" stroke="var(--diagram-warning)" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M 10 22 L 18 18 L 24 24 L 30 18 L 38 22" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="28" y="74" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Feature Maps</text>
+    </g>
+
+    <!-- Formula Pill -->
+    <g transform="translate(222, 224)">
+      <rect width="142" height="22" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="71" y="15" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">ReLU(I * K + b)</text>
+    </g>
+
+    <text x="293" y="268" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="293" dy="0">F shared kernels produce</tspan>
+      <tspan x="293" dy="13">stacked activation maps</tspan>
+      <tspan x="293" dy="13">highlighting edges &amp; motifs</tspan>
+    </text>
+
+    <rect x="208" y="98" width="170" height="226" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STAGE 3: SPATIAL POOLING ==================== -->
+  <g id="stage-pool" filter="url(#shadow)">
+    <rect x="404" y="98" width="146" height="226" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 404 108 A 10 10 0 0 1 414 98 L 540 98 A 10 10 0 0 1 550 108 L 550 126 L 404 126 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="404" y1="126" x2="550" y2="126" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="477" y="116" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-warning)" text-anchor="middle">3. MAX POOLING</text>
+
+    <!-- 4x4 grid downsampling to 2x2 -->
+    <g transform="translate(420, 148)">
+      <!-- 4 quadrants in 4x4 (total 48x48, each cell 12x12) -->
+      <rect x="0" y="0" width="24" height="24" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+      <rect x="24" y="0" width="24" height="24" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
+      <rect x="0" y="24" width="24" height="24" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1" />
+      <rect x="24" y="24" width="24" height="24" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1" />
+      <line x1="12" y1="0" x2="12" y2="48" stroke="var(--diagram-border)" stroke-width="0.6" />
+      <line x1="36" y1="0" x2="36" y2="48" stroke="var(--diagram-border)" stroke-width="0.6" />
+      <line x1="0" y1="12" x2="48" y2="12" stroke="var(--diagram-border)" stroke-width="0.6" />
+      <line x1="0" y1="36" x2="48" y2="36" stroke="var(--diagram-border)" stroke-width="0.6" />
+      <text x="24" y="61" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--diagram-text-muted)" text-anchor="middle">4 × 4</text>
+    </g>
+
+    <line x1="474" y1="172" x2="494" y2="172" stroke="var(--diagram-warning)" stroke-width="1.6" marker-end="url(#arr-warning)" />
+
+    <g transform="translate(500, 158)">
+      <rect x="0" y="0" width="14" height="14" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1" />
+      <rect x="14" y="0" width="14" height="14" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1" />
+      <rect x="0" y="14" width="14" height="14" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning)" stroke-width="1" />
+      <rect x="14" y="14" width="14" height="14" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1" />
+      <text x="7" y="10" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">2</text>
+      <text x="21" y="10" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--diagram-purple)" text-anchor="middle">9</text>
+      <text x="7" y="24" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">7</text>
+      <text x="21" y="24" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">9</text>
+      <text x="14" y="42" font-family="ui-monospace,monospace" font-size="8" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">2 × 2</text>
+    </g>
+
+    <!-- Pool Pill -->
+    <g transform="translate(420, 224)">
+      <rect width="114" height="22" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="57" y="15" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">2×2, stride 2</text>
+    </g>
+
+    <text x="477" y="268" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="477" dy="0">Retains peak activations,</tspan>
+      <tspan x="477" dy="13">cuts spatial size by 75%,</tspan>
+      <tspan x="477" dy="13">adds shift invariance</tspan>
+    </text>
+
+    <rect x="404" y="98" width="146" height="226" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STAGE 4: FULLY CONNECTED ==================== -->
+  <g id="stage-fc" filter="url(#shadow)">
+    <rect x="576" y="98" width="164" height="226" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 576 108 A 10 10 0 0 1 586 98 L 730 98 A 10 10 0 0 1 740 108 L 740 126 L 576 126 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="576" y1="126" x2="740" y2="126" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="658" y="116" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">4. FULLY CONNECTED</text>
+
+    <!-- Dense MLP Graph -->
+    <g transform="translate(596, 138)">
+      <!-- Connections Layer 1 (x=14) -> Layer 2 (x=62) -->
+      <g stroke="var(--diagram-border)" stroke-width="1" opacity="0.75">
+        <line x1="14" y1="8" x2="62" y2="16" />
+        <line x1="14" y1="8" x2="62" y2="34" />
+        <line x1="14" y1="8" x2="62" y2="52" />
+        <line x1="14" y1="24" x2="62" y2="16" />
+        <line x1="14" y1="24" x2="62" y2="34" />
+        <line x1="14" y1="24" x2="62" y2="52" />
+        <line x1="14" y1="40" x2="62" y2="16" />
+        <line x1="14" y1="40" x2="62" y2="34" />
+        <line x1="14" y1="40" x2="62" y2="52" />
+        <line x1="14" y1="56" x2="62" y2="16" />
+        <line x1="14" y1="56" x2="62" y2="34" />
+        <line x1="14" y1="56" x2="62" y2="52" />
+        <line x1="14" y1="72" x2="62" y2="34" />
+        <line x1="14" y1="72" x2="62" y2="52" />
+        <line x1="14" y1="72" x2="62" y2="68" />
+        <line x1="14" y1="56" x2="62" y2="68" />
+        <line x1="14" y1="40" x2="62" y2="68" />
+      </g>
+      <!-- Connections Layer 2 (x=62) -> Layer 3 (x=110) -->
+      <g stroke="var(--diagram-accent)" stroke-width="1.1" opacity="0.65">
+        <line x1="62" y1="16" x2="110" y2="20" />
+        <line x1="62" y1="16" x2="110" y2="40" />
+        <line x1="62" y1="16" x2="110" y2="60" />
+        <line x1="62" y1="34" x2="110" y2="20" />
+        <line x1="62" y1="34" x2="110" y2="40" />
+        <line x1="62" y1="34" x2="110" y2="60" />
+        <line x1="62" y1="52" x2="110" y2="20" />
+        <line x1="62" y1="52" x2="110" y2="40" />
+        <line x1="62" y1="52" x2="110" y2="60" />
+        <line x1="62" y1="68" x2="110" y2="20" />
+        <line x1="62" y1="68" x2="110" y2="40" />
+        <line x1="62" y1="68" x2="110" y2="60" />
+      </g>
+      <!-- Flatten Nodes -->
+      <circle cx="14" cy="8" r="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.3" />
+      <circle cx="14" cy="24" r="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.3" />
+      <circle cx="14" cy="40" r="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.3" />
+      <circle cx="14" cy="56" r="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.3" />
+      <circle cx="14" cy="72" r="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent)" stroke-width="1.3" />
+      <!-- Hidden Nodes -->
+      <circle cx="62" cy="16" r="5.5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.3" />
+      <circle cx="62" cy="34" r="5.5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.3" />
+      <circle cx="62" cy="52" r="5.5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.3" />
+      <circle cx="62" cy="68" r="5.5" fill="var(--diagram-purple-surface)" stroke="var(--diagram-purple)" stroke-width="1.3" />
+      <!-- Logit Nodes -->
+      <circle cx="110" cy="20" r="5.5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success)" stroke-width="1.4" />
+      <circle cx="110" cy="40" r="5.5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.3" />
+      <circle cx="110" cy="60" r="5.5" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.3" />
+    </g>
+
+    <!-- Pill -->
+    <g transform="translate(596, 224)">
+      <rect width="124" height="22" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="62" y="15" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">z = W·x + b</text>
+    </g>
+
+    <text x="658" y="268" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="658" dy="0">Flattens spatial maps</tspan>
+      <tspan x="658" dy="13">and combines global</tspan>
+      <tspan x="658" dy="13">features into class logits</tspan>
+    </text>
+
+    <rect x="576" y="98" width="164" height="226" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== STAGE 5: SOFTMAX OUTPUT ==================== -->
+  <g id="stage-output" filter="url(#shadow)">
+    <rect x="766" y="98" width="158" height="226" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 766 108 A 10 10 0 0 1 776 98 L 914 98 A 10 10 0 0 1 924 108 L 924 126 L 766 126 Z" fill="var(--diagram-success-surface)" />
+    <line x1="766" y1="126" x2="924" y2="126" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="845" y="116" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="middle">5. SOFTMAX OUTPUT</text>
+
+    <!-- Class Probability Bars -->
+    <g transform="translate(780, 140)">
+      <!-- Cat 95% -->
+      <text x="0" y="10" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Cat</text>
+      <text x="130" y="10" font-family="ui-monospace,monospace" font-size="9.5" font-weight="750" fill="var(--diagram-success)" text-anchor="end">95%</text>
+      <rect x="0" y="14" width="130" height="9" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <rect x="0" y="14" width="123" height="9" rx="4" fill="var(--diagram-success)" />
+
+      <!-- Dog 3% -->
+      <text x="0" y="38" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">Dog</text>
+      <text x="130" y="38" font-family="ui-monospace,monospace" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">3%</text>
+      <rect x="0" y="42" width="130" height="9" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <rect x="0" y="42" width="7" height="9" rx="3" fill="var(--diagram-accent)" />
+
+      <!-- Bird 2% -->
+      <text x="0" y="66" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)">Bird</text>
+      <text x="130" y="66" font-family="ui-monospace,monospace" font-size="9.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">2%</text>
+      <rect x="0" y="70" width="130" height="9" rx="4" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="0.8" />
+      <rect x="0" y="70" width="5" height="9" rx="2.5" fill="var(--diagram-purple)" />
+    </g>
+
+    <!-- Softmax Pill -->
+    <g transform="translate(784, 224)">
+      <rect width="122" height="22" rx="4" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="61" y="15" font-family="ui-monospace,monospace" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">softmax(z)</text>
+    </g>
+
+    <text x="845" y="268" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="845" dy="0">Normalizes logits into</tspan>
+      <tspan x="845" dy="13">a calibrated probability</tspan>
+      <tspan x="845" dy="13">distribution summing to 1</tspan>
+    </text>
+
+    <rect x="766" y="98" width="158" height="226" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== BOTTOM SUMMARY BANNER ==================== -->
+  <g id="bottom-banner" transform="translate(36, 338)">
+    <rect width="888" height="56" rx="8" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="20" y="22" font-family="Inter,Arial,sans-serif" font-size="10">
+      <tspan font-weight="750" fill="var(--diagram-title)">Inductive Bias:</tspan>
+      <tspan x="150" fill="var(--diagram-text)">Local connectivity and weight sharing give CNNs translation equivariance with far fewer weights than dense MLPs.</tspan>
+    </text>
+    <text x="20" y="42" font-family="Inter,Arial,sans-serif" font-size="10">
+      <tspan font-weight="750" fill="var(--diagram-accent)">Feature Hierarchy:</tspan>
+      <tspan x="150" fill="var(--diagram-text)">Stacked Conv + Pool blocks compose low-level edges into textures, object parts, and global semantic classes.</tspan>
+    </text>
+  </g>
+</svg>

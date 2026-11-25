@@ -184,7 +184,9 @@ In a deep convolutional or transformer-based network:
 
 Feature representations are discovered end-to-end via gradient descent and
 backpropagation, minimizing prediction loss across millions or billions of
-parameters.
+parameters. For a detailed walkthrough of convolutional kernels, feature maps,
+spatial pooling, and PyTorch implementation, see
+:doc:`ai_engineering_concepts/convolutional_neural_networks`.
 
 Key Characteristics and Trade-offs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
