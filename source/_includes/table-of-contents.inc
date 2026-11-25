@@ -175,6 +175,8 @@ Reference and further reading
 
 - :doc:`Artificial Intelligence Curriculum <ai/index>`:
   a progressive curriculum from software foundations to token unit economics, grounded RAG with evaluation, and cloud deployment.
+- :doc:`AI Engineering Terms and Core Vocabulary <ai/ai_engineering_terms>`:
+  quick-reference glossary across model architecture, inference, retrieval, agents, protocols, evaluation, safety, and gateway routing.
 - :doc:`Generative AI and LLM Systems Architecture <ai/llm_foundations>`:
   13 foundational architectural topics (tokens, context window, embeddings, transformers, 5-stage inference, MCP, agents, guardrails) alongside senior engineering pillars and production triage.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`system design core concepts <system_analysis_and_design/system_design_concepts>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:

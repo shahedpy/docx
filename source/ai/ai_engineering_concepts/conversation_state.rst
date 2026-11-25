@@ -55,9 +55,37 @@ Common strategies
 * **Summary:** Compress older turns into a shorter note and keep recent turns.
   Summaries save space but can omit or distort details; keep source records when
   exact history matters.
-* **Prompt caching:** Some providers can reuse processing for repeated prompt
-  prefixes. Eligibility, latency effects, and pricing vary; check current
-  provider documentation and measure the workload.
+* .. _ai-prompt-caching:
+
+  **Prompt caching:** Some providers reuse KV-cache state for repeated prompt
+  prefixes (such as long system instructions, tool schemas, or shared reference
+  documents). Eligibility, minimum prefix lengths, latency reductions, and
+  pricing vary by provider; check current provider documentation and measure on
+  the target workload. See :ref:`genai-pillar-production` for prefix-caching
+  mechanics.
+
+.. _ai-context-compaction:
+
+Context Compaction
+------------------
+
+**Context compaction** is an active context-management operation used in
+long-horizon agents and multi-turn workflows to reclaim context-window capacity
+before hitting token limits or suffering attention degradation. Unlike blind
+truncation (which silently drops older messages), compaction summarizes completed
+reasoning steps, prunes verbose tool outputs (such as large file reads, test
+logs, or search payloads), and retains a structured checkpoint of active state.
+
+Effective compaction preserves critical execution invariants:
+
+* **Pin durable constraints:** Keep system rules, the primary user goal, active
+  file paths, schema contracts, and unresolved errors intact rather than
+  compressing them away.
+* **Compact tool noise aggressively:** Replace raw multi-kilobyte command outputs
+  or old search dumps with concise summaries of what was observed and verified.
+* **Preserve auditability:** Store the uncompacted transcript in durable
+  application logs or session storage before replacing active context, so
+  engineers or sub-workflows can still inspect exact history.
 
 Related topics
 --------------

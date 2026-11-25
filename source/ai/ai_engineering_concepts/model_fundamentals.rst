@@ -255,3 +255,85 @@ Transformer Use Cases
 * Autoregressive generative modeling and Large Language Models (LLMs).
 * Long-range document summarization, question answering, and contextual reasoning.
 * Multimodal representation tasks including vision transformers (ViT) and speech processing.
+
+.. _ai-small-language-models:
+
+Small Language Models (SLMs)
+----------------------------
+
+A **Small Language Model (SLM)** is a compact language model—typically ranging from
+roughly 1 billion to 10 billion parameters—designed to run efficiently on local
+hardware, edge devices, or low-cost inference servers. Rather than competing with
+frontier models on broad encyclopedic recall, SLMs trade parameter scale for low
+latency, predictable unit economics, and data locality.
+
+* **Deployment footprint:** With 4-bit quantization, a 3B–8B SLM often fits in
+  2–6 GB of RAM or VRAM, enabling local execution on developer laptops via
+  :doc:`../ollama` or low-cost single-GPU API clusters.
+* **How SLMs reach production quality:** Compact models achieve strong accuracy on
+  narrow workflows through curated pretraining datasets,
+  :ref:`knowledge distillation <ai-model-distillation>` from larger teacher models,
+  and task-specific :ref:`LoRA fine-tuning <concept-lora>`.
+* **Best-fit workloads:** Classification, structured entity extraction, routing,
+  summarization, autocomplete, and privacy-sensitive offline processing. Reserve
+  larger frontier models for open-ended synthesis and complex multi-step planning.
+
+.. _ai-reasoning-models:
+
+Reasoning Models and Test-Time Compute
+--------------------------------------
+
+A **reasoning model** is trained—typically using reinforcement learning over
+verifiable tasks such as mathematics, code execution, and formal logic—to
+allocate extra **test-time compute** before producing its final answer. Instead of
+emitting a direct answer in one pass, the model generates an extended sequence of
+intermediate reasoning tokens to decompose the problem, test hypotheses, and
+catch contradictions.
+
+* **Latency and cost profile:** Intermediate reasoning tokens count toward
+  generation time and billed output tokens, increasing :ref:`TTFT <genai-pillar-production>`
+  and per-request cost compared to standard instruction-tuned models.
+* **Configurable reasoning effort:** Many reasoning APIs expose a reasoning-effort
+  or thinking-budget parameter so applications can scale compute per task.
+* **Routing guidance:** Use reasoning models for multi-step debugging, complex
+  architectural analysis, code migration, and constraint satisfaction. Route
+  simple lookups, formatting, and latency-sensitive chat turns to fast standard
+  or small language models via a :ref:`model router <llm-gateway>`.
+
+.. _ai-inference-and-speculative-decoding:
+
+Inference and Speculative Decoding
+----------------------------------
+
+**Inference** is the runtime execution of a trained model to compute an output
+from new input, without updating model weights. In autoregressive language models,
+inference consists of a compute-bound **prefill** phase (processing all input
+prompt tokens in parallel to populate the :ref:`KV cache <concept-kv-cache>`)
+followed by a memory-bandwidth-bound **decode** phase (generating one output
+token per forward pass).
+
+Because loading billions of model weights from GPU high-bandwidth memory for each
+single generated token limits decode throughput, production serving engines use
+**speculative decoding** to generate multiple tokens per verification step:
+
+1. **Draft:** A small, fast **draft model** (or lightweight draft head)
+   autoregressively proposes :math:`K` candidate continuation tokens at low cost.
+2. **Verify in parallel:** The larger **target model** scores all :math:`K`
+   proposed tokens simultaneously in a single parallel forward pass—similar in
+   cost to one verification step rather than :math:`K` sequential passes.
+3. **Accept or resample:** Matching tokens are accepted immediately. At the
+   first mismatch, the token is resampled from an adjusted target distribution
+   and the remaining draft suffix is discarded.
+
+Speculative decoding is **mathematically lossless**: the resulting token
+distribution matches running the target model alone, while often delivering a
+2× to 3× decode speedup when the draft model achieves a high acceptance rate
+(such as in code completion, structured extraction, and grounded summarization).
+
+Related Topics
+--------------
+
+* :doc:`quantization` covers 4-bit and 8-bit weight compression for compact serving.
+* :doc:`distillation` covers training compact student models from larger teachers.
+* :doc:`conversation_state` covers context windows, prompt caching, and compaction.
+* :doc:`../production_deployment` covers vLLM, continuous batching, and GPU sizing.

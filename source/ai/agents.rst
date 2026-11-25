@@ -374,6 +374,7 @@ Several model concepts affect agent behavior:
   instead of assuming one model or setting works best for every task.
 
 .. _ai-agent-prompts:
+.. _ai-context-engineering:
 
 System prompt and context engineering
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -560,6 +561,73 @@ Use multi-agent designs selectively:
 For cross-service discovery and task exchange between independently operated
 agents, see :ref:`ai-protocol-agent2agent`. For multi-agent retrieval across
 external knowledge sources, see :doc:`agentic_rag`.
+
+.. _ai-agentic-coding:
+
+Agentic coding
+~~~~~~~~~~~~~~
+
+**Agentic coding** applies an autonomous tool loop to software engineering tasks:
+an agent inspects a repository, plans edits, writes code across files, executes
+tests or linters, reads failure tracebacks, and iterates until checks pass or a
+limit is reached.
+
+A reliable coding-agent loop relies on deterministic feedback rather than raw
+generation alone:
+
+* **Repository discovery:** Search symbols, read targeted file slices, and check
+  configuration or dependency manifests before proposing edits.
+* **Edit–run–verify cycle:** Apply incremental patches, run unit tests, type
+  checkers, and build commands, and diagnose concrete compiler or assertion
+  failures rather than guessing fixes.
+* **Diff inspection and scoping:** Keep changes minimal, preserve existing
+  conventions, and require human review or CI checks before merging.
+
+.. _ai-computer-use:
+
+Computer use agents
+~~~~~~~~~~~~~~~~~~~
+
+**Computer use** enables an agent to operate graphical desktop or browser
+applications directly by observing rendered screenshots (or accessibility trees)
+and emitting low-level UI actions such as pointer clicks, text entry, keyboard
+shortcuts, and scrolling.
+
+Because GUI environments lack the typed contracts of APIs or MCP servers,
+computer-use agents require stricter runtime controls:
+
+* **Visual grounding and verification:** After each UI action, capture a fresh
+  screenshot to confirm that focus, navigation, or form state changed as intended.
+* **Prefer structured interfaces when available:** Use APIs, CLI tools, or
+  :ref:`MCP servers <ai-protocol-mcp>` for reliability and speed; fall back to
+  computer use only when a legacy interface exposes no programmatic API.
+* **Indirect prompt injection and blast radius:** Unverified web pages or
+  documents on screen can contain adversarial instructions aimed at hijacking the
+  agent's cursor. Run computer-use sessions in isolated environments and require
+  :ref:`human-in-the-loop <ai-human-in-the-loop>` approval for purchases, logins,
+  and destructive actions.
+
+.. _ai-agent-sandboxing:
+
+Execution sandboxes
+~~~~~~~~~~~~~~~~~~~
+
+A **sandbox** is an isolated execution boundary—such as a container, microVM
+(for example, Firecracker), gVisor runtime, or WebAssembly isolate—where an
+agent runs generated code, shell commands, or untrusted tools without risking
+the host operating system, private networks, or production data.
+
+Production agent sandboxes enforce defense-in-depth controls:
+
+* **Filesystem isolation:** Mount only the scoped workspace directory; block
+  access to host credentials, SSH keys, and unrelated system paths.
+* **Network egress controls:** Disable outbound internet access by default or
+  restrict connections to an explicit allowlist of approved endpoints.
+* **Resource and time quotas:** Enforce CPU, memory, disk, and wall-clock
+  timeouts so runaway loops or fork bombs terminate cleanly.
+* **Secret separation:** Keep production API keys and database credentials in the
+  trusted host or proxy layer rather than exposing them inside the sandboxed
+  environment.
 
 .. legacy-anchor:: where-agents-are-used
 

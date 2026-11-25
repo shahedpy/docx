@@ -38,6 +38,7 @@ machine learning, :doc:`data and model training pipelines <data_analytics/machin
 and model evaluation.
 The AI learning path introduces :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
 alongside the :doc:`8 core AI concepts and model mechanisms <ai/core_ai_concepts>`,
+the :doc:`AI engineering terms reference <ai/ai_engineering_terms>`,
 the sequential :doc:`AI Learning Path <ai/index>`,
 :doc:`practical prompting <ai/prompt_engineering>`,
 :doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,

@@ -27,7 +27,9 @@ Follow this structured sequence to build hands-on mastery:
    Master the 8 fundamental concepts that govern how models compute, remember, and act in
    :doc:`Core AI Concepts and Model Mechanisms <core_ai_concepts>`: self-attention,
    KV caching, temperature sampling, Mixture of Experts (MoE), weight quantization,
-   LoRA, knowledge distillation, and the agent harness runtime.
+   LoRA, knowledge distillation, and the agent harness runtime. Use
+   :doc:`AI Engineering Terms and Core Vocabulary <ai_engineering_terms>` as a
+   quick-reference glossary across all layers.
 
 3. **Core AI Engineering Concepts:**
    Master model mechanics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`:
@@ -98,6 +100,7 @@ Follow this structured sequence to build hands-on mastery:
 
    ai_paradigms
    core_ai_concepts
+   ai_engineering_terms
    ai_engineering_concepts/index
    prompt_engineering
    practical_ai_workflows
