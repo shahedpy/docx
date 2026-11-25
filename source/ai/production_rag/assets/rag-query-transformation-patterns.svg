@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Query Transformation Patterns in Advanced RAG</title>
+  <desc id="desc">Five query transformation architectures—Query Rewriting, Multi-Query with RAG Fusion, Query Decomposition, Step-Back Prompting, and HyDE—transforming user questions prior to vector and hybrid search.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-qt" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-qt-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-qt-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-indigo)" />
+    </marker>
+    <marker id="arr-qt-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arr-qt-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-warning)" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="430" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-qt">
+    <rect x="36" y="16" width="224" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="148" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5" fill="var(--diagram-sky-label)" text-anchor="middle">PRE-RETRIEVAL OPTIMIZATION</text>
+
+    <rect x="706" y="16" width="218" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="815" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-indigo-label)" text-anchor="middle">Bridge Query-to-Corpus Mismatch</text>
+
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">Five Query Transformation Pipelines in RAG</text>
+    <text x="36" y="76" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Reshape ambiguous, multi-part, or brief queries before embedding to maximize first-stage retrieval recall.</text>
+  </g>
+
+  <!-- Connectors Layer (Declared BEFORE cards) -->
+  <g id="connectors-qt">
+    <!-- Input Prompt (x=156, y=226) -> 5 Transformation Lanes (x=208) -->
+    <!-- Lane 1 (y=114) -->
+    <path d="M 156 226 L 176 226 Q 182 226 182 220 L 182 120 Q 182 114 188 114 L 208 114" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-qt-sky)" />
+    <!-- Lane 2 (y=170) -->
+    <path d="M 156 226 L 176 226 Q 182 226 182 220 L 182 176 Q 182 170 188 170 L 208 170" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-qt-ind)" />
+    <!-- Lane 3 (y=226) -->
+    <path d="M 156 226 L 208 226" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-qt-em)" />
+    <!-- Lane 4 (y=282) -->
+    <path d="M 156 226 L 176 226 Q 182 226 182 232 L 182 276 Q 182 282 188 282 L 208 282" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-qt-amb)" />
+    <!-- Lane 5 (y=338) -->
+    <path d="M 156 226 L 176 226 Q 182 226 182 232 L 182 332 Q 182 338 188 338 L 208 338" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-qt-sky)" />
+
+    <!-- Animated packets from Input -> Lanes -->
+    <circle r="3" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.05s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.05s" path="M 156 226 L 176 226 Q 182 226 182 220 L 182 120 Q 182 114 188 114 L 208 114" />
+    </circle>
+    <circle r="3" fill="var(--diagram-indigo)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.4s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.4s" path="M 156 226 L 176 226 Q 182 226 182 220 L 182 176 Q 182 170 188 170 L 208 170" />
+    </circle>
+    <circle r="3" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
+      <animateMotion dur="2.4s" repeatCount="indefinite" begin="0.8s" path="M 156 226 L 208 226" />
+    </circle>
+
+    <!-- Middle Transform Card (x=442) -> Retrieval Output Card (x=482) -->
+    <path d="M 442 114 L 482 114" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-qt-sky)" />
+    <path d="M 442 170 L 482 170" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" marker-end="url(#arr-qt-ind)" />
+    <path d="M 442 226 L 482 226" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-qt-em)" />
+    <path d="M 442 282 L 482 282" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" marker-end="url(#arr-qt-amb)" />
+    <path d="M 442 338 L 482 338" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-qt-sky)" />
+
+    <!-- Retrieval Output (x=742) -> Vector + BM25 Index (x=798) -->
+    <path d="M 742 114 L 764 114 Q 770 114 770 120 L 770 220 Q 770 226 776 226 L 798 226" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-qt-sky)" />
+    <path d="M 742 170 L 764 170 Q 770 170 770 176 L 770 220 Q 770 226 776 226 L 798 226" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" marker-end="url(#arr-qt-ind)" />
+    <path d="M 742 226 L 798 226" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" marker-end="url(#arr-qt-em)" />
+    <path d="M 742 282 L 764 282 Q 770 282 770 276 L 770 232 Q 770 226 776 226 L 798 226" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" marker-end="url(#arr-qt-amb)" />
+    <path d="M 742 338 L 764 338 Q 770 338 770 332 L 770 232 Q 770 226 776 226 L 798 226" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-qt-sky)" />
+  </g>
+
+  <!-- LEFT COLUMN: Raw User Query (x=36, y=156, w=120, h=140) -->
+  <g id="card-raw-query" filter="url(#shadow-qt)">
+    <rect x="36" y="156" width="120" height="140" rx="9" fill="var(--diagram-surface)" />
+    <path d="M 36 165 Q 36 156 45 156 L 147 156 Q 156 156 156 165 L 156 180 L 36 180 Z" fill="var(--diagram-surface-strong)" />
+    <line x1="36" y1="180" x2="156" y2="180" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+    <text x="96" y="172" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">USER QUERY</text>
+
+    <text x="96" y="202" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-sky-label)" text-anchor="middle">Raw Input</text>
+    <text x="96" y="218" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="96" dy="0">• Ambiguous pronouns</tspan>
+      <tspan x="96" dy="12">• Multi-part joins</tspan>
+      <tspan x="96" dy="12">• Short phrasing</tspan>
+      <tspan x="96" dy="12">• Deep error codes</tspan>
+    </text>
+    <rect x="48" y="266" width="96" height="18" rx="4" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="96" y="278.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="750" fill="var(--diagram-sky-label)" text-anchor="middle">Pre-Search Step</text>
+    <rect x="36" y="156" width="120" height="140" rx="9" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- 5 MIDDLE ROWS (x=208..442 + x=482..742, spaced uniformly by 8px: h=48, y=90,146,202,258,314) -->
+  <!-- Row 1: Query Rewriting (y=90, h=48) -->
+  <g id="lane-rewrite">
+    <g transform="translate(208, 90)" filter="url(#shadow-qt)">
+      <rect width="234" height="48" rx="7" fill="var(--diagram-surface)" />
+      <rect x="10" y="9" width="96" height="18" rx="4" fill="var(--diagram-accent)" />
+      <text x="58" y="21.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">QUERY REWRITE</text>
+      <text x="114" y="22" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Resolve Coreferences</text>
+      <text x="10" y="39" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Expands pronouns &amp; shorthand via chat history</text>
+      <rect width="234" height="48" rx="7" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+    </g>
+    <g transform="translate(482, 90)" filter="url(#shadow-qt)">
+      <rect width="260" height="48" rx="7" fill="var(--diagram-surface)" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-sky-label)">1 Standalone Query → 1 Search</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">"What is its SLA?" → "What is Gateway v2 SLA?"</text>
+      <rect width="260" height="48" rx="7" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <!-- Row 2: Multi-Query & RAG Fusion (y=146, h=48) -->
+  <g id="lane-multiquery">
+    <g transform="translate(208, 146)" filter="url(#shadow-qt)">
+      <rect width="234" height="48" rx="7" fill="var(--diagram-surface)" />
+      <rect x="10" y="9" width="96" height="18" rx="4" fill="var(--diagram-indigo)" />
+      <text x="58" y="21.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">RAG FUSION</text>
+      <text x="114" y="22" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Multi-Query + RRF</text>
+      <text x="10" y="39" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Generates N variants; merges rankings via RRF</text>
+      <rect width="234" height="48" rx="7" fill="none" stroke="var(--diagram-indigo-border)" stroke-width="1.2" />
+    </g>
+    <g transform="translate(482, 146)" filter="url(#shadow-qt)">
+      <rect width="260" height="48" rx="7" fill="var(--diagram-surface)" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-indigo-label)">N Parallel Queries → RRF Consensus</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Surfaces docs matching across diverse phrasings</text>
+      <rect width="260" height="48" rx="7" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <!-- Row 3: Query Decomposition (y=202, h=48) -->
+  <g id="lane-decompose">
+    <g transform="translate(208, 202)" filter="url(#shadow-qt)">
+      <rect width="234" height="48" rx="7" fill="var(--diagram-surface)" />
+      <rect x="10" y="9" width="96" height="18" rx="4" fill="var(--diagram-success)" />
+      <text x="58" y="21.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">DECOMPOSE</text>
+      <text x="114" y="22" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Split Compound Parts</text>
+      <text x="10" y="39" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Breaks comparison questions into atomic tasks</text>
+      <rect width="234" height="48" rx="7" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+    </g>
+    <g transform="translate(482, 202)" filter="url(#shadow-qt)">
+      <rect width="260" height="48" rx="7" fill="var(--diagram-surface)" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-emerald-label)">Sub-Query A + Sub-Query B → Join</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Dedicated retrieval per entity before synthesis</text>
+      <rect width="260" height="48" rx="7" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <!-- Row 4: Step-Back Prompting (y=258, h=48) -->
+  <g id="lane-stepback">
+    <g transform="translate(208, 258)" filter="url(#shadow-qt)">
+      <rect width="234" height="48" rx="7" fill="var(--diagram-surface)" />
+      <rect x="10" y="9" width="96" height="18" rx="4" fill="var(--diagram-warning)" />
+      <text x="58" y="21.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">STEP-BACK</text>
+      <text x="114" y="22" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Abstract First-Principles</text>
+      <text x="10" y="39" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Queries broader rule alongside specific error</text>
+      <rect width="234" height="48" rx="7" fill="none" stroke="var(--diagram-warning-border)" stroke-width="1.2" />
+    </g>
+    <g transform="translate(482, 258)" filter="url(#shadow-qt)">
+      <rect width="260" height="48" rx="7" fill="var(--diagram-surface)" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-amber-label)">Concept Rule + Specific Passage</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Prevents narrow details from missing architecture</text>
+      <rect width="260" height="48" rx="7" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <!-- Row 5: HyDE (y=314, h=48) -->
+  <g id="lane-hyde">
+    <g transform="translate(208, 314)" filter="url(#shadow-qt)">
+      <rect width="234" height="48" rx="7" fill="var(--diagram-surface)" />
+      <rect x="10" y="9" width="96" height="18" rx="4" fill="var(--diagram-accent)" />
+      <text x="58" y="21.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">HyDE</text>
+      <text x="114" y="22" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Hypothetical Doc</text>
+      <text x="10" y="39" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">LLM drafts ideal answer; embeds draft for search</text>
+      <rect width="234" height="48" rx="7" fill="none" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+    </g>
+    <g transform="translate(482, 314)" filter="url(#shadow-qt)">
+      <rect width="260" height="48" rx="7" fill="var(--diagram-surface)" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-sky-label)">Embed Synthetic Draft → Fetch Real Docs</text>
+      <text x="12" y="35" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Aligns answer-style embeddings; discard draft after</text>
+      <rect width="260" height="48" rx="7" fill="none" stroke="var(--diagram-border)" stroke-width="1.2" />
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: Unified Index Target (x=798, y=156, w=126, h=140) -->
+  <g id="card-index-target" filter="url(#shadow-qt)">
+    <rect x="798" y="156" width="126" height="140" rx="9" fill="var(--diagram-surface)" />
+    <path d="M 798 165 Q 798 156 807 156 L 915 156 Q 924 156 924 165 L 924 180 L 798 180 Z" fill="var(--diagram-success-surface)" />
+    <line x1="798" y1="180" x2="924" y2="180" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="861" y="172" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">HYBRID INDEX</text>
+
+    <text x="861" y="202" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Retrieval Target</text>
+    <text x="861" y="220" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">
+      <tspan x="861" dy="0">• Dense HNSW</tspan>
+      <tspan x="861" dy="12">• Sparse BM25</tspan>
+      <tspan x="861" dy="12">• ColBERT MaxSim</tspan>
+      <tspan x="861" dy="12">• Rerank Funnel</tspan>
+    </text>
+    <rect x="810" y="268" width="102" height="18" rx="4" fill="var(--diagram-success)" />
+    <text x="861" y="280.5" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">Top-K Evidence</text>
+    <rect x="798" y="156" width="126" height="140" rx="9" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Banner (y=374, h=42) -->
+  <g id="banner-qt" transform="translate(36, 374)">
+    <rect width="888" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--diagram-accent)" />
+    <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">LATENCY RULE</text>
+    <text x="162" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="162" dy="0">• Every pre-retrieval transformation adds LLM latency and token cost—enable them only when golden evals prove recall gains.</tspan>
+      <tspan x="162" dy="14">• Never apply HyDE to exact SKUs, error codes, or private identifiers where hallucinated drafts pull embeddings off target.</tspan>
+    </text>
+  </g>
+</svg>

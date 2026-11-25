@@ -1,0 +1,386 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Adaptive, Corrective (CRAG), and Self-RAG Control Loops</title>
+  <desc id="desc">Three dynamic RAG control topologies: Adaptive RAG routes by query complexity, Corrective RAG evaluates retrieval quality with web fallback, and Self-RAG verifies relevance, claim support, and utility via reflection tokens.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-rose: #DC2626;
+        --diagram-rose-surface: #FEF2F2;
+        --diagram-rose-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-rose-label: #B91C1C;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --diagram-rose: #F87171;
+          --diagram-rose-surface: #450A0A;
+          --diagram-rose-border: #B91C1C;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-rose-label: #FCA5A5;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --diagram-rose: #F87171;
+        --diagram-rose-surface: #450A0A;
+        --diagram-rose-border: #B91C1C;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-rose-label: #FCA5A5;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-rose: #DC2626;
+        --diagram-rose-surface: #FEF2F2;
+        --diagram-rose-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-rose-label: #B91C1C;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-dyn" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-dyn-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-dyn-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-warning)" />
+    </marker>
+    <marker id="arr-dyn-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arr-dyn-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-indigo)" />
+    </marker>
+    <marker id="arr-dyn-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-rose)" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-dyn">
+    <rect x="36" y="16" width="234" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="153" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5" fill="var(--diagram-indigo-label)" text-anchor="middle">DYNAMIC CONTROL TOPOLOGIES</text>
+
+    <rect x="708" y="16" width="216" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="816" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-emerald-label)" text-anchor="middle">Route, Grade, and Self-Verify</text>
+
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">Adaptive RAG, Corrective RAG (CRAG), &amp; Self-RAG Loops</text>
+    <text x="36" y="76" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Dynamic retrieval loops route by query difficulty, repair weak context via fallback search, and audit claims inline.</text>
+  </g>
+
+  <!-- COLUMN 1: ADAPTIVE RAG (x=36, y=90, w=284, h=266) -->
+  <g id="col-adaptive" filter="url(#shadow-dyn)">
+    <rect x="36" y="90" width="284" height="266" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 100 Q 36 90 46 90 L 310 90 Q 320 90 320 100 L 320 116 L 36 116 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="36" y1="116" x2="320" y2="116" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="178" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-sky-label)" text-anchor="middle">1. ADAPTIVE RAG (ROUTING)</text>
+
+    <!-- Connectors (Declared before inner boxes) -->
+    <!-- Router (bottom center 178, 174) -> 3 paths (x=88, 178, 268 at y=224) -->
+    <path d="M 178 174 L 178 194 Q 178 200 172 200 L 94 200 Q 88 200 88 206 L 88 224" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-dyn-sky)" />
+    <path d="M 178 174 L 178 224" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-dyn-sky)" />
+    <path d="M 178 174 L 178 194 Q 178 200 184 200 L 262 200 Q 268 200 268 206 L 268 224" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-dyn-ind)" />
+    <!-- 3 paths down to Synthesis (y=302) -->
+    <path d="M 88 282 L 88 292 Q 88 296 94 296 L 172 296 Q 178 296 178 300 L 178 308" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arr-dyn-sky)" />
+    <path d="M 178 282 L 178 308" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" marker-end="url(#arr-dyn-sky)" />
+    <path d="M 268 282 L 268 292 Q 268 296 262 296 L 184 296 Q 178 296 178 300 L 178 308" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+
+    <circle r="3" fill="var(--diagram-indigo)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.05s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.05s" path="M 178 174 L 178 194 Q 178 200 184 200 L 262 200 Q 268 200 268 206 L 268 224" />
+    </circle>
+
+    <!-- Complexity Router Node -->
+    <g transform="translate(86, 130)">
+      <rect width="184" height="44" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+      <text x="92" y="18" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Query Complexity Classifier</text>
+      <text x="92" y="33" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Routes trivial vs. multi-hop load</text>
+    </g>
+
+    <!-- 3 Path Boxes (x=48, 138, 228; w=80, h=58) -->
+    <g transform="translate(48, 224)">
+      <rect width="80" height="58" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Trivial</text>
+      <text x="40" y="34" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="40" dy="0">No Retrieval</tspan>
+        <tspan x="40" dy="11">(Direct LLM)</tspan>
+      </text>
+    </g>
+    <g transform="translate(138, 224)">
+      <rect width="80" height="58" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-sky-label)" text-anchor="middle">Simple</text>
+      <text x="40" y="34" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="40" dy="0">1-Step RAG</tspan>
+        <tspan x="40" dy="11">(Fast Search)</tspan>
+      </text>
+    </g>
+    <g transform="translate(228, 224)">
+      <rect width="80" height="58" rx="6" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <text x="40" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-indigo-label)" text-anchor="middle">Complex</text>
+      <text x="40" y="34" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="40" dy="0">Iterative</tspan>
+        <tspan x="40" dy="11">Multi-Hop</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Output -->
+    <g transform="translate(86, 308)">
+      <rect width="184" height="34" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="92" y="21" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Cost-Optimal Response</text>
+    </g>
+
+    <rect x="36" y="90" width="284" height="266" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- COLUMN 2: CORRECTIVE RAG / CRAG (x=338, y=90, w=284, h=266) -->
+  <g id="col-crag" filter="url(#shadow-dyn)">
+    <rect x="338" y="90" width="284" height="266" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 338 100 Q 338 90 348 90 L 612 90 Q 622 90 622 100 L 622 116 L 338 116 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="338" y1="116" x2="622" y2="116" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="480" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-amber-label)" text-anchor="middle">2. CORRECTIVE RAG (CRAG)</text>
+
+    <!-- Connectors -->
+    <path d="M 480 174 L 480 194 Q 480 200 474 200 L 420 200 Q 414 200 414 206 L 414 224" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-dyn-em)" />
+    <path d="M 480 174 L 480 194 Q 480 200 486 200 L 540 200 Q 546 200 546 206 L 546 224" fill="none" stroke="var(--diagram-rose)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-dyn-rose)" />
+    <path d="M 414 282 L 414 291 Q 414 296 420 296 L 480 296" fill="none" stroke="var(--diagram-success)" stroke-width="1.5" />
+    <path d="M 546 282 L 546 291 Q 546 296 540 296 L 480 296" fill="none" stroke="var(--diagram-rose)" stroke-width="1.5" />
+    <path d="M 480 296 L 480 308" fill="none" stroke="var(--diagram-success)" stroke-width="1.6" marker-end="url(#arr-dyn-em)" />
+
+    <circle r="3" fill="var(--diagram-rose)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.5s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.5s" path="M 480 174 L 480 194 Q 480 200 486 200 L 540 200 Q 546 200 546 206 L 546 224" />
+    </circle>
+
+    <!-- Retrieval Evaluator Node -->
+    <g transform="translate(384, 130)">
+      <rect width="192" height="44" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-warning-border)" stroke-width="1.2" />
+      <text x="96" y="18" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Retrieval Quality Evaluator</text>
+      <text x="96" y="33" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Grades fetched docs: Pass vs. Fail</text>
+    </g>
+
+    <!-- Branch 1: Correct -> Refine -->
+    <g transform="translate(352, 224)">
+      <rect width="124" height="58" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="62" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">Correct</text>
+      <text x="62" y="33" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)" text-anchor="middle">
+        <tspan x="62" dy="0">Decompose &amp; filter</tspan>
+        <tspan x="62" dy="11">clean knowledge strips</tspan>
+      </text>
+    </g>
+
+    <!-- Branch 2: Incorrect -> Web Fallback -->
+    <g transform="translate(486, 224)">
+      <rect width="122" height="58" rx="6" fill="var(--diagram-rose-surface)" stroke="var(--diagram-rose-border)" stroke-width="1" />
+      <text x="61" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-rose-label)" text-anchor="middle">Incorrect / Ambig.</text>
+      <text x="61" y="33" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)" text-anchor="middle">
+        <tspan x="61" dy="0">Discard noisy chunks;</tspan>
+        <tspan x="61" dy="11">Web / external search</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Output -->
+    <g transform="translate(384, 308)">
+      <rect width="192" height="34" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="96" y="21" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Repaired Context Synthesis</text>
+    </g>
+
+    <rect x="338" y="90" width="284" height="266" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- COLUMN 3: SELF-RAG (x=640, y=90, w=284, h=266) -->
+  <g id="col-selfrag" filter="url(#shadow-dyn)">
+    <rect x="640" y="90" width="284" height="266" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 640 100 Q 640 90 650 90 L 914 90 Q 924 90 924 100 L 924 116 L 640 116 Z" fill="var(--diagram-success-surface)" />
+    <line x1="640" y1="116" x2="924" y2="116" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="782" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">3. SELF-RAG (REFLECTION)</text>
+
+    <!-- Sequential Connectors inside Self-RAG (y=166->178, 214->226, 262->274, 310->322) -->
+    <path d="M 782 168 L 782 182" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.6" marker-end="url(#arr-dyn-ind)" />
+    <path d="M 782 220 L 782 234" fill="none" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr-dyn-sky)" />
+    <path d="M 782 272 L 782 286" fill="none" stroke="var(--diagram-success)" stroke-width="1.6" marker-end="url(#arr-dyn-em)" />
+    <!-- Feedback retry rail on right edge (from ISSUP box y=253 up to Retrieve box y=149) -->
+    <path d="M 902 253 L 910 253 Q 914 253 914 247 L 914 155 Q 914 149 910 149 L 902 149" fill="none" stroke="var(--diagram-warning)" stroke-width="1.5" class="flow-stream" marker-end="url(#arr-dyn-amb)" />
+
+    <circle r="3" fill="var(--diagram-warning)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.9s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.9s" path="M 902 253 L 910 253 Q 914 253 914 247 L 914 155 Q 914 149 910 149 L 902 149" />
+    </circle>
+
+    <!-- 4 Stacked Reflection Gate Cards (height=38, uniform 14px gap -> y=130, 182, 234, 286) -->
+    <g transform="translate(656, 130)">
+      <rect width="246" height="38" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <rect x="8" y="9" width="76" height="20" rx="4" fill="var(--diagram-indigo)" />
+      <text x="46" y="22.5" font-family="Courier,monospace" font-size="8" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">[Retrieve]</text>
+      <text x="94" y="23" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Gate: Need search now?</text>
+    </g>
+
+    <g transform="translate(656, 182)">
+      <rect width="246" height="38" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <rect x="8" y="9" width="76" height="20" rx="4" fill="var(--diagram-accent)" />
+      <text x="46" y="22.5" font-family="Courier,monospace" font-size="8" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">[ISREL]</text>
+      <text x="94" y="23" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Grade passage relevance</text>
+    </g>
+
+    <g transform="translate(656, 234)">
+      <rect width="246" height="38" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <rect x="8" y="9" width="76" height="20" rx="4" fill="var(--diagram-warning)" />
+      <text x="46" y="22.5" font-family="Courier,monospace" font-size="8" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">[ISSUP]</text>
+      <text x="94" y="23" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Verify claims vs. source</text>
+    </g>
+
+    <g transform="translate(656, 286)">
+      <rect width="246" height="38" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <rect x="8" y="9" width="76" height="20" rx="4" fill="var(--diagram-success)" />
+      <text x="46" y="22.5" font-family="Courier,monospace" font-size="8" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">[ISUSE]</text>
+      <text x="94" y="23" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-title)">Rank answer utility</text>
+    </g>
+
+    <text x="782" y="342" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">Unsupported claims trigger loop refinement</text>
+
+    <rect x="640" y="90" width="284" height="266" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Banner (y=366, h=42) -->
+  <g id="banner-dyn" transform="translate(36, 366)">
+    <rect width="888" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--diagram-success)" />
+    <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">CONTROL TRADE-OFF</text>
+    <text x="162" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="162" dy="0">• Start with fixed hybrid RAG; introduce Adaptive routing, CRAG evaluators, or Self-RAG reflection only where evals justify extra latency.</tspan>
+      <tspan x="162" dy="14">• Enforce strict iteration limits, token budgets, and read-only tool scopes across all multi-hop and corrective loops.</tspan>
+    </text>
+  </g>
+</svg>
