@@ -129,10 +129,57 @@ representing the entire passage:
 
    Toy example of token pooling, linear projection, and metadata encapsulation.
 
-Dimensionality reduction and unit normalization
------------------------------------------------
+Sentence (Pooled) Embeddings vs. Token Embeddings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-1. **L2 Normalization (Unit Hypersphere):**
+Every Transformer encoder first computes a separate contextual vector for **each
+input token** (for example, 512 tokens produce a :math:`512 \times d` matrix).
+Standard **sentence or passage embeddings** compress that variable-length matrix
+into a **single fixed-size vector** (:math:`1 \times d`) via mean or ``[CLS]``
+pooling.
+
+.. list-table:: Single-Vector Sentence Embeddings vs. Multi-Vector Token Embeddings
+   :header-rows: 1
+   :widths: 22 39 39
+
+   * - Dimension
+     - Single-Vector Sentence / Passage Embeddings
+     - Multi-Vector Token Embeddings (Late Interaction)
+   * - **Representation**
+     - One pooled vector per chunk (e.g., :math:`1 \times 768`).
+     - One compressed vector per token (e.g., :math:`N_{\text{tokens}} \times 128`).
+   * - **Storage Footprint**
+     - Compact; stores a single dense array per chunk.
+     - Large (10×–50× higher memory/disk); stores every non-stopword token vector.
+   * - **Semantic Fidelity**
+     - Averages meanings across long chunks, risking dilution of rare terms.
+     - Preserves fine-grained token-level matching via MaxSim alignment.
+   * - **Typical Role**
+     - First-stage ANN retrieval in standard RAG and semantic search.
+     - High-precision retrieval or second-stage reranking (e.g., ColBERT).
+
+Single-vector pooling powers most production RAG indexes because of its low
+memory footprint and sub-millisecond ANN lookup. When dense chunks contain
+multiple distinct entities or subtle technical modifiers, **late interaction**
+models preserve token-level vectors (see :ref:`rag-late-interaction-colbert`).
+
+Dimensionality, Precision, and Unit Normalization
+-------------------------------------------------
+
+1. **Embedding Dimensionality Trade-Offs:**
+   Embedding dimensionality :math:`d` governs the representational capacity and
+   infrastructure footprint of the index. Common dimensions span 384 (compact
+   local models), 768 (standard BERT-scale encoders), 1,024–1,536 (general
+   enterprise models), and 3,072+ (high-capacity frontier encoders).
+
+   Uncompressed FP32 vectors require :math:`4 \times d` bytes per chunk: one
+   million 1,536-dimensional vectors consume **~6.14 GB** of raw vector data
+   alone before HNSW graph edges (typically adding 1.5×–2× RAM). Higher
+   dimensions capture finer semantic distinctions on complex domains, but
+   increase memory cost, index build time, and distance-computation bandwidth
+   with diminishing recall returns past task saturation.
+
+2. **L2 Normalization (Unit Hypersphere):**
    Raw embedding vectors have varying Euclidean lengths (:math:`\|v\|_2`). Most
    vector databases and embedding providers normalize all vectors to unit length
    prior to indexing:
@@ -151,13 +198,14 @@ Dimensionality reduction and unit normalization
    This eliminates expensive square-root and division operations during online
    vector search.
 
-2. **Matryoshka Embeddings (Truncated Dimensions):**
-   Certain modern models (e.g., ``text-embedding-3-large``, ``bge-m3``) support
-   Matryoshka Representation Learning (MRL). MRL trains the model so that the
-   first 256 or 512 dimensions contain the densest semantic information.
-   Applications can truncate 1536-dimensional vectors to 512 dimensions with
-   minimal loss in retrieval recall while slashing storage and memory
-   requirements by 66%.
+3. **Matryoshka Embeddings (Truncated Dimensions) and Quantization:**
+   Modern models (e.g., ``text-embedding-3-large``, ``bge-m3``, ``nomic-embed-text-v1.5``)
+   support **Matryoshka Representation Learning (MRL)**. MRL trains the encoder so
+   that leading subspaces (e.g., the first 256 or 512 dimensions) retain the
+   densest semantic signal. Applications can slice 1,536-dimensional vectors to
+   512 dimensions (and re-normalize) with minimal recall drop while cutting RAM
+   by 66%. Combined with scalar (``int8``) or binary (1-bit) quantization,
+   memory requirements can drop by 4× to 32×.
 
 Practical Python example: generating embeddings
 -----------------------------------------------
@@ -195,6 +243,91 @@ using Hugging Face's ``sentence-transformers`` library:
 
    for idx, score in enumerate(scores):
        print(f"Score: {score:.4f} | {documents[idx]}")
+
+Embedding Model Families and Selection Criteria
+-----------------------------------------------
+
+Choosing an embedding model requires balancing retrieval accuracy, language
+support, context length, latency, cost, and data privacy:
+
+.. list-table:: Representative Text Embedding Models and Characteristics
+   :header-rows: 1
+   :widths: 22 18 16 14 30
+
+   * - Model Family
+     - Deployment
+     - Max Tokens
+     - Dimensions
+     - Typical Strengths
+   * - **all-MiniLM-L6-v2**
+     - Open weights (local CPU/GPU)
+     - 256–512
+     - 384
+     - Ultra-fast local baseline; low RAM footprint; limited long-context capacity.
+   * - **BGE (bge-large / bge-m3)**
+     - Open weights (local/vLLM)
+     - 512 / 8,192 (M3)
+     - 1,024
+     - Strong multilingual, multi-granularity (dense + sparse + multi-vector in ``bge-m3``).
+   * - **E5 / multilingual-e5**
+     - Open weights (local/GPU)
+     - 512
+     - 768–1,024
+     - Asymmetric ``query:`` and ``passage:`` prefixes; strong cross-lingual recall.
+   * - **Nomic Embed (v1.5)**
+     - Open weights (Apache 2.0)
+     - 8,192
+     - 64–768 (MRL)
+     - Long-context open encoder with Matryoshka dimension scaling.
+   * - **text-embedding-3 (small / large)**
+     - Hosted API (OpenAI)
+     - 8,191
+     - 256–3,072 (MRL)
+     - High general-domain recall, MRL truncation support, zero GPU ops.
+   * - **Cohere Embed v3**
+     - Hosted API / Private VPC
+     - 512
+     - 1,024
+     - Explicit ``search_document`` vs. ``search_query`` input types; native int8/binary support.
+   * - **Voyage (voyage-3 / voyage-code-3)**
+     - Hosted API
+     - 32,000
+     - 256–2,048 (MRL)
+     - Specialized variants for source code, legal, and financial retrieval.
+
+**Model Selection Checklist:**
+
+1. **Chunk-Limit Compatibility:** Verify that the model's maximum token window
+   comfortably exceeds your chunk size so text is never silently truncated.
+2. **Domain and Language Coverage:** Test technical jargon, code identifiers, and
+   non-English corpora directly; general public benchmarks such as MTEB do not
+   guarantee ranking quality on private enterprise domains.
+3. **Operational Constraints:** Balance API per-token fees and network egress
+   policies against self-hosted GPU throughput, latency SLAs, and storage budgets.
+
+Query and Document Encoder Alignment
+------------------------------------
+
+A frequent architectural question is whether queries and indexed documents can use
+different embedding models. **In general, they cannot.** Two independently trained
+embedding models organize concepts along completely unrelated coordinate axes, even
+when they share the same dimensionality (e.g., two different 768-dimensional
+models). Computing dot products or cosine similarity across unaligned spaces yields
+random scores.
+
+Two valid architectures allow controlled asymmetry between queries and documents:
+
+* **Task-Prefix Asymmetry (Shared Weights):** Models such as E5 and Cohere Embed
+  use the **same model weights** trained with asymmetric input prefixes (e.g.,
+  ``"query: ..."`` for short search queries and ``"passage: ..."`` for longer
+  documents) to account for length and phrasing asymmetry.
+* **Jointly Trained Dual Encoders:** Architectures such as Dense Passage Retrieval
+  (DPR) or CLIP train separate query/text and passage/image towers simultaneously
+  using a shared contrastive loss so both encoders project into a single aligned
+  coordinate manifold.
+
+Unless your models were explicitly co-trained into a shared space, query and
+document encoders must remain identical and strictly version-matched.
 
 Lifecycle and re-indexing rules
 -------------------------------

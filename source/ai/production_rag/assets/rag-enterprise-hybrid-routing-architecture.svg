@@ -1,0 +1,369 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Enterprise Hybrid RAG Architecture and Intent Routing Blueprint</title>
+  <desc id="desc">Production enterprise RAG blueprint connecting PII redaction and layout-aware ingestion workers (PDF, OCR, AST code, SQL schemas) to an online intent router, RBAC-filtered hybrid search, cross-encoder reranking, LLM Gateway caching, and citation verification.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-ent" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-ent-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-ent-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-indigo)" />
+    </marker>
+    <marker id="arr-ent-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arr-ent-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-warning)" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="420" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-ent">
+    <rect x="36" y="16" width="234" height="22" rx="5" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="153" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5" fill="var(--diagram-sky-label)" text-anchor="middle">ENTERPRISE SYSTEM BLUEPRINT</text>
+
+    <rect x="708" y="16" width="216" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="816" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-indigo-label)" text-anchor="middle">10,000+ PDFs, Code &amp; SQL</text>
+
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">Production Hybrid RAG &amp; Structured Routing Architecture</text>
+    <text x="36" y="76" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Combine PII-sanitized ingestion, RBAC-filtered hybrid indexes, Text-to-SQL routing, and verified LLM Gateway synthesis.</text>
+  </g>
+
+  <!-- INTER-COLUMN CONNECTORS (Declared before cards) -->
+  <g id="connectors-ent">
+    <!-- Offline Ingestion (x=304) -> Storage Tier (x=334) -->
+    <path d="M 304 162 L 334 162" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-ent-sky)" />
+    <path d="M 304 224 L 334 224" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-ent-ind)" />
+    <path d="M 304 286 L 334 286" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-ent-amb)" />
+
+    <!-- Online Query Router (x=560) -> Storage Tier (x=528) (Right-to-Left Query Fetch) -->
+    <path d="M 560 162 L 528 162" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-ent-sky)" />
+    <path d="M 560 224 L 528 224" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-ent-ind)" />
+    <path d="M 560 286 L 528 286" fill="none" stroke="var(--diagram-warning)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-ent-amb)" />
+
+    <!-- Animated packets -->
+    <circle r="3" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.05s" />
+      <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.05s" path="M 304 162 L 334 162" />
+    </circle>
+    <circle r="3" fill="var(--diagram-indigo)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.4s" />
+      <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.4s" path="M 560 224 L 528 224" />
+    </circle>
+
+    <!-- Synthesis Tier (x=726) -> Gateway & Verifier (x=756) -->
+    <path d="M 726 224 L 756 224" fill="none" stroke="var(--diagram-success)" stroke-width="2" class="flow-stream" marker-end="url(#arr-ent-em)" />
+    <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
+      <animateMotion dur="2.0s" repeatCount="indefinite" begin="0.8s" path="M 726 224 L 756 224" />
+    </circle>
+  </g>
+
+  <!-- COLUMN 1: ASYNC INGESTION WORKERS (x=36, y=90, w=268, h=264) -->
+  <g id="col-ingest" filter="url(#shadow-ent)">
+    <rect x="36" y="90" width="268" height="264" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 100 Q 36 90 46 90 L 294 90 Q 304 90 304 100 L 304 116 L 36 116 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="36" y1="116" x2="304" y2="116" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="50" y="107" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-sky-label)">1. ASYNC INGESTION &amp; PII GATE</text>
+
+    <!-- 3 Stacked Ingest Pipelines (h=54, gap=8 -> y=135, 197, 259) -->
+    <g transform="translate(48, 135)">
+      <rect width="244" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)">10,000+ PDFs, Tables &amp; Figures</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">Layout blocks, OCR/VLM, PII redaction,</tspan>
+        <tspan x="12" dy="11">SHA-256 sync + RBAC allowed_roles</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(48, 197)">
+      <rect width="244" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)">Source Code Repositories</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">Tree-sitter AST functions/classes,</tspan>
+        <tspan x="12" dy="11">import graph + commit-SHA delta sync</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(48, 259)">
+      <rect width="244" height="54" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="19" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)">Quantitative Tables &amp; Logs</text>
+      <text x="12" y="34" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)">
+        <tspan x="12" dy="0">Relational schemas &amp; metrics synced</tspan>
+        <tspan x="12" dy="11">for exact SQL aggregations (no chunking)</tspan>
+      </text>
+    </g>
+
+    <text x="170" y="337" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-sky-label)" text-anchor="middle">PII Redacted Before Vectorization</text>
+    <rect x="36" y="90" width="268" height="264" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- COLUMN 2: INDEX & DATA STORES (x=334, y=90, w=194, h=264) -->
+  <g id="col-stores" filter="url(#shadow-ent)">
+    <rect x="334" y="90" width="194" height="264" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 334 100 Q 334 90 344 90 L 518 90 Q 528 90 528 100 L 528 116 L 334 116 Z" fill="var(--diagram-indigo-surface)" />
+    <line x1="334" y1="116" x2="528" y2="116" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="431" y="107" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-indigo-label)" text-anchor="middle">2. INDEX &amp; RBAC LAYER</text>
+
+    <g transform="translate(346, 135)">
+      <rect width="170" height="54" rx="6" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <text x="85" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-sky-label)" text-anchor="middle">Hybrid Vector + BM25</text>
+      <text x="85" y="35" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">HNSW + SQ8 + ACL pre-filter</text>
+    </g>
+
+    <g transform="translate(346, 197)">
+      <rect width="170" height="54" rx="6" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+      <text x="85" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-indigo-label)" text-anchor="middle">Code Symbol Index</text>
+      <text x="85" y="35" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Exact symbols + code vectors</text>
+    </g>
+
+    <g transform="translate(346, 259)">
+      <rect width="170" height="54" rx="6" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+      <text x="85" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-amber-label)" text-anchor="middle">Read-Only SQL DB</text>
+      <text x="85" y="35" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Parameterized exact queries</text>
+    </g>
+
+    <text x="431" y="337" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" fill="var(--diagram-indigo-label)" text-anchor="middle">Tenant Isolation Enforced in DB</text>
+    <rect x="334" y="90" width="194" height="264" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- COLUMN 3: INTENT ROUTER & RERANKING (x=560, y=90, w=166, h=264) -->
+  <g id="col-router" filter="url(#shadow-ent)">
+    <rect x="560" y="90" width="166" height="264" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 560 100 Q 560 90 570 90 L 716 90 Q 726 90 726 100 L 726 116 L 560 116 Z" fill="var(--diagram-warning-surface)" />
+    <line x1="560" y1="116" x2="726" y2="116" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="643" y="107" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-amber-label)" text-anchor="middle">3. ROUTE &amp; RERANK</text>
+
+    <g transform="translate(571, 135)">
+      <rect width="144" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="72" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Intent Router</text>
+      <text x="72" y="33" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="72" dy="0">Prose → Hybrid RRF</tspan>
+        <tspan x="72" dy="11">Metrics → Text-to-SQL</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(571, 205)">
+      <rect width="144" height="64" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="72" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Cross-Encoder</text>
+      <text x="72" y="33" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="72" dy="0">Top 30 → Top 5</tspan>
+        <tspan x="72" dy="11">+ MMR + recency</tspan>
+        <tspan x="72" dy="11">conflict ranking</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(571, 279)">
+      <rect width="144" height="56" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="72" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">Boundary Order</text>
+      <text x="72" y="35" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="72" dy="0">Untrusted data tags</tspan>
+        <tspan x="72" dy="11">+ start/end placement</tspan>
+      </text>
+    </g>
+
+    <rect x="560" y="90" width="166" height="264" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- COLUMN 4: GATEWAY & CITATION VERIFICATION (x=756, y=90, w=168, h=264) -->
+  <g id="col-gateway" filter="url(#shadow-ent)">
+    <rect x="756" y="90" width="168" height="264" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 756 100 Q 756 90 766 90 L 914 90 Q 924 90 924 100 L 924 116 L 756 116 Z" fill="var(--diagram-success-surface)" />
+    <line x1="756" y1="116" x2="924" y2="116" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="840" y="107" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">4. GATEWAY &amp; VERIFY</text>
+
+    <g transform="translate(767, 135)">
+      <rect width="146" height="60" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="73" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">LLM Gateway</text>
+      <text x="73" y="33" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="73" dy="0">Semantic cache +</tspan>
+        <tspan x="73" dy="11">prefix KV cache + tiering</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(767, 205)">
+      <rect width="146" height="64" rx="6" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <text x="73" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">Citation &amp; Refusal</text>
+      <text x="73" y="33" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text)" text-anchor="middle">
+        <tspan x="73" dy="0">Check source IDs;</tspan>
+        <tspan x="73" dy="11">disclose conflicts;</tspan>
+        <tspan x="73" dy="11">abstain if unverified</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(767, 279)">
+      <rect width="146" height="56" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="73" y="20" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">OTel &amp; Golden Evals</text>
+      <text x="73" y="35" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="73" dy="0">Stage latency traces</tspan>
+        <tspan x="73" dy="11">+ RAGAS CI gates</tspan>
+      </text>
+    </g>
+
+    <rect x="756" y="90" width="168" height="264" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Principle Banner (y=366, h=42) -->
+  <g id="banner-ent" transform="translate(36, 366)">
+    <rect width="888" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--diagram-indigo)" />
+    <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">DESIGN INVARIANT</text>
+    <text x="162" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="162" dy="0">• Never perform SQL sums via text chunking or enforce RBAC via system prompts—route numeric queries to SQL and filter at the DB.</tspan>
+      <tspan x="162" dy="14">• Capacity baseline: 10,000 PDFs (~400k chunks @ 1024-dim) fits in ~3.5–4 GB HNSW RAM (&lt;1 GB with scalar int8 quantization).</tspan>
+    </text>
+  </g>
+</svg>

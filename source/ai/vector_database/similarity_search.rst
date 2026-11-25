@@ -86,6 +86,28 @@ objective and normalization requirements.
    fused multiply-accumulate (FMA) instructions, executing up to **10× faster**
    than calculating runtime vector norms and square roots.
 
+Choosing Between Cosine, Dot Product, and Euclidean Distance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Understanding when these three metrics diverge prevents subtle retrieval ranking bugs:
+
+* **Cosine Similarity** measures only the **angle** between two vectors and ignores
+  vector magnitude. Two documents discussing the same subject—one 50 words long and
+  one 400 words long—retain high angular similarity even if raw unnormalized vector
+  norms differ.
+* **Dot Product (Inner Product)** multiplies directional alignment by both vector
+  magnitudes (:math:`\|\mathbf{u}\|\|\mathbf{v}\|\cos\theta`). On **unnormalized**
+  vectors, high-norm documents dominate rankings regardless of precision; use dot
+  product on unnormalized vectors only when magnitude intentionally encodes signal
+  strength (such as popularity or interaction weight in recommender towers).
+* **Euclidean Distance (L2)** measures straight-line spatial separation, reacting to
+  both angle and length differences. On **unit-normalized** vectors
+  (:math:`\|\mathbf{u}\|_2 = \|\mathbf{v}\|_2 = 1`), squared L2 satisfies
+  :math:`\|\mathbf{u} - \mathbf{v}\|_2^2 = 2 - 2(\mathbf{u} \cdot \mathbf{v}) = 2 - 2\cos(\theta)`,
+  so Cosine, Dot Product, and Euclidean L2 produce the exact same nearest-neighbor
+  ordering. Match the database's configured metric to the objective the embedding
+  model was trained with.
+
 Exact vs. approximate search
 ----------------------------
 

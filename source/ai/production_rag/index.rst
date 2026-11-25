@@ -67,7 +67,13 @@ Engineering teams frequently evaluate two strategies to bridge this gap:
 Multi-Format Enterprise Data Grounding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-A production RAG system unifies disparate internal formats:
+In RAG, the **knowledge base** is the curated, governed collection of external
+source documents, structured records, derived chunks, metadata, and searchable
+indexes from which the retriever pulls grounding context. Keeping the knowledge
+base external to model weights lets teams update facts continuously, enforce
+tenant access control, and trace every answer back to authoritative records.
+
+A production RAG knowledge base unifies disparate internal formats:
 
 * **Unstructured Documents (PDF, DOCX, Markdown):** Vendor rate cards, contract terms, service level agreements (SLAs), and compliance policies.
 * **Structured Operational Databases (SQL):** Token usage telemetry, request logs, financial ledgers, and operational metrics.
@@ -142,10 +148,12 @@ Choose a guide
 * :doc:`data_cleaning` covers upstream extraction, sanitization, boilerplate removal, structure preservation, deduplication, and quality validation.
 * :doc:`chunking_strategies` covers text splitting algorithms, token-versus-character traps, sliding window overlap, parent document retrieval, and hallucination prevention.
 * :doc:`ingestion` covers dense neural encoding, vector normalization, and vector index lifecycle.
-* :doc:`retrieval_and_generation` covers two-stage retrieval (bi-encoders and cross-encoders), multi-source request lifecycles, and context assembly.
+* :doc:`retrieval_and_generation` covers BM25 sparse search, hybrid RRF, MMR diversity, two-stage cross-encoder reranking, lost-in-the-middle ordering, conversational RAG, and synthesis chains.
+* :doc:`advanced_retrieval` covers query rewriting, RAG Fusion, query decomposition, step-back prompting, HyDE, ColBERT late interaction, GraphRAG, multimodal RAG, and RAG vs. long-context trade-offs.
 * :doc:`llm_gateway` covers telemetry (Count), exact and semantic caching (Cache), model routing (Route), and RAG cost explainability (Explain).
 * :doc:`faiss_example` demonstrates a hands-on local retrieval implementation in Python.
-* :doc:`operations` covers evaluation benchmarks, observability traces, token budgeting, and production failure modes.
+* :doc:`operations` covers Recall@k, MRR, NDCG, RAGAS triad evaluation, golden datasets, latency/cost scaling, PII privacy, and answer debugging.
+* :doc:`system_design_scenarios` covers reference architectures (10,000+ PDFs, code repositories, multilingual RAG), Text-to-SQL routing, RAFT, contradiction handling, and failure diagnosis.
 
 An implementation usually combines a retriever, an index or search service,
 an LLM gateway, and a language model. The application owns the surrounding work:
@@ -164,6 +172,8 @@ the :doc:`Artificial Intelligence curriculum <../index>`.
    chunking_strategies
    ingestion
    retrieval_and_generation
+   advanced_retrieval
    llm_gateway
    faiss_example
    operations
+   system_design_scenarios

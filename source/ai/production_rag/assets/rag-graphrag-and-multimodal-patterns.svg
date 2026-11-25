@@ -1,0 +1,348 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">GraphRAG Knowledge Graphs and Multimodal RAG Architectures</title>
+  <desc id="desc">Comparison of GraphRAG entity-relation extraction with Leiden community summaries for local and global search alongside three Multimodal RAG pipelines: VLM captioning, CLIP shared space, and ColPali page vision.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="shadow-gm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+    <marker id="arr-gm-ind" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-indigo)" />
+    </marker>
+    <marker id="arr-gm-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)" />
+    </marker>
+    <marker id="arr-gm-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)" />
+    </marker>
+    <marker id="arr-gm-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-warning)" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="410" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-gm">
+    <rect x="36" y="16" width="234" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="153" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5" fill="var(--diagram-indigo-label)" text-anchor="middle">SPECIALIZED RAG PARADIGMS</text>
+
+    <rect x="706" y="16" width="218" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="815" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-emerald-label)" text-anchor="middle">Beyond Flat Text Chunking</text>
+
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">GraphRAG Structural Indexing &amp; Multimodal RAG Patterns</text>
+    <text x="36" y="76" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Use knowledge graphs for multi-hop/global themes and multimodal retrieval for charts, diagrams, and visual PDFs.</text>
+  </g>
+
+  <!-- LEFT PANEL: GraphRAG (x=36, y=90, w=434, h=254) -->
+  <g id="panel-graphrag" filter="url(#shadow-gm)">
+    <rect x="36" y="90" width="434" height="254" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 100 Q 36 90 46 90 L 460 90 Q 470 90 470 100 L 470 116 L 36 116 Z" fill="var(--diagram-indigo-surface)" />
+    <line x1="36" y1="116" x2="470" y2="116" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="52" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-indigo-label)">GRAPHRAG: ENTITIES &amp; COMMUNITIES</text>
+
+    <!-- Connectors inside GraphRAG -->
+    <path d="M 140 162 L 166 162" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" marker-end="url(#arr-gm-ind)" />
+    <path d="M 332 162 L 354 162" fill="none" stroke="var(--diagram-indigo)" stroke-width="1.8" marker-end="url(#arr-gm-ind)" />
+    <!-- Graph down to Dual Query Paths -->
+    <path d="M 249 200 L 249 220 Q 249 226 243 226 L 154 226 Q 148 226 148 232 L 148 244" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-gm-sky)" />
+    <path d="M 249 200 L 249 220 Q 249 226 255 226 L 352 226 Q 358 226 358 232 L 358 244" fill="none" stroke="var(--diagram-success)" stroke-width="1.8" class="flow-stream" marker-end="url(#arr-gm-em)" />
+    <circle r="3" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.05s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.05s" path="M 249 200 L 249 220 Q 249 226 243 226 L 154 226 Q 148 226 148 232 L 148 244" />
+    </circle>
+    <circle r="3" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s" />
+      <animateMotion dur="2.2s" repeatCount="indefinite" begin="0.8s" path="M 249 200 L 249 220 Q 249 226 255 226 L 352 226 Q 358 226 358 232 L 358 244" />
+    </circle>
+
+    <!-- Step 1: Extraction -->
+    <g transform="translate(48, 128)">
+      <rect width="92" height="72" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="46" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">1. Extract</text>
+      <text x="46" y="34" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="46" dy="0">Entities &amp;</tspan>
+        <tspan x="46" dy="11">relation triples</tspan>
+        <tspan x="46" dy="11">via LLM</tspan>
+      </text>
+    </g>
+
+    <!-- Step 2: Knowledge Graph Topology (mini visual graph) -->
+    <g transform="translate(168, 128)">
+      <rect width="164" height="72" rx="6" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1.2" />
+      <text x="82" y="16" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-indigo-label)" text-anchor="middle">2. Knowledge Graph</text>
+      <!-- Graph Edges & Nodes -->
+      <line x1="42" y1="36" x2="82" y2="30" stroke="var(--diagram-indigo)" stroke-width="1.4" />
+      <line x1="82" y1="30" x2="124" y2="38" stroke="var(--diagram-indigo)" stroke-width="1.4" />
+      <line x1="42" y1="36" x2="64" y2="56" stroke="var(--diagram-accent)" stroke-width="1.4" />
+      <line x1="64" y1="56" x2="108" y2="56" stroke="var(--diagram-success)" stroke-width="1.4" />
+      <line x1="82" y1="30" x2="108" y2="56" stroke="var(--diagram-indigo)" stroke-width="1.4" />
+      <circle cx="42" cy="36" r="5" fill="var(--diagram-accent)" />
+      <circle cx="82" cy="30" r="6" fill="var(--diagram-indigo)" />
+      <circle cx="124" cy="38" r="5" fill="var(--diagram-success)" />
+      <circle cx="64" cy="56" r="4.5" fill="var(--diagram-accent)" />
+      <circle cx="108" cy="56" r="4.5" fill="var(--diagram-success)" />
+    </g>
+
+    <!-- Step 3: Community Summaries -->
+    <g transform="translate(356, 128)">
+      <rect width="102" height="72" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="51" y="18" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">3. Leiden</text>
+      <text x="51" y="34" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)" text-anchor="middle">
+        <tspan x="51" dy="0">Hierarchical</tspan>
+        <tspan x="51" dy="11">community</tspan>
+        <tspan x="51" dy="11">summaries</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Dual Modes -->
+    <g transform="translate(48, 246)">
+      <rect width="198" height="84" rx="7" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+      <rect x="10" y="10" width="96" height="18" rx="4" fill="var(--diagram-accent)" />
+      <text x="58" y="22.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">LOCAL SEARCH</text>
+      <text x="10" y="42" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">1-2 hop entity neighborhood traversal</tspan>
+        <tspan x="10" dy="12">for specific multi-entity relationships</tspan>
+        <tspan x="10" dy="12">and dependency path queries.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(260, 246)">
+      <rect width="198" height="84" rx="7" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+      <rect x="10" y="10" width="104" height="18" rx="4" fill="var(--diagram-success)" />
+      <text x="62" y="22.5" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">GLOBAL SEARCH</text>
+      <text x="10" y="42" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text)">
+        <tspan x="10" dy="0">Map-reduce over community summaries</tspan>
+        <tspan x="10" dy="12">for corpus-wide themes ("Top risks</tspan>
+        <tspan x="10" dy="12">across 5,000 audit filings?").</tspan>
+      </text>
+    </g>
+
+    <!-- Border in front -->
+    <rect x="36" y="90" width="434" height="254" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- RIGHT PANEL: Multimodal RAG (x=488, y=90, w=436, h=254) -->
+  <g id="panel-multimodal" filter="url(#shadow-gm)">
+    <rect x="488" y="90" width="436" height="254" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 488 100 Q 488 90 498 90 L 914 90 Q 924 90 924 100 L 924 116 L 488 116 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="488" y1="116" x2="924" y2="116" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="504" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-sky-label)">MULTIMODAL RAG: 3 PRODUCTION PATTERNS</text>
+
+    <!-- Option 1: VLM Captioning (y=126, h=62) -->
+    <g transform="translate(500, 126)">
+      <rect width="412" height="62" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <path d="M 102 31 L 126 31" fill="none" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr-gm-sky)" />
+      <path d="M 244 31 L 268 31" fill="none" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr-gm-sky)" />
+      <rect x="10" y="10" width="92" height="42" rx="5" fill="var(--diagram-accent)" />
+      <text x="56" y="28" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1. VLM CAPTION</text>
+      <text x="56" y="42" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--badge-accent-text)" text-anchor="middle">Simplest Setup</text>
+
+      <rect x="128" y="10" width="116" height="42" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="186" y="27" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Image → Text</text>
+      <text x="186" y="40" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Chart &amp; table prose</text>
+
+      <rect x="270" y="10" width="132" height="42" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="336" y="27" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-sky-label)" text-anchor="middle">Text Vector DB</text>
+      <text x="336" y="40" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">+ image URI metadata</text>
+    </g>
+
+    <!-- Option 2: CLIP / SigLIP Shared Space (y=198, h=62) -->
+    <g transform="translate(500, 198)">
+      <rect width="412" height="62" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <path d="M 102 31 L 126 31" fill="none" stroke="var(--diagram-success)" stroke-width="1.6" marker-end="url(#arr-gm-em)" />
+      <path d="M 244 31 L 268 31" fill="none" stroke="var(--diagram-success)" stroke-width="1.6" marker-end="url(#arr-gm-em)" />
+      <rect x="10" y="10" width="92" height="42" rx="5" fill="var(--diagram-success)" />
+      <text x="56" y="28" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">2. CLIP / SIGLIP</text>
+      <text x="56" y="42" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--badge-success-text)" text-anchor="middle">Cross-Modal</text>
+
+      <rect x="128" y="10" width="116" height="42" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="186" y="27" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Shared Space</text>
+      <text x="186" y="40" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Text + image vectors</text>
+
+      <rect x="270" y="10" width="132" height="42" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="336" y="27" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-emerald-label)" text-anchor="middle">VLM Generator</text>
+      <text x="336" y="40" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Reads raw pixels</text>
+    </g>
+
+    <!-- Option 3: ColPali Vision Page Retrieval (y=270, h=62) -->
+    <g transform="translate(500, 270)">
+      <rect width="412" height="62" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <path d="M 102 31 L 126 31" fill="none" stroke="var(--diagram-warning)" stroke-width="1.6" marker-end="url(#arr-gm-amb)" />
+      <path d="M 244 31 L 268 31" fill="none" stroke="var(--diagram-warning)" stroke-width="1.6" marker-end="url(#arr-gm-amb)" />
+      <rect x="10" y="10" width="92" height="42" rx="5" fill="var(--diagram-warning)" />
+      <text x="56" y="28" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">3. COLPALI</text>
+      <text x="56" y="42" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--badge-warning-text)" text-anchor="middle">Zero-OCR PDFs</text>
+
+      <rect x="128" y="10" width="116" height="42" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="186" y="27" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)" text-anchor="middle">Page Patches</text>
+      <text x="186" y="40" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Late interaction index</text>
+
+      <rect x="270" y="10" width="132" height="42" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+      <text x="336" y="27" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-amber-label)" text-anchor="middle">Full Page Image</text>
+      <text x="336" y="40" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Layouts &amp; blueprints</text>
+    </g>
+
+    <!-- Border in front -->
+    <rect x="488" y="90" width="436" height="254" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Banner (y=354, h=42) -->
+  <g id="banner-gm" transform="translate(36, 354)">
+    <rect width="888" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--diagram-indigo)" />
+    <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">SELECTION GUIDE</text>
+    <text x="162" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="162" dy="0">• Default to hybrid vector + BM25 for localized facts; adopt GraphRAG only when multi-hop joins or global themes require it.</tspan>
+      <tspan x="162" dy="14">• Use VLM captions for quick multimodal integration; use ColPali when PDF layouts, schematics, or charts defeat OCR.</tspan>
+    </text>
+  </g>
+</svg>
