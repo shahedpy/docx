@@ -144,6 +144,25 @@ To preserve tabular semantics:
    This produces self-contained retrieval units such as:
    ``"2024 Regional MRR: Region is EMEA, Plan is Pro, Q1 MRR is $4.2M, Q2 MRR is $5.1M."``
 
+Images, Charts, and Embedded Visual Figures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Technical PDFs, architecture manuals, and slide decks store critical facts inside
+diagrams, charts, screenshots, and scanned pages that plain text extractors skip
+silently:
+
+* **Scanned Pages (Image-Only PDFs):** Route image-only pages through Optical
+  Character Recognition (OCR) engines such as ``pytesseract``, PaddleOCR, or cloud
+  document-intelligence parsers to recover searchable text while preserving layout
+  reading order.
+* **Diagrams, Charts, and Figures:** Pass cropped figure images to a Vision-Language
+  Model (VLM) during offline ingestion to generate a structured textual summary
+  (capturing chart axes, trend values, system components, and labels) stored as a
+  searchable chunk linked to the original figure asset.
+* **Visual-Native Page Indexing:** For visually dense corpora (slides, blueprints,
+  complex financial filings), pair text chunks with multimodal image embeddings or
+  late-interaction page retrieval (see :ref:`rag-multimodal-architectures`).
+
 Extractor Selection Matrix
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
