@@ -51,9 +51,11 @@ Follow this structured sequence to build hands-on mastery:
    Ground model output in :doc:`Production RAG <production_rag/index>`:
    :doc:`upstream data cleaning and layout-aware extraction <production_rag/data_cleaning>`,
    :doc:`text splitting and chunking strategies <production_rag/chunking_strategies>`,
-   ingestion pipelines, page-level citations, strict refusal fallbacks,
-   and centralized :doc:`LLM Gateway architecture <production_rag/llm_gateway>` for caching
-   and token unit economics.
+   ingestion pipelines, :doc:`hybrid BM25, MMR, and synthesis chains <production_rag/retrieval_and_generation>`,
+   :doc:`query transformations, ColBERT, GraphRAG, and multimodal RAG <production_rag/advanced_retrieval>`,
+   centralized :doc:`LLM Gateway architecture <production_rag/llm_gateway>`,
+   :doc:`RAGAS evaluation, scaling, and PII privacy <production_rag/operations>`, and
+   :doc:`end-to-end system design scenarios <production_rag/system_design_scenarios>`.
 
 8. **Autonomous AI Agents:**
    Build systems that reason and execute actions in :doc:`AI Agents <agents>`:
@@ -64,8 +66,9 @@ Follow this structured sequence to build hands-on mastery:
    Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
    function calling, Model Context Protocol (MCP) clients and servers, and permission sandboxes.
 
-10. **Agentic RAG:**
-    Combine multi-step agent reasoning with dynamic multi-source retrieval in :doc:`Agentic RAG <agentic_rag>`.
+10. **Agentic, Adaptive, and Self-Correcting RAG:**
+    Combine multi-step agent reasoning, Adaptive routing, Corrective RAG (CRAG),
+    Self-RAG reflection, and multi-hop retrieval in :doc:`Agentic RAG <agentic_rag>`.
 
 11. **AI Evaluation and Observability:**
     Measure and safeguard quality in :doc:`AI Evaluation and Observability <evaluation_and_observability>`:

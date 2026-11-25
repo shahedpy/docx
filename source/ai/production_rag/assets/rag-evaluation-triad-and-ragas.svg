@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">The RAG Triad, RAGAS Framework, and Retrieval Ranking Metrics</title>
+  <desc id="desc">Relationship map showing the RAG Triad (Query, Retrieved Context, and Generated Answer linked by Context Precision, Context Recall, Faithfulness, and Answer Relevancy) alongside quantitative retrieval metrics Recall@k, MRR, and NDCG@k.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-indigo-text: #1E1B4B;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-indigo-text: #1E1B4B;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+    </style>
+    <filter id="shadow-eval" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+  </defs>
+
+  <rect width="960" height="400" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1" />
+
+  <!-- Header -->
+  <g id="header-eval">
+    <rect x="36" y="16" width="234" height="22" rx="5" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="153" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.5" fill="var(--diagram-emerald-label)" text-anchor="middle">QUANTITATIVE RAG EVALUATION</text>
+
+    <rect x="708" y="16" width="216" height="22" rx="5" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="816" y="31" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-indigo-label)" text-anchor="middle">RAGAS + Retrieval Ranking</text>
+
+    <text x="36" y="58" font-family="Inter,Arial,sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">The RAG Triad &amp; End-to-End Evaluation Metrics</text>
+    <text x="36" y="76" font-family="Inter,Arial,sans-serif" font-size="11.5" fill="var(--diagram-text-muted)">Isolate retrieval ranking defects from generation hallucinations using paired triad edges and golden datasets.</text>
+  </g>
+
+  <!-- LEFT PANEL: RAG Triad Geometry (x=36, y=90, w=466, h=246) -->
+  <g id="panel-triad" filter="url(#shadow-eval)">
+    <rect x="36" y="90" width="466" height="246" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 36 100 Q 36 90 46 90 L 492 90 Q 502 90 502 100 L 502 116 L 36 116 Z" fill="var(--diagram-indigo-surface)" />
+    <line x1="36" y1="116" x2="502" y2="116" stroke="var(--diagram-indigo-border)" stroke-width="1" />
+    <text x="52" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-indigo-label)">RAGAS / RAG TRIAD RELATIONSHIP MAP</text>
+
+    <!-- Triangle Edges (declared before vertex nodes and edge label pills) -->
+    <!-- Query (269, 148) <-> Context (114, 298) -->
+    <line x1="269" y1="148" x2="114" y2="298" stroke="var(--diagram-accent)" stroke-width="2.2" />
+    <!-- Query (269, 148) <-> Answer (424, 298) -->
+    <line x1="269" y1="148" x2="424" y2="298" stroke="var(--diagram-indigo)" stroke-width="2.2" />
+    <!-- Context (114, 298) <-> Answer (424, 298) -->
+    <line x1="114" y1="298" x2="424" y2="298" stroke="var(--diagram-success)" stroke-width="2.2" />
+
+    <!-- Edge Metric Pills (placed cleanly on opaque plates over edge midpoints) -->
+    <!-- Left Edge: Context Precision & Recall -->
+    <g transform="translate(74, 198)">
+      <rect width="154" height="36" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.2" />
+      <text x="77" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-sky-label)" text-anchor="middle">Context Precision &amp; Recall</text>
+      <text x="77" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Rank quality vs. gold coverage</text>
+    </g>
+
+    <!-- Right Edge: Answer Relevancy -->
+    <g transform="translate(310, 198)">
+      <rect width="154" height="36" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-indigo-border)" stroke-width="1.2" />
+      <text x="77" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-indigo-label)" text-anchor="middle">Answer Relevancy</text>
+      <text x="77" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Directly addresses user intent</text>
+    </g>
+
+    <!-- Bottom Edge: Faithfulness -->
+    <g transform="translate(189, 280)">
+      <rect width="160" height="36" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1.2" />
+      <text x="80" y="15" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">Faithfulness (Grounded)</text>
+      <text x="80" y="28" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Claims supported by context</text>
+    </g>
+
+    <!-- Vertex 1: User Query (top center) -->
+    <g transform="translate(209, 128)">
+      <rect width="120" height="36" rx="7" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.3" />
+      <text x="60" y="16" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--diagram-title)" text-anchor="middle">User Query</text>
+      <text x="60" y="29" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Question + Ground Truth</text>
+    </g>
+
+    <!-- Vertex 2: Retrieved Context (bottom left) -->
+    <g transform="translate(52, 280)">
+      <rect width="124" height="38" rx="7" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.3" />
+      <text x="62" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-sky-label)" text-anchor="middle">Retrieved Context</text>
+      <text x="62" y="30" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Top-K Chunks</text>
+    </g>
+
+    <!-- Vertex 3: Generated Answer (bottom right) -->
+    <g transform="translate(362, 280)">
+      <rect width="124" height="38" rx="7" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.3" />
+      <text x="62" y="17" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--diagram-emerald-label)" text-anchor="middle">Generated Answer</text>
+      <text x="62" y="30" font-family="Inter,Arial,sans-serif" font-size="7.5" fill="var(--diagram-text-muted)" text-anchor="middle">Claims + Citations</text>
+    </g>
+
+    <rect x="36" y="90" width="466" height="246" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- RIGHT PANEL: Deterministic Retrieval Ranking Metrics (x=518, y=90, w=406, h=246) -->
+  <g id="panel-ranking" filter="url(#shadow-eval)">
+    <rect x="518" y="90" width="406" height="246" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 518 100 Q 518 90 528 90 L 914 90 Q 924 90 924 100 L 924 116 L 518 116 Z" fill="var(--diagram-accent-surface)" />
+    <line x1="518" y1="116" x2="924" y2="116" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="534" y="107" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--diagram-sky-label)">RETRIEVAL RANKING &amp; GOLDEN EVAL METRICS</text>
+
+    <!-- 3 Stacked Metric Cards (height=58, uniform 8px gap -> y=126, 192, 258) -->
+    <g transform="translate(532, 126)">
+      <rect width="378" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="10" width="96" height="20" rx="4" fill="var(--diagram-accent)" />
+      <text x="58" y="23.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">RECALL@K</text>
+      <text x="116" y="23" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Coverage in Top-K Candidates</text>
+      <text x="10" y="45" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">|Relevant ∩ Top-K| / |All Relevant| — checks if evidence entered funnel.</text>
+    </g>
+
+    <g transform="translate(532, 192)">
+      <rect width="378" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="10" width="96" height="20" rx="4" fill="var(--diagram-indigo)" />
+      <text x="58" y="23.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">MRR</text>
+      <text x="116" y="23" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Mean Reciprocal Rank (First Hit)</text>
+      <text x="10" y="45" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Average of 1 / rank(first relevant doc) — rewards pushing hit #1 up.</text>
+    </g>
+
+    <g transform="translate(532, 258)">
+      <rect width="378" height="58" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <rect x="10" y="10" width="96" height="20" rx="4" fill="var(--diagram-success)" />
+      <text x="58" y="23.5" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">NDCG@K</text>
+      <text x="116" y="23" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Normalized Discounted Cumulative Gain</text>
+      <text x="10" y="45" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Graded relevance scored with 1 / log2(rank+1) discount vs. ideal order.</text>
+    </g>
+
+    <rect x="518" y="90" width="406" height="246" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.5" />
+  </g>
+
+  <!-- Bottom Banner (y=346, h=42) -->
+  <g id="banner-eval" transform="translate(36, 346)">
+    <rect width="888" height="42" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1" />
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--diagram-warning)" />
+    <text x="80" y="25" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">GOLDEN EVAL RULE</text>
+    <text x="162" y="18" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="162" dy="0">• Measure deterministic retrieval metrics (Recall@k, MRR, NDCG) separately before paying for LLM-as-a-judge runs.</tspan>
+      <tspan x="162" dy="14">• Include unanswerable queries, exact SKUs, and tenant-isolation tests in golden sets; calibrate judges with human review.</tspan>
+    </text>
+  </g>
+</svg>

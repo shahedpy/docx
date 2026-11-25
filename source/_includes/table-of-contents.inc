@@ -112,7 +112,7 @@ Recommended learning path
     master the :doc:`8 Core AI Concepts and Model Mechanisms <ai/core_ai_concepts>`,
     follow the sequential :doc:`AI Learning Path <ai/index>`,
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
-    production ingestion, multi-source request lifecycles, LLM gateway caching, and monitoring, see
+    production ingestion, hybrid and advanced retrieval (BM25, HyDE, ColBERT, GraphRAG), RAGAS evaluation, LLM gateway caching, and failure triage, see
     :doc:`Production RAG <ai/production_rag/index>` and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product
