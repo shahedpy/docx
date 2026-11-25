@@ -48,6 +48,14 @@ and ensemble paradigms of the field. Mastering these algorithms provides the int
 required to select appropriate baselines, diagnose bias-variance trade-offs, and design
 end-to-end predictive pipelines.
 
+.. figure:: ../assets/machine-learning-foundational-formulas.svg
+   :alt: Master infographic of foundational machine learning formulas and geometric landscapes across nine core classical algorithms.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Foundational Machine Learning Formulas & Geometric Landscapes: Mathematical formulations, probabilistic topologies, and decision spaces across core classical models.
+
 1. Linear Regression
 ~~~~~~~~~~~~~~~~~~~~
 
@@ -349,6 +357,131 @@ similarity, minimizing the Within-Cluster Sum of Squares (WCSS / inertia):
 * **Deep Dive Guide**: See :ref:`k-means-clustering` for Lloyd's convergence proof,
   inertia plots, silhouette coefficients, and pipeline integration.
 
+10. Perceptron
+~~~~~~~~~~~~~~
+
+The Perceptron is the foundational supervised learning algorithm for binary
+classification. It computes a linear weighted sum of features and applies a hard
+step activation function, updating its weights dynamically upon classification errors:
+
+.. math::
+
+   f(\mathbf{x}) = \operatorname{sign}\left( \sum_{j=1}^p w_j x_j + w_0 \right) = \operatorname{sign}(\mathbf{w}^T \mathbf{x} + w_0)
+
+.. figure:: ../assets/core-ml-perceptron.svg
+   :alt: Perceptron infographic showing linear separating hyperplane, weight vector, positive and negative class points, and misclassified error updates.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The Perceptron iteratively adjusts its linear separating hyperplane upon classification errors until convergence.
+
+* **Core Mechanism**: Implements an online, mistake-driven update rule. When an observation
+  is misclassified (:math:`y_i \ne \hat{y}_i`), weights are updated via
+  :math:`\mathbf{w} \leftarrow \mathbf{w} + \eta (y_i - \hat{y}_i) \mathbf{x}_i`.
+* **Novikoff's Bound**: If data is linearly separable by margin :math:`\gamma`,
+  convergence is mathematically guaranteed in at most :math:`k \le (R / \gamma)^2` mistakes.
+* **Core Strengths**: Fast online streaming training; extremely lightweight :math:`O(p)`
+  single-dot-product inference.
+* **Key Limitation**: Fails on non-linearly separable datasets (the classic XOR problem),
+  which motivated multilayer neural networks with non-linear activations.
+* **Deep Dive Guide**: See :ref:`perceptron` for Novikoff's theorem proof, geometric
+  rotation mechanics, and scikit-learn pipelines.
+
+11. Neural Networks (Multilayer Perceptrons)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Neural Networks (or Multilayer Perceptrons, MLPs) compose layers of artificial
+neurons, alternating between affine linear combinations and non-linear activation
+functions to learn arbitrary continuous representations:
+
+.. math::
+
+   f(\mathbf{x}) = \sigma\left( \mathbf{w}^T \mathbf{x} + w_0 \right) \qquad \mathbf{a}^{(l)} = \sigma\left( \mathbf{W}^{(l)} \mathbf{a}^{(l-1)} + \mathbf{b}^{(l)} \right)
+
+.. figure:: ../assets/core-ml-neural-network.svg
+   :alt: Neural Networks infographic showing feedforward multi-layer topology, synaptic weight connections, and forward signal activation flow.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Neural networks compose layered linear transformations with non-linear activation functions to approximate complex non-linear manifolds.
+
+* **Core Mechanism**: Propagates signals forward through hidden layers applying non-linear
+  activations (such as ReLU, GELU, or Sigmoid), and trains weights backward via
+  the **backpropagation** algorithm using the chain rule of calculus.
+* **Universal Approximation**: By Cybenko's theorem, a feedforward network with a
+  single non-linear hidden layer can approximate any continuous function on compact subsets of :math:`\mathbb{R}^n`.
+* **Core Strengths**: Unsurpassed representation learning on high-dimensional perception
+  tasks (computer vision, speech, NLP) and complex non-linear feature interactions.
+* **Key Considerations**: Requires larger training datasets and GPU resources than
+  shallow baselines; uninterpretable black-box weights require post-hoc explainability tools.
+* **Deep Dive Guide**: See :ref:`neural-networks` for backpropagation derivations,
+  activation comparisons, and scikit-learn ``MLPClassifier`` implementations.
+
+12. Principal Component Analysis (PCA)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Principal Component Analysis is the foundational **unsupervised linear dimensionality
+reduction** algorithm. It transforms correlated input variables into an orthogonal
+subspace of variance-maximizing principal components:
+
+.. math::
+
+   \mathbf{C} \mathbf{v}_j = \lambda_j \mathbf{v}_j \qquad \mathbf{Z} = (\mathbf{X} - \boldsymbol{\mu}) \mathbf{W}_k
+
+.. figure:: ../assets/core-ml-principal-components.svg
+   :alt: Principal Component Analysis infographic showing 3D point cloud projected onto orthogonal variance-maximizing eigenvectors PC1 and PC2.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   PCA projects high-dimensional observations onto orthogonal principal axes to maximize explained variance and eliminate feature correlation.
+
+* **Core Mechanism**: Computes the sample covariance matrix :math:`\mathbf{C} = \frac{1}{n-1}\tilde{\mathbf{X}}^T\tilde{\mathbf{X}}`
+  (or applies thin SVD directly to centered data), ranks orthogonal eigenvectors by
+  variance magnitude :math:`\lambda_j`, and projects data onto the top :math:`k` components.
+* **Geometric Intuition**: Rotates coordinate axes to align with the natural variance
+  axes of the multidimensional data ellipsoid, minimizing orthogonal reconstruction error.
+* **Core Strengths**: Completely eliminates multicollinearity; dramatically compresses
+  storage and inference latency; enables 2D/3D visual exploratory data analysis.
+* **Key Consideration**: Features must be standardized; components are linear combinations
+  of all raw attributes and lack direct single-feature physical interpretability.
+* **Deep Dive Guide**: See :ref:`principal-component-analysis` for SVD equivalence,
+  Scree plots, cumulative variance heuristics, and pipeline integration.
+
+13. Gradient Descent Optimization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Gradient Descent is the universal **first-order iterative optimization engine**
+that powers parameter estimation across linear regression, logistic regression,
+support vector machines, and deep neural networks:
+
+.. math::
+
+   \boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \alpha \nabla_\theta L(\boldsymbol{\theta}_t) = \boldsymbol{\theta}_t - \frac{\alpha}{n} \sum_{i=1}^n (h_\theta(\mathbf{x}_i) - y_i) \nabla_\theta h(\mathbf{x}_i)
+
+.. figure:: ../assets/core-ml-gradient-descent.svg
+   :alt: Gradient Descent infographic showing elliptical loss contours, starting point, and step trajectory descending downhill toward the global minimum.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Gradient Descent iteratively steps parameter vectors in the direction of steepest negative loss gradient toward the optimal minimum.
+
+* **Core Mechanism**: Computes the gradient (vector of partial derivatives) of an objective
+  loss function :math:`L(\boldsymbol{\theta})` and updates parameters in the opposite
+  (steepest downhill) direction scaled by learning rate :math:`\alpha > 0`.
+* **Geometric Intuition**: Navigates the multidimensional loss landscape, stepping
+  perpendicularly across loss contour lines toward the global or local minimum.
+* **Variants**: Compares *Batch GD* (exact loss over all :math:`N` examples),
+  *Stochastic GD* (noisy, fast updates per individual sample), and *Mini-batch GD*
+  (vectorized GPU batches balancing speed with stability).
+* **Key Considerations**: Sensitive to learning rate choice (too large diverges,
+  too small stalls); modern implementations employ adaptive momentum algorithms (AdamW).
+* **Deep Dive Guide**: See :ref:`gradient-descent` for loss surface intuition,
+  learning rate dynamics, vectorized NumPy code, and convergence criteria.
+
 ---
 
 Algorithmic Trade-off and Selection Matrix
@@ -421,6 +554,30 @@ scale, interpretability requirements, and feature distributions:
      - Iterative centroid expectation-maximization (Lloyd's WCSS)
      - Fast :math:`O(n \cdot K \cdot d \cdot i)`, discovers latent structure
      - :ref:`k-means-clustering`
+   * - **Perceptron**
+     - Supervised
+     - Classification
+     - Linear threshold unit with mistake-driven online update rule
+     - Fast online learning, :math:`O(p)` inference, Novikoff convergence bound
+     - :ref:`perceptron`
+   * - **Neural Networks (MLP)**
+     - Supervised
+     - Both
+     - Hierarchical affine projections with non-linear activation layers
+     - Universal approximation, learns rich non-linear representations
+     - :ref:`neural-networks`
+   * - **Principal Component Analysis**
+     - Unsupervised
+     - Dimensionality Reduction
+     - Covariance eigendecomposition & SVD variance projection
+     - Removes multicollinearity, data compression, 2D/3D visualization
+     - :ref:`principal-component-analysis`
+   * - **Gradient Descent**
+     - Optimization
+     - Parameter Optimization
+     - First-order negative loss gradient iterative stepping
+     - Scalable general engine for training neural nets and regressions
+     - :ref:`gradient-descent`
 
 .. note::
 

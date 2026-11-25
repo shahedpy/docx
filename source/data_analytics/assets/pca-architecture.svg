@@ -1,0 +1,456 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" role="img" aria-labelledby="pca-arch-title pca-arch-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="pca-arch-title">Principal Component Analysis (PCA): Architecture &amp; Mechanics</title>
+  <desc id="pca-arch-desc">An educational 3-card architecture infographic for Principal Component Analysis covering mathematical spectral theory, the 5-stage transformation pipeline, and 3D geometric projection with Scree plot variance diagnostics.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #CFFAFE;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --chart-grid: #243247;
+          --chart-axis: #94A3B8;
+          --badge-accent-text: #0F172A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #CFFAFE;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --chart-grid: #243247;
+        --chart-axis: #94A3B8;
+        --badge-accent-text: #0F172A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --chart-grid: #E2E8F0;
+        --chart-axis: #64748B;
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @keyframes pipePulse {
+        0% { stroke-dashoffset: 16; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .anim-flow {
+        stroke-dasharray: 4 4;
+        animation: pipePulse 2s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-flow { animation: none !important; }
+      }
+    </style>
+
+    <filter id="pca-arch-shadow" x="-3%" y="-2%" width="106%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)" />
+    </filter>
+
+    <marker id="pca-m-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-cyan)"/>
+    </marker>
+    <marker id="pca-m-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-purple)"/>
+    </marker>
+    <marker id="pca-m-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--chart-axis)"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="620" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1.2" />
+
+  <!-- Title Header -->
+  <g transform="translate(32, 22)">
+    <text x="0" y="16" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="var(--c-cyan)" letter-spacing="0.08em">UNSUPERVISED LEARNING • DIMENSIONALITY REDUCTION &amp; SPECTRAL DECOMPOSITION</text>
+    <text x="0" y="38" font-family="system-ui, sans-serif" font-size="21" font-weight="750" fill="var(--diagram-title)" letter-spacing="-0.01em">Principal Component Analysis (PCA): Architecture &amp; Mechanics</text>
+    <text x="0" y="55" font-family="system-ui, sans-serif" font-size="12" font-weight="400" fill="var(--diagram-text-muted)">Orthogonal linear transformation projecting data onto variance-maximizing eigenvectors</text>
+  </g>
+
+  <!-- CARD 1: MATHEMATICAL MODEL -->
+  <g transform="translate(32, 84)" filter="url(#pca-arch-shadow)">
+    <rect x="0" y="0" width="296" height="514" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 286 A 10 10 0 0 1 296 10 V 44 H 0 Z" fill="var(--c-cyan-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-cyan)" />
+    <text x="22" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+    <text x="42" y="21" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="var(--c-cyan-text)">Mathematical Model</text>
+    <text x="42" y="35" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="var(--c-cyan-text)" opacity="0.85">Covariance &amp; Spectral Theory</text>
+
+    <!-- Definition Box -->
+    <g transform="translate(14, 52)">
+      <rect x="0" y="0" width="268" height="66" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--c-cyan)" letter-spacing="0.04em">CORE OBJECTIVE</text>
+      <text x="12" y="32" font-family="system-ui, sans-serif" font-size="9.5" fill="var(--diagram-text)">
+        <tspan x="12" dy="0">Find orthogonal unit vectors <tspan font-weight="700" fill="var(--c-cyan)">w&#7522;</tspan> that</tspan>
+        <tspan x="12" dy="14">maximize the variance of projected</tspan>
+        <tspan x="12" dy="14">coordinates while minimizing MSE.</tspan>
+      </text>
+    </g>
+
+    <!-- Formula 1: Covariance Matrix -->
+    <g transform="translate(14, 128)">
+      <rect x="0" y="0" width="268" height="74" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--c-cyan)" letter-spacing="0.04em">SAMPLE COVARIANCE MATRIX</text>
+      <text x="12" y="36" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="var(--diagram-title)">C = &#185;/n-&#8321; &#8721; (x&#7522; - &#956;)(x&#7522; - &#956;)&#7510; = &#185;/n-&#8321; X&#7510;X</text>
+      <text x="12" y="56" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text-muted)">Symmetric positive semi-definite p&#215;p matrix</text>
+    </g>
+
+    <!-- Formula 2: Eigendecomposition -->
+    <g transform="translate(14, 212)">
+      <rect x="0" y="0" width="268" height="74" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--c-cyan)" letter-spacing="0.04em">EIGENVALUE DECOMPOSITION</text>
+      <text x="12" y="36" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--diagram-title)">C &#183; v&#7522; = &#955;&#7522; &#183; v&#7522;</text>
+      <text x="12" y="56" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text-muted)">v&#7522;: principal axis   &#955;&#7522;: variance along v&#7522;</text>
+    </g>
+
+    <!-- Formula 3: Explained Variance Ratio -->
+    <g transform="translate(14, 296)">
+      <rect x="0" y="0" width="268" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1" />
+      <text x="12" y="16" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--c-cyan)" letter-spacing="0.04em">EXPLAINED VARIANCE RATIO</text>
+      <text x="12" y="36" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--diagram-title)">EVR&#7522; = &#955;&#7522; / &#8721;<tspan font-size="8" dy="3">j=1</tspan><tspan font-size="8" dy="-8">p</tspan><tspan font-size="12" dy="5"> &#955;&#7523;</tspan></text>
+      <text x="12" y="56" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text-muted)">Proportion of total dataset variance retained</text>
+    </g>
+
+    <!-- Bullet Summary -->
+    <g transform="translate(14, 376)">
+      <text x="0" y="14" font-family="system-ui, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-title)">Core Theoretical Properties:</text>
+      <text x="10" y="32" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text)">&#8226; Decorrelated components: Cov(Z) is diagonal</text>
+      <text x="10" y="50" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text)">&#8226; Orthogonal basis: W&#7510;W = I&#8342;</text>
+      <text x="10" y="68" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text)">&#8226; Thin SVD: X = U &#931; V&#7510; yields v&#7522; via right vectors</text>
+      <text x="10" y="86" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text)">&#8226; Reconstruction: X&#770; = Z W&#7510; + &#956;</text>
+    </g>
+    <rect x="0" y="0" width="296" height="514" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- CARD 2: 5-STAGE EXECUTION PIPELINE -->
+  <g transform="translate(348, 84)" filter="url(#pca-arch-shadow)">
+    <rect x="0" y="0" width="304" height="514" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 294 A 10 10 0 0 1 304 10 V 44 H 0 Z" fill="var(--c-blue-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-blue)" />
+    <text x="22" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+    <text x="42" y="21" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="var(--c-blue-text)">Transformation Pipeline</text>
+    <text x="42" y="35" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="var(--c-blue-text)" opacity="0.85">5-stage algorithm from raw X to Z</text>
+
+    <!-- Stage 1 -->
+    <g transform="translate(14, 54)">
+      <rect width="276" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--c-blue-border)" stroke-width="1"/>
+      <rect x="8" y="8" width="56" height="16" rx="3" fill="var(--c-blue-soft)"/>
+      <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-blue-text)">STAGE 1</text>
+      <text x="70" y="20" font-family="system-ui, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Standardization &amp; Centering</text>
+      <text x="8" y="42" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-blue-text)">z&#7522;&#7523; = (x&#7522;&#7523; - &#956;&#7523;) / &#963;&#7523;</text>
+      <text x="8" y="58" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Prevents high-magnitude features from dominating</text>
+    </g>
+
+    <!-- Connector 1-2 -->
+    <line x1="152" y1="124" x2="152" y2="136" stroke="var(--c-blue)" stroke-width="1.8" class="anim-flow"/>
+
+    <!-- Stage 2 -->
+    <g transform="translate(14, 136)">
+      <rect width="276" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="56" height="16" rx="3" fill="var(--c-purple-soft)"/>
+      <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-purple-text)">STAGE 2</text>
+      <text x="70" y="20" font-family="system-ui, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Covariance Matrix or SVD</text>
+      <text x="8" y="42" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-purple-text)">C = &#185;/n-&#8321; Z&#7510;Z   or   Z = U &#931; V&#7510;</text>
+      <text x="8" y="58" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Computes feature-to-feature variance &amp; correlation</text>
+    </g>
+
+    <!-- Connector 2-3 -->
+    <line x1="152" y1="206" x2="152" y2="218" stroke="var(--c-blue)" stroke-width="1.8" class="anim-flow"/>
+
+    <!-- Stage 3 -->
+    <g transform="translate(14, 218)">
+      <rect width="276" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="56" height="16" rx="3" fill="var(--c-cyan-soft)"/>
+      <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-cyan-text)">STAGE 3</text>
+      <text x="70" y="20" font-family="system-ui, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Spectral Sorting &amp; Top-k</text>
+      <text x="8" y="42" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-cyan-text)">&#955;&#8321; &#8805; &#955;&#8322; &#8805; ... &#8805; &#955;&#7524;   &#8594;   W = [v&#8321;, ..., v&#8342;]</text>
+      <text x="8" y="58" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Ranks eigenvectors by variance magnitude</text>
+    </g>
+
+    <!-- Connector 3-4 -->
+    <line x1="152" y1="288" x2="152" y2="300" stroke="var(--c-blue)" stroke-width="1.8" class="anim-flow"/>
+
+    <!-- Stage 4 -->
+    <g transform="translate(14, 300)">
+      <rect width="276" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="56" height="16" rx="3" fill="var(--c-emerald-soft)"/>
+      <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-emerald-text)">STAGE 4</text>
+      <text x="70" y="20" font-family="system-ui, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Orthogonal Space Projection</text>
+      <text x="8" y="42" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-emerald-text)">Z&#7504;&#8339;&#8342; = X&#7504;&#8339;&#7524; &#183; W&#7524;&#8339;&#8342;</text>
+      <text x="8" y="58" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Compresses features from p dimensions to k</text>
+    </g>
+
+    <!-- Connector 4-5 -->
+    <line x1="152" y1="370" x2="152" y2="382" stroke="var(--c-blue)" stroke-width="1.8" class="anim-flow"/>
+
+    <!-- Stage 5 -->
+    <g transform="translate(14, 382)">
+      <rect width="276" height="70" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="8" y="8" width="56" height="16" rx="3" fill="var(--c-amber-soft)"/>
+      <text x="36" y="19" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-amber-text)">STAGE 5</text>
+      <text x="70" y="20" font-family="system-ui, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Diagnostics &amp; Reconstruction</text>
+      <text x="8" y="42" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-amber-text)">X&#770; = Z &#183; W&#7510;   ||X - X&#770;||&#178; = Residual Error</text>
+      <text x="8" y="58" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">Audits information loss vs dimensionality trade-off</text>
+    </g>
+    <rect x="0" y="0" width="304" height="514" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- CARD 3: GEOMETRIC PROJECTION & SCREE PLOT -->
+  <g transform="translate(672, 84)" filter="url(#pca-arch-shadow)">
+    <rect x="0" y="0" width="296" height="514" rx="10" fill="var(--diagram-surface)" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 H 286 A 10 10 0 0 1 296 10 V 44 H 0 Z" fill="var(--c-purple-soft)" />
+    <circle cx="22" cy="22" r="11" fill="var(--c-purple)" />
+    <text x="22" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#FFFFFF">3</text>
+    <text x="42" y="21" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="var(--c-purple-text)">Geometry &amp; Diagnostics</text>
+    <text x="42" y="35" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="var(--c-purple-text)" opacity="0.85">Subspace projection &amp; Scree plot</text>
+
+    <!-- Upper Section: 3D Projection Diagram -->
+    <g transform="translate(14, 52)">
+      <rect width="268" height="200" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="16" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--c-purple)">MAXIMUM VARIANCE PROJECTION</text>
+
+      <!-- 3D Subspace Plane -->
+      <polygon points="30,150 150,40 245,75 125,185" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1.2" opacity="0.8"/>
+
+      <!-- Scatter points on plane -->
+      <circle cx="65" cy="140" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="85" cy="125" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="105" cy="132" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="118" cy="110" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="135" cy="115" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="150" cy="98" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="168" cy="85" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="185" cy="92" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="200" cy="74" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="218" cy="80" r="3.5" fill="var(--c-rose)"/>
+
+      <!-- PC1 Axis -->
+      <line x1="60" y1="145" x2="225" y2="70" stroke="var(--diagram-title)" stroke-width="2.2" marker-end="url(#pca-m-cyan)"/>
+      <text x="232" y="73" font-family="system-ui, sans-serif" font-size="9" font-weight="850" fill="var(--diagram-title)">PC1</text>
+
+      <!-- PC2 Axis -->
+      <line x1="140" y1="110" x2="105" y2="55" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#pca-m-purple)"/>
+      <text x="90" y="52" font-family="system-ui, sans-serif" font-size="9" font-weight="850" fill="var(--c-purple-text)">PC2</text>
+
+      <!-- Center Mean -->
+      <circle cx="140" cy="110" r="4" fill="var(--diagram-title)"/>
+      <text x="148" y="118" font-family="Georgia, serif" font-size="8.5" font-style="italic" fill="var(--diagram-text-muted)">&#956;</text>
+    </g>
+
+    <!-- Lower Section: Scree Plot (Elbow Diagnostic) -->
+    <g transform="translate(14, 264)">
+      <rect width="268" height="236" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="10" y="16" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--c-purple)">SCREE PLOT &amp; VARIANCE ELBOW</text>
+
+      <!-- Axes -->
+      <line x1="36" y1="190" x2="250" y2="190" stroke="var(--chart-axis)" stroke-width="1.2" marker-end="url(#pca-m-axis)"/>
+      <line x1="36" y1="190" x2="36" y2="35" stroke="var(--chart-axis)" stroke-width="1.2" marker-end="url(#pca-m-axis)"/>
+      <text x="245" y="204" text-anchor="end" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">Component</text>
+      <text x="12" y="42" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">EVR</text>
+
+      <!-- Grid lines -->
+      <line x1="36" y1="150" x2="245" y2="150" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="36" y1="100" x2="245" y2="100" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="2 2"/>
+      <line x1="36" y1="50" x2="245" y2="50" stroke="var(--chart-grid)" stroke-width="1" stroke-dasharray="2 2"/>
+
+      <!-- Bars: Individual Explained Variance -->
+      <!-- PC1: 58% (h=116) -->
+      <rect x="52" y="74" width="28" height="116" rx="3" fill="var(--c-cyan)"/>
+      <text x="66" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-cyan-text)">58%</text>
+      <text x="66" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">PC1</text>
+
+      <!-- PC2: 24% (h=48) -->
+      <rect x="98" y="142" width="28" height="48" rx="3" fill="var(--c-cyan)"/>
+      <text x="112" y="136" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-cyan-text)">24%</text>
+      <text x="112" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">PC2</text>
+
+      <!-- PC3: 11% (h=22) -->
+      <rect x="144" y="168" width="28" height="22" rx="3" fill="var(--c-cyan)"/>
+      <text x="158" y="162" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-cyan-text)">11%</text>
+      <text x="158" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">PC3</text>
+
+      <!-- PC4: 5% (h=10) -->
+      <rect x="190" y="180" width="28" height="10" rx="3" fill="var(--c-cyan)"/>
+      <text x="204" y="174" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-cyan-text)">5%</text>
+      <text x="204" y="202" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="var(--diagram-text-muted)">PC4</text>
+
+      <!-- Cumulative Variance Step Line (Rose) -->
+      <polyline points="66,74 112,42 158,32 204,26" fill="none" stroke="var(--c-rose)" stroke-width="2"/>
+      <circle cx="66" cy="74" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="112" cy="42" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="158" cy="32" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="204" cy="26" r="3.5" fill="var(--c-rose)"/>
+
+      <!-- Elbow marker at PC2 -->
+      <rect x="122" y="38" width="102" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--c-rose-border)" stroke-width="1"/>
+      <text x="173" y="50.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" font-weight="750" fill="var(--c-rose-text)">Elbow: PC1+2 = 82%</text>
+    </g>
+    <rect x="0" y="0" width="296" height="514" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

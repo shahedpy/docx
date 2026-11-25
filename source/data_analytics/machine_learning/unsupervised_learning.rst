@@ -232,6 +232,210 @@ feature selection, or projection must be fitted inside the training folds when
 it is used in a predictive evaluation; see :doc:`Model Development and
 Selection <model_development>`.
 
+.. _principal-component-analysis:
+
+Principal Component Analysis (PCA)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Principal Component Analysis (PCA) is an **unsupervised linear dimensionality
+reduction** algorithm. It transforms a dataset of possibly correlated features into
+a set of linearly uncorrelated orthogonal variables called **principal components**,
+ranked such that the first few components account for as much of the total variance
+as possible.
+
+.. figure:: ../assets/pca-architecture.svg
+   :alt: Principal Component Analysis architecture infographic detailing spectral covariance theory, the 5-stage transformation pipeline, and 3D geometric projection with Scree plot variance diagnostics.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   PCA orthogonalizes feature spaces by computing eigenvectors of the sample covariance matrix to maximize explained variance along ranked principal axes.
+
+Key Equations and Spectral Formulation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Given a feature matrix :math:`\mathbf{X} \in \mathbb{R}^{n \times p}` with :math:`n`
+observations and :math:`p` features, PCA follows a rigorous spectral formulation:
+
+1. **Mean Centering and Standardization**:
+
+   Each feature vector is centered by subtracting its empirical mean :math:`\boldsymbol{\mu} = \frac{1}{n} \sum_{i=1}^n \mathbf{x}_i`:
+
+   .. math::
+
+      \tilde{\mathbf{X}} = \mathbf{X} - \mathbf{1}\boldsymbol{\mu}^T \qquad \text{or standardized} \qquad z_{ij} = \frac{x_{ij} - \mu_j}{\sigma_j}
+
+2. **Sample Covariance Matrix**:
+
+   The empirical covariance matrix :math:`\mathbf{C} \in \mathbb{R}^{p \times p}` measures pairwise linear associations between all features:
+
+   .. math::
+
+      \mathbf{C} = \frac{1}{n-1} \tilde{\mathbf{X}}^T \tilde{\mathbf{X}}
+
+3. **Eigendecomposition**:
+
+   Because :math:`\mathbf{C}` is symmetric and positive semi-definite, the spectral theorem guarantees :math:`p` real eigenvalues :math:`\lambda_j \ge 0` and mutually orthogonal eigenvectors :math:`\mathbf{v}_j`:
+
+   .. math::
+
+      \mathbf{C} \mathbf{v}_j = \lambda_j \mathbf{v}_j \quad \text{subject to} \quad \|\mathbf{v}_j\|_2 = 1
+
+4. **Orthogonal Subspace Projection**:
+
+   Eigenvectors are sorted in descending order of eigenvalue (:math:`\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p`).
+   Selecting the top :math:`k` eigenvectors forms the projection matrix :math:`\mathbf{W}_k = [\mathbf{v}_1, \mathbf{v}_2, \dots, \mathbf{v}_k] \in \mathbb{R}^{p \times k}`.
+   The reduced coordinates :math:`\mathbf{Z} \in \mathbb{R}^{n \times k}` are computed via matrix multiplication:
+
+   .. math::
+
+      \mathbf{Z} = \tilde{\mathbf{X}} \mathbf{W}_k
+
+5. **Singular Value Decomposition (SVD) Equivalence**:
+
+   In modern numerical packages (such as scikit-learn), PCA avoids forming the full :math:`p \times p` covariance matrix :math:`\mathbf{C}` by applying thin Singular Value Decomposition (SVD) directly to :math:`\tilde{\mathbf{X}}`:
+
+   .. math::
+
+      \tilde{\mathbf{X}} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^T
+
+   where the right-singular vectors :math:`\mathbf{V}` are exactly identical to the eigenvectors :math:`\mathbf{W}`, and the singular values relate to the eigenvalues via :math:`\lambda_j = \frac{\sigma_j^2}{n-1}`.
+
+6. **Explained Variance Ratio (EVR) and Scree Diagnostics**:
+
+   The proportion of total dataset variance explained by the :math:`j`-th principal component is:
+
+   .. math::
+
+      \text{EVR}_j = \frac{\lambda_j}{\sum_{m=1}^p \lambda_m} = \frac{\sigma_j^2}{\sum_{m=1}^p \sigma_m^2}
+
+7. **Reconstruction and Reconstruction Error**:
+
+   Data can be reconstructed back into the original :math:`p`-dimensional feature space from the :math:`k`-dimensional latent representations:
+
+   .. math::
+
+      \hat{\mathbf{X}} = \mathbf{Z} \mathbf{W}_k^T + \mathbf{1}\boldsymbol{\mu}^T
+
+   The reconstruction error (residual Mean Squared Error) equals the sum of the discarded eigenvalues: :math:`\frac{1}{n} \|\tilde{\mathbf{X}} - \hat{\mathbf{X}}\|_F^2 = \sum_{j=k+1}^p \lambda_j`.
+
+Geometrical Interpretation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **Variance Maximization**: The first principal component :math:`\mathbf{v}_1` represents
+  the axis along which the data points exhibit the highest variance. The second
+  principal component :math:`\mathbf{v}_2` is strictly orthogonal to :math:`\mathbf{v}_1`
+  and captures the largest remaining variance.
+* **Orthogonal Coordinate Rotation**: PCA rotates the Cartesian axes to align with
+  the natural orthogonal axes of the data ellipsoid, eliminating all linear correlation
+  (off-diagonal covariance) between coordinates.
+* **Dual Equivalence**: Maximizing the projected variance onto the subspace is mathematically
+  equivalent to minimizing the sum of squared orthogonal perpendicular distances
+  from the original data points to the subspace.
+
+The 5-Stage PCA Execution Pipeline
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+1. **Stage 1 (Feature Standardization)**: Subtract mean :math:`\mu_j` and divide by standard deviation :math:`\sigma_j`. Unstandardized features with large numerical units (such as annual salary in dollars) will artificially dominate eigenvalues.
+2. **Stage 2 (Thin SVD Computation)**: Decompose :math:`\tilde{\mathbf{X}} = \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^T` in :math:`O(n \cdot p \cdot \min(n, p))` time.
+3. **Stage 3 (Component Selection)**: Retain :math:`k` components based on a cumulative explained variance threshold (typically :math:`\ge 85\%` or :math:`\ge 90\%`) or the Scree plot elbow.
+4. **Stage 4 (Projection)**: Transform original records into :math:`k`-dimensional coordinates :math:`\mathbf{Z} = \tilde{\mathbf{X}}\mathbf{W}_k`.
+5. **Stage 5 (Audit & Diagnostics)**: Check reconstruction fidelity and inspect factor loadings (:math:`\mathbf{v}_j` coefficients) to interpret which raw features contribute to each component.
+
+Code Implementation (Python - Scikit-Learn)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code-block:: python
+
+   import numpy as np
+   from sklearn.decomposition import PCA
+   from sklearn.preprocessing import StandardScaler
+   from sklearn.pipeline import Pipeline
+
+   # 1. Pipeline integrating standardization with PCA (k=3 components)
+   pca_pipeline = Pipeline([
+       ("scaler", StandardScaler()),
+       ("pca", PCA(n_components=3, random_state=42))
+   ])
+
+   # 2. Fit and transform training observations
+   Z = pca_pipeline.fit_transform(X_train)
+
+   # 3. Inspect explained variance ratios and cumulative sum
+   pca_model = pca_pipeline.named_steps["pca"]
+   evr = pca_model.explained_variance_ratio_
+   cumulative_evr = np.cumsum(evr)
+
+   print(f"Individual Explained Variance per Component: {evr}")
+   print(f"Cumulative Explained Variance: {cumulative_evr[-1]:.4f}")
+
+   # 4. Optional: Specify variance threshold directly (e.g. 95% variance retained)
+   pca_95 = Pipeline([
+       ("scaler", StandardScaler()),
+       ("pca", PCA(n_components=0.95, svd_solver="full"))
+   ])
+   Z_95 = pca_95.fit_transform(X_train)
+   print(f"Components retained for 95% variance: {Z_95.shape[1]}")
+
+Core Assumptions
+^^^^^^^^^^^^^^^^
+
+1. **Linearity**: Assumes data structures lie on or near a linear subspace. Complex non-linear manifolds (such as concentric circles or Swiss-roll topologies) require non-linear methods like Kernel PCA, t-SNE, or UMAP.
+2. **Variance Represents Information**: Assumes directions with larger variance correspond to interesting underlying signal, while low-variance directions correspond to noise.
+3. **Scale Sensitivity**: Sensitive to the relative scale of variables; standardization is mandatory unless features already share identical physical units.
+4. **Gaussian-Shaped Ellipsoids**: Works optimally when data is roughly elliptically distributed; severe outliers can significantly tilt principal axes.
+
+Advantages
+^^^^^^^^^^
+
+* **Eliminates Multicollinearity**: Produces strictly orthogonal features, resolving unstable coefficient estimation in downstream linear and logistic regression models.
+* **Significant Data Compression**: Drastically reduces storage, memory, and inference latency by discarding low-variance noise dimensions.
+* **Effective Exploratory Visualization**: Projects high-dimensional feature spaces (e.g. 500 features) down to 2D or 3D for intuitive scatter plotting.
+* **Fast and Convex**: Closed-form SVD solution avoids local minima or iterative convergence traps.
+
+Disadvantages and Limitations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **Reduced Feature Interpretability**: Principal components are linear combinations of all original features, making it harder to explain individual feature impacts to stakeholders.
+* **Unsupervised Risk**: Because PCA does not consider the target label :math:`y`, a low-variance direction discarded by PCA might contain the critical signal needed to predict the target.
+* **Sensitive to Outliers**: Extreme outliers exert excessive leverage on the covariance matrix, distorting principal axes.
+
+Scikit-Learn Hyperparameters Reference
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. list-table:: Key Scikit-Learn Hyperparameters for PCA
+   :header-rows: 1
+   :widths: 20 18 15 47
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``n_components``
+     - int, float, or str
+     - ``None``
+     - Number of components to keep. If integer, keeps exact :math:`k` dimensions. If float :math:`0 < \text{val} < 1`, selects minimum components such that cumulative variance :math:`\ge \text{val}`. If ``'mle'``, uses Minka's MLE.
+   * - ``svd_solver``
+     - str
+     - ``'auto'``
+     - Solver type: ``'auto'``, ``'full'`` (exact standard LAPACK), ``'arpack'`` (efficient for :math:`k \ll p`), or ``'randomized'`` (Halko et al. algorithm for fast large-scale approximate SVD).
+   * - ``whiten``
+     - bool
+     - ``False``
+     - When ``True``, divides component coordinates by the singular values, ensuring components have unit variance (:math:`\text{Var}(Z_j) = 1`).
+   * - ``random_state``
+     - int
+     - ``None``
+     - Used when ``svd_solver == 'randomized'`` or ``'arpack'`` to ensure reproducible decomposition.
+
+Real-World Applications
+^^^^^^^^^^^^^^^^^^^^^^^
+
+* **High-Dimensional Tabular Profiling**: Compressing hundreds of demographic, telemetry, and transactional features into compact representation vectors.
+* **Multicollinearity Elimination**: Preprocessing collinear economic indicators before fitting econometric Ordinary Least Squares models.
+* **Bioinformatics and Genomics**: Visualizing gene expression microarrays across patient cohorts to identify disease subtypes.
+* **Computer Vision and Eigenfaces**: Compressing image pixel matrices into low-dimensional face subspace representations for facial recognition.
+
 Evaluation Without Labels
 -------------------------
 

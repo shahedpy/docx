@@ -1,0 +1,568 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1020" width="1140" height="1020" role="img" aria-labelledby="ml-formulas-title ml-formulas-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="ml-formulas-title">Foundational Machine Learning Formulas and Geometric Landscapes</title>
+  <desc id="ml-formulas-desc">A comprehensive 3x3 educational infographic illustrating the nine foundational machine learning models: Naive Bayes, Perceptron, Linear Regression, K-Nearest Neighbors, Neural Networks, Principal Components, Support Vector Machines, Gradient Descent, and Logistic Regression with equations and geometric intuition.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #CFFAFE;
+
+          --badge-accent-text: #0F172A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #CFFAFE;
+
+        --badge-accent-text: #0F172A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @keyframes pulseResidual {
+        0%, 100% { stroke-opacity: 0.35; }
+        50% { stroke-opacity: 1; }
+      }
+      @keyframes pulseSignal {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 1; }
+      }
+      @keyframes pulseRadius {
+        0%, 100% { r: 38; stroke-opacity: 0.5; }
+        50% { r: 42; stroke-opacity: 1; }
+      }
+      @keyframes pulseContour {
+        0%, 100% { opacity: 0.7; }
+        50% { opacity: 1; }
+      }
+
+      .anim-res { animation: pulseResidual 2.2s ease-in-out infinite; }
+      .anim-signal { animation: pulseSignal 2.4s ease-in-out infinite; }
+      .anim-radius { animation: pulseRadius 2.6s ease-in-out infinite; }
+      .anim-contour { animation: pulseContour 2.8s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .anim-res, .anim-signal, .anim-radius, .anim-contour {
+          animation: none !important;
+        }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="m-axis" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-blue)"/>
+    </marker>
+    <marker id="m-purple" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-purple)"/>
+    </marker>
+    <marker id="m-rose" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-rose)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Surface -->
+  <rect width="1140" height="1020" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(36, 24)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="93" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-blue-text)" letter-spacing="0.06em">MACHINE LEARNING TOOLKIT</text>
+    <text x="0" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="850" fill="var(--diagram-title)">Foundational Machine Learning Formulas &amp; Geometric Landscapes</text>
+    <text x="0" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="450" fill="var(--diagram-text-muted)">Mathematical formulations, probabilistic topologies, and decision boundaries across nine core classical algorithms</text>
+  </g>
+
+  <!-- ==================== ROW 1 ==================== -->
+
+  <!-- CARD 1: NAIVE BAYES (x=30, y=104) -->
+  <g transform="translate(30, 104)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Na&#239;ve Bayes</text>
+    <rect x="236" y="12" width="96" height="18" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="284" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-purple-text)">PROBABILISTIC</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="174" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="var(--c-purple-text)">P(c | x) &#8733; P(c) &#8719; P(x&#7522; | c)</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <circle cx="158" cy="42" r="19" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8"/>
+      <text x="158" y="47" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" font-weight="750" fill="var(--c-blue-text)">c</text>
+      <line x1="145" y1="58" x2="68" y2="120" stroke="var(--c-blue)" stroke-width="1.4" marker-end="url(#m-blue)"/>
+      <circle cx="56" cy="130" r="17" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.6"/>
+      <text x="56" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="var(--c-emerald-text)">x&#8321;</text>
+      <line x1="152" y1="61" x2="124" y2="118" stroke="var(--c-blue)" stroke-width="1.4" marker-end="url(#m-blue)"/>
+      <circle cx="118" cy="130" r="17" fill="var(--c-purple-soft)" stroke="var(--c-purple)" stroke-width="1.6"/>
+      <text x="118" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="var(--c-purple-text)">x&#8322;</text>
+      <line x1="158" y1="62" x2="175" y2="120" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <text x="180" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="var(--diagram-text-muted)">&#8230;</text>
+      <line x1="171" y1="58" x2="242" y2="120" stroke="var(--c-blue)" stroke-width="1.4" marker-end="url(#m-blue)"/>
+      <circle cx="254" cy="130" r="17" fill="var(--c-amber-soft)" stroke="var(--c-amber)" stroke-width="1.6"/>
+      <text x="254" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-style="italic" fill="var(--c-amber-text)">x&#8345;</text>
+      <rect x="52" y="158" width="212" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="158" y="170.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted)">Conditional Feature Independence</text>
+    </g>
+  </g>
+
+  <!-- CARD 2: PERCEPTRON (x=396, y=104) -->
+  <g transform="translate(396, 104)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Perceptron</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-blue-text)">LINEAR MODEL</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="var(--c-blue-text)">f(x) = sign( &#8721; w&#7522;x&#7522; + w&#8320; )</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="28" y1="162" x2="295" y2="162" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="28" y1="162" x2="28" y2="15" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="38" y1="140" x2="275" y2="78" stroke="var(--c-blue)" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="160" y1="108" x2="190" y2="60" stroke="var(--c-purple)" stroke-width="1.8" marker-end="url(#m-purple)"/>
+      <text x="198" y="65" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="var(--c-purple-text)">w</text>
+      <circle cx="85" cy="55" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="115" cy="72" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="145" cy="42" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="170" cy="58" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="210" cy="46" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="235" cy="62" r="4.5" fill="var(--c-blue)"/>
+      <polygon points="120,135 125,145 115,145" fill="var(--c-amber)"/>
+      <polygon points="160,140 165,150 155,150" fill="var(--c-amber)"/>
+      <polygon points="195,125 200,135 190,135" fill="var(--c-amber)"/>
+      <polygon points="225,138 230,148 220,148" fill="var(--c-amber)"/>
+      <polygon points="255,120 260,130 250,130" fill="var(--c-amber)"/>
+      <circle cx="75" cy="125" r="7.5" fill="none" stroke="var(--c-rose)" stroke-width="1.8" class="anim-res"/>
+      <circle cx="75" cy="125" r="4" fill="var(--c-blue)"/>
+      <polygon points="220,90 225,100 215,100" fill="var(--c-amber)"/>
+      <circle cx="220" cy="95" r="7.5" fill="none" stroke="var(--c-rose)" stroke-width="1.8" class="anim-res"/>
+      <rect x="80" y="16" width="168" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1"/>
+      <text x="164" y="28.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-blue-text)">Boundary: w&#7510;x + w&#8320; = 0</text>
+    </g>
+  </g>
+
+  <!-- CARD 3: LINEAR REGRESSION (x=762, y=104) -->
+  <g transform="translate(762, 104)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Linear Regression</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-blue-text)">OLS REGRESSION</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="var(--c-blue-text)">f(x) = &#8721; w&#7522;x&#7522; + b</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="28" y1="162" x2="295" y2="162" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="28" y1="162" x2="28" y2="15" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="38" y1="150" x2="285" y2="35" stroke="var(--c-blue)" stroke-width="2.2" stroke-linecap="round"/>
+      <g class="anim-res">
+        <line x1="75" y1="133" x2="75" y2="110" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <line x1="110" y1="116" x2="110" y2="135" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <line x1="160" y1="93" x2="160" y2="65" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <line x1="210" y1="70" x2="210" y2="92" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <line x1="255" y1="48" x2="255" y2="32" stroke="var(--c-rose)" stroke-width="1.4" stroke-dasharray="2 2"/>
+      </g>
+      <circle cx="50" cy="144" r="4" fill="var(--c-blue)"/>
+      <circle cx="75" cy="110" r="4" fill="var(--c-blue)"/>
+      <circle cx="110" cy="135" r="4" fill="var(--c-blue)"/>
+      <circle cx="135" cy="104" r="4" fill="var(--c-blue)"/>
+      <circle cx="160" cy="65" r="4" fill="var(--c-blue)"/>
+      <circle cx="185" cy="82" r="4" fill="var(--c-blue)"/>
+      <circle cx="210" cy="92" r="4" fill="var(--c-blue)"/>
+      <circle cx="235" cy="58" r="4" fill="var(--c-blue)"/>
+      <circle cx="255" cy="32" r="4" fill="var(--c-blue)"/>
+      <text x="166" y="80" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-rose-text)">e&#7522; = y&#7522; - y&#770;&#7522;</text>
+    </g>
+  </g>
+
+  <!-- ==================== ROW 2 ==================== -->
+
+  <!-- CARD 4: K NEAREST NEIGHBORS (x=30, y=408) -->
+  <g transform="translate(30, 408)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">K-Nearest Neighbors</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-emerald-text)">INSTANCE-BASED</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="var(--c-emerald-text)">D(x&#7522;, x&#11388;) = &#8730;( &#8721; (x&#7522;&#7523; - x&#11388;&#7523;)&#178; )</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="28" y1="162" x2="295" y2="162" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="28" y1="162" x2="28" y2="15" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <circle cx="150" cy="95" r="40" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.5" stroke-dasharray="3 2" class="anim-radius" opacity="0.85"/>
+      <line x1="150" y1="95" x2="135" y2="70" stroke="var(--c-blue)" stroke-width="1.2"/>
+      <line x1="150" y1="95" x2="175" y2="80" stroke="var(--c-blue)" stroke-width="1.2"/>
+      <line x1="150" y1="95" x2="148" y2="125" stroke="var(--c-emerald)" stroke-width="1.2"/>
+      <circle cx="150" cy="95" r="5" fill="var(--c-rose)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+      <text x="135" y="108" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="var(--c-rose-text)">x&#11388;</text>
+      <circle cx="135" cy="70" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="175" cy="80" r="4.5" fill="var(--c-blue)"/>
+      <circle cx="70" cy="65" r="4" fill="var(--c-blue)"/>
+      <circle cx="95" cy="80" r="4" fill="var(--c-blue)"/>
+      <circle cx="85" cy="115" r="4" fill="var(--c-blue)"/>
+      <circle cx="148" cy="125" r="4.5" fill="var(--c-emerald)"/>
+      <circle cx="190" cy="140" r="4" fill="var(--c-emerald)"/>
+      <circle cx="215" cy="115" r="4" fill="var(--c-emerald)"/>
+      <circle cx="230" cy="135" r="4" fill="var(--c-emerald)"/>
+      <circle cx="250" cy="120" r="4" fill="var(--c-emerald)"/>
+      <rect x="195" y="22" width="105" height="20" rx="4" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1"/>
+      <text x="247" y="35.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-blue-text)">k=3 (2 Blue : 1 Green)</text>
+    </g>
+  </g>
+
+  <!-- CARD 5: NEURAL NETWORKS (x=396, y=408) -->
+  <g transform="translate(396, 408)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Neural Networks</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-purple-text)">DEEP LEARNING</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="var(--c-purple-text)">f(x) = &#963;( w&#8320; + &#8721; w&#7522;x&#7522; )</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <g stroke="var(--diagram-border)" stroke-width="1" opacity="0.65">
+        <line x1="55" y1="45" x2="155" y2="30"/>
+        <line x1="55" y1="45" x2="155" y2="70"/>
+        <line x1="55" y1="45" x2="155" y2="110"/>
+        <line x1="55" y1="45" x2="155" y2="150"/>
+        <line x1="55" y1="92" x2="155" y2="30"/>
+        <line x1="55" y1="92" x2="155" y2="70"/>
+        <line x1="55" y1="92" x2="155" y2="110"/>
+        <line x1="55" y1="92" x2="155" y2="150"/>
+        <line x1="55" y1="138" x2="155" y2="30"/>
+        <line x1="55" y1="138" x2="155" y2="70"/>
+        <line x1="55" y1="138" x2="155" y2="110"/>
+        <line x1="55" y1="138" x2="155" y2="150"/>
+        <line x1="155" y1="30" x2="255" y2="92"/>
+        <line x1="155" y1="70" x2="255" y2="92"/>
+        <line x1="155" y1="110" x2="255" y2="92"/>
+        <line x1="155" y1="150" x2="255" y2="92"/>
+      </g>
+      <g class="anim-signal">
+        <circle cx="105" cy="58" r="3" fill="var(--c-amber)"/>
+        <circle cx="105" cy="101" r="3" fill="var(--c-amber)"/>
+        <circle cx="205" cy="61" r="3" fill="var(--c-purple)"/>
+        <circle cx="205" cy="121" r="3" fill="var(--c-purple)"/>
+      </g>
+      <circle cx="55" cy="45" r="13" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.6"/>
+      <text x="55" y="49" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-emerald-text)">x&#8321;</text>
+      <circle cx="55" cy="92" r="13" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.6"/>
+      <text x="55" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-emerald-text)">x&#8322;</text>
+      <circle cx="55" cy="138" r="13" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.6"/>
+      <text x="55" y="142" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-style="italic" fill="var(--c-emerald-text)">x&#8323;</text>
+      <circle cx="155" cy="30" r="12" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6"/>
+      <circle cx="155" cy="70" r="12" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6"/>
+      <circle cx="155" cy="110" r="12" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6"/>
+      <circle cx="155" cy="150" r="12" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6"/>
+      <circle cx="255" cy="92" r="14" fill="var(--c-purple-soft)" stroke="var(--c-purple)" stroke-width="1.8"/>
+      <text x="255" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="var(--c-purple-text)">y&#770;</text>
+      <line x1="272" y1="92" x2="298" y2="92" stroke="var(--c-purple)" stroke-width="1.6" marker-end="url(#m-purple)"/>
+    </g>
+  </g>
+
+  <!-- CARD 6: PRINCIPAL COMPONENTS (x=762, y=408) -->
+  <g transform="translate(762, 408)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Principal Components</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-cyan-soft)" stroke="var(--c-cyan-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-cyan-text)">UNSUPERVISED</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-style="italic" fill="var(--c-cyan-text)">Av = &#955;v ,   f(x) = v&#8321;&#7510;(x - x&#772;)</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <polygon points="40,140 185,25 290,65 145,175" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.2" opacity="0.75"/>
+      <circle cx="85" cy="130" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="110" cy="115" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="125" cy="122" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="140" cy="98" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="160" cy="104" r="3.5" fill="var(--c-blue)"/>
+      <circle cx="175" cy="88" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="195" cy="72" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="215" cy="80" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="230" cy="58" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="250" cy="65" r="3.5" fill="var(--c-rose)"/>
+      <line x1="90" y1="135" x2="265" y2="50" stroke="var(--diagram-title)" stroke-width="2.2" marker-end="url(#m-axis)"/>
+      <text x="270" y="52" font-family="system-ui, sans-serif" font-size="9" font-weight="850" fill="var(--diagram-title)">PC1</text>
+      <line x1="165" y1="98" x2="128" y2="40" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#m-purple)"/>
+      <text x="110" y="38" font-family="system-ui, sans-serif" font-size="9" font-weight="850" fill="var(--c-purple-text)">PC2</text>
+      <circle cx="165" cy="98" r="4" fill="var(--diagram-title)"/>
+      <text x="174" y="105" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="var(--diagram-text-muted)">&#956;</text>
+      <rect x="70" y="158" width="176" height="18" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="158" y="170.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-cyan-text)">Orthogonal Variance Subspace</text>
+    </g>
+  </g>
+
+  <!-- ==================== ROW 3 ==================== -->
+
+  <!-- CARD 7: SUPPORT VECTOR MACHINE (x=30, y=712) -->
+  <g transform="translate(30, 712)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Support Vector Machine</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-blue-text)">MAX MARGIN</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--c-blue-text)">f(x) = sign( &#8721; &#945;&#7522;y&#7522;K(x&#7522;, x) + b )</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="28" y1="162" x2="295" y2="162" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="28" y1="162" x2="28" y2="15" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <path d="M 35 45 C 110 40 90 120 180 125 C 240 130 260 80 295 85" fill="none" stroke="var(--c-blue)" stroke-width="2.2"/>
+      <path d="M 35 25 C 105 20 85 100 180 105 C 240 110 260 60 295 65" fill="none" stroke="var(--c-blue)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <path d="M 35 65 C 115 60 95 140 180 145 C 240 150 260 100 295 105" fill="none" stroke="var(--c-blue)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <circle cx="60" cy="18" r="4" fill="var(--c-blue)"/>
+      <circle cx="95" cy="35" r="4" fill="var(--c-blue)"/>
+      <circle cx="130" cy="80" r="4" fill="var(--c-blue)"/>
+      <circle cx="210" cy="90" r="4" fill="var(--c-blue)"/>
+      <circle cx="85" cy="22" r="7.5" fill="none" stroke="var(--c-blue)" stroke-width="1.6" class="anim-res"/>
+      <circle cx="85" cy="22" r="4" fill="var(--c-blue)"/>
+      <circle cx="160" cy="104" r="7.5" fill="none" stroke="var(--c-blue)" stroke-width="1.6" class="anim-res"/>
+      <circle cx="160" cy="104" r="4" fill="var(--c-blue)"/>
+      <polygon points="65,80 70,89 60,89" fill="var(--c-amber)"/>
+      <polygon points="120,145 125,154 115,154" fill="var(--c-amber)"/>
+      <polygon points="250,130 255,139 245,139" fill="var(--c-amber)"/>
+      <polygon points="95,68 100,77 90,77" fill="var(--c-amber)"/>
+      <circle cx="95" cy="74" r="8" fill="none" stroke="var(--c-amber)" stroke-width="1.6" class="anim-res"/>
+      <polygon points="200,143 205,152 195,152" fill="var(--c-amber)"/>
+      <circle cx="200" cy="149" r="8" fill="none" stroke="var(--c-amber)" stroke-width="1.6" class="anim-res"/>
+      <text x="140" y="172" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)">Circled = Support Vectors (Dual &#945;&#7522; &gt; 0)</text>
+    </g>
+  </g>
+
+  <!-- CARD 8: GRADIENT DESCENT (x=396, y=712) -->
+  <g transform="translate(396, 712)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Gradient Descent</text>
+    <rect x="234" y="12" width="98" height="18" rx="4" fill="var(--c-rose-soft)" stroke="var(--c-rose-border)" stroke-width="1"/>
+    <text x="283" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-rose-text)">OPTIMIZATION</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--c-rose-text)">&#952;&#8348;&#8330;&#8321; = &#952;&#8348; - &#945; &#183; (1/n) &#8721; (h(x&#7522;) - y&#7522;)&#8711;h(x&#7522;)</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="28" y1="162" x2="295" y2="162" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="28" y1="162" x2="28" y2="15" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <text x="290" y="156" text-anchor="end" font-family="Georgia, serif" font-size="9" font-style="italic" fill="var(--diagram-text-muted)">&#952;&#8321;</text>
+      <text x="35" y="24" font-family="Georgia, serif" font-size="9" font-style="italic" fill="var(--diagram-text-muted)">&#952;&#8322;</text>
+      <g fill="none" stroke="var(--c-blue)" opacity="0.35" class="anim-contour">
+        <ellipse cx="205" cy="115" rx="90" ry="55" transform="rotate(-25 205 115)" stroke-width="1"/>
+        <ellipse cx="205" cy="115" rx="70" ry="42" transform="rotate(-25 205 115)" stroke-width="1.1"/>
+        <ellipse cx="205" cy="115" rx="50" ry="30" transform="rotate(-25 205 115)" stroke-width="1.2"/>
+        <ellipse cx="205" cy="115" rx="32" ry="18" transform="rotate(-25 205 115)" stroke-width="1.3"/>
+        <ellipse cx="205" cy="115" rx="16" ry="9" transform="rotate(-25 205 115)" stroke-width="1.4"/>
+      </g>
+      <polyline points="55,35 110,48 135,78 170,88 188,104 205,115" fill="none" stroke="var(--c-rose)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="55" cy="35" r="4.5" fill="var(--c-rose)"/>
+      <text x="65" y="32" font-family="Georgia, serif" font-size="9" font-style="italic" font-weight="750" fill="var(--c-rose-text)">&#952;&#8320;</text>
+      <circle cx="110" cy="48" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="135" cy="78" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="170" cy="88" r="3.5" fill="var(--c-rose)"/>
+      <circle cx="188" cy="104" r="3" fill="var(--c-rose)"/>
+      <path d="M 205 108 L 207 113 L 212 113 L 208 116 L 210 121 L 205 118 L 200 121 L 202 116 L 198 113 L 203 113 Z" fill="var(--diagram-title)"/>
+      <text x="218" y="124" font-family="Georgia, serif" font-size="10.5" font-style="italic" font-weight="850" fill="var(--diagram-title)">&#952;*</text>
+      <text x="145" y="65" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-rose-text)">-&#945;&#8711;L(&#952;)</text>
+    </g>
+  </g>
+
+  <!-- CARD 9: LOGISTIC REGRESSION (x=762, y=712) -->
+  <g transform="translate(762, 712)">
+    <rect width="348" height="288" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect width="348" height="288" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="var(--diagram-title)">Logistic Regression</text>
+    <rect x="238" y="12" width="94" height="18" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="285" y="24.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="750" fill="var(--c-purple-text)">PROBABILITY</text>
+    <rect x="16" y="38" width="316" height="42" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="158" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="13.5" font-style="italic" fill="var(--c-purple-text)">P(y=1 | x) = 1 / (1 + e&#8315;&#7519;&#7510;&#739;)</text>
+    <g transform="translate(16, 88)">
+      <rect width="316" height="184" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="38" y1="158" x2="295" y2="158" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <line x1="38" y1="158" x2="38" y2="18" stroke="var(--diagram-border)" stroke-width="1.2" marker-end="url(#m-axis)"/>
+      <text x="290" y="152" text-anchor="end" font-family="Georgia, serif" font-size="9" font-style="italic" fill="var(--diagram-text-muted)">z = &#952;&#7510;x</text>
+      <text x="22" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">1.0</text>
+      <text x="22" y="94" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">0.5</text>
+      <text x="22" y="162" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="var(--diagram-text-muted)">0.0</text>
+      <line x1="38" y1="26" x2="285" y2="26" stroke="var(--diagram-border-subtle)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="38" y1="92" x2="160" y2="92" stroke="var(--c-rose)" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.8"/>
+      <line x1="160" y1="92" x2="160" y2="158" stroke="var(--c-rose)" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.8"/>
+      <path d="M 40 154 C 110 154 130 115 160 92 C 190 69 210 28 285 27" fill="none" stroke="var(--c-blue)" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="160" cy="92" r="5" fill="var(--c-rose)" stroke="var(--diagram-surface)" stroke-width="1.5"/>
+      <text x="170" y="90" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="var(--c-rose-text)">Threshold = 0.5</text>
+      <text x="160" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="750" fill="var(--diagram-title)">z = 0 (Boundary)</text>
+    </g>
+  </g>
+</svg>

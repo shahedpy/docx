@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="nn-title nn-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="nn-title">Neural Networks: Multilayer Perceptron &amp; Activation Flow</title>
+  <desc id="nn-desc">An educational infographic illustrating Neural Networks: composing layered affine linear transformations with non-linear activation functions to learn complex hierarchical decision surfaces.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --badge-accent-text: #0F172A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --badge-accent-text: #0F172A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      /* Dynamic Synapse Pulse */
+      @keyframes synLayer1 {
+        0%, 100% { stroke-opacity: 0.3; }
+        15%, 40% { stroke-opacity: 0.75; }
+        50% { stroke-opacity: 0.3; }
+      }
+      @keyframes synLayer2 {
+        0%, 45% { stroke-opacity: 0.3; }
+        55%, 80% { stroke-opacity: 0.85; }
+        90%, 100% { stroke-opacity: 0.3; }
+      }
+      .syn-l1 {
+        animation: synLayer1 3.2s ease-in-out infinite;
+      }
+      .syn-l2 {
+        animation: synLayer2 3.2s ease-in-out infinite;
+      }
+
+      /* Node Activation Pulse */
+      @keyframes nodeActivateHidden {
+        0%, 38% {
+          stroke-width: 1.8;
+        }
+        44% {
+          stroke-width: 3.2;
+        }
+        52%, 100% {
+          stroke-width: 1.8;
+        }
+      }
+      @keyframes nodeActivateOutput {
+        0%, 78% {
+          stroke-width: 2.0;
+        }
+        84% {
+          stroke-width: 3.6;
+        }
+        94%, 100% {
+          stroke-width: 2.0;
+        }
+      }
+      .node-hidden {
+        animation: nodeActivateHidden 3.2s ease-in-out infinite;
+      }
+      .node-output {
+        animation: nodeActivateOutput 3.2s ease-in-out infinite;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        animate {
+          display: none !important;
+        }
+        .syn-l1, .syn-l2, .node-hidden, .node-output {
+          animation: none !important;
+        }
+        .flow-particle {
+          display: none !important;
+        }
+      }
+    </style>
+
+    <filter id="nn-shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="nn-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-purple)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- HEADER -->
+  <g transform="translate(36, 22)">
+    <rect x="0" y="0" width="220" height="22" rx="4" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="110" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-purple-text)" letter-spacing="0.06em">SUPERVISED REPRESENTATION</text>
+    <text x="0" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">Neural Networks: Multilayer Perceptron &amp; Activation Flow</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="450" fill="var(--diagram-text-muted)">Composes layered affine linear transformations with non-linear activations to model complex manifolds</text>
+  </g>
+
+  <!-- LEFT PANEL: NETWORK TOPOLOGY -->
+  <g transform="translate(36, 96)">
+    <rect width="520" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#nn-shadow)"/>
+    <g transform="translate(20, 20)">
+      <rect width="480" height="240" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+      <!-- Synaptic Lines (Layer 1: Input -> Hidden) -->
+      <g stroke="var(--c-blue-border)" stroke-width="1.3" class="syn-l1">
+        <line x1="80" y1="55" x2="240" y2="35"/>
+        <line x1="80" y1="55" x2="240" y2="85"/>
+        <line x1="80" y1="55" x2="240" y2="135"/>
+        <line x1="80" y1="55" x2="240" y2="185"/>
+
+        <line x1="80" y1="120" x2="240" y2="35"/>
+        <line x1="80" y1="120" x2="240" y2="85"/>
+        <line x1="80" y1="120" x2="240" y2="135"/>
+        <line x1="80" y1="120" x2="240" y2="185"/>
+
+        <line x1="80" y1="185" x2="240" y2="35"/>
+        <line x1="80" y1="185" x2="240" y2="85"/>
+        <line x1="80" y1="185" x2="240" y2="135"/>
+        <line x1="80" y1="185" x2="240" y2="185"/>
+      </g>
+
+      <!-- Synaptic Lines (Layer 2: Hidden -> Output) -->
+      <g stroke="var(--c-purple-border)" stroke-width="1.5" class="syn-l2">
+        <line x1="240" y1="35" x2="400" y2="120"/>
+        <line x1="240" y1="85" x2="400" y2="120"/>
+        <line x1="240" y1="135" x2="400" y2="120"/>
+        <line x1="240" y1="185" x2="400" y2="120"/>
+      </g>
+
+      <!-- FORWARD PROPAGATION SIGNAL PULSES (LAYER 1: Input -> Hidden) -->
+      <g class="flow-particle">
+        <!-- From x1 (80, 55) -->
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="55; 35; 35; 55" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="55; 85; 85; 55" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="55; 135; 135; 55" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="55; 185; 185; 55" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- From x2 (80, 120) -->
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="120; 35; 35; 120" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="120; 85; 85; 120" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="120; 135; 135; 120" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="120; 185; 185; 120" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- From x3 (80, 185) -->
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="185; 35; 35; 185" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="185; 85; 85; 185" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="185; 135; 135; 185" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.2" fill="var(--c-amber)" opacity="0">
+          <animate attributeName="cx" values="80; 240; 240; 80" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="185; 185; 185; 185" keyTimes="0; 0.44; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 1; 1; 0; 0" keyTimes="0; 0.05; 0.40; 0.44; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- FORWARD PROPAGATION SIGNAL PULSES (LAYER 2: Hidden -> Output) -->
+        <circle r="3.4" fill="var(--c-purple)" opacity="0">
+          <animate attributeName="cx" values="240; 240; 400; 400; 240" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="35; 35; 120; 120; 35" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.47; 0.52; 0.78; 0.82; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.4" fill="var(--c-purple)" opacity="0">
+          <animate attributeName="cx" values="240; 240; 400; 400; 240" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="85; 85; 120; 120; 85" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.47; 0.52; 0.78; 0.82; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.4" fill="var(--c-purple)" opacity="0">
+          <animate attributeName="cx" values="240; 240; 400; 400; 240" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="135; 135; 120; 120; 135" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.47; 0.52; 0.78; 0.82; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="3.4" fill="var(--c-purple)" opacity="0">
+          <animate attributeName="cx" values="240; 240; 400; 400; 240" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="185; 185; 120; 120; 185" keyTimes="0; 0.48; 0.82; 0.95; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.47; 0.52; 0.78; 0.82; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- PREDICTION OUTPUT PULSE (Output -> Right arrow) -->
+        <circle r="3.2" fill="var(--c-purple)" opacity="0">
+          <animate attributeName="cx" values="422; 422; 455; 455; 422" keyTimes="0; 0.84; 0.96; 0.98; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="120; 120; 120; 120; 120" keyTimes="0; 0.84; 0.96; 0.98; 1" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0; 0; 1; 1; 0; 0" keyTimes="0; 0.83; 0.86; 0.94; 0.96; 1" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+      </g>
+
+      <!-- Layer 1: Input Neurons -->
+      <circle cx="80" cy="55" r="16" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.8"/>
+      <text x="80" y="60" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--c-emerald-text)">x&#8321;</text>
+      <circle cx="80" cy="120" r="16" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.8"/>
+      <text x="80" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--c-emerald-text)">x&#8322;</text>
+      <circle cx="80" cy="185" r="16" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.8"/>
+      <text x="80" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-style="italic" fill="var(--c-emerald-text)">x&#8323;</text>
+      <text x="80" y="222" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">Input Layer</text>
+
+      <!-- Layer 2: Hidden Neurons (Pulsing upon activation) -->
+      <circle cx="240" cy="35" r="15" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" class="node-hidden"/>
+      <circle cx="240" cy="85" r="15" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" class="node-hidden"/>
+      <circle cx="240" cy="135" r="15" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" class="node-hidden"/>
+      <circle cx="240" cy="185" r="15" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.8" class="node-hidden"/>
+      <text x="240" y="40" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="var(--c-blue-text)">&#963;</text>
+      <text x="240" y="90" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="var(--c-blue-text)">&#963;</text>
+      <text x="240" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="var(--c-blue-text)">&#963;</text>
+      <text x="240" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="var(--c-blue-text)">&#963;</text>
+      <text x="240" y="222" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">Hidden Layer (ReLU)</text>
+
+      <!-- Layer 3: Output Neuron (Pulsing upon prediction) -->
+      <circle cx="400" cy="120" r="18" fill="var(--c-purple-soft)" stroke="var(--c-purple)" stroke-width="2" class="node-output"/>
+      <text x="400" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-style="italic" fill="var(--c-purple-text)">y&#770;</text>
+      <line x1="422" y1="120" x2="455" y2="120" stroke="var(--c-purple)" stroke-width="2" marker-end="url(#nn-arrow)"/>
+      <text x="400" y="222" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--diagram-text-muted)">Output Layer</text>
+    </g>
+    <rect width="520" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- RIGHT PANEL: MATHEMATICAL MECHANICS -->
+  <g transform="translate(574, 96)">
+    <rect width="350" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#nn-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 342 0 Q 350 0 350 8 L 350 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="350" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-purple-text)">MATHEMATICAL MECHANICS</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(18, 48)">
+      <rect width="314" height="48" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-purple-text)">FORWARD AFFINE &amp; ACTIVATION</text>
+      <text x="14" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">z&#7510; = W&#7510;a&#8315;&#185; + b&#7510;   &#8594;   a&#7510; = &#963;(z&#7510;)</text>
+    </g>
+
+    <g transform="translate(18, 110)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Training &amp; Representation Mechanics:</text>
+      <text x="12" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">1. Universal approximation theorem (Cybenko 1989)</text>
+      <text x="12" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">2. Backpropagation: Chain rule gradient flow</text>
+      <text x="12" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">3. Non-linear activation: ReLU, GELU, Sigmoid</text>
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">4. Optimizers: AdamW, SGD with momentum</text>
+
+      <line x1="0" y1="92" x2="314" y2="92" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="0" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Strengths:</text>
+      <text x="64" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">Learns complex, hierarchical manifolds</text>
+
+      <text x="0" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Limitation:</text>
+      <text x="64" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">Data hungry; sensitive to weight initialization</text>
+
+      <text x="0" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Best For:</text>
+      <text x="64" y="144" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" font-weight="700" fill="var(--c-purple-text)">Complex perception, NLP &amp; non-linear tabular</text>
+    </g>
+    <rect width="350" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,335 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="perc-title perc-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="perc-title">Perceptron: Linear Threshold Unit and Weight Update Rule</title>
+  <desc id="perc-desc">An educational infographic illustrating the Perceptron: the foundational binary linear classifier updating its separating hyperplane iteratively upon misclassification.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-rose: #FB7185;
+          --c-rose-soft: #4C0519;
+          --c-rose-border: #E11D48;
+          --c-rose-text: #FECDD3;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --badge-accent-text: #0F172A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-rose: #FB7185;
+        --c-rose-soft: #4C0519;
+        --c-rose-border: #E11D48;
+        --c-rose-text: #FECDD3;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --badge-accent-text: #0F172A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-rose: #E11D48;
+        --c-rose-soft: #FFF1F2;
+        --c-rose-border: #FECDD3;
+        --c-rose-text: #9F1239;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --badge-accent-text: #FFFFFF;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        animate, animateTransform {
+          display: none !important;
+        }
+        #sample-a-error, #sample-b-error {
+          display: none !important;
+        }
+        #sample-a-success, #sample-b-success {
+          opacity: 1 !important;
+        }
+      }
+    </style>
+
+    <filter id="p-shadow" x="-5%" y="-5%" width="110%" height="110%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="p-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--diagram-text-muted)"/>
+    </marker>
+    <marker id="p-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 Z" fill="var(--c-purple)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- HEADER -->
+  <g transform="translate(36, 22)">
+    <rect x="0" y="0" width="186" height="22" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="93" y="15" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="750" fill="var(--c-blue-text)" letter-spacing="0.06em">SUPERVISED CLASSIFICATION</text>
+    <text x="0" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="800" fill="var(--diagram-title)">Perceptron: Linear Threshold Unit &amp; Weight Updates</text>
+    <text x="0" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="450" fill="var(--diagram-text-muted)">The foundational binary linear classifier updating weights iteratively upon classification errors</text>
+  </g>
+
+  <!-- LEFT PANEL: GEOMETRIC DIAGRAM -->
+  <g transform="translate(36, 96)">
+    <rect width="520" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#p-shadow)"/>
+    <g transform="translate(20, 20)">
+      <rect width="480" height="240" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+      <!-- Grid Lines -->
+      <line x1="48" y1="50" x2="450" y2="50" stroke="var(--diagram-border-subtle)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="48" y1="100" x2="450" y2="100" stroke="var(--diagram-border-subtle)" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="48" y1="150" x2="450" y2="150" stroke="var(--diagram-border-subtle)" stroke-width="1" stroke-dasharray="3 3"/>
+
+      <!-- Axes -->
+      <line x1="48" y1="205" x2="460" y2="205" stroke="var(--diagram-border)" stroke-width="1.4" marker-end="url(#p-axis)"/>
+      <line x1="48" y1="205" x2="48" y2="20" stroke="var(--diagram-border)" stroke-width="1.4" marker-end="url(#p-axis)"/>
+      <text text-anchor="end" x="450" y="222" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)">x&#8321; (Feature 1)</text>
+      <text x="52" y="15" text-anchor="start" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-text-muted)">x&#8322; (Feature 2)</text>
+
+      <!-- Positive Class (+1): Blue Circles (Upper half-space, clear of center corridor) -->
+      <circle cx="75" cy="70" r="5" fill="var(--c-blue)"/>
+      <circle cx="110" cy="50" r="5" fill="var(--c-blue)"/>
+      <circle cx="145" cy="75" r="5" fill="var(--c-blue)"/>
+      <circle cx="175" cy="50" r="5" fill="var(--c-blue)"/>
+      <circle cx="350" cy="45" r="5" fill="var(--c-blue)"/>
+      <circle cx="385" cy="60" r="5" fill="var(--c-blue)"/>
+      <circle cx="415" cy="45" r="5" fill="var(--c-blue)"/>
+      <circle cx="440" cy="55" r="5" fill="var(--c-blue)"/>
+
+      <!-- Negative Class (-1): Amber Triangles (Lower half-space) -->
+      <polygon points="150,185 156,197 144,197" fill="var(--c-amber)"/>
+      <polygon points="195,180 201,192 189,192" fill="var(--c-amber)"/>
+      <polygon points="240,175 246,187 234,187" fill="var(--c-amber)"/>
+      <polygon points="280,165 286,177 274,177" fill="var(--c-amber)"/>
+      <polygon points="335,160 341,172 329,172" fill="var(--c-amber)"/>
+      <polygon points="395,150 401,162 389,162" fill="var(--c-amber)"/>
+      <polygon points="430,135 436,147 424,147" fill="var(--c-amber)"/>
+
+      <!-- Sample A (+1): Circle tested across decision boundary -->
+      <circle cx="95" cy="155" r="5" fill="var(--c-blue)"/>
+      <g id="sample-a-error">
+        <circle cx="95" cy="155" r="10" fill="none" stroke="var(--c-rose)" stroke-width="2">
+          <animate attributeName="r" values="8; 13; 8" dur="1.8s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.4; 1; 0.4" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <rect x="50" y="171" width="90" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--c-rose-border)" stroke-width="1"/>
+        <text x="95" y="183.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-rose-text)">Misclassified (+1)</text>
+        <animate attributeName="opacity" values="1; 1; 0; 0; 1" keyTimes="0; 0.25; 0.45; 0.85; 1" dur="6s" repeatCount="indefinite" />
+      </g>
+      <g id="sample-a-success" opacity="0">
+        <circle cx="95" cy="155" r="10" fill="none" stroke="var(--c-emerald)" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
+        <rect x="54" y="171" width="82" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="95" y="183.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-emerald-text)">Classified (+1)</text>
+        <animate attributeName="opacity" values="0; 0; 1; 1; 0" keyTimes="0; 0.25; 0.45; 0.85; 1" dur="6s" repeatCount="indefinite" />
+      </g>
+
+      <!-- Sample B (-1): Triangle tested across decision boundary -->
+      <polygon points="360,106 366,118 354,118" fill="var(--c-amber)"/>
+      <g id="sample-b-error">
+        <circle cx="360" cy="112" r="10" fill="none" stroke="var(--c-rose)" stroke-width="2">
+          <animate attributeName="r" values="8; 13; 8" dur="1.8s" repeatCount="indefinite" />
+          <animate attributeName="stroke-opacity" values="0.4; 1; 0.4" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <rect x="315" y="132" width="90" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--c-rose-border)" stroke-width="1"/>
+        <text x="360" y="144.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-rose-text)">Misclassified (-1)</text>
+        <animate attributeName="opacity" values="1; 1; 0; 0; 1" keyTimes="0; 0.25; 0.45; 0.85; 1" dur="6s" repeatCount="indefinite" />
+      </g>
+      <g id="sample-b-success" opacity="0">
+        <circle cx="360" cy="112" r="10" fill="none" stroke="var(--c-emerald)" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
+        <rect x="319" y="132" width="82" height="18" rx="3" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+        <text x="360" y="144.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-emerald-text)">Classified (-1)</text>
+        <animate attributeName="opacity" values="0; 0; 1; 1; 0" keyTimes="0; 0.25; 0.45; 0.85; 1" dur="6s" repeatCount="indefinite" />
+      </g>
+
+      <!-- ROTATING DECISION BOUNDARY & NORMAL VECTOR -->
+      <!-- Smoothly rotates around pivot (240, 131) from error position (11 deg) to separating hyperplane (0 deg) -->
+      <g id="perceptron-boundary">
+        <animateTransform attributeName="transform" type="rotate"
+                          values="11 240 131; 11 240 131; 0 240 131; 0 240 131; 11 240 131"
+                          keyTimes="0; 0.25; 0.45; 0.85; 1" dur="6s" repeatCount="indefinite" />
+
+        <!-- Linear Decision Hyperplane: w1*x1 + w2*x2 + w0 = 0 -->
+        <line x1="55" y1="180" x2="435" y2="80" stroke="var(--c-blue)" stroke-width="2.6" stroke-linecap="round"/>
+
+        <!-- Normal Weight Vector w (Orthogonal to hyperplane into positive half-space) -->
+        <line x1="240" y1="131" x2="226" y2="76" stroke="var(--c-purple)" stroke-width="2.2" marker-end="url(#p-arrow-purple)"/>
+        <text x="210" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="850" font-style="italic" fill="var(--c-purple-text)">w</text>
+        <text x="221" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="700" fill="var(--c-purple-text)"> (Normal)</text>
+      </g>
+
+      <!-- Hyperplane Formulation Badge -->
+      <rect x="150" y="22" width="180" height="22" rx="4" fill="var(--diagram-surface)" stroke="var(--c-blue-border)" stroke-width="1"/>
+      <text x="240" y="36.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-blue-text)">Boundary: w&#7510;x + w&#8320; = 0</text>
+    </g>
+    <rect width="520" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- RIGHT PANEL: MATHEMATICAL MECHANICS -->
+  <g transform="translate(574, 96)">
+    <rect width="350" height="280" rx="8" fill="var(--diagram-surface)" filter="url(#p-shadow)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 342 0 Q 350 0 350 8 L 350 36 L 0 36 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="36" x2="350" y2="36" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="18" y="23" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="var(--c-blue-text)">MATHEMATICAL MECHANICS</text>
+
+    <!-- Formula Box -->
+    <g transform="translate(18, 48)">
+      <rect width="314" height="48" rx="5" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="14" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--c-blue-text)">PERCEPTRON LEARNING RULE</text>
+      <text x="14" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="var(--diagram-title)">w &#8592; w + &#951;(y&#7522; - y&#770;&#7522;)x&#7522;   where y&#770;&#7522; &#8712; {-1, +1}</text>
+    </g>
+
+    <!-- Theoretical Guarantees & Mechanics -->
+    <g transform="translate(18, 110)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="750" fill="var(--diagram-title)">Convergence &amp; Algorithmic Properties:</text>
+      <text x="12" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">1. Updates exclusively on classification error</text>
+      <text x="12" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">2. Novikoff bound: k &#8804; (R / &#947;)&#178; mistakes</text>
+      <text x="12" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">3. Discrete step activation: sign(z)</text>
+      <text x="12" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="8.8" fill="var(--diagram-text)">4. Linear decision boundary in feature space</text>
+
+      <line x1="0" y1="92" x2="314" y2="92" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="0" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Strengths:</text>
+      <text x="64" y="108" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text)">Fast online training; O(d) inference</text>
+
+      <text x="0" y="126" font-family="system-ui, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Limitation:</text>
+      <text x="64" y="126" font-family="system-ui, sans-serif" font-size="8.8" fill="var(--diagram-text)">Fails on non-separable data (XOR problem)</text>
+
+      <text x="0" y="144" font-family="system-ui, sans-serif" font-size="9" font-weight="750" fill="var(--diagram-title)">Best For:</text>
+      <text x="64" y="144" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="var(--c-blue-text)">Linear baselines &amp; atomic neuron units</text>
+    </g>
+    <rect width="350" height="280" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+</svg>

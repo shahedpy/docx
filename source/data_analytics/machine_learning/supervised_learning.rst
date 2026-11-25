@@ -126,6 +126,10 @@ supervised models with unsupervised clustering, see
      - Classification
      - Fast probabilistic baseline, often useful for text features
      - Makes conditional-independence assumptions that may not fit the data
+   * - :ref:`Perceptron <perceptron>`
+     - Classification
+     - Atomic binary linear classifier; online mistake-driven weight updates
+     - Fails on non-linearly separable data (XOR); sensitive to unscaled inputs
    * - :ref:`Neural network <neural-networks>`
      - Classification or regression
      - Can learn complex nonlinear representations
@@ -1611,6 +1615,189 @@ Real-World Applications
 * **Sentiment Analysis**: Rapid sentiment scoring on customer reviews, feedback forms, and social media.
 * **Document and Article Tagging**: Automated topic tagging for digital news publications and libraries.
 * **Language Identification**: Detecting human language based on character n-gram frequency distributions.
+
+.. _perceptron:
+
+Perceptron
+----------
+
+The Perceptron is the foundational supervised learning algorithm for **binary
+classification**, introduced by Frank Rosenblatt in 1957. As the simplest form of
+an artificial neuron, the Perceptron computes a linear combination of input features
+and applies a hard threshold activation function to predict discrete class labels
+:math:`\hat{y} \in \{-1, +1\}`.
+
+.. figure:: ../assets/core-ml-perceptron.svg
+   :alt: Perceptron infographic showing linear separating hyperplane, normal weight vector, positive and negative class points, and misclassified error updates.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The Perceptron iteratively adjusts its linear separating hyperplane upon classification errors until convergence.
+
+Mathematical Formulation
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Perceptron computes a weighted sum of inputs plus an intercept bias:
+
+.. math::
+
+   z = \mathbf{w}^T \mathbf{x} + w_0 = \sum_{j=1}^p w_j x_j + w_0
+
+Predictions are generated via the unit step (sign) activation function:
+
+.. math::
+
+   f(\mathbf{x}) = \operatorname{sign}(z) = \begin{cases} +1 & \text{if } \mathbf{w}^T \mathbf{x} + w_0 \ge 0 \\ -1 & \text{if } \mathbf{w}^T \mathbf{x} + w_0 < 0 \end{cases}
+
+Perceptron Learning Rule
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Perceptron uses an **error-driven online update rule**. Parameters remain
+unchanged when a training example is correctly classified (:math:`y_i = \hat{y}_i`).
+When a sample :math:`\mathbf{x}_i` is misclassified (:math:`y_i \ne \hat{y}_i`), weights
+and bias are updated by adding or subtracting the scaled input vector:
+
+.. math::
+
+   \mathbf{w} \leftarrow \mathbf{w} + \eta (y_i - \hat{y}_i) \mathbf{x}_i \qquad w_0 \leftarrow w_0 + \eta (y_i - \hat{y}_i)
+
+where :math:`\eta \in (0, 1]` is the learning rate hyperparameter.
+
+Novikoff's Convergence Theorem
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If a dataset is **linearly separable** by a hyperplane with geometric margin :math:`\gamma > 0`,
+and all feature vectors are bounded by radius :math:`R = \max_i \|\mathbf{x}_i\|_2`,
+the Perceptron algorithm is guaranteed to converge to a separating hyperplane in at
+most :math:`k` mistake updates:
+
+.. math::
+
+   k \le \left( \frac{R}{\gamma} \right)^2
+
+Notably, this mistake bound is independent of the number of training instances :math:`N`
+or feature dimensions :math:`p`.
+
+Geometrical Interpretation
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Geometrically, the equation :math:`\mathbf{w}^T \mathbf{x} + w_0 = 0` defines a
+:math:`(p-1)`-dimensional hyperplane that partitions the feature space into two
+half-spaces:
+
+* The weight vector :math:`\mathbf{w}` is strictly **orthogonal (perpendicular)**
+  to the decision surface and points into the positive decision region (:math:`\hat{y} = +1`).
+* The bias term :math:`w_0` determines the orthogonal offset distance of the
+  hyperplane from the coordinate origin.
+* When a positive point (:math:`y_i = +1`) is incorrectly classified as negative
+  (:math:`\hat{y}_i = -1`), adding :math:`\eta \mathbf{x}_i` rotates the normal
+  vector :math:`\mathbf{w}` toward :math:`\mathbf{x}_i`, moving the hyperplane
+  closer to properly enclosing that observation.
+
+When to Use and The XOR Limitation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Linearly Separable Problems**: Efficient baseline for high-dimensional, linearly
+  separable sparse classification.
+* **Online Streaming Data**: Updates weights sequentially one observation at a time
+  without storing the dataset in memory.
+* **The XOR Limitation**: In 1969, Marvin Minsky and Seymour Papert proved that a
+  single-layer Perceptron cannot compute non-linear logical functions like Exclusive OR (XOR).
+  This limitation demonstrates why non-linear activation functions and multiple
+  interconnected hidden layers are required (see :ref:`neural-networks`).
+
+Code Implementation (Python - Scikit-Learn)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   from sklearn.linear_model import Perceptron
+   from sklearn.preprocessing import StandardScaler
+   from sklearn.pipeline import make_pipeline
+   from sklearn.model_selection import train_test_split
+   from sklearn.metrics import classification_report
+
+   # Partition dataset into train and test splits
+   X_train, X_test, y_train, y_test = train_test_split(
+       X, y, test_size=0.25, random_state=42
+   )
+
+   # Standardize features and train Perceptron estimator
+   pipeline = make_pipeline(
+       StandardScaler(),
+       Perceptron(max_iter=1000, tol=1e-3, eta0=1.0, random_state=42)
+   )
+   pipeline.fit(X_train, y_train)
+
+   # Evaluate classification accuracy
+   y_pred = pipeline.predict(X_test)
+   print(classification_report(y_test, y_pred))
+
+Core Assumptions
+~~~~~~~~~~~~~~~~
+
+1. **Linear Separability**: Requires classes to be cleanly separable by a linear hyperplane to guarantee convergence.
+2. **Feature Scale Uniformity**: Inputs should be standardized to prevent dominant-scale features from skewing update directions.
+3. **Binary Classification**: Fundamentally designed for binary :math:`\{-1, +1\}` tasks (extended to multi-class via One-vs-Rest).
+
+Advantages
+~~~~~~~~~~
+
+* **Instant Training Convergence on Separable Data**: Fast convergence bounded by Novikoff's theorem.
+* **Streaming and Online Learning**: Supports true out-of-core online learning via ``partial_fit``.
+* **Minimal Computational Overhead**: Extremely lightweight :math:`O(p)` inference latency requiring only a single dot product.
+
+Disadvantages and Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Non-Convergence on Non-Separable Data**: If data is not linearly separable, weights oscillate endlessly without stopping unless bounded by ``max_iter``.
+* **No Calibrated Probabilities**: Produces binary step predictions :math:`\pm 1`, unlike Logistic Regression which yields calibrated confidence probabilities.
+* **Non-Unique Hyperplane**: The final separating plane depends on the arbitrary presentation order of training examples.
+
+Scikit-Learn Hyperparameters Reference
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Key Scikit-Learn Hyperparameters for Perceptron
+   :header-rows: 1
+   :widths: 20 18 15 47
+
+   * - Parameter
+     - Type
+     - Default
+     - Description and Tuning Effect
+   * - ``penalty``
+     - str
+     - ``None``
+     - Regularization penalty to apply (``'l1'``, ``'l2'``, or ``'elasticnet'``).
+   * - ``alpha``
+     - float
+     - ``0.0001``
+     - Constant that multiplies the regularization term if ``penalty`` is set.
+   * - ``max_iter``
+     - int
+     - ``1000``
+     - Maximum number of passes over the training data (epochs).
+   * - ``tol``
+     - float
+     - ``1e-3``
+     - Stopping criterion threshold; training halts when loss does not improve by ``tol``.
+   * - ``eta0``
+     - float
+     - ``1.0``
+     - Constant learning rate by which weight updates are multiplied.
+   * - ``random_state``
+     - int
+     - ``None``
+     - Seed used to shuffle the data when ``shuffle=True``.
+
+Real-World Applications
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Online Click-Through Baseline**: Lightweight baseline for high-throughput streaming pipelines.
+* **Large-Scale Sparse Text Filtering**: Rapid linear classification on sparse bag-of-words vectors.
+* **Hardware-Constrained Embedded Devices**: Extreme low-power inference where dot-product arithmetic is implemented directly in silicon.
+* **Atomic Neural Building Block**: Serves as the conceptual and structural unit for modern deep Multilayer Perceptrons.
 
 .. _neural-networks:
 
