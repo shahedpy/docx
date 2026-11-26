@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Horizontal Sharding: Shard Key Partitioning and Query Routing</title>
+  <desc id="desc">A logical Customers table is split by the country shard key into disjoint shards: Japan rows are stored on Node A (Shard 1) and UK rows on Node B (Shard 2). A client query filtering by country equals Japan is inspected by the shard router and forwarded directly to Shard 1.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-surface-amber: #FEF3C7;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0F6CBD;
+        --diagram-success: #087A55;
+        --diagram-warning: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #1E3752;
+          --diagram-surface-amber: #451A03;
+          --diagram-surface-green: #064E3B;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334458;
+          --diagram-accent: #60A5FA;
+          --diagram-success: #34D399;
+          --diagram-warning: #FBBF24;
+        }
+      }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #1E3752;
+        --diagram-surface-amber: #451A03;
+        --diagram-surface-green: #064E3B;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334458;
+        --diagram-accent: #60A5FA;
+        --diagram-success: #34D399;
+        --diagram-warning: #FBBF24;
+      }
+      :root[data-theme="light"] svg, [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #EFF8FF;
+        --diagram-surface-amber: #FEF3C7;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-title: #0F172A;
+        --diagram-text: #172033;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-accent: #0F6CBD;
+        --diagram-success: #087A55;
+        --diagram-warning: #B45309;
+      }
+      @keyframes routePulse {
+        from { stroke-dashoffset: 24; }
+        to { stroke-dashoffset: 0; }
+      }
+      .active-route {
+        stroke: var(--diagram-accent, #0F6CBD);
+        stroke-width: 3;
+        stroke-dasharray: 7 5;
+        animation: routePulse 1.4s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .active-route { animation: none !important; stroke-dasharray: none; }
+      }
+    </style>
+    <marker id="arrow-accent" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 5L1 9L3.5 5Z" fill="var(--diagram-accent, #0F6CBD)"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="-2 -2 16 14" refX="11" refY="5" markerWidth="12" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 5L1 9L3.5 5Z" fill="var(--diagram-border, #CBD5E1)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="400" rx="18" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #CBD5E1)"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1" fill="var(--diagram-accent, #0F6CBD)">HORIZONTAL SHARDING / SHARD KEY &amp; ROUTING</text>
+  <text x="32" y="60" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="var(--diagram-title, #0F172A)">Split Rows by Shard Key, Route Queries to One Node</text>
+
+  <!-- Left Panel: Logical Table Split -->
+  <rect x="32" y="80" width="380" height="288" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="52" y="108" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title, #0F172A)">1. Logical Table: Customers</text>
+  <text x="52" y="128" font-family="Inter, Arial, sans-serif" font-size="12.5" fill="var(--diagram-text-muted, #526176)">Rows are grouped by the shard key (country)</text>
+
+  <!-- Shard Key Badge -->
+  <rect x="242" y="142" width="100" height="24" rx="12" fill="var(--diagram-surface-amber, #FEF3C7)" stroke="var(--diagram-warning, #B45309)" stroke-width="1.2"/>
+  <text x="292" y="158" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-warning, #B45309)">SHARD KEY</text>
+
+  <!-- Table Header -->
+  <rect x="52" y="174" width="290" height="32" rx="6" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-border, #CBD5E1)"/>
+  <text x="82" y="195" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)">id</text>
+  <text x="168" y="195" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="var(--diagram-title, #0F172A)">name</text>
+  <text x="292" y="195" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700" fill="var(--diagram-warning, #B45309)">country</text>
+  <line x1="112" y1="174" x2="112" y2="302" stroke="var(--diagram-border, #CBD5E1)"/>
+  <line x1="238" y1="174" x2="238" y2="302" stroke="var(--diagram-border, #CBD5E1)"/>
+
+  <!-- Row 1 & 2 (Japan -> Shard 1) -->
+  <rect x="52" y="206" width="290" height="64" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5" rx="4"/>
+  <text x="82" y="229" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="var(--diagram-text, #172033)">001</text>
+  <text x="168" y="229" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="var(--diagram-text, #172033)">Sasuke</text>
+  <text x="292" y="229" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--diagram-accent, #0F6CBD)">Japan</text>
+
+  <line x1="52" y1="238" x2="342" y2="238" stroke="var(--diagram-border, #CBD5E1)"/>
+  <text x="82" y="260" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="var(--diagram-text, #172033)">002</text>
+  <text x="168" y="260" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="var(--diagram-text, #172033)">Alisa</text>
+  <text x="292" y="260" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--diagram-accent, #0F6CBD)">Japan</text>
+
+  <!-- Shard 1 Tag -->
+  <path d="M346 212 H354 V264 H346" fill="none" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.8"/>
+  <text x="362" y="242" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-accent, #0F6CBD)">Shard 1</text>
+
+  <!-- Row 3 (UK -> Shard 2) -->
+  <rect x="52" y="274" width="290" height="32" fill="none" stroke="var(--diagram-success, #087A55)" stroke-width="1.5" rx="4"/>
+  <text x="82" y="294" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="var(--diagram-text, #172033)">003</text>
+  <text x="168" y="294" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="var(--diagram-text, #172033)">Jonathan</text>
+  <text x="292" y="294" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="var(--diagram-success, #087A55)">UK</text>
+
+  <!-- Shard 2 Tag -->
+  <path d="M346 278 H354 V302 H346" fill="none" stroke="var(--diagram-success, #087A55)" stroke-width="1.8"/>
+  <text x="362" y="294" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" fill="var(--diagram-success, #087A55)">Shard 2</text>
+
+  <text x="52" y="340" font-family="Inter, Arial, sans-serif" font-size="12" fill="var(--diagram-text-muted, #526176)">Each shard holds a disjoint subset of rows on its own node.</text>
+
+  <!-- Right Panel: Query Routing -->
+  <rect x="432" y="80" width="496" height="288" rx="14" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5"/>
+  <text x="452" y="108" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" fill="var(--diagram-title, #0F172A)">2. Query Routing Across Independent Nodes</text>
+  <text x="452" y="128" font-family="Inter, Arial, sans-serif" font-size="12.5" fill="var(--diagram-text-muted, #526176)">Coordinator inspects the shard key and routes to the owning node</text>
+
+  <!-- Client Box -->
+  <rect x="452" y="182" width="128" height="84" rx="10" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="1.5"/>
+  <text x="516" y="208" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Client Query</text>
+  <text x="516" y="230" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="var(--diagram-text, #172033)">WHERE country</text>
+  <text x="516" y="246" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="var(--diagram-accent, #0F6CBD)">= 'Japan'</text>
+
+  <!-- Arrow Client -> Router -->
+  <path d="M580 224 H612" fill="none" class="active-route" marker-end="url(#arrow-accent)"/>
+
+  <!-- Router / Coordinator Box -->
+  <rect x="616" y="176" width="132" height="96" rx="10" fill="var(--diagram-surface-amber, #FEF3C7)" stroke="var(--diagram-warning, #B45309)" stroke-width="1.5"/>
+  <text x="682" y="204" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" fill="var(--diagram-title, #0F172A)">Shard Router</text>
+  <text x="682" y="226" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700" fill="var(--diagram-warning, #B45309)">Japan → Shard 1</text>
+  <text x="682" y="246" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="var(--diagram-text-muted, #526176)">UK → Shard 2</text>
+
+  <!-- Arrow Router -> Node A (Active) -->
+  <path d="M748 206 C766 206 766 184 784 184" fill="none" class="active-route" marker-end="url(#arrow-accent)"/>
+
+  <!-- Arrow Router -> Node B (Idle/Muted) -->
+  <path d="M748 242 C766 242 766 286 784 286" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrow-muted)"/>
+
+  <!-- Node A (Shard 1) -->
+  <rect x="788" y="146" width="120" height="80" rx="10" fill="var(--diagram-surface-strong, #EFF8FF)" stroke="var(--diagram-accent, #0F6CBD)" stroke-width="2"/>
+  <text x="848" y="170" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Node A</text>
+  <text x="848" y="190" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-accent, #0F6CBD)">Shard 1</text>
+  <text x="848" y="210" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="var(--diagram-text-muted, #526176)">001, 002 (Japan)</text>
+
+  <!-- Node B (Shard 2) -->
+  <rect x="788" y="244" width="120" height="80" rx="10" fill="var(--diagram-surface-green, #ECFDF5)" stroke="var(--diagram-success, #087A55)" stroke-width="1.5"/>
+  <text x="848" y="268" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-title, #0F172A)">Node B</text>
+  <text x="848" y="288" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="var(--diagram-success, #087A55)">Shard 2</text>
+  <text x="848" y="308" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" fill="var(--diagram-text-muted, #526176)">003 (UK)</text>
+
+  <text x="452" y="348" font-family="Inter, Arial, sans-serif" font-size="12" fill="var(--diagram-text-muted, #526176)">Together, all nodes act as one logical database while scaling CPU, RAM, and disk.</text>
+</svg>

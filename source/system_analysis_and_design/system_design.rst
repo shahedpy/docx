@@ -510,7 +510,8 @@ key with enough distinct values and an even distribution; avoid low-cardinality
 or monotonically increasing keys when they concentrate traffic on one shard.
 Also consider whether common queries include the key. Queries that span shards
 need fan-out, aggregation, or a separate read model, and moving data later
-requires a planned rebalancing procedure.
+requires a planned rebalancing procedure. For a step-by-step shard-key routing
+example and operational trade-offs, see :ref:`database-horizontal-sharding`.
 
 .. _system-design-distributed-id-generation:
 

@@ -473,9 +473,61 @@ list, or hash):
 Technique 5: Horizontal Sharding
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When dataset storage volume or write throughput exceeds the physical capacity of any single machine,
-architects implement **Horizontal Sharding**. Sharding partitions disjoint subsets of rows across
-independent physical database nodes (shards), each with dedicated CPU, RAM, and disk storage.
+.. figure:: assets/horizontal-sharding-routing.svg
+   :alt: A logical Customers table split by the country shard key into Shard 1 (Japan rows) on Node A and Shard 2 (UK rows) on Node B, with a shard router forwarding a Japan query directly to Node A.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Horizontal sharding splits one logical database into disjoint shards across independent physical nodes, routing queries by shard key.
+
+A single database server can only hold so much data and handle so many concurrent writes.
+As an application grows, vertical scaling (buying more CPU, RAM, and faster NVMe storage)
+eventually hits physical hardware ceilings and steep cost curves. **Horizontal Sharding**
+bypasses this single-machine limit by splitting one logical database into smaller, disjoint
+subsets of rows called **shards**. Each shard lives on a separate database server (**node**)
+with its own dedicated CPU, RAM, and disk, and together the nodes act as one logical database.
+
+How Data Is Split: Shard Keys and Routing
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To distribute rows across nodes, you choose a **shard key**—a column (or set of columns)
+whose value determines which shard owns each record.
+
+Consider a ``Customers`` table with columns ``(id, name, country)``:
+
+.. list-table:: Splitting a Customers table by ``country`` shard key
+   :header-rows: 1
+   :widths: 15 25 25 35
+
+   * - ``id``
+     - ``name``
+     - ``country`` (Shard Key)
+     - Target Shard & Node
+   * - ``001``
+     - Sasuke
+     - ``Japan``
+     - **Shard 1** (Node A)
+   * - ``002``
+     - Alisa
+     - ``Japan``
+     - **Shard 1** (Node A)
+   * - ``003``
+     - Jonathan
+     - ``UK``
+     - **Shard 2** (Node B)
+
+When a client runs a query that includes the shard key (for example,
+``SELECT * FROM customers WHERE country = 'Japan'``), a **shard router / coordinator**
+inspects the key, resolves ``Japan -> Shard 1``, and forwards the query directly to Node A
+without touching Node B.
+
+.. note::
+
+   **Choosing a Shard Key**: While ``country`` makes row grouping easy to visualize,
+   low-cardinality attributes can create **hot shards** if most traffic comes from one
+   region. In production, choose a high-cardinality key aligned with your dominant query
+   pattern (such as ``tenant_id`` or ``user_id``) so load spreads evenly across nodes.
 
 Partitioning Strategies
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -488,6 +540,15 @@ Partitioning Strategies
 * **Consistent Hashing**: Maps shards and keys to a 360-degree circular hash ring. When adding or removing
   nodes, only :math:`\approx 1/N` of keys are migrated across the network, preventing catastrophic cluster-wide
   rebalancing storms.
+
+When to Shard vs. When Not to Shard
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sharding removes single-machine resource constraints, allowing storage and write throughput to
+scale horizontally. However, distributing data across many independent servers makes the system
+significantly harder to operate. Following the **"Optimize-First" Scaling Hierarchy**, adopt
+sharding only when query tuning, indexing, connection pooling, caching, read replicas, and
+vertical scaling can no longer keep up with storage volume or write load.
 
 Operational Challenges of Sharding
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
