@@ -85,7 +85,13 @@ Follow this structured sequence to build hands-on mastery:
     automated evaluation suites, LLM-as-a-judge rubrics, hallucination detection,
     and OpenTelemetry distributed tracing for latency (TTFT) and token spend.
 
-13. **Production Architecture and Deployment:**
+13. **Data Versioning and Reproducible AI Pipelines:**
+    Couple code, datasets, parameters, evaluation sets, and model artifacts with
+    :doc:`Data Versioning for AI Systems <data_versioning>`: DVC pointer architecture,
+    ``dvc.yaml`` DAGs, ``dvc.lock`` lineage, ephemeral ``dvc exp`` sweeps, RAG corpus
+    versioning, and daily team workflows.
+
+14. **Production Architecture and Deployment:**
     Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
     decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
     system design capacity planning, and engineering proof-of-work standards.
@@ -119,6 +125,7 @@ Follow this structured sequence to build hands-on mastery:
    agent_protocols/index
    agentic_rag
    evaluation_and_observability
+   data_versioning
    production_deployment
    ollama
    llm_foundations
