@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Process Control Block (PCB) and Context Switching Mechanics</title>
+  <desc id="desc">Diagram detailing the eight core fields inside a kernel Process Control Block (PCB) alongside the hardware context-switching flow that saves Process P1 state into PCB P1 and restores Process P2 state from PCB P2 on the CPU.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-surface: #172554;
+          --blue-border: #3B82F6;
+          --blue-accent: #60A5FA;
+          --blue-text: #BFDBFE;
+          --badge-blue-text: #0F172A;
+
+          --amber-surface: #451A03;
+          --amber-border: #D97706;
+          --amber-accent: #FBBF24;
+          --amber-text: #FDE68A;
+
+          --green-surface: #064E3B;
+          --green-border: #10B981;
+          --green-accent: #34D399;
+          --green-text: #A7F3D0;
+
+          --purple-surface: #2E1065;
+          --purple-border: #8B5CF6;
+          --purple-accent: #C084FC;
+          --purple-text: #E9D5FF;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-surface: #172554;
+        --blue-border: #3B82F6;
+        --blue-accent: #60A5FA;
+        --blue-text: #BFDBFE;
+        --badge-blue-text: #0F172A;
+
+        --amber-surface: #451A03;
+        --amber-border: #D97706;
+        --amber-accent: #FBBF24;
+        --amber-text: #FDE68A;
+
+        --green-surface: #064E3B;
+        --green-border: #10B981;
+        --green-accent: #34D399;
+        --green-text: #A7F3D0;
+
+        --purple-surface: #2E1065;
+        --purple-border: #8B5CF6;
+        --purple-accent: #C084FC;
+        --purple-text: #E9D5FF;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+      }
+
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -16; }
+      }
+      .anim-flow {
+        stroke-dasharray: 5 3;
+        animation: dashFlow 2.0s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-flow { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--amber-accent, #D97706)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--green-accent, #059669)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--purple-accent, #7C3AED)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">PROCESS CONTROL BLOCK (PCB) &amp; CONTEXT SWITCHING</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Kernel Task Descriptor Structure &amp; CPU State Transition</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Card: PCB Structure (x=30, y=56, w=290, h=318) -->
+  <g transform="translate(30, 56)">
+    <rect width="290" height="318" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 282 0 Q 290 0 290 8 L 290 28 L 0 28 Z" fill="var(--purple-surface, #F5F3FF)"/>
+    <line x1="0" y1="28" x2="290" y2="28" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+    <text x="12" y="18" font-size="10" font-weight="800" fill="var(--purple-text, #6D28D9)">PCB FIELDS (task_struct)</text>
+
+    <!-- 8 PCB Field Rows (y=36, h=29, gap=4) -->
+    <g transform="translate(12, 36)">
+      <rect width="266" height="29" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)">1. Process ID (PID)</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Unique task ID</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 69)">
+      <rect width="266" height="29" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)">2. Process State</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Ready, Running, Wait</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 102)">
+      <rect width="266" height="29" rx="4" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--blue-text, #1D4ED8)">3. Program Counter</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="end">Next instruction addr</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 135)">
+      <rect width="266" height="29" rx="4" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--blue-text, #1D4ED8)">4. CPU Registers</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text, #1E293B)" text-anchor="end">Stack ptr, flags, GPR</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 168)">
+      <rect width="266" height="29" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)">5. Scheduling Info</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Priority, queue, slice</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 201)">
+      <rect width="266" height="29" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)">6. Memory Info</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Page table base (CR3)</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 234)">
+      <rect width="266" height="29" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)">7. Accounting Info</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">CPU time, UID / GID</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+    <g transform="translate(12, 267)">
+      <rect width="266" height="29" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="18" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)">8. I/O Status</text>
+      <text x="256" y="18" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Open fds &amp; devices</text>
+      <rect width="266" height="29" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="290" height="318" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Panel: Context Switching Mechanics (x=336, y=56, w=594, h=318) -->
+  <g transform="translate(336, 56)">
+    <rect width="594" height="318" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 586 0 Q 594 0 594 8 L 594 28 L 0 28 Z" fill="var(--blue-surface, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="594" y2="28" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)">CONTEXT SWITCHING: CPU HANDOFF FROM P1 TO P2</text>
+
+    <!-- Connectors (drawn BEFORE boxes) -->
+    <!-- CPU P1 right face (132, 92) -> Interrupt left face (156, 92) -->
+    <line x1="132" y1="92" x2="156" y2="92" stroke="var(--amber-accent, #D97706)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-amber)"/>
+    <!-- Interrupt right face (264, 92) -> Kernel Save P1 left face (290, 92) -->
+    <line x1="264" y1="92" x2="290" y2="92" stroke="var(--amber-accent, #D97706)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-amber)"/>
+    <!-- Kernel Restore P2 right face (452, 174) -> CPU P2 left face (476, 174) -->
+    <line x1="452" y1="174" x2="476" y2="174" stroke="var(--green-accent, #059669)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-green)"/>
+
+    <!-- Return Switch Loop: CPU P2 bottom (526, 212) -> down -> left -> CPU P1 bottom (75, 130) -->
+    <path d="M 526 212 L 526 244 Q 526 250 520 250 L 81 250 Q 75 250 75 244 L 75 130" fill="none" stroke="var(--purple-accent, #7C3AED)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-purple)"/>
+
+    <!-- Animated Context Switch Token -->
+    <circle r="4" fill="var(--amber-accent, #D97706)" opacity="0" class="flow-packet">
+      <animateMotion dur="3.8s" repeatCount="indefinite" path="M 75 92 L 371 92 L 371 174 L 526 174"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Pill on return loop bisected at y=250 -->
+    <g transform="translate(171, 239)">
+      <rect width="260" height="22" rx="4" fill="var(--purple-surface, #F5F3FF)" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      <text x="130" y="14.5" font-size="8.2" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Next timer / I/O IRQ saves P2 &amp; restores P1</text>
+    </g>
+
+    <!-- CPU (Running P1) (x=18, y=54, w=114, h=76) -->
+    <g transform="translate(18, 54)">
+      <rect width="114" height="76" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="57" y="21" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">CPU Core</text>
+      <rect x="11" y="30" width="92" height="22" rx="4" fill="var(--blue-accent, #2563EB)"/>
+      <text x="57" y="44.5" font-size="8.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">Running P1</text>
+      <text x="57" y="66" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">User Mode</text>
+      <rect width="114" height="76" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Interrupt / Scheduler Event (x=156, y=62, w=108, h=60) -->
+    <g transform="translate(156, 62)">
+      <rect width="108" height="60" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="54" y="21" font-size="9" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Interrupt / IRQ</text>
+      <text x="54" y="35" font-size="7.8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Timer slice or</text>
+      <text x="54" y="46" font-size="7.8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">blocking syscall</text>
+      <rect width="108" height="60" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Kernel Save & Restore Hub (x=290, y=42, w=162, h=176) -->
+    <g transform="translate(290, 42)">
+      <rect width="162" height="176" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="81" y="16" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">KERNEL DISPATCHER</text>
+
+      <!-- Save P1 Context -->
+      <g transform="translate(10, 24)">
+        <rect width="142" height="58" rx="5" fill="var(--amber-surface, #FFFBEB)"/>
+        <text x="71" y="16" font-size="8.5" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">1. Save P1 Context</text>
+        <text x="71" y="31" font-size="7.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Write PC, Regs, SP</text>
+        <text x="71" y="43" font-size="7.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">→ Store in PCB P1</text>
+        <rect width="142" height="58" rx="5" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+      </g>
+
+      <!-- Arrow Save -> Load -->
+      <line x1="81" y1="82" x2="81" y2="100" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+
+      <!-- Load P2 Context -->
+      <g transform="translate(10, 102)">
+        <rect width="142" height="62" rx="5" fill="var(--green-surface, #ECFDF5)"/>
+        <text x="71" y="16" font-size="8.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">2. Load P2 Context</text>
+        <text x="71" y="31" font-size="7.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Read saved state</text>
+        <text x="71" y="43" font-size="7.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">← From PCB P2</text>
+        <text x="71" y="55" font-size="7" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Switch CR3 / page table</text>
+        <rect width="142" height="62" rx="5" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+      </g>
+
+      <rect width="162" height="176" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- CPU (Running P2) (x=476, y=136, w=100, h=76) -->
+    <g transform="translate(476, 136)">
+      <rect width="100" height="76" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="50" y="21" font-size="10" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">CPU Core</text>
+      <rect x="8" y="30" width="84" height="22" rx="4" fill="var(--green-accent, #059669)"/>
+      <text x="50" y="44.5" font-size="8.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">Running P2</text>
+      <text x="50" y="66" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Resumed</text>
+      <rect width="100" height="76" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Bottom summary inside right panel -->
+    <g transform="translate(18, 274)">
+      <rect width="558" height="30" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="279" y="19" font-size="8.5" font-weight="600" fill="var(--diagram-text, #1E293B)" text-anchor="middle">PCB = Static per-process metadata structure  |  Context Switch = Dynamic OS state-swap operation</text>
+      <rect width="558" height="30" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="594" height="318" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Principle Banner (x=30, y=384, w=900, h=42) -->
+  <g transform="translate(30, 384)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="24.5" font-size="9.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">SWITCH OVERHEAD</text>
+    <text x="162" y="17.5" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)">
+      <tspan x="162" dy="0">• A context switch performs pure administrative work; no user instructions execute during the transition.</tspan>
+      <tspan x="162" dy="14">• Total cost scales with register count, memory bandwidth, and Translation Lookaside Buffer (TLB) flushes.</tspan>
+    </text>
+    <rect width="900" height="42" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

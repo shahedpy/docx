@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Process Lifecycle and State Transitions</title>
+  <desc id="desc">State transition diagram illustrating the five operating system process states (New, Ready, Running, Waiting, Terminated) and their transition triggers: Admitted, Scheduler Dispatch, Preemption, I/O or Event Wait, I/O or Event Completion, and Exit.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --new-bg: #F5F3FF;
+        --new-border: #8B5CF6;
+        --new-text: #6D28D9;
+
+        --ready-bg: #FFFBEB;
+        --ready-border: #F59E0B;
+        --ready-text: #B45309;
+
+        --run-bg: #EFF6FF;
+        --run-border: #2563EB;
+        --run-text: #1D4ED8;
+        --badge-run-text: #FFFFFF;
+
+        --wait-bg: #FFF1F2;
+        --wait-border: #E11D48;
+        --wait-text: #BE123C;
+
+        --term-bg: #ECFDF5;
+        --term-border: #059669;
+        --term-text: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --new-bg: #2E1065;
+          --new-border: #A78BFA;
+          --new-text: #E9D5FF;
+
+          --ready-bg: #451A03;
+          --ready-border: #FBBF24;
+          --ready-text: #FDE68A;
+
+          --run-bg: #172554;
+          --run-border: #60A5FA;
+          --run-text: #BFDBFE;
+          --badge-run-text: #0F172A;
+
+          --wait-bg: #4C0519;
+          --wait-border: #FB7185;
+          --wait-text: #FECDD3;
+
+          --term-bg: #064E3B;
+          --term-border: #34D399;
+          --term-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --new-bg: #2E1065;
+        --new-border: #A78BFA;
+        --new-text: #E9D5FF;
+
+        --ready-bg: #451A03;
+        --ready-border: #FBBF24;
+        --ready-text: #FDE68A;
+
+        --run-bg: #172554;
+        --run-border: #60A5FA;
+        --run-text: #BFDBFE;
+        --badge-run-text: #0F172A;
+
+        --wait-bg: #4C0519;
+        --wait-border: #FB7185;
+        --wait-text: #FECDD3;
+
+        --term-bg: #064E3B;
+        --term-border: #34D399;
+        --term-text: #A7F3D0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --new-bg: #F5F3FF;
+        --new-border: #8B5CF6;
+        --new-text: #6D28D9;
+
+        --ready-bg: #FFFBEB;
+        --ready-border: #F59E0B;
+        --ready-text: #B45309;
+
+        --run-bg: #EFF6FF;
+        --run-border: #2563EB;
+        --run-text: #1D4ED8;
+        --badge-run-text: #FFFFFF;
+
+        --wait-bg: #FFF1F2;
+        --wait-border: #E11D48;
+        --wait-text: #BE123C;
+
+        --term-bg: #ECFDF5;
+        --term-border: #059669;
+        --term-text: #047857;
+      }
+
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -16; }
+      }
+      .anim-flow {
+        stroke-dasharray: 5 3;
+        animation: dashFlow 2.0s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-flow { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-new" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--new-border, #8B5CF6)"/>
+    </marker>
+    <marker id="arrow-run" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--run-border, #2563EB)"/>
+    </marker>
+    <marker id="arrow-ready" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--ready-border, #F59E0B)"/>
+    </marker>
+    <marker id="arrow-wait" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--wait-border, #E11D48)"/>
+    </marker>
+    <marker id="arrow-term" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--term-border, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="399" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">PROCESS LIFECYCLE &amp; STATE TRANSITIONS</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Five-State Process Model &amp; Kernel Scheduling Triggers</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Main Diagram Container (x=30, y=56, w=900, h=280) -->
+  <g transform="translate(30, 56)">
+    <rect width="900" height="280" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+
+    <!-- Connectors (drawn BEFORE state nodes and pills) -->
+    <!-- 1. New -> Ready -->
+    <line x1="144" y1="130" x2="224" y2="130" stroke="var(--new-border, #8B5CF6)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-new)"/>
+    <!-- 2. Ready -> Running -->
+    <line x1="364" y1="130" x2="494" y2="130" stroke="var(--run-border, #2563EB)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-run)"/>
+    <!-- 3. Running -> Terminated -->
+    <line x1="634" y1="130" x2="734" y2="130" stroke="var(--term-border, #059669)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-term)"/>
+    <!-- 4. Running -> Ready (Preemption top orthogonal loop) -->
+    <path d="M 564 104 L 564 54 Q 564 48 558 48 L 300 48 Q 294 48 294 54 L 294 104" fill="none" stroke="var(--ready-border, #F59E0B)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-ready)"/>
+    <!-- 5. Running -> Waiting (I/O Wait bottom-right elbow) -->
+    <path d="M 564 156 L 564 228 Q 564 234 558 234 L 499 234" fill="none" stroke="var(--wait-border, #E11D48)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-wait)"/>
+    <!-- 6. Waiting -> Ready (I/O Complete bottom-left elbow) -->
+    <path d="M 359 234 L 300 234 Q 294 234 294 228 L 294 156" fill="none" stroke="var(--ready-border, #F59E0B)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-ready)"/>
+
+    <!-- Animated Process Token traversing New -> Ready -> Running -> Terminated -->
+    <circle r="4" fill="var(--run-border, #2563EB)" opacity="0" class="flow-packet">
+      <animateMotion dur="4.0s" repeatCount="indefinite" path="M 84 130 L 804 130"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="4.0s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Connector Labels & Pills (with >= 8px clearance or exact vertical bisection) -->
+    <!-- Admitted pill -->
+    <g transform="translate(150, 100)">
+      <rect width="68" height="18" rx="4" fill="var(--new-bg, #F5F3FF)" stroke="var(--new-border, #8B5CF6)" stroke-width="1"/>
+      <text x="34" y="12.5" font-size="8.5" font-weight="700" fill="var(--new-text, #6D28D9)" text-anchor="middle">Admitted</text>
+    </g>
+
+    <!-- Scheduler Dispatch pill -->
+    <g transform="translate(373, 94)">
+      <rect width="112" height="24" rx="4" fill="var(--run-bg, #EFF6FF)" stroke="var(--run-border, #2563EB)" stroke-width="1"/>
+      <text x="56" y="11" font-size="8" font-weight="750" fill="var(--run-text, #1D4ED8)" text-anchor="middle">Scheduler Dispatch</text>
+      <text x="56" y="20.5" font-size="7.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">(Allocate CPU)</text>
+    </g>
+
+    <!-- Exit pill -->
+    <g transform="translate(656, 100)">
+      <rect width="56" height="18" rx="4" fill="var(--term-bg, #ECFDF5)" stroke="var(--term-border, #059669)" stroke-width="1"/>
+      <text x="28" y="12.5" font-size="8.5" font-weight="700" fill="var(--term-text, #047857)" text-anchor="middle">Exit</text>
+    </g>
+
+    <!-- Preemption pill bisected at y=48 (y=36..60, center=48) -->
+    <g transform="translate(329, 36)">
+      <rect width="200" height="24" rx="5" fill="var(--ready-bg, #FFFBEB)" stroke="var(--ready-border, #F59E0B)" stroke-width="1"/>
+      <text x="100" y="11" font-size="8.2" font-weight="800" fill="var(--ready-text, #B45309)" text-anchor="middle">Preemption</text>
+      <text x="100" y="20.5" font-size="7.3" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Timer Slice Expired / Higher Priority IRQ</text>
+    </g>
+
+    <!-- I/O or Event Wait pill bisected at x=564 (y=180..206) -->
+    <g transform="translate(500, 180)">
+      <rect width="128" height="26" rx="5" fill="var(--wait-bg, #FFF1F2)" stroke="var(--wait-border, #E11D48)" stroke-width="1"/>
+      <text x="64" y="11.5" font-size="8" font-weight="800" fill="var(--wait-text, #BE123C)" text-anchor="middle">I/O or Event Wait</text>
+      <text x="64" y="21.5" font-size="7.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">(e.g., disk read, sleep)</text>
+    </g>
+
+    <!-- I/O or Event Completion pill bisected at x=294 (y=180..206) -->
+    <g transform="translate(226, 180)">
+      <rect width="136" height="26" rx="5" fill="var(--ready-bg, #FFFBEB)" stroke="var(--ready-border, #F59E0B)" stroke-width="1"/>
+      <text x="68" y="11.5" font-size="8" font-weight="800" fill="var(--ready-text, #B45309)" text-anchor="middle">I/O or Event Complete</text>
+      <text x="68" y="21.5" font-size="7.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">(Hardware IRQ wake-up)</text>
+    </g>
+
+    <!-- State Node 1: New (x=24, y=104, w=120, h=52) -->
+    <g transform="translate(24, 104)">
+      <rect width="120" height="52" rx="8" fill="var(--new-bg, #F5F3FF)"/>
+      <text x="60" y="23" font-size="11" font-weight="800" fill="var(--new-text, #6D28D9)" text-anchor="middle">New</text>
+      <text x="60" y="38" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">PCB initialized</text>
+      <rect width="120" height="52" rx="8" fill="none" stroke="var(--new-border, #8B5CF6)" stroke-width="1.5"/>
+    </g>
+
+    <!-- State Node 2: Ready (x=224, y=104, w=140, h=52) -->
+    <g transform="translate(224, 104)">
+      <rect width="140" height="52" rx="8" fill="var(--ready-bg, #FFFBEB)"/>
+      <text x="70" y="23" font-size="11" font-weight="800" fill="var(--ready-text, #B45309)" text-anchor="middle">Ready</text>
+      <text x="70" y="38" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">In RAM, awaits CPU</text>
+      <rect width="140" height="52" rx="8" fill="none" stroke="var(--ready-border, #F59E0B)" stroke-width="1.5"/>
+    </g>
+
+    <!-- State Node 3: Running (x=494, y=104, w=140, h=52) -->
+    <g transform="translate(494, 104)">
+      <rect width="140" height="52" rx="8" fill="var(--run-bg, #EFF6FF)"/>
+      <text x="70" y="23" font-size="11" font-weight="800" fill="var(--run-text, #1D4ED8)" text-anchor="middle">Running</text>
+      <text x="70" y="38" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Executing on CPU core</text>
+      <rect width="140" height="52" rx="8" fill="none" stroke="var(--run-border, #2563EB)" stroke-width="1.5"/>
+    </g>
+
+    <!-- State Node 4: Terminated (x=734, y=104, w=140, h=52) -->
+    <g transform="translate(734, 104)">
+      <rect width="140" height="52" rx="8" fill="var(--term-bg, #ECFDF5)"/>
+      <text x="70" y="23" font-size="11" font-weight="800" fill="var(--term-text, #047857)" text-anchor="middle">Terminated</text>
+      <text x="70" y="38" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Resources reclaimed</text>
+      <rect width="140" height="52" rx="8" fill="none" stroke="var(--term-border, #059669)" stroke-width="1.5"/>
+    </g>
+
+    <!-- State Node 5: Waiting / Blocked (x=359, y=208, w=140, h=52) -->
+    <g transform="translate(359, 208)">
+      <rect width="140" height="52" rx="8" fill="var(--wait-bg, #FFF1F2)"/>
+      <text x="70" y="23" font-size="11" font-weight="800" fill="var(--wait-text, #BE123C)" text-anchor="middle">Waiting (Blocked)</text>
+      <text x="70" y="38" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Awaits I/O or signal</text>
+      <rect width="140" height="52" rx="8" fill="none" stroke="var(--wait-border, #E11D48)" stroke-width="1.5"/>
+    </g>
+
+    <rect width="900" height="280" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Principle Banner (x=30, y=346, w=900, h=42) -->
+  <g transform="translate(30, 346)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--run-border, #2563EB)"/>
+    <text x="80" y="24.5" font-size="9.5" font-weight="800" fill="var(--badge-run-text, #FFFFFF)" text-anchor="middle">STATE DISTINCTION</text>
+    <text x="162" y="17.5" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)">
+      <tspan x="162" dy="0">• A process in the Ready state is runnable and waiting solely for an available CPU core from the scheduler.</tspan>
+      <tspan x="162" dy="14">• A process in the Waiting (Blocked) state cannot use the CPU until an external I/O or IPC event completes.</tspan>
+    </text>
+    <rect width="900" height="42" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

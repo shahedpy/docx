@@ -1,0 +1,324 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Banker's Algorithm and Safe vs. Unsafe Resource States</title>
+  <desc id="desc">Architectural diagram illustrating the Banker's Algorithm deadlock avoidance workflow on the top, safe versus unsafe state separation on the bottom left, and a step-by-step safe sequence trace (P3 to P1 to P2) on the bottom right.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+        --green-accent: #059669;
+        --badge-green-text: #FFFFFF;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+
+        --rose-bg: #FFF1F2;
+        --rose-border: #FB7185;
+        --rose-text: #BE123C;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-bg: #172554;
+          --blue-border: #3B82F6;
+          --blue-text: #BFDBFE;
+          --blue-accent: #60A5FA;
+          --badge-blue-text: #0F172A;
+
+          --green-bg: #064E3B;
+          --green-border: #34D399;
+          --green-text: #A7F3D0;
+          --green-accent: #34D399;
+          --badge-green-text: #022C22;
+
+          --amber-bg: #451A03;
+          --amber-border: #FBBF24;
+          --amber-text: #FDE68A;
+
+          --rose-bg: #4C0519;
+          --rose-border: #FB7185;
+          --rose-text: #FECDD3;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-bg: #172554;
+        --blue-border: #3B82F6;
+        --blue-text: #BFDBFE;
+        --blue-accent: #60A5FA;
+        --badge-blue-text: #0F172A;
+
+        --green-bg: #064E3B;
+        --green-border: #34D399;
+        --green-text: #A7F3D0;
+        --green-accent: #34D399;
+        --badge-green-text: #022C22;
+
+        --amber-bg: #451A03;
+        --amber-border: #FBBF24;
+        --amber-text: #FDE68A;
+
+        --rose-bg: #4C0519;
+        --rose-border: #FB7185;
+        --rose-text: #FECDD3;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+        --green-accent: #059669;
+        --badge-green-text: #FFFFFF;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+
+        --rose-bg: #FFF1F2;
+        --rose-border: #FB7185;
+        --rose-text: #BE123C;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--green-accent, #059669)"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--rose-text, #BE123C)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">DEADLOCK AVOIDANCE: BANKER'S ALGORITHM &amp; SAFE STATES</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Runtime Safety Verification Before Resource Allocation</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Pipeline: Banker's Algorithm Workflow (x=30, y=56, w=900, h=144) -->
+  <g transform="translate(30, 56)">
+    <rect width="900" height="144" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--blue-bg, #EFF6FF)"/>
+    <line x1="0" y1="26" x2="900" y2="26" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)">BANKER'S ALGORITHM REQUEST EVALUATION WORKFLOW</text>
+
+    <!-- Connectors -->
+    <line x1="176" y1="84" x2="206" y2="84" stroke="var(--blue-accent, #2563EB)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <line x1="364" y1="84" x2="394" y2="84" stroke="var(--blue-accent, #2563EB)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <line x1="552" y1="84" x2="582" y2="84" stroke="var(--blue-accent, #2563EB)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+    <!-- Branching from Safety Check (right face x=740, y=84) to Grant (x=772, y=60) and Reject (x=772, y=108) -->
+    <path d="M 740 76 L 754 76 Q 758 76 758 72 L 758 62 Q 758 58 762 58 L 772 58" fill="none" stroke="var(--green-accent, #059669)" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <path d="M 740 92 L 754 92 Q 758 92 758 96 L 758 106 Q 758 110 762 110 L 772 110" fill="none" stroke="var(--rose-text, #BE123C)" stroke-width="1.8" marker-end="url(#arrow-rose)"/>
+
+    <!-- Animated Evaluation Token -->
+    <circle class="flow-packet" r="4" fill="var(--blue-accent, #2563EB)" opacity="0">
+      <animateMotion dur="3.6s" repeatCount="indefinite" path="M 97 84 L 661 84"/>
+      <animate attributeName="opacity" dur="3.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.1;0.9;1"/>
+    </circle>
+
+    <!-- Step 1 (x=18, y=42, w=158, h=84) -->
+    <g transform="translate(18, 42)">
+      <rect width="158" height="84" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+      <text x="79" y="22" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">1. Resource Request</text>
+      <text x="79" y="42" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Process Pi asks</text>
+      <text x="79" y="56" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">for k units</text>
+      <text x="79" y="74" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Runtime request</text>
+    </g>
+
+    <!-- Step 2 (x=206, y=42, w=158, h=84) -->
+    <g transform="translate(206, 42)">
+      <rect width="158" height="84" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+      <text x="79" y="22" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">2. Bounds Check</text>
+      <text x="79" y="42" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">k ≤ Need[i] and</text>
+      <text x="79" y="56" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">k ≤ Available</text>
+      <text x="79" y="74" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Wait if unavailable</text>
+    </g>
+
+    <!-- Step 3 (x=394, y=42, w=158, h=84) -->
+    <g transform="translate(394, 42)">
+      <rect width="158" height="84" rx="6" fill="var(--amber-bg, #FFFBEB)" stroke="var(--amber-border, #F59E0B)" stroke-width="1.2"/>
+      <text x="79" y="22" font-size="9" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">3. Tentative Alloc</text>
+      <text x="79" y="42" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Simulate grant:</text>
+      <text x="79" y="56" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Available -= k</text>
+      <text x="79" y="74" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Alloc += k, Need -= k</text>
+    </g>
+
+    <!-- Step 4 (x=582, y=42, w=158, h=84) -->
+    <g transform="translate(582, 42)">
+      <rect width="158" height="84" rx="6" fill="var(--blue-bg, #EFF6FF)" stroke="var(--blue-accent, #2563EB)" stroke-width="1.4"/>
+      <text x="79" y="22" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">4. Safety Check</text>
+      <text x="79" y="42" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Does a safe</text>
+      <text x="79" y="56" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle">sequence exist?</text>
+      <text x="79" y="74" font-size="7.5" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">O(m × n²) simulation</text>
+    </g>
+
+    <!-- Outcome A: Grant (x=772, y=38, w=114, h=40) -->
+    <g transform="translate(772, 38)">
+      <rect width="114" height="40" rx="5" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1.2"/>
+      <text x="57" y="17" font-size="8.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Grant Request</text>
+      <text x="57" y="30" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Safe state</text>
+    </g>
+
+    <!-- Outcome B: Reject / Wait (x=772, y=90, w=114, h=40) -->
+    <g transform="translate(772, 90)">
+      <rect width="114" height="40" rx="5" fill="var(--rose-bg, #FFF1F2)" stroke="var(--rose-border, #FB7185)" stroke-width="1.2"/>
+      <text x="57" y="17" font-size="8.5" font-weight="800" fill="var(--rose-text, #BE123C)" text-anchor="middle">Roll Back / Wait</text>
+      <text x="57" y="30" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Unsafe state</text>
+    </g>
+
+    <rect width="900" height="144" rx="8" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Lower Left Panel: Safe vs Unsafe State (x=30, y=210, w=416, h=168) -->
+  <g transform="translate(30, 210)">
+    <rect width="416" height="168" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 408 0 Q 416 0 416 8 L 416 26 L 0 26 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="26" x2="416" y2="26" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--diagram-title, #0F172A)">SAFE VS. UNSAFE SYSTEM STATES</text>
+
+    <g transform="translate(14, 36)">
+      <rect width="388" height="56" rx="6" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--green-text, #047857)">Safe State (Deadlock Impossible)</text>
+      <text x="12" y="33" font-size="8.4" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">At least one execution order allows every process to finish</tspan>
+        <tspan x="12" dy="13">using Available + resources released by prior processes.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(14, 100)">
+      <rect width="388" height="56" rx="6" fill="var(--rose-bg, #FFF1F2)" stroke="var(--rose-border, #FB7185)" stroke-width="1"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--rose-text, #BE123C)">Unsafe State (Deadlock Risk Zone)</text>
+      <text x="12" y="33" font-size="8.4" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">No guaranteed safe sequence exists right now. Not yet a</tspan>
+        <tspan x="12" dy="13">deadlock, but future requests can trap processes permanently.</tspan>
+      </text>
+    </g>
+
+    <rect width="416" height="168" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Lower Right Panel: Worked Safe Sequence Trace (x=462, y=210, w=468, h=168) -->
+  <g transform="translate(462, 210)">
+    <rect width="468" height="168" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 460 0 Q 468 0 468 8 L 468 26 L 0 26 Z" fill="var(--green-bg, #ECFDF5)"/>
+    <line x1="0" y1="26" x2="468" y2="26" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--green-text, #047857)">WORKED EXAMPLE: SAFE SEQUENCE (INITIAL AVAILABLE = 3)</text>
+
+    <!-- Mini Table on Left (x=14, y=36, w=150, h=84) -->
+    <g transform="translate(14, 36)">
+      <rect width="150" height="84" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="26" y="16" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Proc</text>
+      <text x="72" y="16" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Alloc</text>
+      <text x="120" y="16" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Need</text>
+      <line x1="8" y1="22" x2="142" y2="22" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+
+      <text x="26" y="38" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">P1</text>
+      <text x="72" y="38" font-size="8.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">2</text>
+      <text x="120" y="38" font-size="8.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">2</text>
+
+      <text x="26" y="57" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">P2</text>
+      <text x="72" y="57" font-size="8.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">2</text>
+      <text x="120" y="57" font-size="8.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">4</text>
+
+      <text x="26" y="76" font-size="8.5" font-weight="700" fill="var(--green-text, #047857)" text-anchor="middle">P3</text>
+      <text x="72" y="76" font-size="8.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">2</text>
+      <text x="120" y="76" font-size="8.5" class="mono" fill="var(--green-text, #047857)" text-anchor="middle">1</text>
+    </g>
+
+    <!-- Steps on Right (x=176, y=36, w=278, h=84) -->
+    <g transform="translate(176, 36)">
+      <rect width="278" height="84" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="10" y="18" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+        <tspan x="10" dy="0"><tspan font-weight="800" fill="var(--green-text, #047857)">1.</tspan> Need(P3)=1 ≤ Avail(3) → P3 finishes, Avail=5</tspan>
+        <tspan x="10" dy="20"><tspan font-weight="800" fill="var(--green-text, #047857)">2.</tspan> Need(P1)=2 ≤ Avail(5) → P1 finishes, Avail=7</tspan>
+        <tspan x="10" dy="20"><tspan font-weight="800" fill="var(--green-text, #047857)">3.</tspan> Need(P2)=4 ≤ Avail(7) → P2 finishes, Avail=9</tspan>
+      </text>
+    </g>
+
+    <!-- Result Pill -->
+    <rect x="14" y="130" width="440" height="26" rx="5" fill="var(--green-accent, #059669)"/>
+    <text x="234" y="147" font-size="9.5" font-weight="800" fill="var(--badge-green-text, #FFFFFF)" text-anchor="middle">Safe Sequence Verified: ⟨ P3 → P1 → P2 ⟩</text>
+
+    <rect width="468" height="168" rx="8" fill="none" stroke="var(--green-border, #10B981)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=388, w=900, h=40) -->
+  <g transform="translate(30, 388)">
+    <rect width="900" height="40" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="8" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="23.5" font-size="9" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">KEY TAKEAWAY</text>
+    <text x="162" y="23.5" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)">Prevention breaks a Coffman condition statically at design time; Avoidance checks state safety dynamically at runtime.</text>
+  </g>
+</svg>

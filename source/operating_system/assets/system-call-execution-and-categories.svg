@@ -1,0 +1,349 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">System Call Execution Lifecycle and Six Categories</title>
+  <desc id="desc">Diagram showing the four-step system call trap lifecycle transitioning between User Mode (Mode Bit 1) and Kernel Mode (Mode Bit 0) for a file read operation, alongside the six standard categories of operating system system calls.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+        --badge-amber-text: #FFFFFF;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-surface: #172554;
+          --blue-border: #3B82F6;
+          --blue-accent: #60A5FA;
+          --blue-text: #BFDBFE;
+          --badge-blue-text: #0F172A;
+
+          --amber-surface: #451A03;
+          --amber-border: #D97706;
+          --amber-accent: #FBBF24;
+          --amber-text: #FDE68A;
+          --badge-amber-text: #451A03;
+
+          --purple-surface: #2E1065;
+          --purple-border: #8B5CF6;
+          --purple-accent: #C084FC;
+          --purple-text: #E9D5FF;
+
+          --green-surface: #064E3B;
+          --green-border: #10B981;
+          --green-accent: #34D399;
+          --green-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-surface: #172554;
+        --blue-border: #3B82F6;
+        --blue-accent: #60A5FA;
+        --blue-text: #BFDBFE;
+        --badge-blue-text: #0F172A;
+
+        --amber-surface: #451A03;
+        --amber-border: #D97706;
+        --amber-accent: #FBBF24;
+        --amber-text: #FDE68A;
+        --badge-amber-text: #451A03;
+
+        --purple-surface: #2E1065;
+        --purple-border: #8B5CF6;
+        --purple-accent: #C084FC;
+        --purple-text: #E9D5FF;
+
+        --green-surface: #064E3B;
+        --green-border: #10B981;
+        --green-accent: #34D399;
+        --green-text: #A7F3D0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+        --badge-amber-text: #FFFFFF;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+      }
+
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      }
+
+      @keyframes dashRight {
+        to { stroke-dashoffset: -16; }
+      }
+      .anim-flow {
+        stroke-dasharray: 5 3;
+        animation: dashRight 2.0s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-flow { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--amber-accent, #D97706)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--purple-accent, #7C3AED)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--green-accent, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">SYSTEM CALLS: TRAP WORKFLOW &amp; CATEGORIES</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Controlled Gateway from User Space to OS Kernel Services</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Panel: Execution Workflow (x=30, y=56, w=900, h=148) -->
+  <g transform="translate(30, 56)">
+    <rect width="900" height="148" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="26" x2="900" y2="26" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--diagram-title, #0F172A)">SYSTEM CALL WORKFLOW (EXAMPLE: READING "data.txt" VIA open → read → close)</text>
+    <text x="886" y="17" font-size="9" font-weight="600" fill="var(--blue-text, #1D4ED8)" text-anchor="end">Mode Bit: 1 (User) → 0 (Kernel) → 1 (User)</text>
+
+    <!-- Connector Lines (drawn BEFORE nodes so packets glide cleanly between borders) -->
+    <line x1="204" y1="78" x2="240" y2="78" stroke="var(--blue-accent, #2563EB)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-blue)"/>
+    <line x1="426" y1="78" x2="462" y2="78" stroke="var(--amber-accent, #D97706)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-amber)"/>
+    <line x1="648" y1="78" x2="684" y2="78" stroke="var(--purple-accent, #7C3AED)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-purple)"/>
+
+    <!-- Return Loop below Stage 4 back to Stage 1 -->
+    <path d="M 777 120 L 777 132 Q 777 137 772 137 L 116 137 Q 111 137 111 132 L 111 120" fill="none" stroke="var(--green-accent, #059669)" stroke-width="1.6" class="anim-flow" marker-end="url(#arrow-green)"/>
+    <rect x="330" y="128" width="240" height="16" rx="4" fill="var(--green-surface, #ECFDF5)" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+    <text x="450" y="139" font-size="8" font-weight="700" fill="var(--green-text, #047857)" text-anchor="middle">Control &amp; result (bytes / fd) return to process</text>
+
+    <!-- Animated Sequential Packet along top pipeline -->
+    <circle r="4" fill="var(--blue-accent, #2563EB)" opacity="0" class="flow-packet">
+      <animateMotion dur="3.6s" repeatCount="indefinite" path="M 111 78 L 777 78"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Stage 1 (x=18, y=36, w=186, h=84) -->
+    <g transform="translate(18, 36)">
+      <rect width="186" height="84" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)">1. User Program</text>
+      <rect x="106" y="6" width="70" height="16" rx="3" fill="var(--blue-accent, #2563EB)"/>
+      <text x="141" y="17" font-size="7.5" font-weight="750" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">MODE = 1</text>
+      <text x="12" y="37" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)">read(fd, buf, 1024)</text>
+      <text x="12" y="53" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Invokes libc wrapper and</tspan>
+        <tspan x="12" dy="12">loads syscall ID in register.</tspan>
+      </text>
+      <rect width="186" height="84" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Stage 2 (x=240, y=36, w=186, h=84) -->
+    <g transform="translate(240, 36)">
+      <rect width="186" height="84" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--amber-text, #B45309)">2. Syscall Trap</text>
+      <rect x="106" y="6" width="70" height="16" rx="3" fill="var(--amber-accent, #D97706)"/>
+      <text x="141" y="17" font-size="7.5" font-weight="750" fill="var(--badge-amber-text, #FFFFFF)" text-anchor="middle">1 → 0</text>
+      <text x="12" y="37" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)">syscall / svc / int</text>
+      <text x="12" y="53" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">CPU raises trap, switches</tspan>
+        <tspan x="12" dy="12">to Kernel Mode via IDT.</tspan>
+      </text>
+      <rect width="186" height="84" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Stage 3 (x=462, y=36, w=186, h=84) -->
+    <g transform="translate(462, 36)">
+      <rect width="186" height="84" rx="6" fill="var(--purple-surface, #F5F3FF)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--purple-text, #6D28D9)">3. Kernel Handler</text>
+      <rect x="106" y="6" width="70" height="16" rx="3" fill="var(--purple-accent, #7C3AED)"/>
+      <text x="141" y="17" font-size="7.5" font-weight="750" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">MODE = 0</text>
+      <text x="12" y="37" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)">sys_read(fd, ...)</text>
+      <text x="12" y="53" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Validates fd &amp; permissions,</tspan>
+        <tspan x="12" dy="12">performs privileged I/O.</tspan>
+      </text>
+      <rect width="186" height="84" rx="6" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Stage 4 (x=684, y=36, w=186, h=84) -->
+    <g transform="translate(684, 36)">
+      <rect width="186" height="84" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--green-text, #047857)">4. Return to User</text>
+      <rect x="106" y="6" width="70" height="16" rx="3" fill="var(--green-accent, #059669)"/>
+      <text x="141" y="17" font-size="7.5" font-weight="750" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">0 → 1</text>
+      <text x="12" y="37" font-size="8.2" class="mono" fill="var(--diagram-title, #0F172A)">sysret / iret</text>
+      <text x="12" y="53" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Restores registers &amp; Mode 1;</tspan>
+        <tspan x="12" dy="12">application calls close(fd).</tspan>
+      </text>
+      <rect width="186" height="84" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.2"/>
+    </g>
+
+    <rect width="900" height="148" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Grid: Six Categories of System Calls (x=30, y=214, w=900, h=162) -->
+  <g transform="translate(30, 214)">
+    <rect width="900" height="162" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="26" x2="900" y2="26" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--diagram-title, #0F172A)">SIX FUNCTIONAL CATEGORIES OF SYSTEM CALLS (POSIX / LINUX EXAMPLES)</text>
+
+    <!-- Row 1 (y=36) -->
+    <!-- Cat 1: Process Control -->
+    <g transform="translate(18, 36)">
+      <rect width="278" height="52" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)">1. Process Control</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text, #1E293B)">Create, execute, wait, or terminate processes</text>
+      <text x="12" y="44" font-size="8" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)">fork(), execve(), waitpid(), exit()</text>
+      <rect width="278" height="52" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    </g>
+
+    <!-- Cat 2: File Management -->
+    <g transform="translate(311, 36)">
+      <rect width="278" height="52" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--green-text, #047857)">2. File Management</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text, #1E293B)">Open, read, write, seek, or delete files</text>
+      <text x="12" y="44" font-size="8" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)">openat(), read(), write(), close(), unlink()</text>
+      <rect width="278" height="52" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+    </g>
+
+    <!-- Cat 3: Device Management -->
+    <g transform="translate(604, 36)">
+      <rect width="278" height="52" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--amber-text, #B45309)">3. Device Management</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text, #1E293B)">Request, release, and configure hardware devices</text>
+      <text x="12" y="44" font-size="8" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)">ioctl(), read(), write(), mmap()</text>
+      <rect width="278" height="52" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+    </g>
+
+    <!-- Row 2 (y=98) -->
+    <!-- Cat 4: Information Maintenance -->
+    <g transform="translate(18, 98)">
+      <rect width="278" height="52" rx="6" fill="var(--purple-surface, #F5F3FF)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--purple-text, #6D28D9)">4. Information Maintenance</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text, #1E293B)">Query or update system time, PID, and host info</text>
+      <text x="12" y="44" font-size="8" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)">getpid(), uname(), clock_gettime()</text>
+      <rect width="278" height="52" rx="6" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+    </g>
+
+    <!-- Cat 5: Communication -->
+    <g transform="translate(311, 98)">
+      <rect width="278" height="52" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)">5. Communication (IPC &amp; Net)</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text, #1E293B)">Exchange messages locally or over network sockets</text>
+      <text x="12" y="44" font-size="8" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)">pipe(), socket(), connect(), shmget()</text>
+      <rect width="278" height="52" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    </g>
+
+    <!-- Cat 6: Protection -->
+    <g transform="translate(604, 98)">
+      <rect width="278" height="52" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="12" y="18" font-size="9.5" font-weight="800" fill="var(--green-text, #047857)">6. Protection &amp; Access Control</text>
+      <text x="12" y="32" font-size="8" fill="var(--diagram-text, #1E293B)">Control file permissions, ownership, and privileges</text>
+      <text x="12" y="44" font-size="8" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)">chmod(), chown(), umask(), setuid()</text>
+      <rect width="278" height="52" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+    </g>
+
+    <rect width="900" height="162" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Principle Banner (x=30, y=386, w=900, h=42) -->
+  <g transform="translate(30, 386)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <rect x="12" y="9" width="126" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="75" y="24.5" font-size="9.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">KEY DISTINCTION</text>
+    <text x="152" y="17.5" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)">
+      <tspan x="152" dy="0">• Not every library function is a system call: pure computation like strlen() runs entirely in User Mode.</tspan>
+      <tspan x="152" dy="14">• Standard I/O wrappers like printf() buffer text in user space and invoke write() only when flushing.</tspan>
+    </text>
+    <rect width="900" height="42" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

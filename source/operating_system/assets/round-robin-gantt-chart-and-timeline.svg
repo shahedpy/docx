@@ -1,0 +1,338 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Round Robin (RR) Gantt Chart and Remaining Burst Trace (q = 2)</title>
+  <desc id="desc">Gantt chart timeline, completion metrics table, and round-by-round remaining burst trace for three processes P1, P2, and P3 arriving at time 0 and scheduled with Round Robin time quantum q equals 2.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --p1-bg: #FEF3C7;
+        --p1-border: #F59E0B;
+        --p1-text: #B45309;
+
+        --p2-bg: #F3E8FF;
+        --p2-border: #A855F7;
+        --p2-text: #7E22CE;
+
+        --p3-bg: #E0F2FE;
+        --p3-border: #0284C7;
+        --p3-text: #0369A1;
+
+        --avg-bg: #EFF6FF;
+        --avg-border: #3B82F6;
+        --avg-text: #1D4ED8;
+        --accent-bg: #2563EB;
+        --accent-text: #FFFFFF;
+        --done-text: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --p1-bg: #451A03;
+          --p1-border: #FBBF24;
+          --p1-text: #FDE68A;
+
+          --p2-bg: #3B0764;
+          --p2-border: #C084FC;
+          --p2-text: #E9D5FF;
+
+          --p3-bg: #082F49;
+          --p3-border: #38BDF8;
+          --p3-text: #BAE6FD;
+
+          --avg-bg: #172554;
+          --avg-border: #60A5FA;
+          --avg-text: #BFDBFE;
+          --accent-bg: #60A5FA;
+          --accent-text: #0F172A;
+          --done-text: #34D399;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --p1-bg: #451A03;
+        --p1-border: #FBBF24;
+        --p1-text: #FDE68A;
+
+        --p2-bg: #3B0764;
+        --p2-border: #C084FC;
+        --p2-text: #E9D5FF;
+
+        --p3-bg: #082F49;
+        --p3-border: #38BDF8;
+        --p3-text: #BAE6FD;
+
+        --avg-bg: #172554;
+        --avg-border: #60A5FA;
+        --avg-text: #BFDBFE;
+        --accent-bg: #60A5FA;
+        --accent-text: #0F172A;
+        --done-text: #34D399;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --p1-bg: #FEF3C7;
+        --p1-border: #F59E0B;
+        --p1-text: #B45309;
+
+        --p2-bg: #F3E8FF;
+        --p2-border: #A855F7;
+        --p2-text: #7E22CE;
+
+        --p3-bg: #E0F2FE;
+        --p3-border: #0284C7;
+        --p3-text: #0369A1;
+
+        --avg-bg: #EFF6FF;
+        --avg-border: #3B82F6;
+        --avg-text: #1D4ED8;
+        --accent-bg: #2563EB;
+        --accent-text: #FFFFFF;
+        --done-text: #047857;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">ROUND ROBIN GANTT CHART &amp; EXECUTION TRACE (q = 2)</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Workload: P1 (BT=7), P2 (BT=4), P3 (BT=5) arriving at AT = 0</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Gantt Chart Panel (x=30, y=58, w=900, h=124) -->
+  <g transform="translate(30, 58)">
+    <rect width="900" height="124" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 28 L 0 28 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="28" x2="900" y2="28" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--diagram-title, #0F172A)">CPU EXECUTION TIMELINE (16 TIME UNITS, 9 DISPATCH SLICES)</text>
+
+    <!-- 16 units * 52px = 832px, centered at x=34..866 -->
+    <!-- Slice 1: P1 [0..2] x=34, w=104 -->
+    <rect x="34" y="42" width="104" height="44" fill="var(--p1-bg, #FEF3C7)" stroke="var(--p1-border, #F59E0B)" stroke-width="1.2"/>
+    <text x="86" y="64" font-size="11" font-weight="800" fill="var(--p1-text, #B45309)" text-anchor="middle">P1</text>
+    <text x="86" y="78" font-size="8" fill="var(--p1-text, #B45309)" text-anchor="middle">(rem: 5)</text>
+
+    <!-- Slice 2: P2 [2..4] x=138, w=104 -->
+    <rect x="138" y="42" width="104" height="44" fill="var(--p2-bg, #F3E8FF)" stroke="var(--p2-border, #A855F7)" stroke-width="1.2"/>
+    <text x="190" y="64" font-size="11" font-weight="800" fill="var(--p2-text, #7E22CE)" text-anchor="middle">P2</text>
+    <text x="190" y="78" font-size="8" fill="var(--p2-text, #7E22CE)" text-anchor="middle">(rem: 2)</text>
+
+    <!-- Slice 3: P3 [4..6] x=242, w=104 -->
+    <rect x="242" y="42" width="104" height="44" fill="var(--p3-bg, #E0F2FE)" stroke="var(--p3-border, #0284C7)" stroke-width="1.2"/>
+    <text x="294" y="64" font-size="11" font-weight="800" fill="var(--p3-text, #0369A1)" text-anchor="middle">P3</text>
+    <text x="294" y="78" font-size="8" fill="var(--p3-text, #0369A1)" text-anchor="middle">(rem: 3)</text>
+
+    <!-- Slice 4: P1 [6..8] x=346, w=104 -->
+    <rect x="346" y="42" width="104" height="44" fill="var(--p1-bg, #FEF3C7)" stroke="var(--p1-border, #F59E0B)" stroke-width="1.2"/>
+    <text x="398" y="64" font-size="11" font-weight="800" fill="var(--p1-text, #B45309)" text-anchor="middle">P1</text>
+    <text x="398" y="78" font-size="8" fill="var(--p1-text, #B45309)" text-anchor="middle">(rem: 3)</text>
+
+    <!-- Slice 5: P2 [8..10] x=450, w=104 -->
+    <rect x="450" y="42" width="104" height="44" fill="var(--p2-bg, #F3E8FF)" stroke="var(--p2-border, #A855F7)" stroke-width="1.2"/>
+    <text x="502" y="64" font-size="11" font-weight="800" fill="var(--p2-text, #7E22CE)" text-anchor="middle">P2</text>
+    <text x="502" y="78" font-size="8" font-weight="700" fill="var(--p2-text, #7E22CE)" text-anchor="middle">Done (0)</text>
+
+    <!-- Slice 6: P3 [10..12] x=554, w=104 -->
+    <rect x="554" y="42" width="104" height="44" fill="var(--p3-bg, #E0F2FE)" stroke="var(--p3-border, #0284C7)" stroke-width="1.2"/>
+    <text x="606" y="64" font-size="11" font-weight="800" fill="var(--p3-text, #0369A1)" text-anchor="middle">P3</text>
+    <text x="606" y="78" font-size="8" fill="var(--p3-text, #0369A1)" text-anchor="middle">(rem: 1)</text>
+
+    <!-- Slice 7: P1 [12..14] x=658, w=104 -->
+    <rect x="658" y="42" width="104" height="44" fill="var(--p1-bg, #FEF3C7)" stroke="var(--p1-border, #F59E0B)" stroke-width="1.2"/>
+    <text x="710" y="64" font-size="11" font-weight="800" fill="var(--p1-text, #B45309)" text-anchor="middle">P1</text>
+    <text x="710" y="78" font-size="8" fill="var(--p1-text, #B45309)" text-anchor="middle">(rem: 1)</text>
+
+    <!-- Slice 8: P3 [14..15] x=762, w=52 -->
+    <rect x="762" y="42" width="52" height="44" fill="var(--p3-bg, #E0F2FE)" stroke="var(--p3-border, #0284C7)" stroke-width="1.2"/>
+    <text x="788" y="64" font-size="10.5" font-weight="800" fill="var(--p3-text, #0369A1)" text-anchor="middle">P3</text>
+    <text x="788" y="78" font-size="7.5" font-weight="700" fill="var(--p3-text, #0369A1)" text-anchor="middle">Done</text>
+
+    <!-- Slice 9: P1 [15..16] x=814, w=52 -->
+    <rect x="814" y="42" width="52" height="44" fill="var(--p1-bg, #FEF3C7)" stroke="var(--p1-border, #F59E0B)" stroke-width="1.2"/>
+    <text x="840" y="64" font-size="10.5" font-weight="800" fill="var(--p1-text, #B45309)" text-anchor="middle">P1</text>
+    <text x="840" y="78" font-size="7.5" font-weight="700" fill="var(--p1-text, #B45309)" text-anchor="middle">Done</text>
+
+    <!-- Timeline Ticks -->
+    <line x1="34" y1="86" x2="34" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="34" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">0</text>
+    <line x1="138" y1="86" x2="138" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="138" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">2</text>
+    <line x1="242" y1="86" x2="242" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="242" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">4</text>
+    <line x1="346" y1="86" x2="346" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="346" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">6</text>
+    <line x1="450" y1="86" x2="450" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="450" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">8</text>
+    <line x1="554" y1="86" x2="554" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="554" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">10</text>
+    <line x1="658" y1="86" x2="658" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="658" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">12</text>
+    <line x1="762" y1="86" x2="762" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="762" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">14</text>
+    <line x1="814" y1="86" x2="814" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="814" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">15</text>
+    <line x1="866" y1="86" x2="866" y2="94" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    <text x="866" y="107" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">16</text>
+
+    <rect width="900" height="124" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Lower Left Panel: Completion & Latency Metrics (x=30, y=194, w=446, h=184) -->
+  <g transform="translate(30, 194)">
+    <rect width="446" height="184" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 438 0 Q 446 0 446 8 L 446 28 L 0 28 Z" fill="var(--avg-bg, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="446" y2="28" stroke="var(--avg-border, #3B82F6)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--avg-text, #1D4ED8)">PROCESS COMPLETION &amp; LATENCY MATRIX</text>
+
+    <!-- Header Row -->
+    <rect x="14" y="38" width="418" height="24" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <text x="40" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">PROC</text>
+    <text x="102" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">AT</text>
+    <text x="164" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">BT</text>
+    <text x="226" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">CT</text>
+    <text x="292" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">TAT</text>
+    <text x="354" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">WT</text>
+    <text x="408" y="54" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">RT</text>
+
+    <!-- Rows -->
+    <line x1="14" y1="88" x2="432" y2="88" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="40" y="80" font-size="9.5" font-weight="800" fill="var(--p1-text, #B45309)" text-anchor="middle">P1</text>
+    <text x="102" y="80" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">0</text>
+    <text x="164" y="80" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">7</text>
+    <text x="226" y="80" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">16</text>
+    <text x="292" y="80" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">16</text>
+    <text x="354" y="80" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">9</text>
+    <text x="408" y="80" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">0</text>
+
+    <line x1="14" y1="114" x2="432" y2="114" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="40" y="106" font-size="9.5" font-weight="800" fill="var(--p2-text, #7E22CE)" text-anchor="middle">P2</text>
+    <text x="102" y="106" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">0</text>
+    <text x="164" y="106" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">4</text>
+    <text x="226" y="106" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">10</text>
+    <text x="292" y="106" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">10</text>
+    <text x="354" y="106" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">6</text>
+    <text x="408" y="106" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+
+    <line x1="14" y1="140" x2="432" y2="140" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+    <text x="40" y="132" font-size="9.5" font-weight="800" fill="var(--p3-text, #0369A1)" text-anchor="middle">P3</text>
+    <text x="102" y="132" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">0</text>
+    <text x="164" y="132" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">5</text>
+    <text x="226" y="132" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">15</text>
+    <text x="292" y="132" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">15</text>
+    <text x="354" y="132" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">10</text>
+    <text x="408" y="132" font-size="9.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">4</text>
+
+    <!-- Averages Strip -->
+    <rect x="14" y="148" width="418" height="24" rx="4" fill="var(--avg-bg, #EFF6FF)" stroke="var(--avg-border, #3B82F6)" stroke-width="1"/>
+    <text x="223" y="164" font-size="9" font-weight="800" fill="var(--avg-text, #1D4ED8)" text-anchor="middle">Avg TAT = 13.67  |  Avg WT = 8.33  |  Avg RT = 2.00</text>
+
+    <rect width="446" height="184" rx="8" fill="none" stroke="var(--avg-border, #3B82F6)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Lower Right Panel: Remaining Burst After Each Round (x=492, y=194, w=438, h=184) -->
+  <g transform="translate(492, 194)">
+    <rect width="438" height="184" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 430 0 Q 438 0 438 8 L 438 28 L 0 28 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="28" x2="438" y2="28" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--diagram-title, #0F172A)">REMAINING BURST PER ROUND (q = 2)</text>
+
+    <!-- Table Header -->
+    <rect x="14" y="36" width="410" height="22" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <text x="64" y="51" font-size="8.5" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">ROUND</text>
+    <text x="164" y="51" font-size="8.5" font-weight="800" fill="var(--p1-text, #B45309)" text-anchor="middle">P1 (rem)</text>
+    <text x="268" y="51" font-size="8.5" font-weight="800" fill="var(--p2-text, #7E22CE)" text-anchor="middle">P2 (rem)</text>
+    <text x="372" y="51" font-size="8.5" font-weight="800" fill="var(--p3-text, #0369A1)" text-anchor="middle">P3 (rem)</text>
+
+    <!-- 6 Compact Rows (y=60..176, 19px spacing) -->
+    <text x="64" y="73" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Initial</text>
+    <text x="164" y="73" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">7</text>
+    <text x="268" y="73" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">4</text>
+    <text x="372" y="73" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">5</text>
+    <line x1="14" y1="79" x2="424" y2="79" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <text x="64" y="93" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">After R1</text>
+    <text x="164" y="93" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">5</text>
+    <text x="268" y="93" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+    <text x="372" y="93" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">3</text>
+    <line x1="14" y1="99" x2="424" y2="99" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <text x="64" y="113" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">After R2</text>
+    <text x="164" y="113" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">3</text>
+    <text x="268" y="113" font-size="9" font-weight="800" fill="var(--done-text, #047857)" text-anchor="middle" class="mono">0 (Done)</text>
+    <text x="372" y="113" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <line x1="14" y1="119" x2="424" y2="119" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <text x="64" y="133" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">After R3</text>
+    <text x="164" y="133" font-size="9" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <text x="268" y="133" font-size="9" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">—</text>
+    <text x="372" y="133" font-size="9" font-weight="800" fill="var(--done-text, #047857)" text-anchor="middle" class="mono">0 (Done)</text>
+    <line x1="14" y1="139" x2="424" y2="139" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+    <text x="64" y="153" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">After R4</text>
+    <text x="164" y="153" font-size="9" font-weight="800" fill="var(--done-text, #047857)" text-anchor="middle" class="mono">0 (Done)</text>
+    <text x="268" y="153" font-size="9" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">—</text>
+    <text x="372" y="153" font-size="9" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">—</text>
+
+    <text x="219" y="172" font-size="8.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Total Burst = 7 + 4 + 5 = 16 units (matches final CT = 16)</text>
+
+    <rect width="438" height="184" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=388, w=900, h=40) -->
+  <g transform="translate(30, 388)">
+    <rect width="900" height="40" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="8" width="128" height="24" rx="4" fill="var(--accent-bg, #2563EB)"/>
+    <text x="76" y="23.5" font-size="9.5" font-weight="800" fill="var(--accent-text, #FFFFFF)" text-anchor="middle">TRACE SUMMARY</text>
+    <text x="154" y="23.5" font-size="10" font-weight="600" fill="var(--diagram-text, #1E293B)">In Round 3, P3 needs only 1 remaining unit (14 → 15) and yields early before P1 finishes its final 1 unit (15 → 16).</text>
+  </g>
+</svg>

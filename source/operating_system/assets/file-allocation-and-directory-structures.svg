@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 436" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">File Allocation Methods and Directory Structures</title>
+  <desc id="desc">Diagram comparing Contiguous, Linked, and Indexed disk block allocation methods on the left, alongside Single-Level and Tree-Structured directory hierarchies on the right.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+
+        --purple-bg: #F5F3FF;
+        --purple-border: #8B5CF6;
+        --purple-text: #6D28D9;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-bg: #172554;
+          --blue-border: #3B82F6;
+          --blue-text: #BFDBFE;
+          --blue-accent: #60A5FA;
+          --badge-blue-text: #0F172A;
+
+          --green-bg: #064E3B;
+          --green-border: #34D399;
+          --green-text: #A7F3D0;
+
+          --purple-bg: #2E1065;
+          --purple-border: #A78BFA;
+          --purple-text: #E9D5FF;
+
+          --amber-bg: #451A03;
+          --amber-border: #FBBF24;
+          --amber-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-bg: #172554;
+        --blue-border: #3B82F6;
+        --blue-text: #BFDBFE;
+        --blue-accent: #60A5FA;
+        --badge-blue-text: #0F172A;
+
+        --green-bg: #064E3B;
+        --green-border: #34D399;
+        --green-text: #A7F3D0;
+
+        --purple-bg: #2E1065;
+        --purple-border: #A78BFA;
+        --purple-text: #E9D5FF;
+
+        --amber-bg: #451A03;
+        --amber-border: #FBBF24;
+        --amber-text: #FDE68A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+
+        --purple-bg: #F5F3FF;
+        --purple-border: #8B5CF6;
+        --purple-text: #6D28D9;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--purple-border, #8B5CF6)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="436" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="436" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">FILE SYSTEMS: ALLOCATION METHODS &amp; DIRECTORY STRUCTURES</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Disk Block Organization &amp; Hierarchical Namespace Layouts</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Panel: File Allocation Methods (x=30, y=58, w=546, h=308) -->
+  <g transform="translate(30, 58)">
+    <rect width="546" height="308" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 538 0 Q 546 0 546 8 L 546 28 L 0 28 Z" fill="var(--blue-bg, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="546" y2="28" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)">FILE BLOCK ALLOCATION METHODS</text>
+
+    <!-- Method 1: Contiguous (x=16, y=40, w=514, h=80) -->
+    <g transform="translate(16, 40)">
+      <rect width="514" height="80" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="12" y="19" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)">1. Contiguous Allocation</text>
+      <rect x="12" y="28" width="38" height="24" rx="3" fill="var(--blue-bg, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="31" y="44" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">4</text>
+      <rect x="52" y="28" width="38" height="24" rx="3" fill="var(--blue-bg, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="71" y="44" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">5</text>
+      <rect x="92" y="28" width="38" height="24" rx="3" fill="var(--blue-bg, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="111" y="44" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">6</text>
+      <rect x="132" y="28" width="38" height="24" rx="3" fill="var(--blue-bg, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="151" y="44" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">7</text>
+
+      <text x="192" y="34" font-size="8.4" fill="var(--diagram-text, #1E293B)">
+        <tspan x="192" dy="0"><tspan font-weight="800" fill="var(--green-text, #047857)">Pros:</tspan> Fast sequential &amp; direct I/O; minimal metadata.</tspan>
+        <tspan x="192" dy="15"><tspan font-weight="800" fill="var(--amber-text, #B45309)">Cons:</tspan> External fragmentation; hard to grow file size.</tspan>
+      </text>
+    </g>
+
+    <!-- Method 2: Linked (x=16, y=130, w=514, h=80) -->
+    <g transform="translate(16, 130)">
+      <rect width="514" height="80" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="12" y="19" font-size="9.5" font-weight="800" fill="var(--green-text, #047857)">2. Linked Allocation</text>
+
+      <line x1="42" y1="40" x2="58" y2="40" stroke="var(--blue-accent, #2563EB)" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+      <line x1="88" y1="40" x2="104" y2="40" stroke="var(--blue-accent, #2563EB)" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+      <line x1="134" y1="40" x2="150" y2="40" stroke="var(--blue-accent, #2563EB)" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+
+      <rect x="12" y="28" width="30" height="24" rx="3" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="27" y="44" font-size="8.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle" class="mono">4</text>
+      <rect x="58" y="28" width="30" height="24" rx="3" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="73" y="44" font-size="8.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle" class="mono">9</text>
+      <rect x="104" y="28" width="30" height="24" rx="3" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="119" y="44" font-size="8.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle" class="mono">12</text>
+      <rect x="150" y="28" width="30" height="24" rx="3" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="165" y="44" font-size="8.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle" class="mono">15</text>
+
+      <text x="192" y="34" font-size="8.4" fill="var(--diagram-text, #1E293B)">
+        <tspan x="192" dy="0"><tspan font-weight="800" fill="var(--green-text, #047857)">Pros:</tspan> Zero external fragmentation; grows dynamically.</tspan>
+        <tspan x="192" dy="15"><tspan font-weight="800" fill="var(--amber-text, #B45309)">Cons:</tspan> Pointer overhead; slow random access (O(n) seek).</tspan>
+      </text>
+    </g>
+
+    <!-- Method 3: Indexed (x=16, y=220, w=514, h=80) -->
+    <g transform="translate(16, 220)">
+      <rect width="514" height="80" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--purple-border, #8B5CF6)" stroke-width="1"/>
+      <text x="12" y="19" font-size="9.5" font-weight="800" fill="var(--purple-text, #6D28D9)">3. Indexed Allocation (i-node / Index Block)</text>
+
+      <path d="M 74 42 L 106 32" fill="none" stroke="var(--purple-border, #8B5CF6)" stroke-width="1.3" marker-end="url(#arrow-purple)"/>
+      <line x1="74" y1="48" x2="106" y2="48" stroke="var(--purple-border, #8B5CF6)" stroke-width="1.3" marker-end="url(#arrow-purple)"/>
+      <path d="M 74 54 L 106 64" fill="none" stroke="var(--purple-border, #8B5CF6)" stroke-width="1.3" marker-end="url(#arrow-purple)"/>
+
+      <rect x="12" y="34" width="62" height="28" rx="4" fill="var(--purple-bg, #F5F3FF)" stroke="var(--purple-border, #8B5CF6)" stroke-width="1"/>
+      <text x="43" y="51.5" font-size="8.5" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Index</text>
+
+      <rect x="108" y="24" width="44" height="15" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--purple-border, #8B5CF6)" stroke-width="1"/>
+      <text x="130" y="34.5" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">4</text>
+      <rect x="108" y="41" width="44" height="15" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--purple-border, #8B5CF6)" stroke-width="1"/>
+      <text x="130" y="51.5" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">9</text>
+      <rect x="108" y="58" width="44" height="15" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--purple-border, #8B5CF6)" stroke-width="1"/>
+      <text x="130" y="68.5" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">12</text>
+
+      <text x="192" y="34" font-size="8.4" fill="var(--diagram-text, #1E293B)">
+        <tspan x="192" dy="0"><tspan font-weight="800" fill="var(--green-text, #047857)">Pros:</tspan> Fast direct (random) access; no external frag.</tspan>
+        <tspan x="192" dy="15"><tspan font-weight="800" fill="var(--amber-text, #B45309)">Cons:</tspan> Extra index block overhead for very small files.</tspan>
+      </text>
+    </g>
+
+    <rect width="546" height="308" rx="8" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Panel: Directory Structures (x=592, y=58, w=338, h=308) -->
+  <g transform="translate(592, 58)">
+    <rect width="338" height="308" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 330 0 Q 338 0 338 8 L 338 28 L 0 28 Z" fill="var(--amber-bg, #FFFBEB)"/>
+    <line x1="0" y1="28" x2="338" y2="28" stroke="var(--amber-border, #F59E0B)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--amber-text, #B45309)">DIRECTORY STRUCTURES</text>
+
+    <!-- Single-Level Directory (x=14, y=40, w=310, h=118) -->
+    <g transform="translate(14, 40)">
+      <rect width="310" height="118" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="155" y="17" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Single-Level Directory (Flat)</text>
+
+      <!-- Connectors Root -> f1, f2, f3 -->
+      <path d="M 155 48 L 155 56 L 65 56 L 65 64" fill="none" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.2"/>
+      <line x1="155" y1="48" x2="155" y2="64" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.2"/>
+      <path d="M 155 48 L 155 56 L 245 56 L 245 64" fill="none" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.2"/>
+
+      <rect x="115" y="26" width="80" height="22" rx="4" fill="var(--amber-bg, #FFFBEB)" stroke="var(--amber-border, #F59E0B)" stroke-width="1"/>
+      <text x="155" y="40.5" font-size="8" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Root (/)</text>
+
+      <rect x="35" y="64" width="60" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="65" y="78.5" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">f1</text>
+      <rect x="125" y="64" width="60" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="155" y="78.5" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">f2</text>
+      <rect x="215" y="64" width="60" height="22" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="245" y="78.5" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">f3</text>
+
+      <text x="155" y="106" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Simple, but causes filename collisions at scale</text>
+    </g>
+
+    <!-- Tree-Structured Directory (x=14, y=168, w=310, h=128) -->
+    <g transform="translate(14, 168)">
+      <rect width="310" height="128" rx="6" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="155" y="17" font-size="9" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Tree-Structured Directory (Hierarchical)</text>
+
+      <!-- Root -> subdirs -->
+      <path d="M 155 46 L 155 53 L 85 53 L 85 60" fill="none" stroke="var(--green-text, #047857)" stroke-width="1.2"/>
+      <path d="M 155 46 L 155 53 L 225 53 L 225 60" fill="none" stroke="var(--green-text, #047857)" stroke-width="1.2"/>
+
+      <!-- Subdir -> files -->
+      <path d="M 85 80 L 85 86 L 52 86 L 52 92" fill="none" stroke="var(--green-text, #047857)" stroke-width="1.1"/>
+      <path d="M 85 80 L 85 86 L 118 86 L 118 92" fill="none" stroke="var(--green-text, #047857)" stroke-width="1.1"/>
+      <path d="M 225 80 L 225 86 L 192 86 L 192 92" fill="none" stroke="var(--green-text, #047857)" stroke-width="1.1"/>
+      <path d="M 225 80 L 225 86 L 258 86 L 258 92" fill="none" stroke="var(--green-text, #047857)" stroke-width="1.1"/>
+
+      <rect x="115" y="25" width="80" height="21" rx="4" fill="var(--amber-bg, #FFFBEB)" stroke="var(--amber-border, #F59E0B)" stroke-width="1"/>
+      <text x="155" y="39" font-size="8" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Root (/)</text>
+
+      <rect x="45" y="60" width="80" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="85" y="73.5" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">/bin</text>
+
+      <rect x="185" y="60" width="80" height="20" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="225" y="73.5" font-size="8" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">/docs</text>
+
+      <rect x="26" y="92" width="52" height="18" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="52" y="104" font-size="7.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">ls</text>
+      <rect x="92" y="92" width="52" height="18" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="118" y="104" font-size="7.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">cat</text>
+      <rect x="166" y="92" width="52" height="18" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="192" y="104" font-size="7.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">a.md</text>
+      <rect x="232" y="92" width="52" height="18" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="258" y="104" font-size="7.5" class="mono" fill="var(--diagram-text, #1E293B)" text-anchor="middle">b.pdf</text>
+
+      <text x="155" y="122" font-size="7.8" font-weight="700" fill="var(--green-text, #047857)" text-anchor="middle">Clean grouping &amp; isolated namespaces</text>
+    </g>
+
+    <rect width="338" height="308" rx="8" fill="none" stroke="var(--amber-border, #F59E0B)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=380, w=900, h=42) -->
+  <g transform="translate(30, 380)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="24.5" font-size="9" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">MODERN STORAGE</text>
+    <text x="162" y="17.5" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)">
+      <tspan x="162" dy="0">• Every file carries metadata attributes: Name, Type, Size, Permissions, and Timestamps.</tspan>
+      <tspan x="162" dy="14">• Modern filesystems (ext4, XFS, APFS) blend indexed extent trees with hierarchical directories.</tspan>
+    </text>
+  </g>
+</svg>

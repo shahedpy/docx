@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Page Replacement Algorithms, Belady's Anomaly, and Thrashing</title>
+  <desc id="desc">Comparison of FIFO, LRU, and Optimal page replacement algorithms with a 3-frame worked trace, alongside Belady's Anomaly under FIFO and system thrashing causes and mitigations.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --warn-bg: #FFF1F2;
+        --warn-border: #FB7185;
+        --warn-text: #BE123C;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-bg: #172554;
+          --blue-border: #3B82F6;
+          --blue-text: #BFDBFE;
+          --blue-accent: #60A5FA;
+          --badge-blue-text: #0F172A;
+
+          --warn-bg: #4C0519;
+          --warn-border: #FB7185;
+          --warn-text: #FECDD3;
+
+          --green-bg: #064E3B;
+          --green-border: #34D399;
+          --green-text: #A7F3D0;
+
+          --amber-bg: #451A03;
+          --amber-border: #FBBF24;
+          --amber-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-bg: #172554;
+        --blue-border: #3B82F6;
+        --blue-text: #BFDBFE;
+        --blue-accent: #60A5FA;
+        --badge-blue-text: #0F172A;
+
+        --warn-bg: #4C0519;
+        --warn-border: #FB7185;
+        --warn-text: #FECDD3;
+
+        --green-bg: #064E3B;
+        --green-border: #34D399;
+        --green-text: #A7F3D0;
+
+        --amber-bg: #451A03;
+        --amber-border: #FBBF24;
+        --amber-text: #FDE68A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --warn-bg: #FFF1F2;
+        --warn-border: #FB7185;
+        --warn-text: #BE123C;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">PAGE REPLACEMENT, BELADY'S ANOMALY &amp; THRASHING</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">FIFO, LRU &amp; Optimal Eviction Policies vs. Working-Set Saturation</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Left: 3-Frame FIFO vs LRU Trace (x=30, y=56, w=450, h=196) -->
+  <g transform="translate(30, 56)">
+    <rect width="450" height="196" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 442 0 Q 450 0 450 8 L 450 26 L 0 26 Z" fill="var(--blue-bg, #EFF6FF)"/>
+    <line x1="0" y1="26" x2="450" y2="26" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)">3-FRAME TRACE (REF: 1, 2, 3, 1, 4 — FIFO)</text>
+
+    <!-- Header Row -->
+    <rect x="14" y="34" width="422" height="22" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <text x="38" y="49" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Step</text>
+    <text x="88" y="49" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Page</text>
+    <text x="142" y="49" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">F1</text>
+    <text x="192" y="49" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">F2</text>
+    <text x="242" y="49" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">F3</text>
+    <text x="348" y="49" font-size="8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Outcome</text>
+
+    <!-- Rows -->
+    <rect x="14" y="60" width="422" height="20" rx="3" fill="var(--warn-bg, #FFF1F2)"/>
+    <text x="38" y="74" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <text x="88" y="74" font-size="8.2" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">1</text>
+    <text x="142" y="74" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <text x="192" y="74" font-size="8.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">—</text>
+    <text x="242" y="74" font-size="8.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">—</text>
+    <text x="348" y="74" font-size="8" font-weight="700" fill="var(--warn-text, #BE123C)" text-anchor="middle">Page Fault</text>
+
+    <rect x="14" y="83" width="422" height="20" rx="3" fill="var(--warn-bg, #FFF1F2)"/>
+    <text x="38" y="97" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+    <text x="88" y="97" font-size="8.2" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">2</text>
+    <text x="142" y="97" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <text x="192" y="97" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+    <text x="242" y="97" font-size="8.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">—</text>
+    <text x="348" y="97" font-size="8" font-weight="700" fill="var(--warn-text, #BE123C)" text-anchor="middle">Page Fault</text>
+
+    <rect x="14" y="106" width="422" height="20" rx="3" fill="var(--warn-bg, #FFF1F2)"/>
+    <text x="38" y="120" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">3</text>
+    <text x="88" y="120" font-size="8.2" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">3</text>
+    <text x="142" y="120" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <text x="192" y="120" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+    <text x="242" y="120" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">3</text>
+    <text x="348" y="120" font-size="8" font-weight="700" fill="var(--warn-text, #BE123C)" text-anchor="middle">Page Fault</text>
+
+    <rect x="14" y="129" width="422" height="20" rx="3" fill="var(--green-bg, #ECFDF5)"/>
+    <text x="38" y="143" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">4</text>
+    <text x="88" y="143" font-size="8.2" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">1</text>
+    <text x="142" y="143" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">1</text>
+    <text x="192" y="143" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+    <text x="242" y="143" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">3</text>
+    <text x="348" y="143" font-size="8" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Hit (1 in RAM)</text>
+
+    <rect x="14" y="152" width="422" height="20" rx="3" fill="var(--warn-bg, #FFF1F2)"/>
+    <text x="38" y="166" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">5</text>
+    <text x="88" y="166" font-size="8.2" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle" class="mono">4</text>
+    <text x="142" y="166" font-size="8.2" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">4</text>
+    <text x="192" y="166" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">2</text>
+    <text x="242" y="166" font-size="8.2" fill="var(--diagram-text, #1E293B)" text-anchor="middle" class="mono">3</text>
+    <text x="348" y="166" font-size="8" font-weight="700" fill="var(--warn-text, #BE123C)" text-anchor="middle">Fault (evicts 1)</text>
+
+    <text x="225" y="187" font-size="7.8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Under LRU, step 5 evicts page 2 instead because page 1 was used in step 4.</text>
+
+    <rect width="450" height="196" rx="8" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Top Right: Replacement Algorithms (x=496, y=56, w=434, h=196) -->
+  <g transform="translate(496, 56)">
+    <rect width="434" height="196" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 426 0 Q 434 0 434 8 L 434 26 L 0 26 Z" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+    <line x1="0" y1="26" x2="434" y2="26" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)">PAGE REPLACEMENT POLICIES</text>
+
+    <g transform="translate(14, 36)">
+      <rect width="406" height="46" rx="5" fill="var(--amber-bg, #FFFBEB)" stroke="var(--amber-border, #F59E0B)" stroke-width="1"/>
+      <text x="12" y="17" font-size="8.8" font-weight="800" fill="var(--amber-text, #B45309)">FIFO (First-In, First-Out)</text>
+      <text x="12" y="33" font-size="8" fill="var(--diagram-text, #1E293B)">Evicts oldest loaded page. Simple queue, but risks Belady's Anomaly.</text>
+    </g>
+
+    <g transform="translate(14, 88)">
+      <rect width="406" height="46" rx="5" fill="var(--blue-bg, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="12" y="17" font-size="8.8" font-weight="800" fill="var(--blue-text, #1D4ED8)">LRU (Least Recently Used)</text>
+      <text x="12" y="33" font-size="8" fill="var(--diagram-text, #1E293B)">Evicts page unused longest. Exploits temporal locality; zero anomaly.</text>
+    </g>
+
+    <g transform="translate(14, 140)">
+      <rect width="406" height="46" rx="5" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="12" y="17" font-size="8.8" font-weight="800" fill="var(--green-text, #047857)">Optimal (OPT — Belady's Theoretical Bound)</text>
+      <text x="12" y="33" font-size="8" fill="var(--diagram-text, #1E293B)">Evicts page needed farthest in future. Minimum faults; benchmark only.</text>
+    </g>
+
+    <rect width="434" height="196" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Left: Belady's Anomaly (x=30, y=264, w=450, h=114) -->
+  <g transform="translate(30, 264)">
+    <rect width="450" height="114" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 442 0 Q 450 0 450 8 L 450 26 L 0 26 Z" fill="var(--warn-bg, #FFF1F2)"/>
+    <line x1="0" y1="26" x2="450" y2="26" stroke="var(--warn-border, #FB7185)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--warn-text, #BE123C)">BELADY'S ANOMALY (FIFO ONLY)</text>
+
+    <text x="14" y="44" font-size="8.2" fill="var(--diagram-text, #1E293B)">Under FIFO, adding more physical frames can paradoxically increase faults:</text>
+    <text x="14" y="58" font-size="7.8" class="mono" fill="var(--diagram-text-muted, #475569)">Ref: 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5</text>
+
+    <rect x="14" y="68" width="204" height="34" rx="4" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+    <text x="116" y="89" font-size="8.8" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">3 Frames → 9 Page Faults</text>
+
+    <rect x="232" y="68" width="204" height="34" rx="4" fill="var(--warn-bg, #FFF1F2)" stroke="var(--warn-border, #FB7185)" stroke-width="1"/>
+    <text x="334" y="89" font-size="8.8" font-weight="800" fill="var(--warn-text, #BE123C)" text-anchor="middle">4 Frames → 10 Page Faults</text>
+
+    <rect width="450" height="114" rx="8" fill="none" stroke="var(--warn-border, #FB7185)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Right: Thrashing & Mitigation (x=496, y=264, w=434, h=114) -->
+  <g transform="translate(496, 264)">
+    <rect width="434" height="114" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 426 0 Q 434 0 434 8 L 434 26 L 0 26 Z" fill="var(--amber-bg, #FFFBEB)"/>
+    <line x1="0" y1="26" x2="434" y2="26" stroke="var(--amber-border, #F59E0B)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--amber-text, #B45309)">THRASHING &amp; MITIGATION</text>
+
+    <text x="14" y="44" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+      <tspan x="14" dy="0"><tspan font-weight="800" fill="var(--warn-text, #BE123C)">Cause:</tspan> Active working sets exceed RAM; CPU spends most time paging.</tspan>
+      <tspan x="14" dy="18"><tspan font-weight="800" fill="var(--green-text, #047857)">Fix 1:</tspan> Reduce degree of multiprogramming (suspend excess jobs).</tspan>
+      <tspan x="14" dy="15"><tspan font-weight="800" fill="var(--green-text, #047857)">Fix 2:</tspan> Add physical RAM or enforce Working-Set / PFF frame allocation.</tspan>
+    </text>
+
+    <rect width="434" height="114" rx="8" fill="none" stroke="var(--amber-border, #F59E0B)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=388, w=900, h=40) -->
+  <g transform="translate(30, 388)">
+    <rect width="900" height="40" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="8" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="23.5" font-size="9" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">STACK PROPERTY</text>
+    <text x="162" y="23.5" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)">Stack algorithms (LRU and Optimal) never suffer from Belady's Anomaly: more frames always yield ≤ faults.</text>
+  </g>
+</svg>
