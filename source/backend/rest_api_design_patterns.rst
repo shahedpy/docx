@@ -186,7 +186,7 @@ controlled cutover rather than abruptly shutting down endpoints:
    ``Sunset`` (`RFC 8594 <https://www.rfc-editor.org/rfc/rfc8594.html>`__)
    headers alongside a migration link on legacy version responses:
 
-   .. code-block:: http
+   .. code-block:: text
 
       Deprecation: @1767225600
       Sunset: Wed, 01 Jul 2027 00:00:00 GMT
@@ -625,6 +625,7 @@ downloading large datasets for client-side filtering.
      GET /v1/users/42?fields=id,name,avatar_url
 
 * **Safety and Performance Guardrails:**
+
   * Validate filter, sort, and ``fields`` names against an explicit **server-side
     allowlist**; never interpolate client-supplied field names directly into SQL
     ``ORDER BY`` or ``SELECT`` clauses.
