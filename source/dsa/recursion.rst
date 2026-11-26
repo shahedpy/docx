@@ -227,6 +227,9 @@ a candidate as soon as it determines the candidate cannot lead to a valid soluti
 - Generating permutations and subsets.
 - Solving mazes, Sudoku puzzles, and the N-Queens problem.
 
+For the Choose–Explore–Undo template, decision trees, and constraint-pruning
+complexity bounds, see :doc:`backtracking`.
+
 Recursion vs. Iteration
 -----------------------
 
