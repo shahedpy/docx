@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title-stl desc-stl" preserveAspectRatio="xMidYMid meet">
+  <title id="title-stl">C++ Standard Template Library: Containers, Iterators, and Algorithms</title>
+  <desc id="desc-stl">Architectural overview of the C++ STL showing the four container families (Sequence, Ordered Associative, Unordered Hash, and Adapters), the half-open [begin, end) and [rbegin, rend) iterator boundary model, and how iterators bridge containers with STL algorithms and functors.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --badge-blue-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-subtle: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-surface: #172554;
+          --diagram-blue-border: #1E40AF;
+          --diagram-teal: #2DD4BF;
+          --diagram-teal-surface: #134E4A;
+          --diagram-teal-border: #115E59;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-surface: #451A03;
+          --diagram-amber-border: #78350F;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-surface: #2E1065;
+          --diagram-purple-border: #5B21B6;
+          --badge-blue-text: #0F172A;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-subtle: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-surface: #172554;
+        --diagram-blue-border: #1E40AF;
+        --diagram-teal: #2DD4BF;
+        --diagram-teal-surface: #134E4A;
+        --diagram-teal-border: #115E59;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-surface: #451A03;
+        --diagram-amber-border: #78350F;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-surface: #2E1065;
+        --diagram-purple-border: #5B21B6;
+        --badge-blue-text: #0F172A;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-blue: #2563EB;
+        --diagram-blue-surface: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-teal: #0D9488;
+        --diagram-teal-surface: #F0FDFA;
+        --diagram-teal-border: #99F6E4;
+        --diagram-amber: #D97706;
+        --diagram-amber-surface: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-surface: #F5F3FF;
+        --diagram-purple-border: #C4B5FD;
+        --badge-blue-text: #FFFFFF;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="stl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="stl-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-teal)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="35" y="34" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">C++ Standard Template Library (STL) Architecture</text>
+  <text x="925" y="34" text-anchor="end" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)">Generic containers, iterators, algorithms &amp; functors</text>
+  <line x1="35" y1="50" x2="925" y2="50" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Top Row: 4 Container Families (w=212, gap=14) -->
+  <!-- Card 1: Sequence -->
+  <g transform="translate(35, 68)">
+    <rect width="212" height="150" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 204 0 Q 212 0 212 8 L 212 28 L 0 28 Z" fill="var(--diagram-blue-surface)"/>
+    <line x1="0" y1="28" x2="212" y2="28" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text x="12" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-blue)">1. SEQUENCE</text>
+
+    <rect x="12" y="38" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="55" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">vector</text>
+    <text x="192" y="55" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Dynamic array, O(1) index</text>
+
+    <rect x="12" y="72" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="89" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">deque</text>
+    <text x="192" y="89" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Both ends O(1) push/pop</text>
+
+    <rect x="12" y="106" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="123" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">list</text>
+    <text x="192" y="123" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Doubly linked, O(1) splice</text>
+
+    <rect width="212" height="150" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: Associative (Ordered) -->
+  <g transform="translate(261, 68)">
+    <rect width="212" height="150" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 204 0 Q 212 0 212 8 L 212 28 L 0 28 Z" fill="var(--diagram-teal-surface)"/>
+    <line x1="0" y1="28" x2="212" y2="28" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+    <text x="12" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-teal)">2. ORDERED ASSOCIATIVE</text>
+
+    <rect x="12" y="38" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="55" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">set</text>
+    <text x="192" y="55" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Unique sorted keys, O(log n)</text>
+
+    <rect x="12" y="72" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="89" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">map</text>
+    <text x="192" y="89" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Sorted key-value, O(log n)</text>
+
+    <rect x="12" y="104" width="188" height="34" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="118" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-title)">multiset / multimap</text>
+    <text x="20" y="131" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Sorted · Allows duplicate keys</text>
+
+    <rect width="212" height="150" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 3: Unordered (Hash) -->
+  <g transform="translate(487, 68)">
+    <rect width="212" height="150" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 204 0 Q 212 0 212 8 L 212 28 L 0 28 Z" fill="var(--diagram-purple-surface)"/>
+    <line x1="0" y1="28" x2="212" y2="28" stroke="var(--diagram-purple-border)" stroke-width="1"/>
+    <text x="12" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-purple)">3. UNORDERED (HASH)</text>
+
+    <rect x="12" y="38" width="188" height="36" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="54" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">unordered_set</text>
+    <text x="20" y="67" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Unique keys · Hash table · O(1) avg</text>
+
+    <rect x="12" y="84" width="188" height="36" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="100" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">unordered_map</text>
+    <text x="20" y="113" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Key-value pairs · O(1) avg lookup</text>
+
+    <text x="106" y="138" text-anchor="middle" class="font-sans" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted)">O(n) worst case on hash collisions</text>
+
+    <rect width="212" height="150" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 4: Adapters -->
+  <g transform="translate(713, 68)">
+    <rect width="212" height="150" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 204 0 Q 212 0 212 8 L 212 28 L 0 28 Z" fill="var(--diagram-amber-surface)"/>
+    <line x1="0" y1="28" x2="212" y2="28" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+    <text x="12" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-amber)">4. ADAPTERS</text>
+
+    <rect x="12" y="38" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="55" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">stack</text>
+    <text x="192" y="55" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">LIFO · push / pop / top</text>
+
+    <rect x="12" y="72" width="188" height="26" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="89" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">queue</text>
+    <text x="192" y="89" text-anchor="end" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">FIFO · push / pop / front</text>
+
+    <rect x="12" y="104" width="188" height="34" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <text x="20" y="118" class="font-mono" font-size="10" font-weight="700" fill="var(--diagram-title)">priority_queue</text>
+    <text x="20" y="131" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">Binary heap · O(log n) push/pop</text>
+
+    <rect width="212" height="150" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Left: Iterator Boundary Model -->
+  <g transform="translate(35, 232)">
+    <rect width="438" height="130" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 430 0 Q 438 0 438 8 L 438 28 L 0 28 Z" fill="var(--diagram-blue-surface)"/>
+    <line x1="0" y1="28" x2="438" y2="28" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text x="14" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-blue)">ITERATOR BOUNDARIES: HALF-OPEN [begin, end)</text>
+
+    <!-- Forward iterator labels above -->
+    <text x="123" y="48" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-blue)">begin()</text>
+    <line x1="123" y1="52" x2="123" y2="66" stroke="var(--diagram-blue)" stroke-width="1.5" marker-end="url(#stl-arrow)"/>
+
+    <text x="369" y="48" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-blue)">end() (sentinel)</text>
+    <line x1="369" y1="52" x2="369" y2="66" stroke="var(--diagram-blue)" stroke-width="1.5" marker-end="url(#stl-arrow)"/>
+
+    <!-- Array cells -->
+    <rect x="34" y="68" width="54" height="28" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="61" y="86" text-anchor="middle" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">before</text>
+
+    <rect x="96" y="68" width="54" height="28" rx="4" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue)" stroke-width="1.4"/>
+    <text x="123" y="86" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-title)">10</text>
+
+    <rect x="158" y="68" width="54" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    <text x="185" y="86" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-title)">20</text>
+
+    <rect x="220" y="68" width="54" height="28" rx="4" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    <text x="247" y="86" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-title)">30</text>
+
+    <rect x="282" y="68" width="54" height="28" rx="4" fill="var(--diagram-teal-surface)" stroke="var(--diagram-teal)" stroke-width="1.4"/>
+    <text x="309" y="86" text-anchor="middle" class="font-mono" font-size="11" font-weight="700" fill="var(--diagram-title)">40</text>
+
+    <rect x="344" y="68" width="54" height="28" rx="4" fill="none" stroke="var(--diagram-border)" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="371" y="86" text-anchor="middle" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)">past-end</text>
+
+    <!-- Reverse iterator labels below -->
+    <line x1="61" y1="112" x2="61" y2="98" stroke="var(--diagram-teal)" stroke-width="1.5" marker-end="url(#stl-arrow-teal)"/>
+    <text x="61" y="122" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-teal)">rend()</text>
+
+    <line x1="309" y1="112" x2="309" y2="98" stroke="var(--diagram-teal)" stroke-width="1.5" marker-end="url(#stl-arrow-teal)"/>
+    <text x="309" y="122" text-anchor="middle" class="font-mono" font-size="9.5" font-weight="700" fill="var(--diagram-teal)">rbegin()</text>
+
+    <rect width="438" height="130" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Right: Algorithms & Functors Bridge -->
+  <g transform="translate(487, 232)">
+    <rect width="438" height="130" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 430 0 Q 438 0 438 8 L 438 28 L 0 28 Z" fill="var(--diagram-teal-surface)"/>
+    <line x1="0" y1="28" x2="438" y2="28" stroke="var(--diagram-teal-border)" stroke-width="1"/>
+    <text x="14" y="18" class="font-sans" font-size="10" font-weight="700" fill="var(--diagram-teal)">ALGORITHMS &amp; FUNCTORS (&lt;algorithm&gt; / &lt;functional&gt;)</text>
+
+    <rect x="14" y="42" width="124" height="72" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="76" y="60" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-title)">Containers</text>
+    <text x="76" y="76" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text-muted)">vector, string</text>
+    <text x="76" y="90" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text-muted)">deque, array</text>
+    <text x="76" y="104" text-anchor="middle" class="font-sans" font-size="8.5" fill="var(--diagram-blue)">expose iterators</text>
+
+    <line x1="138" y1="78" x2="164" y2="78" stroke="var(--diagram-blue)" stroke-width="1.6" marker-end="url(#stl-arrow)"/>
+
+    <rect x="166" y="42" width="132" height="72" rx="6" fill="var(--diagram-blue-surface)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+    <text x="232" y="60" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-blue)">Algorithms</text>
+    <text x="232" y="76" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">sort(b, e)</text>
+    <text x="232" y="90" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">reverse(b, e)</text>
+    <text x="232" y="104" text-anchor="middle" class="font-mono" font-size="9" fill="var(--diagram-text)">find(b, e, val)</text>
+
+    <line x1="298" y1="78" x2="324" y2="78" stroke="var(--diagram-teal)" stroke-width="1.6" marker-end="url(#stl-arrow-teal)"/>
+
+    <rect x="326" y="42" width="98" height="72" rx="6" fill="var(--diagram-amber-surface)" stroke="var(--diagram-amber-border)" stroke-width="1"/>
+    <text x="375" y="60" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-amber)">Functors</text>
+    <text x="375" y="77" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-text)">greater&lt;int&gt;()</text>
+    <text x="375" y="92" text-anchor="middle" class="font-mono" font-size="8.5" fill="var(--diagram-text)">less&lt;int&gt;()</text>
+    <text x="375" y="106" text-anchor="middle" class="font-sans" font-size="8" fill="var(--diagram-text-muted)">custom order</text>
+
+    <rect width="438" height="130" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Principle Banner -->
+  <g transform="translate(35, 376)">
+    <rect width="890" height="46" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+    <rect x="12" y="11" width="118" height="24" rx="4" fill="var(--diagram-blue)"/>
+    <text x="71" y="27" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="800" fill="var(--badge-blue-text)">CORE PRINCIPLE</text>
+    <text x="145" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-title)">
+      <tspan x="145" dy="0">• Iterators decouple generic algorithms from container internals using half-open [begin, end) ranges.</tspan>
+      <tspan x="145" dy="14">• Prefer unordered_map / unordered_set for O(1) lookup, and map / set when sorted order is required.</tspan>
+    </text>
+  </g>
+</svg>

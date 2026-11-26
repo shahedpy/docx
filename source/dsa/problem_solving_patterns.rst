@@ -97,6 +97,24 @@ shrinking while a sum is too large relies on nonnegative values; negative
 values can make the sum increase or decrease unpredictably as the left edge
 moves.
 
+.. code-block:: cpp
+
+   #include <algorithm>
+   #include <vector>
+
+   int max_sum_subarray_k(const std::vector<int>& values, int k) {
+       int window_sum = 0;
+       for (int i = 0; i < k; ++i) {
+           window_sum += values[i];
+       }
+       int best = window_sum;
+       for (int i = k; i < static_cast<int>(values.size()); ++i) {
+           window_sum += values[i] - values[i - k];
+           best = std::max(best, window_sum);
+       }
+       return best;
+   }
+
 Fast and Slow Pointers
 ----------------------
 

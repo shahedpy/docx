@@ -124,6 +124,12 @@ a loop allocates a new string object and copies existing bytes, resulting in :ma
 time complexity. In high-throughput systems, construct strings using mutable builders
 (such as Python ``str.join()`` or Java ``StringBuilder``).
 
+In C++, ``std::string`` is mutable and owns a contiguous buffer with :math:`O(1)`
+character access (``s[i]``), :math:`O(1)` length lookup (``s.size()``), amortized
+:math:`O(1)` trailing append (``s.push_back(ch)``), and :math:`O(m)` substring
+extraction (``s.substr(pos, len)``). Use ``std::string_view`` for zero-copy
+read-only slices, and ``std::stoi`` / ``std::to_string`` for numeric conversions.
+
 Chained and Pointer-Linked Sequences
 ------------------------------------
 

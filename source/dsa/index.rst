@@ -16,10 +16,13 @@ Data Structures and Algorithms
    :maxdepth: 1
    :caption: Core topics
 
+   complexity_analysis
    data_structures
+   cpp_stl
    hidden_data_structures_in_everyday_software
    core_algorithmic_topics
    recursion
+   backtracking
    searching
    sorting
    graph_algorithms
@@ -34,13 +37,16 @@ used to search, transform, and reason about that information.
 Study Order
 -----------
 
-1. Read the :ref:`complexity reference <dsa-complexity-reference>` below so
-   you can compare time and space costs.
-2. Learn contiguous arrays, 2D matrices, linked lists, stacks, queues, deques,
+1. Master asymptotic bounds (:math:`O`, :math:`\Omega`, :math:`\Theta`) and
+   time/space complexity derivation in :doc:`complexity_analysis`, and keep the
+   :ref:`complexity reference <dsa-complexity-reference>` handy.
+2. Learn contiguous arrays, strings, 2D matrices, linked lists, stacks, queues, deques,
    circular ring buffers, hash maps, sets, LRU caches, trees, heaps, and graphs
-   in :doc:`data_structures`, then explore how they power real software in
+   in :doc:`data_structures`, pair them with :doc:`C++ STL containers and iterators <cpp_stl>`,
+   and explore how they power real software in
    :doc:`hidden_data_structures_in_everyday_software`.
-3. Master call stack frames, base cases, and reduction mechanics in :doc:`recursion`.
+3. Master call stack frames, base cases, and reduction mechanics in :doc:`recursion`,
+   then apply depth-first constraint pruning in :doc:`backtracking`.
 4. Practice :doc:`linear and binary search <searching>`, then
    :doc:`sorting <sorting>` and its stability and space trade-offs.
 5. Study :doc:`graph_algorithms` for traversal before heuristic search and
