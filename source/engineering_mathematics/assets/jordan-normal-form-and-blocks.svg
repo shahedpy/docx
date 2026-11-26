@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Jordan Normal Form and Block Decomposition</title>
+  <desc id="desc">Comparison between diagonalizable matrices (geometric multiplicity equals algebraic multiplicity) and defective matrices (geometric multiplicity less than algebraic multiplicity) requiring Jordan Normal Form blocks J_k(lambda) with superdiagonal ones.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .title-text { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: var(--diagram-title); }
+      .sub-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text-muted); }
+      .sec-title { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .body-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: var(--diagram-text); }
+      .badge-text { font-family: system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="24" y="34" class="title-text">Jordan Normal Form (JNF) and Block Anatomy</text>
+  <text x="936" y="34" text-anchor="end" class="sub-text">Canonical similarity A = P J P⁻¹ when a matrix is defective</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Left: Diagonalizable vs Defective Comparison -->
+  <g transform="translate(24, 66)">
+    <rect width="430" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">1. Multiplicity Criterion</text>
+    <text x="18" y="44" class="sub-text">Compare algebraic (a.m.) vs geometric (g.m.) multiplicity</text>
+
+    <!-- Case A: Diagonalizable -->
+    <g transform="translate(18, 64)">
+      <rect width="394" height="104" rx="8" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)"/>
+      <text x="14" y="24" class="badge-text" fill="var(--diagram-green)">Diagonalizable:  g.m. = a.m. for all λ</text>
+      <text x="14" y="46" class="body-text">• Full basis of n linearly independent eigenvectors</text>
+      <text x="14" y="65" class="body-text">• Every Jordan block has order k = 1:  J₁(λ) = [λ]</text>
+      <text x="14" y="88" class="mono" fill="var(--diagram-green)">A = P D P⁻¹   (pure diagonal form)</text>
+    </g>
+
+    <!-- Case B: Defective -> JNF -->
+    <g transform="translate(18, 184)">
+      <rect width="394" height="108" rx="8" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)"/>
+      <text x="14" y="24" class="badge-text" fill="var(--diagram-purple)">Defective:  g.m. &lt; a.m. for some λ</text>
+      <text x="14" y="46" class="body-text">• Fewer than n eigenvectors; generalized eigenvectors needed</text>
+      <text x="14" y="65" class="body-text">• Block count for λ equals g.m. = dim ker(A − λI)</text>
+      <text x="14" y="88" class="mono" fill="var(--diagram-purple)">A = P J P⁻¹   (block-diagonal Jordan form)</text>
+    </g>
+  </g>
+
+  <!-- Right: Jordan Block Anatomy J_3(lambda) -->
+  <g transform="translate(470, 66)">
+    <rect width="466" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">2. Jordan Block Anatomy: J₃(λ)</text>
+    <text x="18" y="44" class="sub-text">Eigenvalue λ on main diagonal, 1 on superdiagonal, 0 elsewhere</text>
+
+    <!-- 3x3 Jordan Block Matrix -->
+    <g transform="translate(56, 76)">
+      <!-- Brackets -->
+      <path d="M 10 0 L 0 0 L 0 132 L 10 132" fill="none" stroke="var(--diagram-title)" stroke-width="2.2"/>
+      <path d="M 188 0 L 198 0 L 198 132 L 188 132" fill="none" stroke="var(--diagram-title)" stroke-width="2.2"/>
+
+      <!-- Row 1 -->
+      <rect x="18" y="10" width="46" height="32" rx="5" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+      <rect x="76" y="10" width="46" height="32" rx="5" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <rect x="134" y="10" width="46" height="32" rx="5" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+      <!-- Row 2 -->
+      <rect x="18" y="50" width="46" height="32" rx="5" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+      <rect x="76" y="50" width="46" height="32" rx="5" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+      <rect x="134" y="50" width="46" height="32" rx="5" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <!-- Row 3 -->
+      <rect x="18" y="90" width="46" height="32" rx="5" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+      <rect x="76" y="90" width="46" height="32" rx="5" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+      <rect x="134" y="90" width="46" height="32" rx="5" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+
+      <text x="41" y="31" text-anchor="middle" class="mono" fill="var(--diagram-blue)">λ</text>
+      <text x="99" y="31" text-anchor="middle" class="mono" fill="var(--diagram-accent)">1</text>
+      <text x="157" y="31" text-anchor="middle" class="mono">0</text>
+
+      <text x="41" y="71" text-anchor="middle" class="mono">0</text>
+      <text x="99" y="71" text-anchor="middle" class="mono" fill="var(--diagram-blue)">λ</text>
+      <text x="157" y="71" text-anchor="middle" class="mono" fill="var(--diagram-accent)">1</text>
+
+      <text x="41" y="111" text-anchor="middle" class="mono">0</text>
+      <text x="99" y="111" text-anchor="middle" class="mono">0</text>
+      <text x="157" y="111" text-anchor="middle" class="mono" fill="var(--diagram-blue)">λ</text>
+    </g>
+
+    <!-- Callout Annotations -->
+    <g transform="translate(274, 82)">
+      <rect width="172" height="44" rx="8" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)"/>
+      <text x="12" y="19" class="badge-text" fill="var(--diagram-blue)">Main Diagonal</text>
+      <text x="12" y="35" class="sub-text">Eigenvalue λ repeated k× </text>
+
+      <rect y="58" width="172" height="44" rx="8" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)"/>
+      <text x="12" y="77" class="badge-text" fill="var(--diagram-accent)">Superdiagonal</text>
+      <text x="12" y="93" class="sub-text">Coupling 1s (Jordan chain)</text>
+    </g>
+
+    <!-- Bottom example bar -->
+    <rect x="24" y="232" width="418" height="58" rx="8" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+    <text x="233" y="253" text-anchor="middle" class="body-text" font-weight="700">Example: λ = 4 with a.m. = 3</text>
+    <text x="233" y="274" text-anchor="middle" class="mono">g.m. = 1 ⇒ J₃(4)   |   g.m. = 2 ⇒ J₂(4) ⊕ J₁(4)</text>
+  </g>
+</svg>

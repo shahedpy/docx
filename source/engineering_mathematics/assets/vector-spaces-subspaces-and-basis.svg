@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Vector Spaces, Subspaces, and Basis Dimension</title>
+  <desc id="desc">Geometric illustration of a 2D subspace plane W passing through the origin inside R^3, showing closure under vector addition and scalar multiplication, spanned by a linearly independent basis of dimension 2.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .title-text { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: var(--diagram-title); }
+      .sub-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text-muted); }
+      .sec-title { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .body-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; font-weight: 600; fill: var(--diagram-text); }
+      .badge-text { font-family: system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="vec-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-blue)"/>
+    </marker>
+    <marker id="vec-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-green)"/>
+    </marker>
+    <marker id="vec-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="24" y="34" class="title-text">Vector Spaces, Subspaces, and Basis Dimension</text>
+  <text x="936" y="34" text-anchor="end" class="sub-text">Closure axioms, subspace plane through origin, and minimal spanning basis</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Left: Geometric Subspace in R^3 -->
+  <g transform="translate(24, 66)">
+    <rect width="460" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">Geometric Subspace W ⊆ ℝ³</text>
+    <text x="18" y="44" class="sub-text">Plane passing through origin 0, closed under + and scalar α</text>
+
+    <!-- 3D Axes & Plane -->
+    <g transform="translate(220, 175)">
+      <!-- z-axis -->
+      <line x1="0" y1="90" x2="0" y2="-105" stroke="var(--diagram-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="10" y="-98" class="sub-text">z</text>
+
+      <!-- Subspace plane W -->
+      <polygon points="-165,45 45,-55 185,-15 -25,85" fill="var(--diagram-surface-blue)" fill-opacity="0.75" stroke="var(--diagram-blue-border)" stroke-width="1.5"/>
+      <text x="128" y="-22" class="badge-text" fill="var(--diagram-blue)">Subspace W</text>
+
+      <!-- Origin -->
+      <circle cx="0" cy="18" r="4.5" fill="var(--diagram-title)"/>
+      <text x="-18" y="34" class="mono">0</text>
+
+      <!-- Vector u -->
+      <line x1="0" y1="18" x2="72" y2="-16" stroke="var(--diagram-blue)" stroke-width="2.4" marker-end="url(#vec-blue)"/>
+      <text x="54" y="-22" class="mono" fill="var(--diagram-blue)">u</text>
+
+      <!-- Vector v -->
+      <line x1="0" y1="18" x2="-68" y2="38" stroke="var(--diagram-green)" stroke-width="2.4" marker-end="url(#vec-green)"/>
+      <text x="-80" y="36" class="mono" fill="var(--diagram-green)">v</text>
+
+      <!-- Parallelogram dashed lines for u + v -->
+      <line x1="72" y1="-16" x2="4" y2="4" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <line x1="-68" y1="38" x2="4" y2="4" stroke="var(--diagram-border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+      <!-- Vector u + v -->
+      <line x1="0" y1="18" x2="4" y2="4" stroke="var(--diagram-purple)" stroke-width="2.4" marker-end="url(#vec-purple)"/>
+      <text x="18" y="6" class="mono" fill="var(--diagram-purple)">u + v ∈ W</text>
+    </g>
+
+    <rect x="18" y="266" width="424" height="28" rx="6" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border-subtle)"/>
+    <text x="230" y="284" text-anchor="middle" class="body-text">Subspace Test: (1) 0 ∈ W   (2) u + v ∈ W   (3) αu ∈ W</text>
+  </g>
+
+  <!-- Right: Axioms, Linear Combination, and Basis -->
+  <g transform="translate(500, 66)">
+    <rect width="436" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">Structure &amp; Dimension</text>
+    <text x="18" y="44" class="sub-text">From 8 field axioms to unique coordinate bases</text>
+
+    <!-- Block 1: 8 Axioms -->
+    <g transform="translate(18, 62)">
+      <rect width="400" height="72" rx="8" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)"/>
+      <text x="14" y="22" class="badge-text" fill="var(--diagram-accent)">Vector Space (V, +, ·) over Field F</text>
+      <text x="14" y="42" class="body-text">• Addition: Closure, Associativity, Identity (0), Inverse (−u)</text>
+      <text x="14" y="59" class="body-text">• Scalar Mult: 2× Distributivity, Associativity, Identity (1·u = u)</text>
+    </g>
+
+    <!-- Block 2: Linear Combination & Span -->
+    <g transform="translate(18, 146)">
+      <rect width="400" height="66" rx="8" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)"/>
+      <text x="14" y="22" class="badge-text" fill="var(--diagram-purple)">Linear Combination &amp; Span</text>
+      <text x="14" y="41" class="mono">v = α₁v₁ + α₂v₂ + … + αₙvₙ</text>
+      <text x="14" y="57" class="sub-text">span(B) = all linear combinations of vectors in B</text>
+    </g>
+
+    <!-- Block 3: Basis & Dimension -->
+    <g transform="translate(18, 224)">
+      <rect width="400" height="72" rx="8" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)"/>
+      <text x="14" y="22" class="badge-text" fill="var(--diagram-green)">Basis B &amp; Dimension dim(V)</text>
+      <text x="14" y="41" class="body-text">1. Linearly independent  +  2. span(B) = V</text>
+      <text x="14" y="59" class="mono">dim(ℝⁿ) = n   |   dim(P₂(ℝ)) = 3  {1, x, x²}</text>
+    </g>
+  </g>
+</svg>

@@ -21,9 +21,76 @@ circuit modeling to graphics pipelines and machine learning embeddings, engineer
 systems rely on matrix decompositions to solve simultaneous constraints, decouple
 differential equations, and analyze stability.
 
-This guide develops the core principles of matrix rank, row reduction, linear
-system solvability, coordinate transformations, eigensystems, and quadratic form
-geometry.
+This guide develops the core principles of matrix taxonomy, determinants, matrix rank,
+row reduction, linear system solvability, vector spaces, coordinate transformations,
+eigensystems, Jordan normal form, and quadratic form geometry.
+
+Matrix Fundamentals and Taxonomy
+--------------------------------
+
+.. figure:: assets/matrix-types-and-structure.svg
+   :alt: Structural classification of matrices showing m-by-n element indexing alongside row, column, rectangular, square, zero, diagonal, scalar, identity, upper triangular, and lower triangular matrix forms.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Matrix indexing (:math:`m \times n`) and structural taxonomy of core matrix types.
+
+A **matrix** is a rectangular array of real or complex numbers arranged in :math:`m` rows and
+:math:`n` columns, written as an :math:`m \times n` **order** matrix :math:`A = [a_{ij}]`, where
+:math:`a_{ij}` denotes the entry in the :math:`i`-th row and :math:`j`-th column:
+
+.. math::
+
+   A = \begin{bmatrix}
+   a_{11} & a_{12} & \dots & a_{1n} \\
+   a_{21} & a_{22} & \dots & a_{2n} \\
+   \vdots & \vdots & \ddots & \vdots \\
+   a_{m1} & a_{m2} & \dots & a_{mn}
+   \end{bmatrix}
+
+Core Matrix Types
+~~~~~~~~~~~~~~~~~
+
+Matrices are classified by their dimensions and sparsity patterns:
+
+.. list-table:: Structural Classification of Matrices
+   :header-rows: 1
+   :widths: 22 42 36
+
+   * - Matrix Type
+     - Defining Condition
+     - Representative Example
+   * - **Row Matrix**
+     - Single row (:math:`1 \times n`)
+     - :math:`\begin{bmatrix} 1 & 2 & 3 & 4 \end{bmatrix}`
+   * - **Column Matrix**
+     - Single column (:math:`m \times 1`)
+     - :math:`\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}`
+   * - **Rectangular Matrix**
+     - Row count differs from column count (:math:`m \ne n`)
+     - :math:`\begin{bmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{bmatrix}`
+   * - **Square Matrix**
+     - Equal rows and columns (:math:`m = n`)
+     - :math:`\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}`
+   * - **Zero (Null) Matrix**
+     - Every entry equals zero (:math:`a_{ij} = 0`)
+     - :math:`\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}`
+   * - **Diagonal Matrix**
+     - Square matrix with :math:`a_{ij} = 0` for all :math:`i \ne j`
+     - :math:`\operatorname{diag}(2, -1, 5)`
+   * - **Scalar Matrix**
+     - Diagonal matrix with equal diagonal entries (:math:`a_{ii} = c`)
+     - :math:`\operatorname{diag}(5, 5, 5) = 5 I_3`
+   * - **Identity (Unit) Matrix**
+     - Scalar matrix with :math:`a_{ii} = 1` (:math:`I_n`)
+     - :math:`\operatorname{diag}(1, 1, 1)`
+   * - **Upper Triangular Matrix**
+     - Square matrix with all entries below main diagonal zero (:math:`a_{ij} = 0` for :math:`i > j`)
+     - :math:`\begin{bmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{bmatrix}`
+   * - **Lower Triangular Matrix**
+     - Square matrix with all entries above main diagonal zero (:math:`a_{ij} = 0` for :math:`i < j`)
+     - :math:`\begin{bmatrix} 1 & 0 & 0 \\ 2 & 3 & 0 \\ 4 & 5 & 6 \end{bmatrix}`
 
 Matrix Rank and Row Echelon Form
 --------------------------------
@@ -209,6 +276,67 @@ Consider the rank-1 matrix:
 The normal form demonstrates that two matrices of the same dimension are equivalent if and
 only if they share the exact same rank.
 
+Determinants, Minors, Cofactors, and Adjoint
+--------------------------------------------
+
+.. figure:: assets/determinants-cofactors-and-adjoint.svg
+   :alt: Determinant expansion for 2x2 and 3x3 matrices, minor and cofactor sign checkerboard, and classical adjoint matrix inversion formula.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Cofactor expansion, minor-cofactor sign alternation, and classical adjoint matrix inversion.
+
+The **determinant** of a square matrix :math:`A \in \mathbb{R}^{n \times n}`, denoted :math:`|A|` or
+:math:`\det(A)`, is a scalar invariant that measures oriented volume scaling under the linear map
+:math:`x \mapsto Ax` and determines whether :math:`A` is invertible (:math:`\det(A) \ne 0`).
+
+- **2×2 Determinant**:
+
+  .. math::
+
+     A = \begin{bmatrix} a & b \\ c & d \end{bmatrix} \implies |A| = ad - bc
+
+- **3×3 Determinant (Cofactor Expansion along Row 1)**:
+
+  .. math::
+
+     |A| = a_{11}(a_{22}a_{33} - a_{23}a_{32}) - a_{12}(a_{21}a_{33} - a_{23}a_{31}) + a_{13}(a_{21}a_{32} - a_{22}a_{31})
+
+Properties of Determinants
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Transpose Invariance**: :math:`|A| = |A^T|`.
+2. **Row or Column Swap**: Interchanging any two rows (or columns) negates the determinant sign.
+3. **Proportional Rows or Columns**: If two rows (or columns) are identical or proportional, :math:`|A| = 0`.
+4. **Scalar Row/Column Scaling**: Multiplying a single row (or column) by :math:`k` multiplies :math:`|A|` by :math:`k` (and :math:`|kA| = k^n |A|` for an :math:`n \times n` matrix).
+5. **Row/Column Addition Invariance**: Adding a multiple of one row (or column) to another leaves :math:`|A|` unchanged.
+6. **Multiplicativity**: :math:`|AB| = |A|\,|B|`.
+7. **Identity Determinant**: :math:`|I_n| = 1`.
+
+Minors, Cofactors, and Classical Adjoint
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Minor (:math:`M_{ij}`)**: The determinant of the :math:`(n-1) \times (n-1)` submatrix obtained by
+  deleting row :math:`i` and column :math:`j` of :math:`A`.
+- **Cofactor (:math:`C_{ij}`)**: The signed minor:
+
+  .. math::
+
+     C_{ij} = (-1)^{i+j} M_{ij}
+
+- **Adjoint (:math:`\operatorname{adj} A`)**: The transpose of the cofactor matrix :math:`C = [C_{ij}]`,
+  such that :math:`A (\operatorname{adj} A) = (\operatorname{adj} A) A = |A| I`. When :math:`|A| \ne 0`:
+
+  .. math::
+
+     A^{-1} = \frac{1}{|A|} \operatorname{adj} A
+
+**Example**: For :math:`A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}`, :math:`|A| = (1)(4) - (2)(3) = -2`.
+The cofactor matrix is :math:`C = \begin{bmatrix} 4 & -3 \\ -2 & 1 \end{bmatrix}`, so
+:math:`\operatorname{adj} A = C^T = \begin{bmatrix} 4 & -2 \\ -3 & 1 \end{bmatrix}` and
+:math:`A^{-1} = -\frac{1}{2}\begin{bmatrix} 4 & -2 \\ -3 & 1 \end{bmatrix} = \begin{bmatrix} -2 & 1 \\ 3/2 & -1/2 \end{bmatrix}`.
+
 Linear System Solvability and the Rouché-Capelli Theorem
 ------------------------------------------------------------------
 
@@ -316,6 +444,62 @@ solution :math:`x_p` and the complete nullspace solution :math:`x_h` of the corr
    x = x_p + x_h, \quad \text{where } A x_p = b \text{ and } A x_h = 0
 
 This shows that the solution set of :math:`A x = b` is an **affine subspace** parallel to :math:`\operatorname{null}(A)`.
+
+Vector Spaces, Subspaces, Basis, and Dimension
+----------------------------------------------
+
+.. figure:: assets/vector-spaces-subspaces-and-basis.svg
+   :alt: Vector space axioms, subspace closure conditions through the origin, linear combinations, and minimal spanning basis defining dimension.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Vector space structure: closure axioms, subspace tests, linear combinations, and basis dimension.
+
+A **vector space** :math:`V` over a scalar field :math:`F` (typically :math:`\mathbb{R}` or :math:`\mathbb{C}`)
+is a non-empty set equipped with **vector addition** (:math:`u + v \in V`) and **scalar multiplication**
+(:math:`\alpha u \in V`) satisfying eight axioms for all :math:`u, v, w \in V` and :math:`\alpha, \beta \in F`:
+
+1. **Addition Closure**: :math:`u + v \in V`.
+2. **Addition Associativity**: :math:`(u + v) + w = u + (v + w)`.
+3. **Additive Identity**: There exists :math:`0 \in V` such that :math:`u + 0 = u`.
+4. **Additive Inverse**: For each :math:`u \in V`, there exists :math:`-u \in V` such that :math:`u + (-u) = 0`.
+5. **Distributivity over Vector Addition**: :math:`\alpha(u + v) = \alpha u + \alpha v`.
+6. **Distributivity over Scalar Addition**: :math:`(\alpha + \beta)u = \alpha u + \beta u`.
+7. **Scalar Multiplication Associativity**: :math:`\alpha(\beta u) = (\alpha\beta)u`.
+8. **Scalar Multiplicative Identity**: :math:`1 \cdot u = u`.
+
+Common engineering vector spaces include :math:`\mathbb{R}^n` (Euclidean :math:`n`-tuples),
+:math:`P_n(\mathbb{R})` (polynomials of degree :math:`\le n`), :math:`M_{m\times n}(\mathbb{R})`
+(:math:`m \times n` matrices), and :math:`C[a, b]` (continuous real-valued functions on :math:`[a, b]`).
+
+Subspaces and Linear Combinations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A non-empty subset :math:`W \subseteq V` is a **subspace** of :math:`V` if and only if it passes three checks:
+
+1. :math:`0 \in W` (equivalently, :math:`W \ne \emptyset` and contains the origin).
+2. **Closed under addition**: :math:`u, v \in W \implies u + v \in W`.
+3. **Closed under scalar multiplication**: :math:`u \in W, \, \alpha \in F \implies \alpha u \in W`.
+
+For example, :math:`W = \{ (x, y, z) \in \mathbb{R}^3 \mid x + y + z = 0 \}` is a 2D plane passing
+through the origin and forms a subspace of :math:`\mathbb{R}^3`.
+
+A vector :math:`v \in V` is a **linear combination** of :math:`\{v_1, \dots, v_n\} \subseteq V` if
+:math:`v = \alpha_1 v_1 + \alpha_2 v_2 + \dots + \alpha_n v_n` for scalars :math:`\alpha_i \in F`.
+The set of all linear combinations of :math:`S` is its **span**, :math:`\operatorname{span}(S)`.
+
+Basis and Dimension
+~~~~~~~~~~~~~~~~~~~
+
+A set of vectors :math:`B = \{v_1, v_2, \dots, v_n\}` in :math:`V` is a **basis** of :math:`V` if:
+
+1. :math:`B` is **linearly independent**.
+2. :math:`\operatorname{span}(B) = V` (every vector in :math:`V` has a unique representation in :math:`B`).
+
+While a vector space admits infinitely many bases, every basis of :math:`V` has the exact same number
+of vectors, called the **dimension** :math:`\dim(V)`. For instance, :math:`\dim(\mathbb{R}^3) = 3` with
+standard basis :math:`\{e_1, e_2, e_3\}`, and :math:`\dim(P_2(\mathbb{R})) = 3` with basis :math:`\{1, x, x^2\}`.
 
 Linear Transformations and the Rank-Nullity Theorem
 ---------------------------------------------------
@@ -667,6 +851,80 @@ its eigenvalues:
      - At least one :math:`\lambda_i = 0`
      - :math:`\det(A) = 0`
      - Singular form with unconstrained directions
+
+Eigenvalue Operations, Minimal Polynomial, and Jordan Normal Form
+-----------------------------------------------------------------
+
+Eigenvalue Transformation Rules
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For an :math:`n \times n` matrix :math:`A` with eigenvalues :math:`\lambda_1, \dots, \lambda_n`:
+
+- **Scalar Scaling (:math:`kA`)**: Eigenvalues are :math:`k\lambda_i`.
+- **Transpose (:math:`A^T`)**: Shares the exact same eigenvalues :math:`\lambda_i` as :math:`A`.
+- **Matrix Inverse (:math:`A^{-1}`)**: When :math:`\det(A) \ne 0`, eigenvalues are :math:`1/\lambda_i`.
+- **Matrix Powers (:math:`A^m`)**: Eigenvalues are :math:`\lambda_i^m` with the same eigenvectors.
+
+Minimal Polynomial
+~~~~~~~~~~~~~~~~~~
+
+The **minimal polynomial** :math:`m(\lambda)` of a square matrix :math:`A` is the unique monic polynomial
+of least degree such that :math:`m(A) = 0`. By the Cayley-Hamilton theorem, :math:`m(\lambda)` always
+divides the characteristic polynomial :math:`p(\lambda)`. A matrix :math:`A` is diagonalizable over
+:math:`\mathbb{C}` if and only if its minimal polynomial has no repeated roots.
+
+Jordan Normal Form
+~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/jordan-normal-form-and-blocks.svg
+   :alt: Jordan Normal Form block diagonal decomposition using Jordan blocks J_k(lambda) when geometric multiplicity is smaller than algebraic multiplicity.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Jordan Normal Form: bridging defective matrices to block-diagonal canonical form via Jordan blocks.
+
+Not every square matrix is diagonalizable. When the **geometric multiplicity**
+(:math:`\operatorname{g.m.} = \dim \ker(A - \lambda I)`) of an eigenvalue :math:`\lambda` is strictly
+less than its **algebraic multiplicity** (:math:`\operatorname{a.m.}`), :math:`A` lacks a full basis
+of eigenvectors. However, every complex square matrix :math:`A` is similar to a block-diagonal
+**Jordan Normal Form (JNF)** matrix :math:`J` via an invertible generalized-eigenvector matrix :math:`P`:
+
+.. math::
+
+   A = P J P^{-1}, \quad J = \bigoplus_{i} J_{k_i}(\lambda_i)
+
+Each **Jordan block** :math:`J_k(\lambda)` of order :math:`k` has :math:`\lambda` on the main diagonal,
+:math:`1` on the superdiagonal, and :math:`0` elsewhere:
+
+.. math::
+
+   J_1(\lambda) = [\lambda], \quad
+   J_2(\lambda) = \begin{bmatrix} \lambda & 1 \\ 0 & \lambda \end{bmatrix}, \quad
+   J_3(\lambda) = \begin{bmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{bmatrix}
+
+Key Structural Rules:
+
+1. **Block Count**: The number of Jordan blocks associated with eigenvalue :math:`\lambda` equals its
+   geometric multiplicity :math:`\dim \ker(A - \lambda I)` (not :math:`\operatorname{a.m.} - \operatorname{g.m.}`).
+2. **Block Sizes**: The sum of the orders of all Jordan blocks for :math:`\lambda` equals its algebraic
+   multiplicity; individual block sizes are determined by the nullity chain
+   :math:`\dim \ker(A - \lambda I)^r` for :math:`r = 1, 2, \dots`.
+3. **Diagonalizability Criterion**: :math:`A` is diagonalizable if and only if every Jordan block has
+   order :math:`k = 1` (:math:`\operatorname{g.m.} = \operatorname{a.m.}` for every eigenvalue).
+
+**Example (Defective :math:`3 \times 3` Matrix)**:
+
+Consider :math:`A = \begin{bmatrix} 4 & 1 & 0 \\ 0 & 4 & 1 \\ 0 & 0 & 4 \end{bmatrix}`.
+
+1. **Eigenvalues**: :math:`\det(A - \lambda I) = (4 - \lambda)^3 = 0 \implies \lambda = 4` with
+   :math:`\operatorname{a.m.} = 3`.
+2. **Geometric Multiplicity**: :math:`A - 4I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}`
+   has :math:`\operatorname{rank}(A - 4I) = 2`, so :math:`\operatorname{g.m.} = \dim \ker(A - 4I) = 3 - 2 = 1`.
+3. **Jordan Structure**: Because :math:`\operatorname{g.m.} = 1`, there is exactly **1** Jordan block of
+   order 3: :math:`J = J_3(4) = A`. If instead a :math:`3 \times 3` matrix with :math:`\lambda = 4`
+   (:math:`\operatorname{a.m.} = 3`) had :math:`\operatorname{g.m.} = 2`, its Jordan form would split into
+   two blocks: :math:`J = J_2(4) \oplus J_1(4) = \begin{bmatrix} 4 & 1 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & 4 \end{bmatrix}`.
 
 Related Topics
 --------------

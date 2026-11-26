@@ -1,0 +1,319 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Matrix Structure and Sparsity Taxonomy</title>
+  <desc id="desc">Matrix indexing A = [a_ij] of order m by n alongside visual sparsity patterns for Row, Column, Diagonal, Scalar, Identity, Upper Triangular, and Lower Triangular matrices.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .title-text { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: var(--diagram-title); }
+      .sub-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text-muted); }
+      .sec-title { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .body-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: var(--diagram-text); }
+      .badge-text { font-family: system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="title-text">Matrix Indexing and Structural Taxonomy</text>
+  <text x="936" y="34" text-anchor="end" class="sub-text">Order m × n, element coordinates a_ij, and sparsity patterns</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Left Panel: Matrix Indexing Anatomy -->
+  <g transform="translate(24, 66)">
+    <rect width="312" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">1. Element Indexing (m × n)</text>
+    <text x="18" y="44" class="sub-text">Row index i (1..m), Column index j (1..n)</text>
+
+    <!-- Matrix brackets and 4x4 visual grid -->
+    <g transform="translate(46, 68)">
+      <!-- Highlight Row 2 (i) -->
+      <rect x="0" y="38" width="220" height="34" rx="4" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)" stroke-width="1"/>
+      <!-- Highlight Col 3 (j) -->
+      <rect x="114" y="0" width="48" height="148" rx="4" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)" stroke-width="1" fill-opacity="0.7"/>
+      <!-- Intersection cell a_ij -->
+      <rect x="114" y="38" width="48" height="34" rx="4" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple)" stroke-width="1.8"/>
+
+      <!-- Matrix brackets -->
+      <path d="M 8 0 L 0 0 L 0 148 L 8 148" fill="none" stroke="var(--diagram-title)" stroke-width="2"/>
+      <path d="M 212 0 L 220 0 L 220 148 L 212 148" fill="none" stroke="var(--diagram-title)" stroke-width="2"/>
+
+      <!-- Entries -->
+      <text x="28" y="22" text-anchor="middle" class="mono">a₁₁</text>
+      <text x="80" y="22" text-anchor="middle" class="mono">a₁₂</text>
+      <text x="138" y="22" text-anchor="middle" class="mono" fill="var(--diagram-accent)">a₁ⱼ</text>
+      <text x="192" y="22" text-anchor="middle" class="mono">a₁ₙ</text>
+
+      <text x="28" y="59" text-anchor="middle" class="mono" fill="var(--diagram-blue)">aᵢ₁</text>
+      <text x="80" y="59" text-anchor="middle" class="mono" fill="var(--diagram-blue)">aᵢ₂</text>
+      <text x="138" y="59" text-anchor="middle" class="mono" font-weight="700" fill="var(--diagram-purple)">aᵢⱼ</text>
+      <text x="192" y="59" text-anchor="middle" class="mono" fill="var(--diagram-blue)">aᵢₙ</text>
+
+      <text x="28" y="96" text-anchor="middle" class="mono">⋮</text>
+      <text x="80" y="96" text-anchor="middle" class="mono">⋮</text>
+      <text x="138" y="96" text-anchor="middle" class="mono">⋱</text>
+      <text x="192" y="96" text-anchor="middle" class="mono">⋮</text>
+
+      <text x="28" y="134" text-anchor="middle" class="mono">aₘ₁</text>
+      <text x="80" y="134" text-anchor="middle" class="mono">aₘ₂</text>
+      <text x="138" y="134" text-anchor="middle" class="mono" fill="var(--diagram-accent)">aₘⱼ</text>
+      <text x="192" y="134" text-anchor="middle" class="mono">aₘₙ</text>
+    </g>
+
+    <!-- Legend pills -->
+    <g transform="translate(18, 236)">
+      <rect width="128" height="24" rx="12" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)"/>
+      <text x="64" y="16" text-anchor="middle" class="badge-text" fill="var(--diagram-blue)">i-th Row (1 × n)</text>
+
+      <rect x="140" width="136" height="24" rx="12" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)"/>
+      <text x="208" y="16" text-anchor="middle" class="badge-text" fill="var(--diagram-accent)">j-th Col (m × 1)</text>
+    </g>
+    <text x="156" y="290" text-anchor="middle" class="body-text">Order = m × n  |  Square when m = n</text>
+  </g>
+
+  <!-- Right Panel: Visual Sparsity Patterns -->
+  <g transform="translate(352, 66)">
+    <rect width="584" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">2. Structural &amp; Sparsity Classifications</text>
+    <text x="18" y="44" class="sub-text">Colored cells indicate non-zero entries; muted cells indicate structural zeros</text>
+
+    <!-- Row 1 of mini-matrices (4 items) -->
+    <!-- 1. Row Matrix (1x4) -->
+    <g transform="translate(22, 68)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-blue)">Row (1 × n)</text>
+      <g transform="translate(10, 40)">
+        <rect x="0" y="0" width="22" height="20" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="25" y="0" width="22" height="20" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="50" y="0" width="22" height="20" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="75" y="0" width="22" height="20" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">Single row</text>
+    </g>
+
+    <!-- 2. Column Matrix (3x1) -->
+    <g transform="translate(158, 68)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-blue)">Column (m × 1)</text>
+      <g transform="translate(47, 22)">
+        <rect x="0" y="0" width="22" height="18" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="0" y="21" width="22" height="18" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="0" y="42" width="22" height="18" rx="3" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">Single column</text>
+    </g>
+
+    <!-- 3. Zero (Null) Matrix -->
+    <g transform="translate(294, 68)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-text-muted)">Zero / Null (O)</text>
+      <g transform="translate(23, 24)">
+        <rect x="0" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="22" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="22" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="22" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <text x="10" y="13" text-anchor="middle" class="mono">0</text>
+        <text x="34" y="13" text-anchor="middle" class="mono">0</text>
+        <text x="58" y="13" text-anchor="middle" class="mono">0</text>
+        <text x="10" y="35" text-anchor="middle" class="mono">0</text>
+        <text x="34" y="35" text-anchor="middle" class="mono">0</text>
+        <text x="58" y="35" text-anchor="middle" class="mono">0</text>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">All a_ij = 0</text>
+    </g>
+
+    <!-- 4. Diagonal Matrix -->
+    <g transform="translate(430, 68)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-accent)">Diagonal</text>
+      <g transform="translate(23, 22)">
+        <rect x="0" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+        <rect x="24" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+        <rect x="48" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+        <text x="10" y="13" text-anchor="middle" class="mono">2</text>
+        <text x="34" y="34" text-anchor="middle" class="mono">-1</text>
+        <text x="58" y="55" text-anchor="middle" class="mono">5</text>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">a_ij = 0 (i ≠ j)</text>
+    </g>
+
+    <line x1="20" y1="180" x2="564" y2="180" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+    <!-- Row 2 of mini-matrices (4 items) -->
+    <!-- 5. Scalar Matrix -->
+    <g transform="translate(22, 194)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-purple)">Scalar (c·I)</text>
+      <g transform="translate(23, 22)">
+        <rect x="0" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple)"/>
+        <rect x="24" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple)"/>
+        <rect x="48" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple)"/>
+        <text x="10" y="13" text-anchor="middle" class="mono">5</text>
+        <text x="34" y="34" text-anchor="middle" class="mono">5</text>
+        <text x="58" y="55" text-anchor="middle" class="mono">5</text>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">Equal diagonal</text>
+    </g>
+
+    <!-- 6. Identity Matrix -->
+    <g transform="translate(158, 194)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-green)">Identity (Iₙ)</text>
+      <g transform="translate(23, 22)">
+        <rect x="0" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="24" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="48" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <text x="10" y="13" text-anchor="middle" class="mono">1</text>
+        <text x="34" y="34" text-anchor="middle" class="mono">1</text>
+        <text x="58" y="55" text-anchor="middle" class="mono">1</text>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">Diagonal = 1</text>
+    </g>
+
+    <!-- 7. Upper Triangular -->
+    <g transform="translate(294, 194)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-blue)">Upper Triangular</text>
+      <g transform="translate(23, 22)">
+        <rect x="0" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="24" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="48" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="0" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="48" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <rect x="0" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="24" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue)"/>
+        <text x="10" y="34" text-anchor="middle" class="mono">0</text>
+        <text x="10" y="55" text-anchor="middle" class="mono">0</text>
+        <text x="34" y="55" text-anchor="middle" class="mono">0</text>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">Zeros below diag</text>
+    </g>
+
+    <!-- 8. Lower Triangular -->
+    <g transform="translate(430, 194)">
+      <text x="58" y="12" text-anchor="middle" class="badge-text" fill="var(--diagram-green)">Lower Triangular</text>
+      <g transform="translate(23, 22)">
+        <rect x="0" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="24" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="48" y="0" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="24" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="48" y="21" width="20" height="18" rx="2" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+        <rect x="0" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="24" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <rect x="48" y="42" width="20" height="18" rx="2" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+        <text x="34" y="13" text-anchor="middle" class="mono">0</text>
+        <text x="58" y="13" text-anchor="middle" class="mono">0</text>
+        <text x="58" y="34" text-anchor="middle" class="mono">0</text>
+      </g>
+      <text x="58" y="96" text-anchor="middle" class="sub-text">Zeros above diag</text>
+    </g>
+  </g>
+</svg>

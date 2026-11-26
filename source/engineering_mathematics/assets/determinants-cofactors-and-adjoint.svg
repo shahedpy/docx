@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Determinants, Cofactor Signs, and Adjoint Inversion</title>
+  <desc id="desc">Visual workflow showing 2x2 determinant cross-product ad - bc, 3x3 cofactor sign checkerboard, and classical adjoint matrix inversion A^-1 = (1/|A|) adj(A).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .title-text { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: var(--diagram-title); }
+      .sub-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text-muted); }
+      .sec-title { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .body-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 600; fill: var(--diagram-text); }
+      .badge-text { font-family: system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-blue)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="24" y="34" class="title-text">Determinants, Cofactor Signs, and Classical Adjoint</text>
+  <text x="936" y="34" text-anchor="end" class="sub-text">Scalar volume invariant |A|, signed minors C_ij, and inverse A⁻¹</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Panel 1: 2x2 Determinant Cross-Product -->
+  <g transform="translate(24, 66)">
+    <rect width="276" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">1. 2×2 Determinant</text>
+    <text x="18" y="44" class="sub-text">Main diagonal minus anti-diagonal</text>
+
+    <g transform="translate(68, 76)">
+      <!-- Bars for |A| -->
+      <line x1="0" y1="0" x2="0" y2="100" stroke="var(--diagram-title)" stroke-width="2.2"/>
+      <line x1="140" y1="0" x2="140" y2="100" stroke="var(--diagram-title)" stroke-width="2.2"/>
+
+      <!-- Cross diagonals -->
+      <line x1="36" y1="26" x2="104" y2="74" stroke="var(--diagram-green)" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <line x1="104" y1="26" x2="36" y2="74" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+      <circle cx="36" cy="26" r="16" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+      <circle cx="104" cy="74" r="16" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+      <circle cx="104" cy="26" r="16" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <circle cx="36" cy="74" r="16" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+
+      <text x="36" y="30" text-anchor="middle" class="mono">a</text>
+      <text x="104" y="30" text-anchor="middle" class="mono">b</text>
+      <text x="36" y="78" text-anchor="middle" class="mono">c</text>
+      <text x="104" y="78" text-anchor="middle" class="mono">d</text>
+    </g>
+
+    <rect x="34" y="200" width="208" height="34" rx="8" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)"/>
+    <text x="138" y="221" text-anchor="middle" class="mono" fill="var(--diagram-blue)">|A| = (+ad) − (bc)</text>
+
+    <text x="138" y="262" text-anchor="middle" class="body-text">|A| = 0  ⇒  Singular (no inverse)</text>
+    <text x="138" y="282" text-anchor="middle" class="body-text">|A| ≠ 0  ⇒  Invertible (full rank)</text>
+  </g>
+
+  <!-- Panel 2: Minors & Cofactor Checkerboard -->
+  <g transform="translate(316, 66)">
+    <rect width="308" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">2. Minors &amp; Cofactor Signs</text>
+    <text x="18" y="44" class="sub-text">C_ij = (−1)^(i+j) · M_ij</text>
+
+    <!-- 3x3 Checkerboard -->
+    <g transform="translate(82, 72)">
+      <!-- Row 1 -->
+      <rect x="0" y="0" width="44" height="36" rx="5" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+      <rect x="50" y="0" width="44" height="36" rx="5" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <rect x="100" y="0" width="44" height="36" rx="5" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+      <!-- Row 2 -->
+      <rect x="0" y="42" width="44" height="36" rx="5" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <rect x="50" y="42" width="44" height="36" rx="5" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+      <rect x="100" y="42" width="44" height="36" rx="5" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <!-- Row 3 -->
+      <rect x="0" y="84" width="44" height="36" rx="5" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+      <rect x="50" y="84" width="44" height="36" rx="5" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent)"/>
+      <rect x="100" y="84" width="44" height="36" rx="5" fill="var(--diagram-surface-green)" stroke="var(--diagram-green)"/>
+
+      <text x="22" y="23" text-anchor="middle" class="mono" fill="var(--diagram-green)">+</text>
+      <text x="72" y="23" text-anchor="middle" class="mono" fill="var(--diagram-accent)">−</text>
+      <text x="122" y="23" text-anchor="middle" class="mono" fill="var(--diagram-green)">+</text>
+
+      <text x="22" y="65" text-anchor="middle" class="mono" fill="var(--diagram-accent)">−</text>
+      <text x="72" y="65" text-anchor="middle" class="mono" fill="var(--diagram-green)">+</text>
+      <text x="122" y="65" text-anchor="middle" class="mono" fill="var(--diagram-accent)">−</text>
+
+      <text x="22" y="107" text-anchor="middle" class="mono" fill="var(--diagram-green)">+</text>
+      <text x="72" y="107" text-anchor="middle" class="mono" fill="var(--diagram-accent)">−</text>
+      <text x="122" y="107" text-anchor="middle" class="mono" fill="var(--diagram-green)">+</text>
+    </g>
+
+    <rect x="24" y="212" width="260" height="76" rx="8" fill="var(--diagram-surface-muted)" stroke="var(--diagram-border)"/>
+    <text x="154" y="234" text-anchor="middle" class="body-text" font-weight="700">Minor M_ij Construction</text>
+    <text x="154" y="254" text-anchor="middle" class="sub-text">Delete row i and column j of A,</text>
+    <text x="154" y="272" text-anchor="middle" class="sub-text">then take det of remaining (n−1)×(n−1)</text>
+  </g>
+
+  <!-- Panel 3: Adjoint & Classical Inverse Pipeline -->
+  <g transform="translate(640, 66)">
+    <rect width="296" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="18" y="26" class="sec-title">3. Adjoint &amp; Inverse</text>
+    <text x="18" y="44" class="sub-text">Transpose cofactors and divide by |A|</text>
+
+    <!-- Step 1 -->
+    <g transform="translate(26, 66)">
+      <rect width="244" height="48" rx="8" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)"/>
+      <text x="122" y="21" text-anchor="middle" class="badge-text" fill="var(--diagram-blue)">Step 1: Cofactor Matrix C</text>
+      <text x="122" y="38" text-anchor="middle" class="mono">C = [ C_ij ]</text>
+    </g>
+
+    <line x1="148" y1="114" x2="148" y2="134" stroke="var(--diagram-blue)" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <g transform="translate(26, 138)">
+      <rect width="244" height="48" rx="8" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)"/>
+      <text x="122" y="21" text-anchor="middle" class="badge-text" fill="var(--diagram-purple)">Step 2: Transpose → Adjoint</text>
+      <text x="122" y="38" text-anchor="middle" class="mono">adj(A) = Cᵀ</text>
+    </g>
+
+    <line x1="148" y1="186" x2="148" y2="206" stroke="var(--diagram-blue)" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 -->
+    <g transform="translate(26, 210)">
+      <rect width="244" height="58" rx="8" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)"/>
+      <text x="122" y="22" text-anchor="middle" class="badge-text" fill="var(--diagram-green)">Step 3: Scale by 1 / |A|</text>
+      <text x="122" y="44" text-anchor="middle" class="mono">A⁻¹ = (1 / |A|) · adj(A)</text>
+    </g>
+
+    <text x="148" y="292" text-anchor="middle" class="sub-text">Identity: A · adj(A) = |A| · I</text>
+  </g>
+</svg>

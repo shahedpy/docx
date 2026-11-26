@@ -17,6 +17,7 @@ Engineering Mathematics Foundations
    :caption: Core Modules
 
    linear_algebra
+   differential_calculus
    differential_equations
    laplace_transforms
 
@@ -64,8 +65,11 @@ Core Curriculum Map
      - Linear operators :math:`T(x) = Ax`, kernel, image, Rank-Nullity Theorem, orthogonal matrices :math:`Q^T Q = I`, planar rotations.
      - 3D computer graphics, robotic arm kinematics, camera perspective projections, signal orthonormal bases.
    * - **Spectral Theory & Quadratic Forms**
-     - Eigenvalues, eigenvectors, Cayley-Hamilton theorem, orthogonal diagonalization, quadratic form definiteness.
+     - Eigenvalues, eigenvectors, Cayley-Hamilton theorem, minimal polynomial, Jordan normal form, orthogonal diagonalization, quadratic form definiteness.
      - Principal Component Analysis (PCA), mechanical resonance frequencies, stability margins, optimization loss landscapes.
+   * - **Differential Calculus & Limits**
+     - One-sided limits, standard indeterminate limits, continuity conditions, removable/jump/infinite discontinuities, differentiability, product/quotient/chain rules.
+     - Gradient descent optimization, instantaneous velocity/rate modeling, tangent-line linearizations, sensitivity analysis.
    * - **First-Order Differential Models**
      - Integrating factors, Bernoulli power transformations, exact differential equations, orthogonal trajectories.
      - Thermal management (Newton cooling), fluid mixing tanks, electric field streamlines, transient charge flows.
@@ -98,15 +102,18 @@ Recommended Study Progression
 3. **Mappings and Subspaces**: Explore linear transformations :math:`T(x) = Ax`, understand
    how the Rank-Nullity theorem balances dimensions, and inspect length-preserving orthogonal maps.
 4. **Spectral Decompositions**: Learn eigenvalue mechanics, apply the Cayley-Hamilton theorem
-   to compute matrix polynomials and inverses, and classify quadratic forms through diagonalization.
-5. **Dynamic Systems**: Transition to :doc:`differential_equations` to solve first-order
+   to compute matrix polynomials and inverses, reduce defective matrices with Jordan Normal Form,
+   and classify quadratic forms through diagonalization.
+5. **Differential Calculus**: Study :doc:`differential_calculus` for one-sided limits, continuity,
+   discontinuity classification, differentiability, and core differentiation rules.
+6. **Dynamic Systems**: Transition to :doc:`differential_equations` to solve first-order
    linear and Bernoulli equations using integrating factors.
-6. **Physical Transients**: Model real-world physical systems, including thermal cooling
+7. **Physical Transients**: Model real-world physical systems, including thermal cooling
    trajectories and series RL circuit currents.
-7. **Operator Methods & Transforms**: Solve higher-order linear ODEs via CF and PI superposition,
+8. **Operator Methods & Transforms**: Solve higher-order linear ODEs via CF and PI superposition,
    apply the Wronskian in Variation of Parameters, and transform variable-coefficient Cauchy-Euler
    and Legendre equations into constant-coefficient solvable systems.
-8. **Operational Laplace Methods**: Advance to :doc:`laplace_transforms` to convert continuous
+9. **Operational Laplace Methods**: Advance to :doc:`laplace_transforms` to convert continuous
    differential equations into algebraic :math:`s`-domain polynomials, automatically incorporate
    initial values, and solve systems excited by delayed step inputs and impulses.
 

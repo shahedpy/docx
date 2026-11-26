@@ -67,7 +67,7 @@ such as kernel architectures, system calls, process and thread lifecycles,
 memory management, virtual memory paging, CPU scheduling (FCFS, SJF, SRTF,
 Priority, Round Robin), process synchronization, deadlocks, and file systems/I/O,
 alongside :doc:`Engineering Mathematics Foundations <engineering_mathematics/index>`
-(covering linear algebra, matrix rank, eigensystems, differential equations, and Laplace transforms).
+(covering linear algebra, matrix rank, eigensystems, differential calculus, differential equations, and Laplace transforms).
 
 .. include:: _includes/table-of-contents.inc
 

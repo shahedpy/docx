@@ -16,7 +16,7 @@ Recommended learning path
    scheduling, synchronization, deadlocks, and file systems), along with developer vocabulary,
    Python, Go, :doc:`Java <programming/java>`, Swift, programming language domains,
    and foundational :doc:`Engineering Mathematics <engineering_mathematics/index>`
-   (covering linear algebra, systems, eigensystems, differential equations, and Laplace transforms).
+   (covering linear algebra, systems, eigensystems, differential calculus, differential equations, and Laplace transforms).
 2. **Version Control and Collaboration**: Track repository snapshots, manage
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub

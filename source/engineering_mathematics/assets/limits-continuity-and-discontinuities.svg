@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Limits, Continuity, and Types of Discontinuity</title>
+  <desc id="desc">Visualizing left-hand and right-hand limit convergence to L, continuity condition f(a) = L, and three discontinuity types: Removable hole, Jump break, and Infinite asymptote.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0D1117;
+          --diagram-surface: #161B22;
+          --diagram-surface-amber: #2F2008;
+          --diagram-surface-blue: #172554;
+          --diagram-surface-green: #0D2E1A;
+          --diagram-surface-purple: #261848;
+          --diagram-surface-muted: #21262D;
+          --diagram-title: #F0F6FC;
+          --diagram-text: #C9D1D9;
+          --diagram-text-muted: #8B949E;
+          --diagram-border: #30363D;
+          --diagram-border-subtle: #21262D;
+          --diagram-accent: #FBBF24;
+          --diagram-accent-border: #B45309;
+          --diagram-blue: #58A6FF;
+          --diagram-blue-border: #3B82F6;
+          --diagram-green: #3FB950;
+          --diagram-green-border: #238636;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-border: #7C3AED;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0D1117;
+        --diagram-surface: #161B22;
+        --diagram-surface-amber: #2F2008;
+        --diagram-surface-blue: #172554;
+        --diagram-surface-green: #0D2E1A;
+        --diagram-surface-purple: #261848;
+        --diagram-surface-muted: #21262D;
+        --diagram-title: #F0F6FC;
+        --diagram-text: #C9D1D9;
+        --diagram-text-muted: #8B949E;
+        --diagram-border: #30363D;
+        --diagram-border-subtle: #21262D;
+        --diagram-accent: #FBBF24;
+        --diagram-accent-border: #B45309;
+        --diagram-blue: #58A6FF;
+        --diagram-blue-border: #3B82F6;
+        --diagram-green: #3FB950;
+        --diagram-green-border: #238636;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-border: #7C3AED;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-amber: #FFFBEB;
+        --diagram-surface-blue: #EFF6FF;
+        --diagram-surface-green: #ECFDF5;
+        --diagram-surface-purple: #F5F3FF;
+        --diagram-surface-muted: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #64748B;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #B45309;
+        --diagram-accent-border: #FCD34D;
+        --diagram-blue: #2563EB;
+        --diagram-blue-border: #93C5FD;
+        --diagram-green: #059669;
+        --diagram-green-border: #6EE7B7;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-border: #C4B5FD;
+      }
+      .title-text { font-family: system-ui, -apple-system, sans-serif; font-size: 16px; font-weight: 700; fill: var(--diagram-title); }
+      .sub-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11.5px; fill: var(--diagram-text-muted); }
+      .sec-title { font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 700; fill: var(--diagram-title); }
+      .body-text { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; fill: var(--diagram-text); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600; fill: var(--diagram-text); }
+      .badge-text { font-family: system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="24" y="34" class="title-text">Limits, Continuity, and Types of Discontinuity</text>
+  <text x="936" y="34" text-anchor="end" class="sub-text">One-sided convergence L₋ = L₊ = L and continuity breakdown modes</text>
+  <line x1="24" y1="48" x2="936" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+
+  <!-- Card 1: Continuous Limit L- = L+ = f(a) -->
+  <g transform="translate(24, 66)">
+    <rect width="218" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text x="16" y="26" class="sec-title" fill="var(--diagram-green)">1. Continuous at a</text>
+    <text x="16" y="44" class="sub-text">L₋ = L₊ = f(a)</text>
+
+    <!-- Axes -->
+    <g transform="translate(26, 70)">
+      <line x1="0" y1="120" x2="166" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <line x1="16" y1="0" x2="16" y2="132" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <!-- Dashed guides -->
+      <line x1="88" y1="54" x2="88" y2="120" stroke="var(--diagram-border)" stroke-dasharray="3 3"/>
+      <line x1="16" y1="54" x2="88" y2="54" stroke="var(--diagram-border)" stroke-dasharray="3 3"/>
+      <!-- Curve -->
+      <path d="M 24 98 Q 88 22 156 58" fill="none" stroke="var(--diagram-green)" stroke-width="2.5"/>
+      <!-- Filled point -->
+      <circle cx="88" cy="54" r="5" fill="var(--diagram-green)"/>
+      <text x="88" y="135" text-anchor="middle" class="mono">a</text>
+      <text x="6" y="58" text-anchor="end" class="mono">L</text>
+    </g>
+
+    <rect x="16" y="224" width="186" height="68" rx="8" fill="var(--diagram-surface-green)" stroke="var(--diagram-green-border)"/>
+    <text x="109" y="246" text-anchor="middle" class="mono" fill="var(--diagram-green)">lim(x→a) f(x) = f(a)</text>
+    <text x="109" y="266" text-anchor="middle" class="body-text">No hole, no break,</text>
+    <text x="109" y="281" text-anchor="middle" class="body-text">no asymptote</text>
+  </g>
+
+  <!-- Card 2: Removable Discontinuity -->
+  <g transform="translate(256, 66)">
+    <rect width="218" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text x="16" y="26" class="sec-title" fill="var(--diagram-blue)">2. Removable</text>
+    <text x="16" y="44" class="sub-text">Limit exists, f(a) ≠ L</text>
+
+    <g transform="translate(26, 70)">
+      <line x1="0" y1="120" x2="166" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <line x1="16" y1="0" x2="16" y2="132" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <line x1="88" y1="54" x2="88" y2="120" stroke="var(--diagram-border)" stroke-dasharray="3 3"/>
+      <path d="M 24 92 Q 88 26 156 62" fill="none" stroke="var(--diagram-blue)" stroke-width="2.5"/>
+      <!-- Open hole -->
+      <circle cx="88" cy="54" r="5" fill="var(--diagram-surface)" stroke="var(--diagram-blue)" stroke-width="2.2"/>
+      <!-- Displaced point -->
+      <circle cx="88" cy="92" r="4.5" fill="var(--diagram-blue)"/>
+      <text x="88" y="135" text-anchor="middle" class="mono">a</text>
+    </g>
+
+    <rect x="16" y="224" width="186" height="68" rx="8" fill="var(--diagram-surface-blue)" stroke="var(--diagram-blue-border)"/>
+    <text x="109" y="246" text-anchor="middle" class="mono" fill="var(--diagram-blue)">L₋ = L₊ ≠ f(a)</text>
+    <text x="109" y="266" text-anchor="middle" class="body-text">Single point hole;</text>
+    <text x="109" y="281" text-anchor="middle" class="body-text">redefinable at x = a</text>
+  </g>
+
+  <!-- Card 3: Jump Discontinuity -->
+  <g transform="translate(488, 66)">
+    <rect width="218" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text x="16" y="26" class="sec-title" fill="var(--diagram-accent)">3. Jump</text>
+    <text x="16" y="44" class="sub-text">One-sided limits unequal</text>
+
+    <g transform="translate(26, 70)">
+      <line x1="0" y1="120" x2="166" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <line x1="16" y1="0" x2="16" y2="132" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <line x1="88" y1="36" x2="88" y2="120" stroke="var(--diagram-border)" stroke-dasharray="3 3"/>
+      <!-- Left branch -->
+      <path d="M 24 88 L 88 84" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5"/>
+      <circle cx="88" cy="84" r="4.5" fill="var(--diagram-accent)"/>
+      <!-- Right branch -->
+      <path d="M 88 40 L 156 36" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5"/>
+      <circle cx="88" cy="40" r="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2.2"/>
+      <text x="88" y="135" text-anchor="middle" class="mono">a</text>
+    </g>
+
+    <rect x="16" y="224" width="186" height="68" rx="8" fill="var(--diagram-surface-amber)" stroke="var(--diagram-accent-border)"/>
+    <text x="109" y="246" text-anchor="middle" class="mono" fill="var(--diagram-accent)">L₋ ≠ L₊ (both finite)</text>
+    <text x="109" y="266" text-anchor="middle" class="body-text">Two-sided limit</text>
+    <text x="109" y="281" text-anchor="middle" class="body-text">does not exist</text>
+  </g>
+
+  <!-- Card 4: Infinite Discontinuity -->
+  <g transform="translate(720, 66)">
+    <rect width="216" height="310" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text x="16" y="26" class="sec-title" fill="var(--diagram-purple)">4. Infinite</text>
+    <text x="16" y="44" class="sub-text">Vertical asymptote at a</text>
+
+    <g transform="translate(26, 70)">
+      <line x1="0" y1="120" x2="166" y2="120" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <line x1="16" y1="0" x2="16" y2="132" stroke="var(--diagram-text-muted)" stroke-width="1.3"/>
+      <!-- Asymptote -->
+      <line x1="88" y1="8" x2="88" y2="120" stroke="var(--diagram-purple)" stroke-dasharray="4 3" stroke-width="1.4"/>
+      <!-- Left & Right curves rising to +inf -->
+      <path d="M 24 106 Q 76 98 83 14" fill="none" stroke="var(--diagram-purple)" stroke-width="2.5"/>
+      <path d="M 93 14 Q 100 98 156 106" fill="none" stroke="var(--diagram-purple)" stroke-width="2.5"/>
+      <text x="88" y="135" text-anchor="middle" class="mono">a</text>
+    </g>
+
+    <rect x="16" y="224" width="184" height="68" rx="8" fill="var(--diagram-surface-purple)" stroke="var(--diagram-purple-border)"/>
+    <text x="108" y="246" text-anchor="middle" class="mono" fill="var(--diagram-purple)">lim(x→a) f(x) = ±∞</text>
+    <text x="108" y="266" text-anchor="middle" class="body-text">Unbounded growth</text>
+    <text x="108" y="281" text-anchor="middle" class="body-text">near x = a</text>
+  </g>
+</svg>
