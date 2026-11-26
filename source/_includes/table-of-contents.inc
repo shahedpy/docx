@@ -117,11 +117,13 @@ Recommended learning path
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, hybrid and advanced retrieval (BM25, HyDE, ColBERT, GraphRAG), RAGAS evaluation, LLM gateway caching, and failure triage, see
     :doc:`Production RAG <ai/production_rag/index>`,
-    :doc:`Cache-Augmented Generation (CAG) <ai/cache_augmented_generation>`, and
+    :doc:`Cache-Augmented Generation (CAG) <ai/cache_augmented_generation>`,
+    :doc:`Agent Orchestration <ai/agent_orchestration>`, and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product
-    validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`
-    and :doc:`Practical AI Workflows <ai/practical_ai_workflows>`.
+    validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`,
+    :doc:`Practical AI Workflows <ai/practical_ai_workflows>`, and
+    :doc:`Data Versioning for AI Systems <ai/data_versioning>`.
     Synthesize the full stack with
     :doc:`Project Ideas <ideas/index>`.
 

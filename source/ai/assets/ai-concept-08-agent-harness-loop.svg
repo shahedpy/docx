@@ -1,0 +1,383 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="harness-loop-title harness-loop-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="harness-loop-title">Agent Harness Closed-Loop Execution Cycle</title>
+  <desc id="harness-loop-desc">Five-stage closed-loop execution cycle inside an agent harness: 1. Perceive environment state and user goal, 2. Reason to plan next step or select a tool, 3. Act by executing the tool inside a sandbox, 4. Observe and inspect tool output, and 5. Verify safety checks and goal completion, looping back to Perceive when incomplete or exiting with a verified response when complete.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-indigo: #4F46E5;
+        --accent-indigo-surface: #EEF2FF;
+        --accent-indigo-border: #C7D2FE;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #E0F2FE;
+        --accent-cyan-border: #7DD3FC;
+        --accent-green: #059669;
+        --accent-green-surface: #ECFDF5;
+        --accent-green-border: #A7F3D0;
+        --badge-accent-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --label-blue: #1D4ED8;
+        --label-indigo: #4338CA;
+        --label-amber: #B45309;
+        --label-cyan: #0369A1;
+        --label-green: #047857;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --text-primary: #F8FAFC;
+          --text-secondary: #E2E8F0;
+          --text-muted: #94A3B8;
+          --accent-blue: #60A5FA;
+          --accent-blue-surface: #172554;
+          --accent-blue-border: #3B82F6;
+          --accent-indigo: #818CF8;
+          --accent-indigo-surface: #1E1B4B;
+          --accent-indigo-border: #4338CA;
+          --accent-amber: #FBBF24;
+          --accent-amber-surface: #451A03;
+          --accent-amber-border: #D97706;
+          --accent-cyan: #38BDF8;
+          --accent-cyan-surface: #082F49;
+          --accent-cyan-border: #0284C7;
+          --accent-green: #34D399;
+          --accent-green-surface: #064E3B;
+          --accent-green-border: #059669;
+          --badge-accent-text: #0F172A;
+          --badge-indigo-text: #1E1B4B;
+          --badge-amber-text: #451A03;
+          --badge-cyan-text: #082F49;
+          --badge-green-text: #022C22;
+          --label-blue: #60A5FA;
+          --label-indigo: #A5B4FC;
+          --label-amber: #FBBF24;
+          --label-cyan: #38BDF8;
+          --label-green: #34D399;
+          --shadow-color: rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --text-primary: #F8FAFC;
+        --text-secondary: #E2E8F0;
+        --text-muted: #94A3B8;
+        --accent-blue: #60A5FA;
+        --accent-blue-surface: #172554;
+        --accent-blue-border: #3B82F6;
+        --accent-indigo: #818CF8;
+        --accent-indigo-surface: #1E1B4B;
+        --accent-indigo-border: #4338CA;
+        --accent-amber: #FBBF24;
+        --accent-amber-surface: #451A03;
+        --accent-amber-border: #D97706;
+        --accent-cyan: #38BDF8;
+        --accent-cyan-surface: #082F49;
+        --accent-cyan-border: #0284C7;
+        --accent-green: #34D399;
+        --accent-green-surface: #064E3B;
+        --accent-green-border: #059669;
+        --badge-accent-text: #0F172A;
+        --badge-indigo-text: #1E1B4B;
+        --badge-amber-text: #451A03;
+        --badge-cyan-text: #082F49;
+        --badge-green-text: #022C22;
+        --label-blue: #60A5FA;
+        --label-indigo: #A5B4FC;
+        --label-amber: #FBBF24;
+        --label-cyan: #38BDF8;
+        --label-green: #34D399;
+        --shadow-color: rgba(0, 0, 0, 0.35);
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --text-primary: #0F172A;
+        --text-secondary: #334155;
+        --text-muted: #64748B;
+        --accent-blue: #2563EB;
+        --accent-blue-surface: #EFF6FF;
+        --accent-blue-border: #93C5FD;
+        --accent-indigo: #4F46E5;
+        --accent-indigo-surface: #EEF2FF;
+        --accent-indigo-border: #C7D2FE;
+        --accent-amber: #D97706;
+        --accent-amber-surface: #FFFBEB;
+        --accent-amber-border: #FCD34D;
+        --accent-cyan: #0284C7;
+        --accent-cyan-surface: #E0F2FE;
+        --accent-cyan-border: #7DD3FC;
+        --accent-green: #059669;
+        --accent-green-surface: #ECFDF5;
+        --accent-green-border: #A7F3D0;
+        --badge-accent-text: #FFFFFF;
+        --badge-indigo-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+        --badge-green-text: #FFFFFF;
+        --label-blue: #1D4ED8;
+        --label-indigo: #4338CA;
+        --label-amber: #B45309;
+        --label-cyan: #0369A1;
+        --label-green: #047857;
+        --shadow-color: rgba(15, 23, 42, 0.06);
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+
+      .flow-stream {
+        stroke-dasharray: 5 4;
+        animation: flowDash 2.2s linear infinite;
+      }
+
+      @keyframes flowDash {
+        to { stroke-dashoffset: -18; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
+        }
+        animate, animateMotion {
+          dur: 0s !important;
+          repeatCount: 0 !important;
+        }
+      }
+    </style>
+
+    <filter id="loop-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
+    </filter>
+
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 L 3 5 Z" fill="var(--accent-blue)"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 L 3 5 Z" fill="var(--accent-indigo)"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 L 3 5 Z" fill="var(--accent-amber)"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 L 3 5 Z" fill="var(--accent-cyan)"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 L 3 5 Z" fill="var(--accent-green)"/>
+    </marker>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg)"/>
+  <rect x="16" y="16" width="928" height="398" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(36, 32)">
+    <rect x="0" y="0" width="68" height="20" rx="4" fill="var(--accent-blue)"/>
+    <text x="34" y="14" class="font-mono" font-size="10.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CYCLE</text>
+    <text x="78" y="15" class="font-sans" font-size="16" font-weight="800" fill="var(--text-primary)">The Closed-Loop Execution Cycle: Agent Harness Runtime</text>
+    <text x="0" y="32" class="font-sans" font-size="11" fill="var(--text-muted)">Iterative perceive–reason–act–observe–verify circuit governing autonomous multi-step execution</text>
+  </g>
+
+  <!-- Outer Harness Loop Container Background & Header (Border rendered last for front layering) -->
+  <g id="harness-loop-container">
+    <rect x="36" y="76" width="888" height="264" rx="10" fill="var(--diagram-surface)" filter="url(#loop-shadow)"/>
+    <path d="M 36 86 Q 36 76 46 76 L 914 76 Q 924 76 924 86 L 924 104 L 36 104 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="36" y1="104" x2="924" y2="104" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="52" y="94" class="font-sans" font-size="10.5" font-weight="800" letter-spacing="0.5" fill="var(--text-primary)">AGENT HARNESS LOOP</text>
+    <text x="908" y="94" class="font-sans" font-size="10" font-weight="600" fill="var(--text-muted)" text-anchor="end">Closed-Loop Control Plane</text>
+  </g>
+
+  <!-- FLOW CONNECTORS & SEQUENCED PACKET DOTS (Declared before cards and callouts) -->
+  <!-- Connector 1 -> 2: Perceive (300, 155) to Reason (360, 155) -->
+  <path d="M 300 155 L 360 155" fill="none" stroke="var(--accent-blue)" stroke-width="2" class="flow-stream" marker-end="url(#arr-blue)"/>
+  <circle r="4" fill="var(--accent-blue)" class="flow-packet" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M 300 155 L 360 155" keyPoints="0;1;1" keyTimes="0;0.16;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.01;0.15;0.165;1" dur="6s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+
+  <!-- Connector 2 -> 3: Reason (600, 155) to Act (660, 155) -->
+  <path d="M 600 155 L 660 155" fill="none" stroke="var(--accent-indigo)" stroke-width="2" class="flow-stream" marker-end="url(#arr-indigo)"/>
+  <circle r="4" fill="var(--accent-indigo)" class="flow-packet" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M 600 155 L 660 155" keyPoints="0;0;1;1" keyTimes="0;0.16;0.33;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.155;0.17;0.32;0.335;1" dur="6s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+
+  <!-- Connector 3 -> 4: Act bottom midpoint (780, 194) to Observe top midpoint (780, 246) -->
+  <path d="M 780 194 L 780 246" fill="none" stroke="var(--accent-amber)" stroke-width="2" class="flow-stream" marker-end="url(#arr-amber)"/>
+  <circle r="4" fill="var(--accent-amber)" class="flow-packet" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M 780 194 L 780 246" keyPoints="0;0;1;1" keyTimes="0;0.33;0.50;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.325;0.34;0.49;0.505;1" dur="6s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+
+  <!-- Connector 4 -> 5: Observe left midpoint (660, 285) to Verify right midpoint (600, 285) -->
+  <path d="M 660 285 L 600 285" fill="none" stroke="var(--accent-cyan)" stroke-width="2" class="flow-stream" marker-end="url(#arr-cyan)"/>
+  <circle r="4" fill="var(--accent-cyan)" class="flow-packet" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M 660 285 L 600 285" keyPoints="0;0;1;1" keyTimes="0;0.50;0.66;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.495;0.51;0.65;0.665;1" dur="6s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+
+  <!-- Connector 5 -> 1 (Closed-Loop Return): Verify top midpoint (480, 246) to Perceive bottom midpoint (180, 194) -->
+  <path d="M 480 246 L 480 226 Q 480 220 474 220 L 186 220 Q 180 220 180 214 L 180 194" fill="none" stroke="var(--accent-amber)" stroke-width="2" class="flow-stream" marker-end="url(#arr-amber)"/>
+  <circle r="4" fill="var(--accent-amber)" class="flow-packet" opacity="0">
+    <animateMotion dur="6s" repeatCount="indefinite" begin="0s" path="M 480 246 L 480 226 Q 480 220 474 220 L 186 220 Q 180 220 180 214 L 180 194" keyPoints="0;0;1;1" keyTimes="0;0.66;0.97;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.655;0.67;0.96;0.975;1" dur="6s" repeatCount="indefinite" begin="0s"/>
+  </circle>
+
+  <!-- Callout Pill centered vertically on the y=220 return rail (placed after path/dot so dot glides behind) -->
+  <g transform="translate(244, 209)">
+    <rect width="172" height="22" rx="11" fill="var(--accent-amber-surface)" stroke="var(--accent-amber-border)" stroke-width="1"/>
+    <text x="86" y="14.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--label-amber)" text-anchor="middle">Incomplete → Next Cycle</text>
+  </g>
+
+  <!-- Connector 5 -> Exit: Verify left midpoint (360, 285) to Goal Complete card right midpoint (300, 285) -->
+  <path d="M 360 285 L 300 285" fill="none" stroke="var(--accent-green)" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="330" y="274" class="font-mono" font-size="9" font-weight="800" fill="var(--label-green)" text-anchor="middle">PASS</text>
+
+  <!-- ==================== TOP ROW CARDS (y=116, h=78) ==================== -->
+  <!-- 1. PERCEIVE -->
+  <g id="step-perceive" transform="translate(60, 116)">
+    <rect width="240" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--accent-blue-surface)"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="var(--accent-blue-border)" stroke-width="1"/>
+    <circle cx="18" cy="13" r="9" fill="var(--accent-blue)"/>
+    <text x="18" y="16.5" class="font-mono" font-size="10.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">1</text>
+    <text x="34" y="17" class="font-sans" font-size="11.5" font-weight="800" fill="var(--text-primary)">PERCEIVE</text>
+    <text x="228" y="16.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--label-blue)" text-anchor="end">HARNESS</text>
+    <text x="14" y="46" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      <tspan x="14" dy="0">Read environment state</tspan>
+      <tspan x="14" dy="15">&amp; active user goal</tspan>
+    </text>
+    <rect width="240" height="78" rx="8" fill="none" stroke="var(--accent-blue-border)" stroke-width="1.4"/>
+  </g>
+
+  <!-- 2. REASON -->
+  <g id="step-reason" transform="translate(360, 116)">
+    <rect width="240" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--accent-indigo-surface)"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="var(--accent-indigo-border)" stroke-width="1"/>
+    <circle cx="18" cy="13" r="9" fill="var(--accent-indigo)"/>
+    <text x="18" y="16.5" class="font-mono" font-size="10.5" font-weight="800" fill="var(--badge-indigo-text)" text-anchor="middle">2</text>
+    <text x="34" y="17" class="font-sans" font-size="11.5" font-weight="800" fill="var(--text-primary)">REASON</text>
+    <text x="228" y="16.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--label-indigo)" text-anchor="end">MODEL</text>
+    <text x="14" y="46" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      <tspan x="14" dy="0">Model plans next step</tspan>
+      <tspan x="14" dy="15">or selects a tool call</tspan>
+    </text>
+    <rect width="240" height="78" rx="8" fill="none" stroke="var(--accent-indigo-border)" stroke-width="1.4"/>
+  </g>
+
+  <!-- 3. ACT -->
+  <g id="step-act" transform="translate(660, 116)">
+    <rect width="240" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--accent-amber-surface)"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="var(--accent-amber-border)" stroke-width="1"/>
+    <circle cx="18" cy="13" r="9" fill="var(--accent-amber)"/>
+    <text x="18" y="16.5" class="font-mono" font-size="10.5" font-weight="800" fill="var(--badge-amber-text)" text-anchor="middle">3</text>
+    <text x="34" y="17" class="font-sans" font-size="11.5" font-weight="800" fill="var(--text-primary)">ACT</text>
+    <text x="228" y="16.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--label-amber)" text-anchor="end">SANDBOX</text>
+    <text x="14" y="46" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      <tspan x="14" dy="0">Harness executes tool</tspan>
+      <tspan x="14" dy="15">inside isolated sandbox</tspan>
+    </text>
+    <rect width="240" height="78" rx="8" fill="none" stroke="var(--accent-amber-border)" stroke-width="1.4"/>
+  </g>
+
+  <!-- ==================== BOTTOM ROW CARDS (y=246, h=78) ==================== -->
+  <!-- 4. OBSERVE -->
+  <g id="step-observe" transform="translate(660, 246)">
+    <rect width="240" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--accent-cyan-surface)"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="var(--accent-cyan-border)" stroke-width="1"/>
+    <circle cx="18" cy="13" r="9" fill="var(--accent-cyan)"/>
+    <text x="18" y="16.5" class="font-mono" font-size="10.5" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">4</text>
+    <text x="34" y="17" class="font-sans" font-size="11.5" font-weight="800" fill="var(--text-primary)">OBSERVE</text>
+    <text x="228" y="16.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--label-cyan)" text-anchor="end">HARNESS</text>
+    <text x="14" y="46" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      <tspan x="14" dy="0">Tool output captured</tspan>
+      <tspan x="14" dy="15">&amp; inspected for errors</tspan>
+    </text>
+    <rect width="240" height="78" rx="8" fill="none" stroke="var(--accent-cyan-border)" stroke-width="1.4"/>
+  </g>
+
+  <!-- 5. VERIFY -->
+  <g id="step-verify" transform="translate(360, 246)">
+    <rect width="240" height="78" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--accent-green-surface)"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="var(--accent-green-border)" stroke-width="1"/>
+    <circle cx="18" cy="13" r="9" fill="var(--accent-green)"/>
+    <text x="18" y="16.5" class="font-mono" font-size="10.5" font-weight="800" fill="var(--badge-green-text)" text-anchor="middle">5</text>
+    <text x="34" y="17" class="font-sans" font-size="11.5" font-weight="800" fill="var(--text-primary)">VERIFY</text>
+    <text x="228" y="16.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--label-green)" text-anchor="end">GUARDRAIL</text>
+    <text x="14" y="46" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      <tspan x="14" dy="0">Safety checks &amp; goal</tspan>
+      <tspan x="14" dy="15">completion evaluation</tspan>
+    </text>
+    <rect width="240" height="78" rx="8" fill="none" stroke="var(--accent-green-border)" stroke-width="1.4"/>
+  </g>
+
+  <!-- EXIT: GOAL COMPLETE -->
+  <g id="step-exit" transform="translate(60, 246)">
+    <rect width="240" height="78" rx="8" fill="var(--accent-green-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 232 0 Q 240 0 240 8 L 240 26 L 0 26 Z" fill="var(--diagram-surface)"/>
+    <line x1="0" y1="26" x2="240" y2="26" stroke="var(--accent-green-border)" stroke-width="1"/>
+    <circle cx="18" cy="13" r="9" fill="var(--accent-green)"/>
+    <path d="M 14 13 L 17 16 L 22 10" fill="none" stroke="var(--badge-green-text)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="34" y="17" class="font-sans" font-size="11.5" font-weight="800" fill="var(--text-primary)">GOAL MET</text>
+    <text x="228" y="16.5" class="font-mono" font-size="8.5" font-weight="700" fill="var(--label-green)" text-anchor="end">EXIT LOOP</text>
+    <text x="14" y="46" class="font-sans" font-size="10.5" fill="var(--text-primary)">
+      <tspan x="14" dy="0" font-weight="600">Deliver verified response</tspan>
+      <tspan x="14" dy="15" fill="var(--text-secondary)">&amp; halt execution cycle</tspan>
+    </text>
+    <rect width="240" height="78" rx="8" fill="none" stroke="var(--accent-green)" stroke-width="1.6"/>
+  </g>
+
+  <!-- Outer Harness Loop Border Overlay (Kept in front) -->
+  <rect x="36" y="76" width="888" height="264" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.3"/>
+
+  <!-- Bottom Principle Banner (Structured 2-line layout) -->
+  <g transform="translate(36, 354)">
+    <rect width="888" height="48" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+    <rect x="12" y="12" width="136" height="24" rx="4" fill="var(--accent-blue)"/>
+    <text x="80" y="27.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">KEY PRINCIPLE</text>
+    <text x="164" y="20" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
+      <tspan x="164" dy="0" font-weight="700" fill="var(--text-primary)">Same model + better harness = dramatically better agent.</tspan>
+      <tspan x="164" dy="15">Reliability comes from error-recovery loops, sandboxed tool execution, and explicit verification.</tspan>
+    </text>
+  </g>
+</svg>

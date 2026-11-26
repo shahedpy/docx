@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="orch-rel-title orch-rel-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="orch-rel-title">Silent Error Cascades vs. Six Production Reliability Controls</title>
+  <desc id="orch-rel-desc">Top panel illustrates how an unflagged wrong output in a multi-agent pipeline propagates silently as fact until shipped, compounded by lost context, cost multiplication, handoff loops, and prompt injection. Bottom panel details six reliability controls: durable state, safe retries, distributed tracing, least-privilege guardrails, human approval gates, and continuous evaluations.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-rose: #DC2626;
+        --diagram-rose-surface: #FEF2F2;
+        --diagram-rose-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-rose-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-rose-label: #B91C1C;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #059669;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #B45309;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #4338CA;
+          --diagram-rose: #F87171;
+          --diagram-rose-surface: #450A0A;
+          --diagram-rose-border: #B91C1C;
+          --badge-accent-text: #082F49;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-rose-text: #450A0A;
+          --diagram-sky-label: #38BDF8;
+          --diagram-amber-label: #FBBF24;
+          --diagram-emerald-label: #34D399;
+          --diagram-indigo-label: #A5B4FC;
+          --diagram-rose-label: #FCA5A5;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: .35;
+        }
+      }
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #059669;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #B45309;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #4338CA;
+        --diagram-rose: #F87171;
+        --diagram-rose-surface: #450A0A;
+        --diagram-rose-border: #B91C1C;
+        --badge-accent-text: #082F49;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-rose-text: #450A0A;
+        --diagram-sky-label: #38BDF8;
+        --diagram-amber-label: #FBBF24;
+        --diagram-emerald-label: #34D399;
+        --diagram-indigo-label: #A5B4FC;
+        --diagram-rose-label: #FCA5A5;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: .35;
+      }
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-rose: #DC2626;
+        --diagram-rose-surface: #FEF2F2;
+        --diagram-rose-border: #FECACA;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-rose-text: #FFFFFF;
+        --diagram-sky-label: #0369A1;
+        --diagram-amber-label: #B45309;
+        --diagram-emerald-label: #047857;
+        --diagram-indigo-label: #4338CA;
+        --diagram-rose-label: #B91C1C;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: .06;
+      }
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="rel-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="arr-r-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="arr-r-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-rose)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="14" fill="var(--diagram-bg)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="28" y="20" width="224" height="19" rx="4" fill="var(--diagram-rose)"/>
+  <text x="140" y="33" class="font-mono" font-size="9" font-weight="800" fill="var(--badge-rose-text)" text-anchor="middle">FAILURE MODES &amp; RELIABILITY</text>
+  <text x="932" y="34" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Production failures stem from coordination gaps, not model weights</text>
+  <text x="28" y="59" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Silent Error Cascades vs. Production Reliability Controls</text>
+
+  <!-- TOP PANEL: Silent Error Cascade & 4 Multipliers -->
+  <g transform="translate(28, 74)" filter="url(#rel-shadow)">
+    <rect width="904" height="162" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 894 0 Q 904 0 904 10 L 904 28 L 0 28 Z" fill="var(--diagram-rose-surface)"/>
+    <line x1="0" y1="28" x2="904" y2="28" stroke="var(--diagram-rose-border)" stroke-width="1"/>
+    <text x="16" y="18" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-rose-label)">UNCHECKED CASCADE: DEMO WORKED, PRODUCTION SILENTLY CORRUPTED</text>
+
+    <!-- 5-node execution chain (y=44..84; x=26, 204, 382, 560, 738; w=140, gap=38) -->
+    <!-- Connectors behind boxes -->
+    <line x1="166" y1="64" x2="202" y2="64" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arr-r-sky)"/>
+    <line x1="344" y1="64" x2="380" y2="64" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arr-r-sky)"/>
+    <line x1="522" y1="64" x2="558" y2="64" stroke="var(--diagram-rose)" stroke-width="2.2" marker-end="url(#arr-r-rose)"/>
+    <line x1="700" y1="64" x2="736" y2="64" stroke="var(--diagram-rose)" stroke-width="2.2" marker-end="url(#arr-r-rose)"/>
+
+    <!-- Animated packets showing error propagation -->
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-accent)" opacity="0">
+      <animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.48;1" calcMode="linear" path="M 96 64 L 452 64"/>
+      <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.04;0.46;0.5;1" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle class="flow-packet" r="4" fill="var(--diagram-rose)" opacity="0">
+      <animateMotion dur="3.6s" begin="0s" repeatCount="indefinite" keyPoints="0;0;1" keyTimes="0;0.48;1" calcMode="linear" path="M 452 64 L 808 64"/>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.47;0.5;0.96;1" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Step Boxes -->
+    <g transform="translate(26, 44)">
+      <rect width="140" height="40" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <text x="70" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Step 1: Plan</text>
+      <text x="70" y="31" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Decompose request</text>
+    </g>
+    <g transform="translate(204, 44)">
+      <rect width="140" height="40" rx="6" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)" stroke-width="1.2"/>
+      <text x="70" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Step 2: Fetch</text>
+      <text x="70" y="31" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Retrieve context</text>
+    </g>
+    <g transform="translate(382, 44)">
+      <rect width="140" height="40" rx="6" fill="var(--diagram-rose-surface)" stroke="var(--diagram-rose)" stroke-width="2"/>
+      <text x="70" y="17" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-rose-label)" text-anchor="middle">✕ Wrong Output</text>
+      <text x="70" y="31" class="font-sans" font-size="8.5" fill="var(--diagram-text)" text-anchor="middle">No exception thrown</text>
+    </g>
+    <g transform="translate(560, 44)">
+      <rect width="140" height="40" rx="6" fill="var(--diagram-rose-surface)" stroke="var(--diagram-rose-border)" stroke-width="1.4"/>
+      <text x="70" y="17" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-rose-label)" text-anchor="middle">Used as Fact</text>
+      <text x="70" y="31" class="font-sans" font-size="8.5" fill="var(--diagram-text)" text-anchor="middle">Trusted by next agent</text>
+    </g>
+    <g transform="translate(738, 44)">
+      <rect width="140" height="40" rx="6" fill="var(--diagram-rose)" stroke="var(--diagram-rose)" stroke-width="1.4"/>
+      <text x="70" y="17" class="font-sans" font-size="10.5" font-weight="800" fill="var(--badge-rose-text)" text-anchor="middle">Shipped to User</text>
+      <text x="70" y="31" class="font-sans" font-size="8.5" fill="var(--badge-rose-text)" text-anchor="middle">Silent production flaw</text>
+    </g>
+
+    <!-- 4 Failure Multipliers (y=102, h=46; 4 cols w=204, gap=12 -> 26 + 4*204 + 3*12 = 26+816+36=878) -->
+    <g transform="translate(26, 102)">
+      <rect width="204" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="19" class="font-sans" font-size="10" font-weight="800" fill="var(--diagram-rose-label)">Lost Context</text>
+      <text x="12" y="35" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Details drop at each handoff</text>
+    </g>
+    <g transform="translate(242, 102)">
+      <rect width="204" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="19" class="font-sans" font-size="10" font-weight="800" fill="var(--diagram-rose-label)">Cost &amp; Delay</text>
+      <text x="12" y="35" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Each extra agent adds LLM calls</text>
+    </g>
+    <g transform="translate(458, 102)">
+      <rect width="204" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="19" class="font-sans" font-size="10" font-weight="800" fill="var(--diagram-rose-label)">Handoff Loops</text>
+      <text x="12" y="35" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Work bounces with zero progress</text>
+    </g>
+    <g transform="translate(674, 102)">
+      <rect width="204" height="46" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <text x="12" y="19" class="font-sans" font-size="10" font-weight="800" fill="var(--diagram-rose-label)">Excess Access</text>
+      <text x="12" y="35" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Prompt injection widens blast</text>
+    </g>
+
+    <rect width="904" height="162" rx="10" fill="none" stroke="var(--diagram-rose-border)" stroke-width="1.3"/>
+  </g>
+
+  <!-- BOTTOM PANEL: Six Production Reliability Controls -->
+  <g transform="translate(28, 250)" filter="url(#rel-shadow)">
+    <rect width="904" height="168" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 894 0 Q 904 0 904 10 L 904 28 L 0 28 Z" fill="var(--diagram-success-surface)"/>
+    <line x1="0" y1="28" x2="904" y2="28" stroke="var(--diagram-success-border)" stroke-width="1"/>
+    <text x="16" y="18" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-emerald-label)">PRODUCTION HARDENING: SIX CONTROLS THAT MAKE ORCHESTRATION RELIABLE</text>
+
+    <!-- 3x2 grid: col_w=278, gap=15 (x=20, 313, 606 -> 606+278=884); row1 y=40, row2 y=100, h=52 (gap=8) -->
+    <g transform="translate(20, 40)">
+      <rect width="278" height="52" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success-border)" stroke-width="1.1"/>
+      <circle cx="20" cy="26" r="10" fill="var(--diagram-success)"/>
+      <text x="20" y="29.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">1</text>
+      <text x="38" y="21" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Durable State</text>
+      <text x="38" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Checkpoint steps to resume crashes safely</text>
+    </g>
+    <g transform="translate(313, 40)">
+      <rect width="278" height="52" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success-border)" stroke-width="1.1"/>
+      <circle cx="20" cy="26" r="10" fill="var(--diagram-success)"/>
+      <text x="20" y="29.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">2</text>
+      <text x="38" y="21" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Safe Retries</text>
+      <text x="38" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Retry caps, idempotent tools, fallback paths</text>
+    </g>
+    <g transform="translate(606, 40)">
+      <rect width="278" height="52" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-success-border)" stroke-width="1.1"/>
+      <circle cx="20" cy="26" r="10" fill="var(--diagram-success)"/>
+      <text x="20" y="29.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">3</text>
+      <text x="38" y="21" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Distributed Tracing</text>
+      <text x="38" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Record every step, tool call, and token</text>
+    </g>
+    <g transform="translate(20, 100)">
+      <rect width="278" height="52" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.1"/>
+      <circle cx="20" cy="26" r="10" fill="var(--diagram-accent)"/>
+      <text x="20" y="29.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">4</text>
+      <text x="38" y="21" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Least-Privilege Guardrails</text>
+      <text x="38" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Scoped access plus spend and loop caps</text>
+    </g>
+    <g transform="translate(313, 100)">
+      <rect width="278" height="52" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-warning-border)" stroke-width="1.1"/>
+      <circle cx="20" cy="26" r="10" fill="var(--diagram-warning)"/>
+      <text x="20" y="29.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">5</text>
+      <text x="38" y="21" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Human Approval Gates</text>
+      <text x="38" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Sign-off before refunds or outbound writes</text>
+    </g>
+    <g transform="translate(606, 100)">
+      <rect width="278" height="52" rx="7" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.1"/>
+      <circle cx="20" cy="26" r="10" fill="var(--diagram-accent)"/>
+      <text x="20" y="29.5" class="font-mono" font-size="10" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">6</text>
+      <text x="38" y="21" class="font-sans" font-size="10.5" font-weight="800" fill="var(--diagram-title)">Continuous Evals</text>
+      <text x="38" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Verify outputs and tool calls pre/post-release</text>
+    </g>
+
+    <rect width="904" height="168" rx="10" fill="none" stroke="var(--diagram-success-border)" stroke-width="1.3"/>
+  </g>
+</svg>

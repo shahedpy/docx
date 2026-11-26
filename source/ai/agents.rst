@@ -558,9 +558,12 @@ Use multi-agent designs selectively:
   timeouts, and token budgets across the entire agent graph to prevent ping-pong
   handoff cycles.
 
-For cross-service discovery and task exchange between independently operated
-agents, see :ref:`ai-protocol-agent2agent`. For multi-agent retrieval across
-external knowledge sources, see :doc:`agentic_rag`.
+For the complete guide covering all six work-routing topologies (sequential,
+parallel, router, supervisor–worker, hierarchical, peer-to-peer), silent error
+propagation, durable state, spend caps, and orchestration frameworks, see
+:doc:`agent_orchestration`. For cross-service discovery and task exchange between
+independently operated agents, see :ref:`ai-protocol-agent2agent`. For
+multi-agent retrieval across external knowledge sources, see :doc:`agentic_rag`.
 
 .. _ai-agentic-coding:
 
@@ -678,6 +681,8 @@ Related Topics
 * See :ref:`ai-stateless-models` for context-window budgets and conversation
   state management.
 * See :ref:`ai-chatbots-memory` for vector-backed episodic memory retrieval.
+* See :doc:`agent_orchestration` for multi-agent topologies, failure modes,
+  reliability controls, and orchestration frameworks.
 * See :doc:`agent_protocols/index` for AG-UI, Function Calling, MCP, and Agent2Agent
   interfaces.
 * See :doc:`agentic_rag` for iterative retrieval and multi-agent federation.

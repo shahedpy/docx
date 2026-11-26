@@ -1606,13 +1606,14 @@ Every animated SVG must follow these technical requirements:
    beacon circles. Keep packet dot sizes consistent across parallel or
    related flow tracks.
 
-7. Preventing initial (0, 0) packet dot flash on load: When using
-   animateMotion with a start delay (begin > 0s), browsers render the
-   circle at its base coordinates (cx=0, cy=0) during the pre-start delay.
-   Always set opacity="0" on delayed circles and pair with a synchronized
-   SMIL trigger (<set attributeName="opacity" to="1" begin="X.Xs"/>) matching
-   the exact begin time of animateMotion so the dot is 100% invisible before
-   motion starts.
+7. Preventing initial (0, 0) packet dot flash and static corner artifacts: When using
+   animateMotion (both with `begin="0s"` and `begin > 0s`), browsers before the
+   first animation tick—and static SVG rasterizers such as `rsvg-convert`—render
+   the circle at its base coordinates `(0, 0)` inside the parent `<g>` transform.
+   Always set `opacity="0"` on every `<animateMotion>` target circle and reveal it
+   with either a synchronized `<animate attributeName="opacity" values="0;1;1;0" .../>`
+   or `<set attributeName="opacity" to="1" begin="X.Xs"/>` so no stray dot ever
+   appears at a card corner.
 
 8. Layer stacking order: packet streams travel behind nodes (DOM order):
    In SVG DOM order, flow paths and moving packet dots that travel through
@@ -1637,6 +1638,20 @@ Every animated SVG must follow these technical requirements:
       - **Step 3 (2.4s – 3.6s)**: emerges at sender and moves to receiver.
       - **Step 4 (3.6s – 4.8s)**: emerges at receiver and returns to sender to complete the cycle.
     - Only one packet is in flight at any given moment, strictly illustrating the sequential exchange order of the protocol.
+
+11. Exact collinearity between diagonal connectors and `<animateMotion>` paths:
+    In diagonal or radial node graphs (such as parallel fan-out/join, router branches,
+    hierarchical trees, or supervisor-worker diagrams), never draw a visible `<line>`
+    using manually nudged perimeter coordinates (`x1, y1, x2, y2`) while giving
+    `<animateMotion>` a center-to-center `path="M cx1 cy1 L cx2 cy2"`. Even a 2px–5px
+    slope mismatch makes the moving dot visibly drift off the line.
+    - Declare the `<line>` behind solid-filled node shapes in DOM order, starting at the
+      exact source center `(cx1, cy1)` and ending at the mathematically collinear target
+      perimeter point along the center-to-center unit vector:
+      $$x_2 = cx_1 + t \cdot (cx_2 - cx_1), \quad y_2 = cy_1 + t \cdot (cy_2 - cy_1), \quad t = \frac{L - (r_{\text{target}} + 2)}{L}$$
+      where $L = \sqrt{(cx_2 - cx_1)^2 + (cy_2 - cy_1)^2}$.
+    - Use those exact same collinear endpoints (or `M cx1 cy1 L cx2 cy2`) in
+      `<animateMotion>` so the animated dot stays centered on the stroke from start to finish.
 
 ---
 
@@ -1781,6 +1796,12 @@ Common failures include:
   `var(--diagram-success)`, `var(--diagram-warning)`), washing out text in dark mode.
 - Adding animated packet dots (`<animateMotion>`) across chevrons or tabs without an
   underlying visible connector line.
+- Drawing diagonal `<line>` shafts with manually estimated perimeter offsets that
+  are not collinear with center-to-center `<animateMotion>` paths, causing moving
+  dots to drift off the visible line.
+- Omitting `opacity="0"` on `<animateMotion>` circles, leaving static `(0, 0)` stray
+  dots at the top-left corner of `<g transform="...">` cards in static renderers or
+  initial load frames.
 - Placing multi-digit strings (`16-17`, `10-11`) into 9px radius single-character
   circles, causing text to overflow circle rims.
 - Squishing database cylinders into 2D flat pancakes with tiny radii, colliding text
@@ -1991,6 +2012,10 @@ Before finalizing any SVG change, confirm:
 - [ ] Confirmed cards with secondary bottom chips cap body text lines (e.g. max 2 lines) so bottom `<tspan>` maintains $\ge 10\text{px}$ clearance above the chip (zero text-chip collision)
 - [ ] Confirmed moving packet dots strictly follow their motion path
       without detachment or scale displacement
+- [ ] Confirmed diagonal `<line>` shafts and `<animateMotion>` paths are mathematically
+      collinear (never manually nudged perimeter offsets paired with center-to-center motion paths)
+- [ ] Confirmed all `<animateMotion>` circles include `opacity="0"` with SMIL opacity reveal
+      so zero stray `(0, 0)` dots appear at `<g>` corners on load or in static renders
 - [ ] Confirmed animated packet dots follow visible stroke lines only (zero stray dots moving freely over chevrons or tabs)
 - [ ] Confirmed flow lines bisect embedded callout pills and badges through
       their exact vertical center
