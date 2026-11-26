@@ -1,0 +1,507 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Operating System Kernel Architectural Models</title>
+  <desc id="desc">Architectural comparison of the four primary operating system kernel models: Monolithic Kernel, Microkernel, Hybrid Kernel, and Modular Kernel with dynamically loadable kernel modules.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+        --badge-purple-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+        --badge-amber-text: #FFFFFF;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+        --badge-green-text: #FFFFFF;
+
+        --hw-surface: #E2E8F0;
+        --hw-border: #94A3B8;
+        --hw-text: #0F172A;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-surface: #172554;
+          --blue-border: #3B82F6;
+          --blue-accent: #60A5FA;
+          --blue-text: #BFDBFE;
+          --badge-blue-text: #0F172A;
+
+          --purple-surface: #2E1065;
+          --purple-border: #8B5CF6;
+          --purple-accent: #C084FC;
+          --purple-text: #E9D5FF;
+          --badge-purple-text: #0F172A;
+
+          --amber-surface: #451A03;
+          --amber-border: #D97706;
+          --amber-accent: #FBBF24;
+          --amber-text: #FDE68A;
+          --badge-amber-text: #451A03;
+
+          --green-surface: #064E3B;
+          --green-border: #10B981;
+          --green-accent: #34D399;
+          --green-text: #A7F3D0;
+          --badge-green-text: #022C22;
+
+          --hw-surface: #0F172A;
+          --hw-border: #475569;
+          --hw-text: #E2E8F0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-surface: #172554;
+        --blue-border: #3B82F6;
+        --blue-accent: #60A5FA;
+        --blue-text: #BFDBFE;
+        --badge-blue-text: #0F172A;
+
+        --purple-surface: #2E1065;
+        --purple-border: #8B5CF6;
+        --purple-accent: #C084FC;
+        --purple-text: #E9D5FF;
+        --badge-purple-text: #0F172A;
+
+        --amber-surface: #451A03;
+        --amber-border: #D97706;
+        --amber-accent: #FBBF24;
+        --amber-text: #FDE68A;
+        --badge-amber-text: #451A03;
+
+        --green-surface: #064E3B;
+        --green-border: #10B981;
+        --green-accent: #34D399;
+        --green-text: #A7F3D0;
+        --badge-green-text: #022C22;
+
+        --hw-surface: #0F172A;
+        --hw-border: #475569;
+        --hw-text: #E2E8F0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+        --badge-purple-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+        --badge-amber-text: #FFFFFF;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+        --badge-green-text: #FFFFFF;
+
+        --hw-surface: #E2E8F0;
+        --hw-border: #94A3B8;
+        --hw-text: #0F172A;
+      }
+
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -16; }
+      }
+      .anim-dash {
+        stroke-dasharray: 4 4;
+        animation: dashFlow 2.0s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-dash { animation: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--purple-accent, #7C3AED)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--amber-accent, #D97706)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--green-accent, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">KERNEL ARCHITECTURAL MODELS</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">User Space vs. Kernel Space Isolation &amp; Modularity Trade-offs</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Column 1: Monolithic Kernel (x=30, y=58, w=213, h=308) -->
+  <g transform="translate(30, 58)">
+    <rect width="213" height="308" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 205 0 Q 213 0 213 8 L 213 34 L 0 34 Z" fill="var(--blue-surface, #EFF6FF)"/>
+    <line x1="0" y1="34" x2="213" y2="34" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="12" y="15" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)">1. MONOLITHIC KERNEL</text>
+    <text x="12" y="27" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #475569)">All OS services in Ring 0</text>
+
+    <!-- User Space -->
+    <g transform="translate(12, 44)">
+      <rect width="189" height="42" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">User Applications</text>
+      <text x="94.5" y="31" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Shell, Browsers, Daemons (Ring 3)</text>
+      <rect width="189" height="42" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <!-- Connector User -> Kernel -->
+    <line x1="54" y1="86" x2="54" y2="108" stroke="var(--blue-accent, #2563EB)" stroke-width="1.6" class="anim-dash" marker-end="url(#arrow-blue)"/>
+    <text x="64" y="100" font-size="8" font-weight="700" fill="var(--blue-text, #1D4ED8)">Syscall Interface</text>
+
+    <!-- Kernel Space -->
+    <g transform="translate(12, 110)">
+      <rect width="189" height="116" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="94.5" y="16" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">Single Kernel Space (Ring 0)</text>
+
+      <!-- 2x2 internal blocks -->
+      <g transform="translate(9, 24)">
+        <rect width="82" height="28" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="41" y="17.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Scheduler</text>
+        <rect width="82" height="28" rx="4" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(98, 24)">
+        <rect width="82" height="28" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="41" y="17.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Memory Mgmt</text>
+        <rect width="82" height="28" rx="4" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(9, 58)">
+        <rect width="82" height="28" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="41" y="17.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">File System</text>
+        <rect width="82" height="28" rx="4" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(98, 58)">
+        <rect width="82" height="28" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="41" y="17.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Device Drivers</text>
+        <rect width="82" height="28" rx="4" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      </g>
+
+      <text x="94.5" y="103" font-size="7.8" font-weight="600" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">Fast direct calls; low fault isolation</text>
+      <rect width="189" height="116" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Connector Kernel -> Hardware -->
+    <line x1="106.5" y1="226" x2="106.5" y2="236" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.4"/>
+
+    <!-- Hardware -->
+    <g transform="translate(12, 236)">
+      <rect width="189" height="28" rx="4" fill="var(--hw-surface, #E2E8F0)"/>
+      <text x="94.5" y="17.5" font-size="8.5" font-weight="700" fill="var(--hw-text, #0F172A)" text-anchor="middle">Hardware (CPU, RAM, I/O)</text>
+      <rect width="189" height="28" rx="4" fill="none" stroke="var(--hw-border, #94A3B8)" stroke-width="1"/>
+    </g>
+
+    <!-- Example Pill -->
+    <g transform="translate(12, 272)">
+      <rect width="189" height="26" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="16.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Ex: Traditional Unix, Linux</text>
+      <rect width="189" height="26" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="213" height="308" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Column 2: Microkernel (x=259, y=58, w=213, h=308) -->
+  <g transform="translate(259, 58)">
+    <rect width="213" height="308" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 205 0 Q 213 0 213 8 L 213 34 L 0 34 Z" fill="var(--purple-surface, #F5F3FF)"/>
+    <line x1="0" y1="34" x2="213" y2="34" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+    <text x="12" y="15" font-size="10" font-weight="800" fill="var(--purple-text, #6D28D9)">2. MICROKERNEL</text>
+    <text x="12" y="27" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #475569)">Minimal Ring 0; services in Ring 3</text>
+
+    <!-- User Space with Apps + Isolated Services -->
+    <g transform="translate(12, 44)">
+      <rect width="189" height="96" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <g transform="translate(8, 8)">
+        <rect width="173" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="86.5" y="15.5" font-size="9" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">User Applications (Ring 3)</text>
+        <rect width="173" height="24" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      </g>
+
+      <!-- Isolated Services in User Space -->
+      <g transform="translate(8, 42)">
+        <rect width="54" height="30" rx="4" fill="var(--purple-surface, #F5F3FF)"/>
+        <text x="27" y="14" font-size="7.8" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">File</text>
+        <text x="27" y="24" font-size="7.8" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Server</text>
+        <rect width="54" height="30" rx="4" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(67.5, 42)">
+        <rect width="54" height="30" rx="4" fill="var(--purple-surface, #F5F3FF)"/>
+        <text x="27" y="14" font-size="7.8" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Device</text>
+        <text x="27" y="24" font-size="7.8" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Drivers</text>
+        <rect width="54" height="30" rx="4" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(127, 42)">
+        <rect width="54" height="30" rx="4" fill="var(--purple-surface, #F5F3FF)"/>
+        <text x="27" y="14" font-size="7.8" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Net</text>
+        <text x="27" y="24" font-size="7.8" font-weight="700" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Stack</text>
+        <rect width="54" height="30" rx="4" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      </g>
+      <text x="94.5" y="88" font-size="7.5" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Isolated user-space processes</text>
+      <rect width="189" height="96" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <!-- IPC Connector -->
+    <line x1="54" y1="140" x2="54" y2="162" stroke="var(--purple-accent, #7C3AED)" stroke-width="1.6" class="anim-dash" marker-end="url(#arrow-purple)"/>
+    <text x="64" y="154" font-size="8" font-weight="700" fill="var(--purple-text, #6D28D9)">IPC Message Passing</text>
+
+    <!-- Minimal Kernel Space -->
+    <g transform="translate(12, 164)">
+      <rect width="189" height="62" rx="6" fill="var(--purple-surface, #F5F3FF)"/>
+      <text x="94.5" y="15" font-size="8.8" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Microkernel Core (Ring 0)</text>
+      <g transform="translate(8, 23)">
+        <rect width="54" height="22" rx="3" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="27" y="14.5" font-size="7.8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Sched</text>
+        <rect width="54" height="22" rx="3" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(67.5, 23)">
+        <rect width="54" height="22" rx="3" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="27" y="14.5" font-size="7.8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">IPC</text>
+        <rect width="54" height="22" rx="3" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      </g>
+      <g transform="translate(127, 23)">
+        <rect width="54" height="22" rx="3" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="27" y="14.5" font-size="7.8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Basic MM</text>
+        <rect width="54" height="22" rx="3" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+      </g>
+      <text x="94.5" y="56" font-size="7.3" font-weight="600" fill="var(--purple-text, #6D28D9)" text-anchor="middle">High fault isolation; IPC overhead</text>
+      <rect width="189" height="62" rx="6" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1.2"/>
+    </g>
+
+    <line x1="106.5" y1="226" x2="106.5" y2="236" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.4"/>
+
+    <g transform="translate(12, 236)">
+      <rect width="189" height="28" rx="4" fill="var(--hw-surface, #E2E8F0)"/>
+      <text x="94.5" y="17.5" font-size="8.5" font-weight="700" fill="var(--hw-text, #0F172A)" text-anchor="middle">Hardware (CPU, RAM, I/O)</text>
+      <rect width="189" height="28" rx="4" fill="none" stroke="var(--hw-border, #94A3B8)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(12, 272)">
+      <rect width="189" height="26" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="16.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Ex: QNX, MINIX 3, seL4</text>
+      <rect width="189" height="26" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="213" height="308" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Column 3: Hybrid Kernel (x=488, y=58, w=213, h=308) -->
+  <g transform="translate(488, 58)">
+    <rect width="213" height="308" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 205 0 Q 213 0 213 8 L 213 34 L 0 34 Z" fill="var(--amber-surface, #FFFBEB)"/>
+    <line x1="0" y1="34" x2="213" y2="34" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+    <text x="12" y="15" font-size="10" font-weight="800" fill="var(--amber-text, #B45309)">3. HYBRID KERNEL</text>
+    <text x="12" y="27" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #475569)">Performance + selective isolation</text>
+
+    <!-- User Space -->
+    <g transform="translate(12, 44)">
+      <rect width="189" height="58" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="18" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">User Applications</text>
+      <g transform="translate(10, 26)">
+        <rect width="169" height="23" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="84.5" y="15" font-size="7.8" font-weight="600" fill="var(--diagram-text, #1E293B)" text-anchor="middle">User-Mode Subsystems &amp; Servers</text>
+        <rect width="169" height="23" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      </g>
+      <rect width="189" height="58" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <!-- Connector -->
+    <line x1="54" y1="102" x2="54" y2="122" stroke="var(--amber-accent, #D97706)" stroke-width="1.6" class="anim-dash" marker-end="url(#arrow-amber)"/>
+    <text x="64" y="115" font-size="8" font-weight="700" fill="var(--amber-text, #B45309)">Syscall + Fast IPC</text>
+
+    <!-- Kernel Space -->
+    <g transform="translate(12, 124)">
+      <rect width="189" height="102" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="94.5" y="16" font-size="9" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Hybrid Kernel (Ring 0)</text>
+
+      <g transform="translate(9, 24)">
+        <rect width="82" height="54" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="41" y="18" font-size="8.2" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Core OS</text>
+        <text x="41" y="32" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Sched, IPC,</text>
+        <text x="41" y="43" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Memory</text>
+        <rect width="82" height="54" rx="4" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+      </g>
+
+      <g transform="translate(98, 24)">
+        <rect width="82" height="54" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="41" y="18" font-size="8.2" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">In-Kernel</text>
+        <text x="41" y="32" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">VFS, Net,</text>
+        <text x="41" y="43" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Key Drivers</text>
+        <rect width="82" height="54" rx="4" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+      </g>
+
+      <text x="94.5" y="93" font-size="7.5" font-weight="600" fill="var(--amber-text, #B45309)" text-anchor="middle">Modular boundaries inside Ring 0</text>
+      <rect width="189" height="102" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1.2"/>
+    </g>
+
+    <line x1="106.5" y1="226" x2="106.5" y2="236" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.4"/>
+
+    <g transform="translate(12, 236)">
+      <rect width="189" height="28" rx="4" fill="var(--hw-surface, #E2E8F0)"/>
+      <text x="94.5" y="17.5" font-size="8.5" font-weight="700" fill="var(--hw-text, #0F172A)" text-anchor="middle">Hardware (CPU, RAM, I/O)</text>
+      <rect width="189" height="28" rx="4" fill="none" stroke="var(--hw-border, #94A3B8)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(12, 272)">
+      <rect width="189" height="26" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="16.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Ex: Windows NT, macOS XNU</text>
+      <rect width="189" height="26" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="213" height="308" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Column 4: Modular Kernel (x=717, y=58, w=213, h=308) -->
+  <g transform="translate(717, 58)">
+    <rect width="213" height="308" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 205 0 Q 213 0 213 8 L 213 34 L 0 34 Z" fill="var(--green-surface, #ECFDF5)"/>
+    <line x1="0" y1="34" x2="213" y2="34" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+    <text x="12" y="15" font-size="10" font-weight="800" fill="var(--green-text, #047857)">4. MODULAR KERNEL</text>
+    <text x="12" y="27" font-size="8.5" font-weight="600" fill="var(--diagram-text-muted, #475569)">Dynamic loadable modules (LKM)</text>
+
+    <!-- User Space -->
+    <g transform="translate(12, 44)">
+      <rect width="189" height="44" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="17" font-size="9.5" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">User Space Tools</text>
+      <text x="94.5" y="32" font-size="8" class="mono" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">modprobe / insmod (.ko)</text>
+      <rect width="189" height="44" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <!-- Dynamic Load Connector -->
+    <line x1="54" y1="88" x2="54" y2="122" stroke="var(--green-accent, #059669)" stroke-width="1.6" class="anim-dash" marker-end="url(#arrow-green)"/>
+    <g transform="translate(66, 94)">
+      <rect width="135" height="22" rx="4" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="67.5" y="14.5" font-size="7.8" font-weight="700" fill="var(--green-text, #047857)" text-anchor="middle">Load / Unload at Runtime</text>
+      <rect width="135" height="22" rx="4" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+    </g>
+
+    <!-- Modular Kernel Space -->
+    <g transform="translate(12, 124)">
+      <rect width="189" height="102" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="94.5" y="16" font-size="9" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Core Monolithic Kernel</text>
+
+      <g transform="translate(9, 24)">
+        <rect width="171" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="85.5" y="16.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Core: Scheduler, MM, Syscalls</text>
+        <rect width="171" height="26" rx="4" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+      </g>
+
+      <g transform="translate(9, 56)">
+        <rect width="171" height="28" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+        <text x="85.5" y="13" font-size="7.8" font-weight="700" fill="var(--green-text, #047857)" text-anchor="middle">+ Dynamic Modules (LKM)</text>
+        <text x="85.5" y="23" font-size="7.2" class="mono" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">ext4.ko, nvme.ko, netfilter.ko</text>
+        <rect width="171" height="28" rx="4" fill="none" stroke="var(--green-accent, #059669)" stroke-width="1.2" stroke-dasharray="3 2"/>
+      </g>
+
+      <text x="94.5" y="96" font-size="7.5" font-weight="600" fill="var(--green-text, #047857)" text-anchor="middle">Extensible without full kernel rebuild</text>
+      <rect width="189" height="102" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.2"/>
+    </g>
+
+    <line x1="106.5" y1="226" x2="106.5" y2="236" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.4"/>
+
+    <g transform="translate(12, 236)">
+      <rect width="189" height="28" rx="4" fill="var(--hw-surface, #E2E8F0)"/>
+      <text x="94.5" y="17.5" font-size="8.5" font-weight="700" fill="var(--hw-text, #0F172A)" text-anchor="middle">Hardware (CPU, RAM, I/O)</text>
+      <rect width="189" height="28" rx="4" fill="none" stroke="var(--hw-border, #94A3B8)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(12, 272)">
+      <rect width="189" height="26" rx="4" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="94.5" y="16.5" font-size="8" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Ex: Modern Linux (LKM), FreeBSD</text>
+      <rect width="189" height="26" rx="4" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="213" height="308" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Principle Banner (x=30, y=378, w=900, h=46) -->
+  <g transform="translate(30, 378)">
+    <rect width="900" height="46" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <rect x="12" y="11" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="26.5" font-size="9.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">DESIGN TRADE-OFF</text>
+    <text x="162" y="19" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)">
+      <tspan x="162" dy="0">• Monolithic &amp; Modular kernels optimize speed via direct Ring 0 calls; Microkernels isolate faults in User Space.</tspan>
+      <tspan x="162" dy="14">• Modern Linux is monolithic at its core while supporting dynamically loadable kernel modules (LKMs) at runtime.</tspan>
+    </text>
+    <rect width="900" height="46" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

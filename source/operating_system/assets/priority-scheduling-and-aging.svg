@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 416" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Priority Scheduling Mechanics, Starvation Risk, and Aging Mitigation</title>
+  <desc id="desc">Architectural diagram showing priority queue dispatch and preemption on the left, contrasted with low-priority starvation and dynamic priority aging mitigation on the right.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --pri-bg: #EFF6FF;
+        --pri-border: #93C5FD;
+        --pri-text: #1D4ED8;
+        --pri-accent: #2563EB;
+        --badge-pri-text: #FFFFFF;
+
+        --high-bg: #F5F3FF;
+        --high-border: #8B5CF6;
+        --high-text: #6D28D9;
+
+        --warn-bg: #FFF1F2;
+        --warn-border: #FB7185;
+        --warn-text: #BE123C;
+
+        --aging-bg: #ECFDF5;
+        --aging-border: #10B981;
+        --aging-text: #047857;
+        --aging-accent: #059669;
+        --badge-aging-text: #FFFFFF;
+
+        --cpu-bg: #0F172A;
+        --cpu-border: #334155;
+        --cpu-accent: #38BDF8;
+        --cpu-text: #F8FAFC;
+
+        --edge-flow: #2563EB;
+        --edge-aging: #059669;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --pri-bg: #172554;
+          --pri-border: #3B82F6;
+          --pri-text: #BFDBFE;
+          --pri-accent: #60A5FA;
+          --badge-pri-text: #0F172A;
+
+          --high-bg: #2E1065;
+          --high-border: #C084FC;
+          --high-text: #E9D5FF;
+
+          --warn-bg: #4C0519;
+          --warn-border: #FB7185;
+          --warn-text: #FECDD3;
+
+          --aging-bg: #064E3B;
+          --aging-border: #34D399;
+          --aging-text: #A7F3D0;
+          --aging-accent: #34D399;
+          --badge-aging-text: #022C22;
+
+          --cpu-bg: #020617;
+          --cpu-border: #475569;
+          --cpu-accent: #38BDF8;
+          --cpu-text: #F8FAFC;
+
+          --edge-flow: #60A5FA;
+          --edge-aging: #34D399;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --pri-bg: #172554;
+        --pri-border: #3B82F6;
+        --pri-text: #BFDBFE;
+        --pri-accent: #60A5FA;
+        --badge-pri-text: #0F172A;
+
+        --high-bg: #2E1065;
+        --high-border: #C084FC;
+        --high-text: #E9D5FF;
+
+        --warn-bg: #4C0519;
+        --warn-border: #FB7185;
+        --warn-text: #FECDD3;
+
+        --aging-bg: #064E3B;
+        --aging-border: #34D399;
+        --aging-text: #A7F3D0;
+        --aging-accent: #34D399;
+        --badge-aging-text: #022C22;
+
+        --cpu-bg: #020617;
+        --cpu-border: #475569;
+        --cpu-accent: #38BDF8;
+        --cpu-text: #F8FAFC;
+
+        --edge-flow: #60A5FA;
+        --edge-aging: #34D399;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --pri-bg: #EFF6FF;
+        --pri-border: #93C5FD;
+        --pri-text: #1D4ED8;
+        --pri-accent: #2563EB;
+        --badge-pri-text: #FFFFFF;
+
+        --high-bg: #F5F3FF;
+        --high-border: #8B5CF6;
+        --high-text: #6D28D9;
+
+        --warn-bg: #FFF1F2;
+        --warn-border: #FB7185;
+        --warn-text: #BE123C;
+
+        --aging-bg: #ECFDF5;
+        --aging-border: #10B981;
+        --aging-text: #047857;
+        --aging-accent: #059669;
+        --badge-aging-text: #FFFFFF;
+
+        --cpu-bg: #0F172A;
+        --cpu-border: #334155;
+        --cpu-accent: #38BDF8;
+        --cpu-text: #F8FAFC;
+
+        --edge-flow: #2563EB;
+        --edge-aging: #059669;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-flow, #2563EB)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--edge-aging, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="416" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="416" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">PRIORITY SCHEDULING, STARVATION &amp; AGING MITIGATION</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Priority-Ordered Dispatch &amp; Dynamic Wait-Time Escalation</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Panel: Priority Queue & Preemption Modes (x=30, y=58, w=450, h=288) -->
+  <g transform="translate(30, 58)">
+    <rect width="450" height="288" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 442 0 Q 450 0 450 8 L 450 28 L 0 28 Z" fill="var(--pri-bg, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="450" y2="28" stroke="var(--pri-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--pri-text, #1D4ED8)">PRIORITY QUEUE DISPATCH (LOWER NUMBER = HIGHER)</text>
+
+    <!-- Connector Queue -> CPU -->
+    <line x1="236" y1="108" x2="294" y2="108" stroke="var(--edge-flow, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="265" y="96" font-size="8.5" font-weight="700" fill="var(--edge-flow, #2563EB)" text-anchor="middle">Highest</text>
+
+    <circle class="flow-packet" r="4" fill="var(--edge-flow, #2563EB)" opacity="0">
+      <animateMotion dur="2.2s" repeatCount="indefinite" path="M 236 108 L 294 108"/>
+      <animate attributeName="opacity" dur="2.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.1;0.85;1"/>
+    </circle>
+
+    <!-- Priority Queue List (x=16, y=42, w=220, h=132) -->
+    <g transform="translate(16, 42)">
+      <rect width="220" height="132" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="110" y="18" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Priority Min-Heap Ready Queue</text>
+
+      <rect x="12" y="28" width="196" height="28" rx="5" fill="var(--high-bg, #F5F3FF)" stroke="var(--high-border, #8B5CF6)" stroke-width="1.2"/>
+      <text x="22" y="46" font-size="9" font-weight="800" fill="var(--high-text, #6D28D9)">P2 (Pri: 1 — Urgent)</text>
+      <text x="198" y="46" font-size="8" font-weight="700" fill="var(--high-text, #6D28D9)" text-anchor="end">NEXT</text>
+
+      <rect x="12" y="62" width="196" height="28" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="22" y="80" font-size="9" font-weight="700" fill="var(--diagram-text, #1E293B)">P4 (Pri: 3 — Normal)</text>
+
+      <rect x="12" y="96" width="196" height="28" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="22" y="114" font-size="9" font-weight="700" fill="var(--diagram-text-muted, #475569)">P1 (Pri: 9 — Background)</text>
+    </g>
+
+    <!-- CPU Core (x=294, y=64, w=140, h=88) -->
+    <g transform="translate(294, 64)">
+      <rect width="140" height="88" rx="8" fill="var(--cpu-bg, #0F172A)" stroke="var(--cpu-border, #334155)" stroke-width="1.5"/>
+      <text x="70" y="26" font-size="11" font-weight="800" fill="var(--cpu-accent, #38BDF8)" text-anchor="middle">CPU CORE</text>
+      <text x="70" y="48" font-size="9.5" font-weight="700" fill="var(--cpu-text, #F8FAFC)" text-anchor="middle">Running P2 (Pri 1)</text>
+      <text x="70" y="66" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Highest priority active</text>
+    </g>
+
+    <!-- Two Mode Cards below (y=190, h=82) -->
+    <g transform="translate(16, 190)">
+      <rect width="204" height="82" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="12" y="20" font-size="9.5" font-weight="800" fill="var(--diagram-title, #0F172A)">Non-Preemptive Mode</text>
+      <text x="12" y="38" font-size="8.5" fill="var(--diagram-text-muted, #475569)">
+        <tspan x="12" dy="0">Higher-priority arrival waits at</tspan>
+        <tspan x="12" dy="13">head of queue until active task</tspan>
+        <tspan x="12" dy="13">blocks or completes its burst.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(230, 190)">
+      <rect width="204" height="82" rx="6" fill="var(--pri-bg, #EFF6FF)" stroke="var(--pri-border, #93C5FD)" stroke-width="1"/>
+      <text x="12" y="20" font-size="9.5" font-weight="800" fill="var(--pri-text, #1D4ED8)">Preemptive Mode</text>
+      <text x="12" y="38" font-size="8.5" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">Arriving task with strictly higher</tspan>
+        <tspan x="12" dy="13">priority immediately preempts</tspan>
+        <tspan x="12" dy="13">the lower-priority running task.</tspan>
+      </text>
+    </g>
+
+    <rect width="450" height="288" rx="8" fill="none" stroke="var(--pri-border, #93C5FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Panel: Starvation vs Aging (x=500, y=58, w=430, h=288) -->
+  <g transform="translate(500, 58)">
+    <rect width="430" height="288" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 422 0 Q 430 0 430 8 L 430 28 L 0 28 Z" fill="var(--aging-bg, #ECFDF5)"/>
+    <line x1="0" y1="28" x2="430" y2="28" stroke="var(--aging-border, #10B981)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--aging-text, #047857)">STARVATION HAZARD VS. AGING SOLUTION</text>
+
+    <!-- Top Card: Starvation (x=16, y=42, w=398, h=96) -->
+    <g transform="translate(16, 42)">
+      <rect width="398" height="96" rx="6" fill="var(--warn-bg, #FFF1F2)" stroke="var(--warn-border, #FB7185)" stroke-width="1.2"/>
+      <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--warn-text, #BE123C)">PROBLEM: STARVATION (INDEFINITE POSTPONEMENT)</text>
+      <text x="14" y="38" font-size="8.8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="14" dy="0">• Continuous stream of high-priority tasks (Pri 1–3) keeps preempting</tspan>
+        <tspan x="14" dy="14">  or bypassing low-priority background job P1 (Pri 9).</tspan>
+        <tspan x="14" dy="16" font-weight="700" fill="var(--warn-text, #BE123C)">• Result: P1 remains stuck in Ready Queue indefinitely.</tspan>
+      </text>
+    </g>
+
+    <!-- Bottom Card: Aging (x=16, y=152, w=398, h=122) -->
+    <g transform="translate(16, 152)">
+      <rect width="398" height="122" rx="6" fill="var(--aging-bg, #ECFDF5)" stroke="var(--aging-border, #10B981)" stroke-width="1.2"/>
+      <text x="14" y="20" font-size="9.5" font-weight="800" fill="var(--aging-text, #047857)">SOLUTION: DYNAMIC PRIORITY AGING</text>
+      <text x="14" y="38" font-size="8.8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="14" dy="0">• Kernel periodically boosts priority of waiting processes over time.</tspan>
+      </text>
+
+      <!-- Step progression boxes inside Aging card -->
+      <line x1="116" y1="80" x2="146" y2="80" stroke="var(--edge-aging, #059669)" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+      <line x1="248" y1="80" x2="278" y2="80" stroke="var(--edge-aging, #059669)" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+      <rect x="14" y="56" width="102" height="48" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--aging-border, #10B981)" stroke-width="1"/>
+      <text x="65" y="75" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)" text-anchor="middle">t = 0 ms</text>
+      <text x="65" y="91" font-size="8.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">P1 Pri = 9</text>
+
+      <rect x="146" y="56" width="102" height="48" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--aging-border, #10B981)" stroke-width="1"/>
+      <text x="197" y="75" font-size="8.5" font-weight="750" fill="var(--diagram-title, #0F172A)" text-anchor="middle">t = +40 ms</text>
+      <text x="197" y="91" font-size="8.5" fill="var(--aging-text, #047857)" text-anchor="middle">P1 Pri = 5</text>
+
+      <rect x="278" y="56" width="106" height="48" rx="5" fill="var(--aging-accent, #059669)"/>
+      <text x="331" y="75" font-size="8.5" font-weight="800" fill="var(--badge-aging-text, #FFFFFF)" text-anchor="middle">t = +80 ms</text>
+      <text x="331" y="91" font-size="8.5" font-weight="700" fill="var(--badge-aging-text, #FFFFFF)" text-anchor="middle">Pri = 1 (Runs!)</text>
+    </g>
+
+    <rect width="430" height="288" rx="8" fill="none" stroke="var(--aging-border, #10B981)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=358, w=900, h=44) -->
+  <g transform="translate(30, 358)">
+    <rect width="900" height="44" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="10" width="136" height="24" rx="4" fill="var(--pri-accent, #2563EB)"/>
+    <text x="80" y="25.5" font-size="9.5" font-weight="800" fill="var(--badge-pri-text, #FFFFFF)" text-anchor="middle">PRIORITY INVERSION</text>
+    <text x="162" y="18.5" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)">
+      <tspan x="162" dy="0">• If a low-priority task holds a mutex needed by a high-priority task, medium-priority tasks can block both.</tspan>
+      <tspan x="162" dy="14">• Production RTOS kernels fix this via Priority Inheritance: temporarily elevating the lock holder's priority.</tspan>
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Round Robin (RR) CPU Scheduling Mechanics and Time Quantum Trade-offs</title>
+  <desc id="desc">Diagram showing Round Robin preemptive scheduling with a circular FIFO ready queue, CPU execution for a fixed time quantum q, timer interrupt preemption returning unfinished processes to the tail of the queue, and the performance trade-offs of small versus large time quanta.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+
+        --rose-surface: #FFF1F2;
+        --rose-border: #FDA4AF;
+        --rose-accent: #E11D48;
+        --rose-text: #BE123C;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-surface: #172554;
+          --blue-border: #3B82F6;
+          --blue-accent: #60A5FA;
+          --blue-text: #BFDBFE;
+          --badge-blue-text: #0F172A;
+
+          --amber-surface: #451A03;
+          --amber-border: #D97706;
+          --amber-accent: #FBBF24;
+          --amber-text: #FDE68A;
+
+          --green-surface: #064E3B;
+          --green-border: #10B981;
+          --green-accent: #34D399;
+          --green-text: #A7F3D0;
+
+          --rose-surface: #4C0519;
+          --rose-border: #FB7185;
+          --rose-accent: #FB7185;
+          --rose-text: #FECDD3;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-surface: #172554;
+        --blue-border: #3B82F6;
+        --blue-accent: #60A5FA;
+        --blue-text: #BFDBFE;
+        --badge-blue-text: #0F172A;
+
+        --amber-surface: #451A03;
+        --amber-border: #D97706;
+        --amber-accent: #FBBF24;
+        --amber-text: #FDE68A;
+
+        --green-surface: #064E3B;
+        --green-border: #10B981;
+        --green-accent: #34D399;
+        --green-text: #A7F3D0;
+
+        --rose-surface: #4C0519;
+        --rose-border: #FB7185;
+        --rose-accent: #FB7185;
+        --rose-text: #FECDD3;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+
+        --rose-surface: #FFF1F2;
+        --rose-border: #FDA4AF;
+        --rose-accent: #E11D48;
+        --rose-text: #BE123C;
+      }
+
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -16; }
+      }
+      .anim-flow {
+        stroke-dasharray: 5 3;
+        animation: dashFlow 2.0s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-flow { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--amber-accent, #D97706)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--green-accent, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="399" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">ROUND ROBIN (RR) SCHEDULING MECHANICS</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Circular FIFO Ready Queue, Time Quantum (q) &amp; Timer Preemption</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Panel: Circular Queue & Dispatch Loop (x=30, y=56, w=580, h=280) -->
+  <g transform="translate(30, 56)">
+    <rect width="580" height="280" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 572 0 Q 580 0 580 8 L 580 28 L 0 28 Z" fill="var(--blue-surface, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="580" y2="28" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)">PREEMPTIVE TIME-SLICING WORKFLOW</text>
+
+    <!-- Connectors (drawn BEFORE boxes) -->
+    <!-- Ready Queue (222, 92) -> CPU (276, 92) -->
+    <line x1="222" y1="92" x2="276" y2="92" stroke="var(--blue-accent, #2563EB)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-blue)"/>
+    <!-- CPU (406, 92) -> Check (450, 92) -->
+    <line x1="406" y1="92" x2="450" y2="92" stroke="var(--blue-accent, #2563EB)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-blue)"/>
+    <!-- Check bottom (506, 130) -> Finished (506, 178) -->
+    <line x1="506" y1="130" x2="506" y2="178" stroke="var(--green-accent, #059669)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-green)"/>
+    <!-- Preemption Return Loop: CPU bottom (341, 134) -> down to y=218 -> left to Queue bottom (121, 134) -->
+    <path d="M 341 134 L 341 218 Q 341 224 335 224 L 127 224 Q 121 224 121 218 L 121 134" fill="none" stroke="var(--amber-accent, #D97706)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-amber)"/>
+
+    <!-- Animated Packet -->
+    <circle r="4" fill="var(--amber-accent, #D97706)" opacity="0" class="flow-packet">
+      <animateMotion dur="3.8s" repeatCount="indefinite" path="M 121 92 L 341 92 L 341 224 L 121 224 L 121 92"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.94;1" dur="3.8s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Ready Queue Box (x=20, y=50, w=202, h=84) -->
+    <g transform="translate(20, 50)">
+      <rect width="202" height="84" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="101" y="17" font-size="8.8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Circular Ready Queue (FIFO)</text>
+      <!-- 3 queue slots -->
+      <rect x="14" y="26" width="54" height="32" rx="4" fill="var(--amber-surface, #FFFBEB)" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+      <text x="41" y="45.5" font-size="9.5" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">P3</text>
+      <rect x="74" y="26" width="54" height="32" rx="4" fill="var(--green-surface, #ECFDF5)" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+      <text x="101" y="45.5" font-size="9.5" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">P2</text>
+      <rect x="134" y="26" width="54" height="32" rx="4" fill="var(--blue-surface, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="161" y="45.5" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">P1</text>
+      <text x="41" y="73" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Tail</text>
+      <text x="161" y="73" font-size="7.5" font-weight="700" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">Head →</text>
+      <rect width="202" height="84" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- CPU Core Box (x=276, y=50, w=130, h=84) -->
+    <g transform="translate(276, 50)">
+      <rect width="130" height="84" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="65" y="20" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">CPU Core</text>
+      <rect x="14" y="29" width="102" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+      <text x="65" y="44.5" font-size="8.2" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">Run ≤ q units</text>
+      <text x="65" y="70" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Hardware timer active</text>
+      <rect width="130" height="84" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.4"/>
+    </g>
+
+    <!-- Decision Box (x=450, y=54, w=112, h=76) -->
+    <g transform="translate(450, 54)">
+      <rect width="112" height="76" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="56" y="22" font-size="8.8" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Burst Left?</text>
+      <text x="56" y="40" font-size="7.8" font-weight="700" fill="var(--green-text, #047857)" text-anchor="middle">Rem = 0 → Exit</text>
+      <text x="56" y="55" font-size="7.8" font-weight="700" fill="var(--amber-text, #B45309)" text-anchor="middle">Rem &gt; 0 → Tail</text>
+      <rect width="112" height="76" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Terminated Box (x=450, y=178, w=112, h=48) -->
+    <g transform="translate(450, 178)">
+      <rect width="112" height="48" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="56" y="21" font-size="9" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Terminated</text>
+      <text x="56" y="36" font-size="7.5" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Removed from queue</text>
+      <rect width="112" height="48" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Pill on Preemption Return Loop bisected at y=224 -->
+    <g transform="translate(134, 211)">
+      <rect width="194" height="26" rx="5" fill="var(--amber-surface, #FFFBEB)" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+      <text x="97" y="12" font-size="8" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Timer Interrupt (after q)</text>
+      <text x="97" y="22" font-size="7.2" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Preempt &amp; append to queue tail</text>
+    </g>
+
+    <!-- Finished label pill on green vertical arrow -->
+    <g transform="translate(468, 144)">
+      <rect width="76" height="18" rx="4" fill="var(--green-surface, #ECFDF5)" stroke="var(--green-border, #6EE7B7)" stroke-width="1"/>
+      <text x="38" y="12" font-size="7.5" font-weight="750" fill="var(--green-text, #047857)" text-anchor="middle">Completed</text>
+    </g>
+
+    <rect width="580" height="280" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Right Panel: Time Quantum Trade-offs (x=626, y=56, w=304, h=280) -->
+  <g transform="translate(626, 56)">
+    <rect width="304" height="280" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 296 0 Q 304 0 304 8 L 304 28 L 0 28 Z" fill="var(--amber-surface, #FFFBEB)"/>
+    <line x1="0" y1="28" x2="304" y2="28" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--amber-text, #B45309)">TIME QUANTUM (q) SIZING GUIDE</text>
+
+    <!-- Card 1: Too Small (y=40, h=70) -->
+    <g transform="translate(14, 40)">
+      <rect width="276" height="70" rx="6" fill="var(--rose-surface, #FFF1F2)"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--rose-text, #BE123C)">Too Small (e.g., q = 1 ms)</text>
+      <text x="12" y="34" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">• Causes excessive context switches.</tspan>
+        <tspan x="12" dy="13">• Overhead lowers CPU efficiency.</tspan>
+      </text>
+      <rect width="276" height="70" rx="6" fill="none" stroke="var(--rose-border, #FDA4AF)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 2: Too Large (y=120, h=70) -->
+    <g transform="translate(14, 120)">
+      <rect width="276" height="70" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--amber-text, #B45309)">Too Large (q ≥ max burst time)</text>
+      <text x="12" y="34" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">• Processes finish before timer fires.</tspan>
+        <tspan x="12" dy="13">• Degrades to non-preemptive FCFS.</tspan>
+      </text>
+      <rect width="276" height="70" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+    </g>
+
+    <!-- Card 3: Moderate (y=200, h=68) -->
+    <g transform="translate(14, 200)">
+      <rect width="276" height="68" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--green-text, #047857)">Moderate q (typically 10–100 ms)</text>
+      <text x="12" y="34" font-size="8" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0">• Balances fast interactive response</tspan>
+        <tspan x="12" dy="13">  with low context-switch overhead.</tspan>
+      </text>
+      <rect width="276" height="68" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.2"/>
+    </g>
+
+    <rect width="304" height="280" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=346, w=900, h=42) -->
+  <g transform="translate(30, 346)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="24.5" font-size="9.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">FAIRNESS GUARANTEE</text>
+    <text x="162" y="17.5" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)">
+      <tspan x="162" dy="0">• Every ready process receives at most one time quantum (q) per turn, preventing CPU monopolization.</tspan>
+      <tspan x="162" dy="14">• With n ready processes, each waits at most (n − 1) × q time units before its next CPU slice (zero starvation).</tspan>
+    </text>
+    <rect width="900" height="42" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

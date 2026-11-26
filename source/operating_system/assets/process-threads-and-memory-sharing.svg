@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Threads and Multithreading Memory Sharing Architecture</title>
+  <desc id="desc">Architectural diagram showing multiple threads (T1, T2, T3) inside a single operating system process sharing Code, Data, Heap, and Open Files while maintaining private Program Counters, CPU Registers, and Stacks, alongside multithreading benefits and a web browser example.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --shared-bg: #FFFBEB;
+        --shared-border: #F59E0B;
+        --shared-text: #B45309;
+
+        --thread-bg: #F5F3FF;
+        --thread-border: #8B5CF6;
+        --thread-text: #6D28D9;
+        --thread-accent: #7C3AED;
+        --badge-thread-text: #FFFFFF;
+
+        --info-bg: #EFF6FF;
+        --info-border: #93C5FD;
+        --info-text: #1D4ED8;
+        --info-accent: #2563EB;
+        --badge-info-text: #FFFFFF;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --shared-bg: #451A03;
+          --shared-border: #FBBF24;
+          --shared-text: #FDE68A;
+
+          --thread-bg: #2E1065;
+          --thread-border: #A78BFA;
+          --thread-text: #E9D5FF;
+          --thread-accent: #C084FC;
+          --badge-thread-text: #2E1065;
+
+          --info-bg: #172554;
+          --info-border: #3B82F6;
+          --info-text: #BFDBFE;
+          --info-accent: #60A5FA;
+          --badge-info-text: #0F172A;
+
+          --green-bg: #064E3B;
+          --green-border: #34D399;
+          --green-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --shared-bg: #451A03;
+        --shared-border: #FBBF24;
+        --shared-text: #FDE68A;
+
+        --thread-bg: #2E1065;
+        --thread-border: #A78BFA;
+        --thread-text: #E9D5FF;
+        --thread-accent: #C084FC;
+        --badge-thread-text: #2E1065;
+
+        --info-bg: #172554;
+        --info-border: #3B82F6;
+        --info-text: #BFDBFE;
+        --info-accent: #60A5FA;
+        --badge-info-text: #0F172A;
+
+        --green-bg: #064E3B;
+        --green-border: #34D399;
+        --green-text: #A7F3D0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --shared-bg: #FFFBEB;
+        --shared-border: #F59E0B;
+        --shared-text: #B45309;
+
+        --thread-bg: #F5F3FF;
+        --thread-border: #8B5CF6;
+        --thread-text: #6D28D9;
+        --thread-accent: #7C3AED;
+        --badge-thread-text: #FFFFFF;
+
+        --info-bg: #EFF6FF;
+        --info-border: #93C5FD;
+        --info-text: #1D4ED8;
+        --info-accent: #2563EB;
+        --badge-info-text: #FFFFFF;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--thread-border, #8B5CF6)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="430" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="429" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">THREADS &amp; MULTITHREADING ARCHITECTURE</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Shared Address Space vs. Private Per-Thread Execution State</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Left Panel: Process with Multiple Threads (x=30, y=58, w=560, h=304) -->
+  <g transform="translate(30, 58)">
+    <rect width="560" height="304" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 552 0 Q 560 0 560 8 L 560 28 L 0 28 Z" fill="var(--thread-bg, #F5F3FF)"/>
+    <line x1="0" y1="28" x2="560" y2="28" stroke="var(--thread-border, #8B5CF6)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--thread-text, #6D28D9)">PROCESS (PID: 101) — SHARED VS. PRIVATE STATE</text>
+
+    <!-- Shared Memory Strip (x=16, y=38, w=528, h=86) -->
+    <g transform="translate(16, 38)">
+      <rect width="528" height="86" rx="6" fill="var(--shared-bg, #FFFBEB)" stroke="var(--shared-border, #F59E0B)" stroke-width="1.2"/>
+      <text x="264" y="17" font-size="8.8" font-weight="800" fill="var(--shared-text, #B45309)" text-anchor="middle">SHARED ACROSS ALL THREADS IN PROCESS</text>
+
+      <g transform="translate(12, 24)">
+        <rect width="120" height="50" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--shared-border, #F59E0B)" stroke-width="1"/>
+        <text x="60" y="22" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Code (Text)</text>
+        <text x="60" y="38" font-size="7.8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Instructions</text>
+      </g>
+      <g transform="translate(140, 24)">
+        <rect width="120" height="50" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--shared-border, #F59E0B)" stroke-width="1"/>
+        <text x="60" y="22" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Data Section</text>
+        <text x="60" y="38" font-size="7.8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Globals &amp; Static</text>
+      </g>
+      <g transform="translate(268, 24)">
+        <rect width="120" height="50" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--shared-border, #F59E0B)" stroke-width="1"/>
+        <text x="60" y="22" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">Heap</text>
+        <text x="60" y="38" font-size="7.8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Dynamic Memory</text>
+      </g>
+      <g transform="translate(396, 24)">
+        <rect width="120" height="50" rx="5" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--shared-border, #F59E0B)" stroke-width="1"/>
+        <text x="60" y="22" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)" text-anchor="middle">OS Resources</text>
+        <text x="60" y="38" font-size="7.8" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Files &amp; Sockets</text>
+      </g>
+    </g>
+
+    <!-- Orthogonal Branching Connectors from Shared (y=124) to Threads (y=154) -->
+    <path d="M 282 124 L 282 138 L 106 138 Q 100 138 100 144 L 100 154" fill="none" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+    <line x1="282" y1="124" x2="282" y2="154" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+    <path d="M 282 124 L 282 138 L 458 138 Q 464 138 464 144 L 464 154" fill="none" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+
+    <!-- Thread T1 (x=18, y=154, w=164, h=136) -->
+    <g transform="translate(18, 154)">
+      <rect width="164" height="136" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.2"/>
+      <path d="M 0 6 Q 0 0 6 0 L 158 0 Q 164 0 164 6 L 164 26 L 0 26 Z" fill="var(--thread-accent, #7C3AED)"/>
+      <text x="82" y="16.5" font-size="9" font-weight="800" fill="var(--badge-thread-text, #FFFFFF)" text-anchor="middle">Thread T1 (TID: 201)</text>
+      <rect x="12" y="34" width="140" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="50.5" font-size="8.3" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Program Counter (PC)</text>
+      <rect x="12" y="66" width="140" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="82.5" font-size="8.3" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">CPU Registers (T1)</text>
+      <rect x="12" y="98" width="140" height="26" rx="4" fill="var(--thread-bg, #F5F3FF)" stroke="var(--thread-border, #8B5CF6)" stroke-width="1"/>
+      <text x="82" y="114.5" font-size="8.3" font-weight="750" fill="var(--thread-text, #6D28D9)" text-anchor="middle">Private Stack (T1)</text>
+    </g>
+
+    <!-- Thread T2 (x=200, y=154, w=164, h=136) -->
+    <g transform="translate(200, 154)">
+      <rect width="164" height="136" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.2"/>
+      <path d="M 0 6 Q 0 0 6 0 L 158 0 Q 164 0 164 6 L 164 26 L 0 26 Z" fill="var(--thread-accent, #7C3AED)"/>
+      <text x="82" y="16.5" font-size="9" font-weight="800" fill="var(--badge-thread-text, #FFFFFF)" text-anchor="middle">Thread T2 (TID: 202)</text>
+      <rect x="12" y="34" width="140" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="50.5" font-size="8.3" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Program Counter (PC)</text>
+      <rect x="12" y="66" width="140" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="82.5" font-size="8.3" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">CPU Registers (T2)</text>
+      <rect x="12" y="98" width="140" height="26" rx="4" fill="var(--thread-bg, #F5F3FF)" stroke="var(--thread-border, #8B5CF6)" stroke-width="1"/>
+      <text x="82" y="114.5" font-size="8.3" font-weight="750" fill="var(--thread-text, #6D28D9)" text-anchor="middle">Private Stack (T2)</text>
+    </g>
+
+    <!-- Thread T3 (x=382, y=154, w=164, h=136) -->
+    <g transform="translate(382, 154)">
+      <rect width="164" height="136" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.2"/>
+      <path d="M 0 6 Q 0 0 6 0 L 158 0 Q 164 0 164 6 L 164 26 L 0 26 Z" fill="var(--thread-accent, #7C3AED)"/>
+      <text x="82" y="16.5" font-size="9" font-weight="800" fill="var(--badge-thread-text, #FFFFFF)" text-anchor="middle">Thread T3 (TID: 203)</text>
+      <rect x="12" y="34" width="140" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="50.5" font-size="8.3" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Program Counter (PC)</text>
+      <rect x="12" y="66" width="140" height="26" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="82.5" font-size="8.3" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">CPU Registers (T3)</text>
+      <rect x="12" y="98" width="140" height="26" rx="4" fill="var(--thread-bg, #F5F3FF)" stroke="var(--thread-border, #8B5CF6)" stroke-width="1"/>
+      <text x="82" y="114.5" font-size="8.3" font-weight="750" fill="var(--thread-text, #6D28D9)" text-anchor="middle">Private Stack (T3)</text>
+    </g>
+
+    <rect width="560" height="304" rx="8" fill="none" stroke="var(--thread-border, #8B5CF6)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Panel: Benefits & Browser Example (x=606, y=58, w=324, h=304) -->
+  <g transform="translate(606, 58)">
+    <rect width="324" height="304" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 316 0 Q 324 0 324 8 L 324 28 L 0 28 Z" fill="var(--info-bg, #EFF6FF)"/>
+    <line x1="0" y1="28" x2="324" y2="28" stroke="var(--info-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="18" font-size="10" font-weight="800" fill="var(--info-text, #1D4ED8)">BENEFITS &amp; REAL-WORLD USE</text>
+
+    <!-- Benefits Card -->
+    <g transform="translate(14, 38)">
+      <rect width="296" height="122" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--diagram-title, #0F172A)">4 Core Multithreading Advantages</text>
+      <text x="12" y="36" font-size="8.4" fill="var(--diagram-text, #1E293B)">
+        <tspan x="12" dy="0"><tspan font-weight="700" fill="var(--info-text, #1D4ED8)">1. Responsiveness:</tspan> UI never blocks on I/O.</tspan>
+        <tspan x="12" dy="20"><tspan font-weight="700" fill="var(--info-text, #1D4ED8)">2. Resource Sharing:</tspan> Direct heap access.</tspan>
+        <tspan x="12" dy="20"><tspan font-weight="700" fill="var(--info-text, #1D4ED8)">3. Economy:</tspan> Faster switch, no TLB flush.</tspan>
+        <tspan x="12" dy="20"><tspan font-weight="700" fill="var(--info-text, #1D4ED8)">4. Scalability:</tspan> Runs across multiple cores.</tspan>
+      </text>
+    </g>
+
+    <!-- Browser Example Card -->
+    <g transform="translate(14, 170)">
+      <rect width="296" height="120" rx="6" fill="var(--green-bg, #ECFDF5)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="12" y="18" font-size="9" font-weight="800" fill="var(--green-text, #047857)">Example: Web Browser Process</text>
+      <rect x="12" y="28" width="272" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="20" y="43.5" font-size="8.2" font-weight="700" fill="var(--diagram-title, #0F172A)">UI Thread</text>
+      <text x="276" y="43.5" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Clicks, scroll, input</text>
+
+      <rect x="12" y="58" width="272" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="20" y="73.5" font-size="8.2" font-weight="700" fill="var(--diagram-title, #0F172A)">Network Threads</text>
+      <text x="276" y="73.5" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">HTTP fetch &amp; media</text>
+
+      <rect x="12" y="88" width="272" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+      <text x="20" y="103.5" font-size="8.2" font-weight="700" fill="var(--diagram-title, #0F172A)">Render Workers</text>
+      <text x="276" y="103.5" font-size="8" fill="var(--diagram-text-muted, #475569)" text-anchor="end">DOM layout &amp; JS</text>
+    </g>
+
+    <rect width="324" height="304" rx="8" fill="none" stroke="var(--info-border, #93C5FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=374, w=900, h=42) -->
+  <g transform="translate(30, 374)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--info-accent, #2563EB)"/>
+    <text x="80" y="24.5" font-size="9" font-weight="800" fill="var(--badge-info-text, #FFFFFF)" text-anchor="middle">MEMORY TRADE-OFF</text>
+    <text x="162" y="18" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)">
+      <tspan x="162" dy="0">• Threads share one virtual address space, making communication instant without kernel IPC copying.</tspan>
+      <tspan x="162" dy="14">• Because memory is not isolated between threads, shared writes require synchronization (mutexes / atomics).</tspan>
+    </text>
+  </g>
+</svg>

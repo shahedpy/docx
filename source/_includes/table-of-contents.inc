@@ -11,8 +11,9 @@ Recommended learning path
 1. **Programming Fundamentals**: Learn computer system architecture, syntax,
    structured control flow, object-oriented modeling, and verifiable implementation
    in :doc:`Languages and Core Concepts <programming/index>` and explore core computer
-   systems in :doc:`Operating System <operating_system/index>` (covering processes,
-   memory layouts, CPU scheduling, and deadlocks), along with developer vocabulary,
+   systems in :doc:`Operating System <operating_system/index>` (covering kernels,
+   system calls, processes, threads, memory management, virtual memory, CPU
+   scheduling, synchronization, deadlocks, and file systems), along with developer vocabulary,
    Python, Go, :doc:`Java <programming/java>`, Swift, programming language domains,
    and foundational :doc:`Engineering Mathematics <engineering_mathematics/index>`
    (covering linear algebra, systems, eigensystems, differential equations, and Laplace transforms).
@@ -135,7 +136,7 @@ Browse by goal
    * :doc:`Apply engineering mathematics and operational transforms <engineering_mathematics/index>`
      Matrix rank, echelon form, Gauss-Jordan inverse, linear systems, transformations, eigensystems, quadratic forms, first-order ODEs, circuits, cooling, CF and PI superposition, Cauchy-Euler, and Laplace transforms.
    * :doc:`Understand operating systems and processes <operating_system/index>`
-     System software, process lifecycle, virtual memory layout, CPU scheduling (FCFS, SRTF), and deadlock prevention.
+     Kernel architectures, system calls, process/thread lifecycles, memory paging, virtual memory, CPU scheduling (FCFS, SJF, SRTF, Priority, Round Robin), synchronization, deadlocks, and file systems/I/O.
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
@@ -224,7 +225,7 @@ Reference and further reading
   external roadmaps, Docker and Kubernetes learning paths, Terraform guidance,
   tool references, and SRE case studies.
 - :doc:`Operating System <operating_system/index>`:
-  introduction to operating systems, hardware abstraction, dual-mode operation, classifications, process states, virtual memory layout, non-preemptive FCFS, preemptive SRTF CPU scheduling, and deadlock Coffman conditions.
+  introduction to operating systems, kernel architectures (monolithic, microkernel, hybrid, modular), system calls, process states, PCBs, context switching, threads, CPU scheduling (FCFS, SJF, SRTF, Priority, Round Robin), process synchronization (mutexes, semaphores), deadlocks and Banker's Algorithm, memory management (paging, segmentation), virtual memory (demand paging, FIFO/LRU/OPT, Belady's anomaly, thrashing), and file systems/I/O.
 - :doc:`Network Types by Geographic Scope <networking/network_types>`:
   compare PAN, LAN, CAN, MAN, and WAN by their approximate reach.
 - :doc:`Network Components and Infrastructure Devices <networking/network_components>`:

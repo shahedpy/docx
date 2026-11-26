@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">SCAN Disk Scheduling Trace and Operating System I/O Management</title>
+  <desc id="desc">Animated diagram tracing the SCAN (Elevator) disk scheduling algorithm from initial cylinder 53 up to 199 and back down to 14 on top, paired with the five core pillars of operating system I/O management (Device Drivers, Buffering, Caching, Spooling, and Interrupts) on the bottom.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --purple-bg: #F5F3FF;
+        --purple-border: #8B5CF6;
+        --purple-text: #6D28D9;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-bg: #172554;
+          --blue-border: #3B82F6;
+          --blue-text: #BFDBFE;
+          --blue-accent: #60A5FA;
+          --badge-blue-text: #0F172A;
+
+          --purple-bg: #2E1065;
+          --purple-border: #A78BFA;
+          --purple-text: #E9D5FF;
+
+          --amber-bg: #451A03;
+          --amber-border: #FBBF24;
+          --amber-text: #FDE68A;
+
+          --green-bg: #064E3B;
+          --green-border: #34D399;
+          --green-text: #A7F3D0;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-bg: #172554;
+        --blue-border: #3B82F6;
+        --blue-text: #BFDBFE;
+        --blue-accent: #60A5FA;
+        --badge-blue-text: #0F172A;
+
+        --purple-bg: #2E1065;
+        --purple-border: #A78BFA;
+        --purple-text: #E9D5FF;
+
+        --amber-bg: #451A03;
+        --amber-border: #FBBF24;
+        --amber-text: #FDE68A;
+
+        --green-bg: #064E3B;
+        --green-border: #34D399;
+        --green-text: #A7F3D0;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-bg: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-text: #1D4ED8;
+        --blue-accent: #2563EB;
+        --badge-blue-text: #FFFFFF;
+
+        --purple-bg: #F5F3FF;
+        --purple-border: #8B5CF6;
+        --purple-text: #6D28D9;
+
+        --amber-bg: #FFFBEB;
+        --amber-border: #F59E0B;
+        --amber-text: #B45309;
+
+        --green-bg: #ECFDF5;
+        --green-border: #10B981;
+        --green-text: #047857;
+      }
+
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", "Droid Sans Mono", monospace;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--purple-border, #8B5CF6)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect width="960" height="440" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="11.5" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">DISK SCHEDULING (SCAN) &amp; OS I/O MANAGEMENT</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Elevator Head Sweep Trace &amp; Five Core I/O Subsystem Mechanisms</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Panel: SCAN Disk Scheduling Trace (x=30, y=56, w=900, h=172) -->
+  <g transform="translate(30, 56)">
+    <rect width="900" height="172" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--blue-bg, #EFF6FF)"/>
+    <line x1="0" y1="26" x2="900" y2="26" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--blue-text, #1D4ED8)">SCAN (ELEVATOR) EXAMPLE: HEAD = 53 → TOWARD 199 (QUEUE: 98, 183, 37, 122, 14, 124, 65)</text>
+
+    <!-- Cylinder Number Line (0..199 mapped to x=44..856, width=812, scale=4.08px per cylinder) -->
+    <!-- x(c) = 44 + c * 4.08:
+         0:44, 14:101, 37:195, 53:260, 65:309, 98:444, 122:542, 124:550, 183:791, 199:856 -->
+    <line x1="44" y1="54" x2="856" y2="54" stroke="var(--diagram-border, #CBD5E1)" stroke-width="2"/>
+
+    <!-- Cylinder Ticks & Labels -->
+    <circle cx="44" cy="54" r="3" fill="var(--diagram-text-muted, #475569)"/>
+    <text x="44" y="43" font-size="8.5" font-weight="700" fill="var(--diagram-text-muted, #475569)" text-anchor="middle" class="mono">0</text>
+
+    <circle cx="101" cy="54" r="4" fill="var(--purple-border, #8B5CF6)"/>
+    <text x="101" y="43" font-size="8.5" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle" class="mono">14</text>
+
+    <circle cx="195" cy="54" r="4" fill="var(--purple-border, #8B5CF6)"/>
+    <text x="195" y="43" font-size="8.5" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle" class="mono">37</text>
+
+    <circle cx="260" cy="54" r="5" fill="var(--amber-border, #F59E0B)"/>
+    <text x="260" y="43" font-size="8.8" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle" class="mono">53*</text>
+
+    <circle cx="309" cy="54" r="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="309" y="43" font-size="8.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">65</text>
+
+    <circle cx="444" cy="54" r="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="444" y="43" font-size="8.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">98</text>
+
+    <circle cx="542" cy="54" r="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="530" y="43" font-size="8.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">122</text>
+
+    <circle cx="554" cy="54" r="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="564" y="43" font-size="8.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">124</text>
+
+    <circle cx="791" cy="54" r="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="791" y="43" font-size="8.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">183</text>
+
+    <circle cx="856" cy="54" r="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="856" y="43" font-size="8.5" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle" class="mono">199</text>
+
+    <!-- Sweep 1: 53 -> 65 -> 98 -> 122 -> 124 -> 183 -> 199 (y=68..96) -->
+    <path d="M 260 66 L 309 72 L 444 78 L 542 84 L 554 87 L 791 93 L 856 98" fill="none" stroke="var(--blue-accent, #2563EB)" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+    <!-- Sweep 2: 199 -> 37 -> 14 (y=98..122) -->
+    <path d="M 856 98 L 195 114 L 101 122" fill="none" stroke="var(--purple-border, #8B5CF6)" stroke-width="2.2" marker-end="url(#arrow-purple)"/>
+
+    <!-- Animated Head Marker -->
+    <circle class="flow-packet" r="4.5" fill="var(--amber-border, #F59E0B)" opacity="0">
+      <animateMotion dur="4.5s" repeatCount="indefinite" path="M 260 66 L 309 72 L 444 78 L 542 84 L 554 87 L 791 93 L 856 98 L 195 114 L 101 122"/>
+      <animate attributeName="opacity" dur="4.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.06;0.94;1"/>
+    </circle>
+
+    <!-- Order & Seek Summary Strip (x=18, y=132, w=864, h=28) -->
+    <rect x="18" y="134" width="864" height="28" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <text x="30" y="152" font-size="8.6" font-weight="750" fill="var(--diagram-title, #0F172A)">Order: 53 → 65 → 98 → 122 → 124 → 183 → 199 → 37 → 14</text>
+    <text x="868" y="152" font-size="8.6" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="end">Total Seek = (199 − 53) + (199 − 14) = 331 tracks</text>
+
+    <rect width="900" height="172" rx="8" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Middle Panel: 5 Pillars of OS I/O Management (x=30, y=238, w=900, h=138) -->
+  <g transform="translate(30, 238)">
+    <rect width="900" height="138" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--green-bg, #ECFDF5)"/>
+    <line x1="0" y1="26" x2="900" y2="26" stroke="var(--green-border, #10B981)" stroke-width="1"/>
+    <text x="14" y="17" font-size="10" font-weight="800" fill="var(--green-text, #047857)">FIVE CORE MECHANISMS OF OS I/O MANAGEMENT</text>
+
+    <!-- 5 equal cards across 900px: w=164, gap=12, x=16, 192, 368, 544, 720 -->
+    <g transform="translate(16, 38)">
+      <rect width="164" height="86" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="20" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">1. Device Drivers</text>
+      <text x="10" y="38" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+        <tspan x="10" dy="0">Translate generic OS</tspan>
+        <tspan x="10" dy="13">requests into hardware</tspan>
+        <tspan x="10" dy="13">controller commands.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(192, 38)">
+      <rect width="164" height="86" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="20" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">2. Buffering</text>
+      <text x="10" y="38" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+        <tspan x="10" dy="0">Stage in-flight data in</tspan>
+        <tspan x="10" dy="13">RAM to smooth CPU vs.</tspan>
+        <tspan x="10" dy="13">device speed gaps.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(368, 38)">
+      <rect width="164" height="86" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="20" font-size="9" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">3. Page Caching</text>
+      <text x="10" y="38" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+        <tspan x="10" dy="0">Retain hot disk blocks</tspan>
+        <tspan x="10" dy="13">in fast RAM to avoid</tspan>
+        <tspan x="10" dy="13">repeated storage I/O.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(544, 38)">
+      <rect width="164" height="86" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="20" font-size="9" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">4. Spooling</text>
+      <text x="10" y="38" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+        <tspan x="10" dy="0">Queue exclusive output</tspan>
+        <tspan x="10" dy="13">(e.g., print jobs) onto</tspan>
+        <tspan x="10" dy="13">disk for serial devices.</tspan>
+      </text>
+    </g>
+
+    <g transform="translate(720, 38)">
+      <rect width="164" height="86" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+      <text x="82" y="20" font-size="9" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle">5. Interrupts (IRQ)</text>
+      <text x="10" y="38" font-size="8.2" fill="var(--diagram-text, #1E293B)">
+        <tspan x="10" dy="0">Hardware signal alerts</tspan>
+        <tspan x="10" dy="13">CPU when DMA transfer</tspan>
+        <tspan x="10" dy="13">completes asynchronously.</tspan>
+      </text>
+    </g>
+
+    <rect width="900" height="138" rx="8" fill="none" stroke="var(--green-border, #10B981)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=386, w=900, h=42) -->
+  <g transform="translate(30, 386)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--blue-accent, #2563EB)"/>
+    <text x="80" y="24.5" font-size="9" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">HDD VS. SSD NOTE</text>
+    <text x="162" y="17.5" font-size="9.8" font-weight="600" fill="var(--diagram-text, #1E293B)">
+      <tspan x="162" dy="0">• SSDs remove mechanical seek latency (0.1 ms vs. 5–10 ms on HDDs), eliminating cylinder geometry sensitivity.</tspan>
+      <tspan x="162" dy="14">• OS I/O layers (NVMe queues, drivers, page caching, and interrupts) still govern peak storage performance.</tspan>
+    </text>
+  </g>
+</svg>

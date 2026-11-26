@@ -1,0 +1,367 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Mutex, Semaphores, and the Producer-Consumer Pattern</title>
+  <desc id="desc">Architectural comparison of Mutex locks (mutual exclusion with strict thread ownership) and Semaphores (counting and binary wait/signal coordination), paired with the bounded-buffer Producer-Consumer synchronization workflow using mutex, empty, and full semaphores.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+        --badge-amber-text: #FFFFFF;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+
+        --rose-surface: #FFF1F2;
+        --rose-border: #FDA4AF;
+        --rose-accent: #E11D48;
+        --rose-text: #BE123C;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+
+          --blue-surface: #172554;
+          --blue-border: #3B82F6;
+          --blue-accent: #60A5FA;
+          --blue-text: #BFDBFE;
+          --badge-blue-text: #0F172A;
+
+          --amber-surface: #451A03;
+          --amber-border: #D97706;
+          --amber-accent: #FBBF24;
+          --amber-text: #FDE68A;
+          --badge-amber-text: #451A03;
+
+          --green-surface: #064E3B;
+          --green-border: #10B981;
+          --green-accent: #34D399;
+          --green-text: #A7F3D0;
+
+          --purple-surface: #2E1065;
+          --purple-border: #8B5CF6;
+          --purple-accent: #C084FC;
+          --purple-text: #E9D5FF;
+
+          --rose-surface: #4C0519;
+          --rose-border: #FB7185;
+          --rose-accent: #FB7185;
+          --rose-text: #FECDD3;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+
+        --blue-surface: #172554;
+        --blue-border: #3B82F6;
+        --blue-accent: #60A5FA;
+        --blue-text: #BFDBFE;
+        --badge-blue-text: #0F172A;
+
+        --amber-surface: #451A03;
+        --amber-border: #D97706;
+        --amber-accent: #FBBF24;
+        --amber-text: #FDE68A;
+        --badge-amber-text: #451A03;
+
+        --green-surface: #064E3B;
+        --green-border: #10B981;
+        --green-accent: #34D399;
+        --green-text: #A7F3D0;
+
+        --purple-surface: #2E1065;
+        --purple-border: #8B5CF6;
+        --purple-accent: #C084FC;
+        --purple-text: #E9D5FF;
+
+        --rose-surface: #4C0519;
+        --rose-border: #FB7185;
+        --rose-accent: #FB7185;
+        --rose-text: #FECDD3;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+
+        --blue-surface: #EFF6FF;
+        --blue-border: #93C5FD;
+        --blue-accent: #2563EB;
+        --blue-text: #1D4ED8;
+        --badge-blue-text: #FFFFFF;
+
+        --amber-surface: #FFFBEB;
+        --amber-border: #FCD34D;
+        --amber-accent: #D97706;
+        --amber-text: #B45309;
+        --badge-amber-text: #FFFFFF;
+
+        --green-surface: #ECFDF5;
+        --green-border: #6EE7B7;
+        --green-accent: #059669;
+        --green-text: #047857;
+
+        --purple-surface: #F5F3FF;
+        --purple-border: #C4B5FD;
+        --purple-accent: #7C3AED;
+        --purple-text: #6D28D9;
+
+        --rose-surface: #FFF1F2;
+        --rose-border: #FDA4AF;
+        --rose-accent: #E11D48;
+        --rose-text: #BE123C;
+      }
+
+      text {
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      }
+
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -16; }
+      }
+      .anim-flow {
+        stroke-dasharray: 5 3;
+        animation: dashFlow 2.0s linear infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .anim-flow { animation: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--amber-accent, #D97706)"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--blue-accent, #2563EB)"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--green-accent, #059669)"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="440" rx="12" fill="var(--diagram-bg, #F8FAFC)"/>
+  <rect x="0.5" y="0.5" width="959" height="439" rx="12" fill="none" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1"/>
+
+  <!-- Top Title Bar -->
+  <g transform="translate(30, 16)">
+    <rect width="900" height="30" rx="6" fill="var(--diagram-surface, #FFFFFF)"/>
+    <text x="14" y="20" font-size="12" font-weight="800" fill="var(--diagram-title, #0F172A)" letter-spacing="0.4">MUTEX, SEMAPHORES &amp; PRODUCER-CONSUMER COORDINATION</text>
+    <text x="886" y="20" font-size="10" font-weight="600" fill="var(--diagram-text-muted, #475569)" text-anchor="end">Lock Ownership vs. Counting Signals &amp; Bounded Buffer Protocol</text>
+    <rect width="900" height="30" rx="6" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Left Card: Mutex (x=30, y=56, w=442, h=144) -->
+  <g transform="translate(30, 56)">
+    <rect width="442" height="144" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 434 0 Q 442 0 442 8 L 442 26 L 0 26 Z" fill="var(--amber-surface, #FFFBEB)"/>
+    <line x1="0" y1="26" x2="442" y2="26" stroke="var(--amber-border, #FCD34D)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--amber-text, #B45309)">1. MUTEX (MUTUAL EXCLUSION LOCK — OWNERSHIP)</text>
+
+    <!-- T1 & T2 arrows to Lock to Critical Section -->
+    <path d="M 86 58 L 112 58 L 112 82 L 136 82" fill="none" stroke="var(--amber-accent, #D97706)" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+    <path d="M 86 112 L 112 112 L 112 90 L 136 90" fill="none" stroke="var(--diagram-text-muted, #475569)" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <line x1="254" y1="86" x2="294" y2="86" stroke="var(--green-accent, #059669)" stroke-width="1.8" class="anim-flow" marker-end="url(#arrow-green)"/>
+
+    <g transform="translate(16, 40)">
+      <rect width="70" height="34" rx="5" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="35" y="21" font-size="9" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">Thread T1</text>
+      <rect width="70" height="34" rx="5" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    </g>
+    <g transform="translate(16, 94)">
+      <rect width="70" height="34" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="35" y="16" font-size="8.5" font-weight="700" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Thread T2</text>
+      <text x="35" y="27" font-size="7" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">(blocked)</text>
+      <rect width="70" height="34" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(136, 46)">
+      <rect width="118" height="80" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="59" y="20" font-size="9.5" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Mutex Lock</text>
+      <text x="59" y="38" font-size="7.8" class="mono" fill="var(--diagram-title, #0F172A)" text-anchor="middle">lock() / unlock()</text>
+      <text x="59" y="54" font-size="7.4" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Binary (0 or 1)</text>
+      <text x="59" y="67" font-size="7.4" font-weight="700" fill="var(--amber-text, #B45309)" text-anchor="middle">Owner-only release</text>
+      <rect width="118" height="80" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1.2"/>
+    </g>
+
+    <g transform="translate(294, 46)">
+      <rect width="132" height="80" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="66" y="24" font-size="9" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Critical Section</text>
+      <text x="66" y="42" font-size="7.8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Only T1 executes</text>
+      <text x="66" y="55" font-size="7.8" fill="var(--diagram-text, #1E293B)" text-anchor="middle">inside CS at once</text>
+      <rect width="132" height="80" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.2"/>
+    </g>
+
+    <rect width="442" height="144" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Top Right Card: Semaphore (x=488, y=56, w=442, h=144) -->
+  <g transform="translate(488, 56)">
+    <rect width="442" height="144" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 434 0 Q 442 0 442 8 L 442 26 L 0 26 Z" fill="var(--purple-surface, #F5F3FF)"/>
+    <line x1="0" y1="26" x2="442" y2="26" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--purple-text, #6D28D9)">2. SEMAPHORE (SIGNALING &amp; PERMIT COUNTER)</text>
+
+    <!-- Counter Visual -->
+    <g transform="translate(16, 40)">
+      <rect width="124" height="88" rx="6" fill="var(--purple-surface, #F5F3FF)"/>
+      <text x="62" y="19" font-size="8.8" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Integer Counter</text>
+      <rect x="26" y="28" width="72" height="28" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+      <text x="62" y="46" font-size="11" font-weight="800" class="mono" fill="var(--purple-text, #6D28D9)" text-anchor="middle">count = N</text>
+      <text x="62" y="72" font-size="7.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Binary (0/1) or</text>
+      <text x="62" y="82" font-size="7.5" fill="var(--diagram-text, #1E293B)" text-anchor="middle">Counting (0..N)</text>
+      <rect width="124" height="88" rx="6" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1.2"/>
+    </g>
+
+    <!-- wait() & signal() descriptions -->
+    <g transform="translate(154, 40)">
+      <rect width="272" height="40" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="16" font-size="8.2" class="mono" font-weight="800" fill="var(--blue-text, #1D4ED8)">wait() / P() / down()</text>
+      <text x="10" y="30" font-size="7.8" fill="var(--diagram-text, #1E293B)">Decrements counter; blocks caller if count == 0.</text>
+      <rect width="272" height="40" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+    <g transform="translate(154, 88)">
+      <rect width="272" height="40" rx="5" fill="var(--diagram-surface-subtle, #F1F5F9)"/>
+      <text x="10" y="16" font-size="8.2" class="mono" font-weight="800" fill="var(--green-text, #047857)">signal() / V() / up()</text>
+      <text x="10" y="30" font-size="7.8" fill="var(--diagram-text, #1E293B)">Increments counter; wakes waiter (any thread may signal).</text>
+      <rect width="272" height="40" rx="5" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+    </g>
+
+    <rect width="442" height="144" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Panel: Producer-Consumer Example (x=30, y=210, w=900, h=164) -->
+  <g transform="translate(30, 210)">
+    <rect width="900" height="164" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 892 0 Q 900 0 900 8 L 900 26 L 0 26 Z" fill="var(--blue-surface, #EFF6FF)"/>
+    <line x1="0" y1="26" x2="900" y2="26" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+    <text x="14" y="17" font-size="9.5" font-weight="800" fill="var(--blue-text, #1D4ED8)">3. BOUNDED-BUFFER PRODUCER–CONSUMER SYNCHRONIZATION (CAPACITY = N)</text>
+
+    <!-- Connector Lines Producer -> Buffer -> Consumer -->
+    <line x1="422" y1="94" x2="462" y2="94" stroke="var(--blue-accent, #2563EB)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-blue)"/>
+    <line x1="636" y1="94" x2="676" y2="94" stroke="var(--green-accent, #059669)" stroke-width="2" class="anim-flow" marker-end="url(#arrow-green)"/>
+
+    <circle r="4" fill="var(--blue-accent, #2563EB)" opacity="0" class="flow-packet">
+      <animateMotion dur="3.4s" repeatCount="indefinite" path="M 412 94 L 686 94"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Initial Semaphores Box (x=16, y=36, w=172, h=116) -->
+    <g transform="translate(16, 36)">
+      <rect width="172" height="116" rx="6" fill="var(--purple-surface, #F5F3FF)"/>
+      <text x="86" y="18" font-size="8.5" font-weight="800" fill="var(--purple-text, #6D28D9)" text-anchor="middle">Initial Semaphores</text>
+      <rect x="12" y="28" width="148" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+      <text x="86" y="43.5" font-size="8.2" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">mutex = 1 (CS lock)</text>
+      <rect x="12" y="56" width="148" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+      <text x="86" y="71.5" font-size="8.2" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">empty = N (free slots)</text>
+      <rect x="12" y="84" width="148" height="24" rx="4" fill="var(--diagram-surface, #FFFFFF)"/>
+      <text x="86" y="99.5" font-size="8.2" class="mono" font-weight="700" fill="var(--diagram-title, #0F172A)" text-anchor="middle">full  = 0 (items ready)</text>
+      <rect width="172" height="116" rx="6" fill="none" stroke="var(--purple-border, #C4B5FD)" stroke-width="1"/>
+    </g>
+
+    <!-- Producer Steps (x=204, y=36, w=218, h=116) -->
+    <g transform="translate(204, 36)">
+      <rect width="218" height="116" rx="6" fill="var(--blue-surface, #EFF6FF)"/>
+      <text x="109" y="18" font-size="8.8" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">Producer (Add Item)</text>
+      <text x="14" y="36" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">1. wait(empty);   // slot free?</text>
+      <text x="14" y="53" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">2. wait(mutex);   // enter CS</text>
+      <text x="14" y="70" font-size="8" class="mono" font-weight="700" fill="var(--blue-text, #1D4ED8)">3. buffer.push(item);</text>
+      <text x="14" y="87" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">4. signal(mutex); // exit CS</text>
+      <text x="14" y="104" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">5. signal(full);  // item +1</text>
+      <rect width="218" height="116" rx="6" fill="none" stroke="var(--blue-border, #93C5FD)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Shared Bounded Buffer (x=462, y=52, w=174, h=84) -->
+    <g transform="translate(462, 52)">
+      <rect width="174" height="84" rx="6" fill="var(--amber-surface, #FFFBEB)"/>
+      <text x="87" y="20" font-size="8.8" font-weight="800" fill="var(--amber-text, #B45309)" text-anchor="middle">Shared Buffer [N]</text>
+      <!-- Buffer slots -->
+      <rect x="17" y="32" width="32" height="28" rx="3" fill="var(--blue-surface, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="33" y="50" font-size="8" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">D1</text>
+      <rect x="53" y="32" width="32" height="28" rx="3" fill="var(--blue-surface, #EFF6FF)" stroke="var(--blue-border, #93C5FD)" stroke-width="1"/>
+      <text x="69" y="50" font-size="8" font-weight="800" fill="var(--blue-text, #1D4ED8)" text-anchor="middle">D2</text>
+      <rect x="89" y="32" width="32" height="28" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" stroke-dasharray="2 2"/>
+      <rect x="125" y="32" width="32" height="28" rx="3" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" stroke-dasharray="2 2"/>
+      <text x="87" y="74" font-size="7.3" fill="var(--diagram-text-muted, #475569)" text-anchor="middle">Protected by mutex = 1</text>
+      <rect width="174" height="84" rx="6" fill="none" stroke="var(--amber-border, #FCD34D)" stroke-width="1.2"/>
+    </g>
+
+    <!-- Consumer Steps (x=676, y=36, w=208, h=116) -->
+    <g transform="translate(676, 36)">
+      <rect width="208" height="116" rx="6" fill="var(--green-surface, #ECFDF5)"/>
+      <text x="104" y="18" font-size="8.8" font-weight="800" fill="var(--green-text, #047857)" text-anchor="middle">Consumer (Remove Item)</text>
+      <text x="14" y="36" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">1. wait(full);    // item ready?</text>
+      <text x="14" y="53" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">2. wait(mutex);   // enter CS</text>
+      <text x="14" y="70" font-size="8" class="mono" font-weight="700" fill="var(--green-text, #047857)">3. item = buffer.pop();</text>
+      <text x="14" y="87" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">4. signal(mutex); // exit CS</text>
+      <text x="14" y="104" font-size="8" class="mono" fill="var(--diagram-title, #0F172A)">5. signal(empty); // slot +1</text>
+      <rect width="208" height="116" rx="6" fill="none" stroke="var(--green-border, #6EE7B7)" stroke-width="1.2"/>
+    </g>
+
+    <rect width="900" height="164" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Banner (x=30, y=384, w=900, h=42) -->
+  <g transform="translate(30, 384)">
+    <rect width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)"/>
+    <rect x="12" y="9" width="136" height="24" rx="4" fill="var(--rose-accent, #E11D48)"/>
+    <text x="80" y="24.5" font-size="9.5" font-weight="800" fill="var(--badge-blue-text, #FFFFFF)" text-anchor="middle">ORDERING PITFALL</text>
+    <text x="162" y="17.5" font-size="10" font-weight="600" fill="var(--diagram-title, #0F172A)">
+      <tspan x="162" dy="0">• Always acquire resource availability (wait(empty) / wait(full)) BEFORE wait(mutex) to prevent deadlock.</tspan>
+      <tspan x="162" dy="14">• Reversing those two waits causes a thread holding mutex to block forever while blocking the partner thread.</tspan>
+    </text>
+    <rect width="900" height="42" rx="8" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1"/>
+  </g>
+</svg>

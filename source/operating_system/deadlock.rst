@@ -315,6 +315,96 @@ Deadlock Strategy Comparison
      - Zero computational or memory overhead during normal operations.
      - Unresolved deadlocks freeze system components until external intervention.
 
+Deadlock Avoidance and Banker's Algorithm
+-----------------------------------------
+
+Unlike deadlock prevention—which statically forbids one of the Coffman conditions
+at design time—**deadlock avoidance** permits arbitrary request ordering at
+runtime, provided each process declares its maximum resource claims in advance.
+Before granting any allocation request, the kernel runs a safety evaluation (most
+famously **Dijkstra's Banker's Algorithm**) to ensure the system remains in a
+**safe state**.
+
+Safe vs. Unsafe States
+~~~~~~~~~~~~~~~~~~~~~~
+
+- **Safe State**: A state is **safe** if there exists at least one execution
+  ordering :math:`\langle P_{i_1}, P_{i_2}, \dots, P_{i_n} \rangle` (a **safe
+  sequence**) such that every process can acquire its remaining needed resources,
+  complete execution, and release all held resources for subsequent processes.
+- **Unsafe State**: A state is **unsafe** if no safe sequence can be guaranteed.
+  An unsafe state is not yet a deadlock, but if processes subsequently claim their
+  declared maximums, a circular deadlock becomes unavoidable.
+
+.. figure:: assets/bankers-algorithm-safe-state.svg
+   :alt: Architectural diagram illustrating the Banker's Algorithm deadlock avoidance workflow on the top, safe versus unsafe state separation on the bottom left, and a step-by-step safe sequence trace (P3 to P1 to P2) on the bottom right.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Banker's Algorithm runtime safety check: verifying whether a tentative allocation preserves a complete safe execution sequence before committing resources.
+
+Banker's Algorithm Request Workflow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When process :math:`P_i` requests :math:`k` units of a resource:
+
+1. **Validate Claim Bounds**: Confirm :math:`k \le \text{Need}[i]` (otherwise raise
+   an error because the process exceeded its declared maximum).
+2. **Check Current Availability**: Confirm :math:`k \le \text{Available}`
+   (otherwise :math:`P_i` must wait until sufficient resources are released).
+3. **Tentatively Allocate**: Temporarily update state:
+   ``Available -= k``, ``Allocation[i] += k``, and ``Need[i] -= k``.
+4. **Run Safety Check**: Search for a safe sequence across all processes. If a safe
+   sequence exists, **commit the allocation**; otherwise, **roll back** the
+   tentative changes and force :math:`P_i` to wait.
+
+Worked Safe-Sequence Example
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Suppose a single resource type has ``3`` available units and three processes hold
+``2`` units each with the following remaining needs:
+
+- :math:`P_1`: ``Allocation = 2``, ``Need = 2``
+- :math:`P_2`: ``Allocation = 2``, ``Need = 4``
+- :math:`P_3`: ``Allocation = 2``, ``Need = 1``
+
+Tracing the safety check:
+
+1. ``Available = 3``. Only :math:`P_3` satisfies ``Need (1) <= Available (3)``.
+   :math:`P_3` runs to completion and releases its ``2`` held units:
+   ``Available = 3 + 2 = 5``.
+2. Now :math:`P_1` satisfies ``Need (2) <= Available (5)``. :math:`P_1` finishes
+   and releases its ``2`` units: ``Available = 5 + 2 = 7``.
+3. Finally :math:`P_2` satisfies ``Need (4) <= Available (7)``, completing with
+   ``Available = 7 + 2 = 9``.
+
+Because the sequence :math:`\langle P_3 \to P_1 \to P_2 \rangle` completes all
+processes, the system is in a **safe state**.
+
+Deadlock Prevention vs. Deadlock Avoidance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Deadlock Prevention vs. Deadlock Avoidance
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Dimension
+     - Deadlock Prevention
+     - Deadlock Avoidance
+   * - **Decision Time**
+     - Static design-time rules enforced globally.
+     - Dynamic runtime verification performed on every request.
+   * - **Required Metadata**
+     - General protocol rules (e.g., total lock ordering).
+     - Advance declaration of maximum resource claims per process.
+   * - **Resource Utilization**
+     - Lower (more restrictive on request patterns).
+     - Higher (permits flexible ordering while safe).
+   * - **Examples**
+     - Resource ordering, hold-nothing-before-request, preemption.
+     - Banker's Algorithm, single-instance RAG cycle check.
+
 Related Topics
 --------------
 

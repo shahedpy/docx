@@ -19,10 +19,19 @@ processing units (CPUs), physical memory, persistent storage, and input/output
    :caption: Operating System Topics
 
    introduction_to_operating_systems
+   kernel_architecture
+   system_calls
    types_of_operating_systems
-   deadlock
+   threads_and_multithreading
    fcfs_scheduling
    srtf_scheduling
+   priority_and_sjf_scheduling
+   round_robin_scheduling
+   process_synchronization
+   deadlock
+   memory_management
+   virtual_memory_and_paging
+   file_systems_and_io
 
 For a comprehensive guide covering foundational definitions, why an OS is needed,
 core functional subsystems, dual-mode operation (User vs. Kernel Mode), 5-stage
@@ -163,8 +172,32 @@ Processes
 
 A **process** is a program in execution. While a program is a passive entity
 stored on persistent disk as an executable file, a process is an active entity
-with an allocated address space, a program counter, processor registers, and
-system resources.
+loaded into main memory (RAM) by the OS **loader**, complete with an allocated
+address space, a program counter, processor registers, a unique Process
+Identifier (PID), and system resources.
+
+.. list-table:: Program vs. Process Comparison
+   :header-rows: 1
+   :widths: 18 41 41
+
+   * - Aspect
+     - Program
+     - Process
+   * - **Nature**
+     - Passive collection of instructions stored on disk.
+     - Active, executing instance of a program in RAM.
+   * - **Runtime State**
+     - Has no execution state.
+     - Maintains dynamic state (New, Ready, Running, Waiting, Terminated).
+   * - **Resources**
+     - Holds only disk storage space.
+     - Allocates CPU time, virtual memory, open files, and I/O handles.
+   * - **Existence**
+     - Persists independently on disk even when not running.
+     - Exists only during execution lifetime from creation to termination.
+   * - **Multiplicity**
+     - One binary file on disk.
+     - Multiple independent processes can run concurrently from the same program.
 
 Execution within a process progresses strictly sequentially. Modern operating
 systems manage two classic styles of program execution:
@@ -218,7 +251,16 @@ partitioned into distinct functional segments:
 Process States
 --------------
 
-During its lifecycle, a process transitions through several discrete states:
+During its lifetime, a process moves through five discrete states depending on
+its current execution activity and resource availability:
+
+.. figure:: assets/process-state-transitions.svg
+   :alt: State transition diagram illustrating the five operating system process states (New, Ready, Running, Waiting, Terminated) and their transition triggers: Admitted, Scheduler Dispatch, Preemption, I/O or Event Wait, I/O or Event Completion, and Exit.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Five-state process lifecycle diagram showing transitions driven by admission, CPU scheduling, timer preemption, blocking I/O, and termination.
 
 1. **New**: The process is being created and its data structures initialized in
    kernel memory.
@@ -263,7 +305,16 @@ Process Control Block (PCB)
 
 The **Process Control Block (PCB)** (also known as a task descriptor or
 ``task_struct`` in Linux) is the kernel data structure that stores all metadata
-needed to manage an individual process:
+needed to manage an individual process. Each process receives its own PCB upon
+creation, which is reclaimed when the process terminates:
+
+.. figure:: assets/pcb-and-context-switching.svg
+   :alt: Diagram detailing the eight core fields inside a kernel Process Control Block (PCB) alongside the hardware context-switching flow that saves Process P1 state into PCB P1 and restores Process P2 state from PCB P2 on the CPU.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Process Control Block (PCB) metadata structure paired with the kernel context-switching pipeline saving and restoring CPU execution state.
 
 - **Process State**: Indicates whether the process is New, Ready, Running,
   Waiting, or Terminated.
@@ -336,6 +387,10 @@ construction, performance metrics, and the convoy effect, see
 For preemptive shortest-job scheduling, dynamic arrival preemption, starvation
 mitigation via aging, and optimal average waiting time calculations, see
 :doc:`Shortest Remaining Time First (SRTF) Scheduling <srtf_scheduling>`.
+For non-preemptive SJF, priority scheduling, and priority aging, see
+:doc:`Shortest Job First (SJF) and Priority Scheduling <priority_and_sjf_scheduling>`,
+and for circular time-sliced scheduling, see
+:doc:`Round Robin (RR) Scheduling <round_robin_scheduling>`.
 
 Multitasking in Mobile Systems
 ------------------------------
@@ -518,15 +573,46 @@ process in a set is permanently blocked waiting for resources held by others in
 the set.
 
 For complete coverage of deadlock characterization, the four Coffman conditions,
-and prevention strategies, see :doc:`Deadlock <deadlock>`.
+prevention strategies, and Banker's Algorithm avoidance, see
+:doc:`Deadlock <deadlock>`.
+
+Operating System Architecture Map and Key Distinctions
+------------------------------------------------------
+
+.. figure:: assets/os-architecture-concept-map.svg
+   :alt: Radial concept map connecting the central Operating System kernel hub to its six core domains: Kernel and System Calls, Processes and Threads, CPU Scheduling, Synchronization and Deadlock, Memory and Virtual Memory, and File Systems and I/O Management.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Unified Operating System architecture concept map linking the six core engineering domains covered in this curriculum.
+
+Common Architectural Misconceptions to Avoid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Page Faults Are Not Errors**: A page fault during :doc:`demand paging <virtual_memory_and_paging>` is a normal OS mechanism to load a valid page from disk into RAM—unlike a segmentation fault caused by an illegal memory access.
+- **Unsafe State Is Not Deadlock**: An unsafe state in :doc:`Banker's Algorithm <deadlock>` means the OS can no longer guarantee deadlock avoidance, not that a circular wait has already occurred.
+- **Threads Share Heap, Never Stacks**: :doc:`Threads <threads_and_multithreading>` share code, globals, heap, and open files within their parent process, while each thread keeps its own Program Counter, CPU registers, and call stack.
+- **SJF Optimality Requires Burst Knowledge**: Shortest Job First minimizes average waiting time only when CPU burst lengths are known or accurately estimated in advance.
+- **More Frames Do Not Always Help FIFO**: Under :doc:`FIFO page replacement <virtual_memory_and_paging>`, adding RAM frames can trigger **Belady's Anomaly**, whereas LRU and Optimal are immune.
 
 Related Topics
 --------------
 
 - :doc:`Introduction to Operating Systems <introduction_to_operating_systems>`: Core concepts, hardware abstraction, 8 major functions, dual-mode execution, and foundational terminology.
+- :doc:`Kernel Architecture Models <kernel_architecture>`: Monolithic, Microkernel, Hybrid, and Modular (LKM) kernel designs and trade-offs.
+- :doc:`System Calls <system_calls>`: Trap mechanics, the six functional categories of system calls, library wrappers vs. syscalls, and POSIX file I/O traces.
 - :doc:`Types of Operating Systems <types_of_operating_systems>`: Comprehensive taxonomy, execution paradigms, hardware parallelism, RTOS determinism, and comparison matrices.
+- :doc:`Threads and Multithreading <threads_and_multithreading>`: Shared process memory vs. private thread stacks/registers, threading models, and browser concurrency.
 - :doc:`First Come First Serve (FCFS) Scheduling <fcfs_scheduling>`: Non-preemptive queue scheduling, turnaround/waiting formulas, and the convoy effect.
-- :doc:`Deadlock <deadlock>`: Detailed analysis of Coffman conditions and prevention mechanisms.
+- :doc:`Shortest Remaining Time First (SRTF) Scheduling <srtf_scheduling>`: Preemptive shortest-job scheduling, burst estimation, and optimal waiting times.
+- :doc:`Shortest Job First (SJF) and Priority Scheduling <priority_and_sjf_scheduling>`: Burst-ordered dispatch, starvation hazards, and dynamic priority aging.
+- :doc:`Round Robin (RR) Scheduling <round_robin_scheduling>`: Circular FIFO queues, time quantum sizing, and Gantt trace analysis.
+- :doc:`Process Synchronization, Mutexes, and Semaphores <process_synchronization>`: Race conditions, critical-section criteria, mutex ownership, semaphores, and Producer–Consumer buffers.
+- :doc:`Deadlock <deadlock>`: Detailed analysis of Coffman conditions, Resource-Allocation Graphs, prevention mechanisms, and Banker's Algorithm avoidance.
+- :doc:`Memory Management <memory_management>`: MMU logical-to-physical translation, contiguous allocation, paging, segmentation, and fragmentation.
+- :doc:`Virtual Memory, Demand Paging, and Page Replacement <virtual_memory_and_paging>`: Page fault handling, FIFO/LRU/OPT replacement, Belady's Anomaly, and thrashing.
+- :doc:`File Systems, Disk Scheduling, and I/O Management <file_systems_and_io>`: File block allocation, directory trees, SCAN disk scheduling, HDD vs. SSD, and I/O mechanisms.
 - :doc:`../programming/computer_architecture`: Central processing unit, memory hierarchy, and hardware buses.
 - :doc:`../programming/fundamentals`: Programming language compilation, interpreters, and runtime execution.
 - :doc:`../networking/ports`: Network sockets, port allocation, and transport-layer communication.

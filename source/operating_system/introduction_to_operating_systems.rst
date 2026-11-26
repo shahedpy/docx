@@ -391,14 +391,14 @@ Kernel Architectural Models
 
 Operating system kernels are structured according to four primary paradigms:
 
-- **Monolithic Kernel** (e.g., Linux, traditional Unix):
+- **Monolithic Kernel** (e.g., traditional Unix, core Linux):
   All core operating system services (scheduler, memory manager, file system, network
   stack, device drivers) execute in a single unified address space in Kernel Mode.
   *Advantage*: Unmatched performance because inter-subsystem communication involves
   simple function calls without context switches.
   *Disadvantage*: Any defect in a third-party device driver can compromise the entire
   kernel.
-- **Microkernel** (e.g., Mach, QNX, seL4):
+- **Microkernel** (e.g., Mach, QNX, MINIX 3, seL4):
   Only the bare minimum essential services (low-level CPU scheduling, physical memory
   mapping, and interprocess communication) reside in Kernel Mode. File systems,
   device drivers, and network stacks run as isolated processes in User Mode.
@@ -409,9 +409,16 @@ Operating system kernels are structured according to four primary paradigms:
   monolithic architecture, running critical performance-sensitive subsystems
   (such as graphics or network drivers) in kernel space while maintaining modular
   subsystem abstractions.
-- **Layered Kernel**:
-  Organizes functionality into strict hierarchical concentric rings, where each
-  layer is built exclusively upon services provided by the immediate underlying layer.
+- **Modular Kernel** (e.g., modern Linux Loadable Kernel Modules):
+  Combines a monolithic Ring 0 core with runtime-loadable modules (``.ko`` files)
+  so device drivers and file systems can be added or removed dynamically without
+  rebuilding the kernel.
+
+For a complete comparison of Monolithic, Microkernel, Hybrid, and Modular
+architectures with visual diagrams and Linux module commands, see
+:doc:`Kernel Architecture Models <kernel_architecture>`. For a detailed breakdown
+of system call trap mechanics and the six POSIX system call categories, see
+:doc:`System Calls <system_calls>`.
 
 ---
 
