@@ -634,21 +634,13 @@ Core Subsystems of an Agent Harness
 The Closed-Loop Execution Cycle
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. code-block:: text
+.. figure:: assets/ai-concept-08-agent-harness-loop.svg
+   :alt: Five-stage closed-loop execution cycle inside an agent harness: Perceive environment state and goal, Reason to plan next step or select a tool, Act in sandbox, Observe tool output, and Verify safety and completion before iterating or exiting.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-   ┌────────────────────────────────────────────────────────┐
-   │                  AGENT HARNESS LOOP                    │
-   │                                                        │
-   │   1. PERCEIVE ──> Read environment state & user goal   │
-   │         │                                              │
-   │   2. REASON   ──> Model plans next step or selects tool│
-   │         │                                              │
-   │   3. ACT      ──> Harness executes tool in sandbox     │
-   │         │                                              │
-   │   4. OBSERVE  ──> Tool output captured & inspected     │
-   │         │                                              │
-   │   5. VERIFY   ──> Safety checks & goal completion test │
-   └────────────────────────────────────────────────────────┘
+   The five-stage closed-loop execution cycle governing autonomous perception, tool invocation, observation, and verification.
 
 .. note::
 
