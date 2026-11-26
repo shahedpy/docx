@@ -176,8 +176,8 @@ Why This Matters in Practice:
 Technical & Architectural Mechanics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Prior to 2017, natural language processing relied on sequential recurrent architectures:
-Recurrent Neural Networks (RNNs), Long Short-Term Memory networks (LSTMs), and Gated Recurrent
-Units (GRUs). These models suffered from two fundamental limitations:
+:doc:`Recurrent Neural Networks (RNNs), Long Short-Term Memory networks (LSTMs), and Gated Recurrent
+Units (GRUs) <ai_engineering_concepts/recurrent_and_sequence_models>`. These models suffered from two fundamental limitations:
 
 1. **Sequential Compute Bottleneck:** Processing token :math:`t` strictly required the hidden
    state :math:`h_{t-1}` from the previous step. This prevented parallel training across GPUs.

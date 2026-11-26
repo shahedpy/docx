@@ -56,26 +56,45 @@ and regularized loss objectives.
 Learning Paradigms
 ------------------
 
-.. list-table:: Supervised and unsupervised learning
+.. figure:: ../assets/ml-paradigms-and-learning-loop.svg
+   :alt: Infographic contrasting Traditional Programming (data plus explicit rules producing outputs) with Machine Learning (data plus labeled outputs producing a learned model), followed by visual flows for Supervised, Unsupervised, Semi-Supervised, and Reinforcement Learning.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Traditional rule authoring versus inductive machine learning, alongside the four core learning paradigms and feedback loops.
+
+Traditional Programming vs. Machine Learning
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In **traditional programming**, engineers write explicit deterministic rules
+(conditionals, formulas, state machines) and apply them to input data to produce
+outputs. In **machine learning**, engineers supply historical inputs and
+expected outcomes (or reward signals), and an optimization algorithm induces the
+decision rules (**model parameters**) directly from data. Traditional code is
+preferred whenever exact invariants hold; machine learning is preferred when
+rules are too high-dimensional, noisy, or constantly shifting to author by hand.
+
+.. list-table:: Core machine learning paradigms
    :header-rows: 1
-   :widths: 20 32 30 18
+   :widths: 18 27 28 27
 
    * - Aspect
      - Supervised
      - Unsupervised
-     - Reinforcement
+     - Semi-Supervised & Reinforcement
    * - Training signal
-     - Input features and known targets
-     - Input features without target labels
-     - Rewards or penalties after actions
+     - Input features and known targets ``(X, y)``
+     - Input features without target labels ``(X)``
+     - **Semi-Supervised:** small labeled + large unlabeled; **RL:** environment rewards
    * - Common tasks
      - Classification and regression
-     - Clustering, association rules, and data representation
-     - Sequential decisions
+     - Clustering, anomaly detection, and dimensionality reduction
+     - **Semi-Supervised:** low-label vision/text; **RL:** sequential control & routing
    * - Typical question
      - What outcome is likely for this example?
      - What structure or recurring patterns are present?
-     - Which action should the agent take next?
+     - How can unlabeled data or feedback refine predictions or policies?
 
 Supervised Learning
 ~~~~~~~~~~~~~~~~~~~
@@ -98,15 +117,28 @@ business or scientific question. See :doc:`Unsupervised Learning
 <unsupervised_learning>`, or consult the :ref:`core-machine-learning-algorithms`
 cheat sheet for K-Means clustering.
 
+Semi-Supervised Learning
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Semi-supervised learning** bridges supervised and unsupervised workflows by
+training on a **small labeled dataset** alongside a **large unlabeled dataset**.
+It is especially effective when raw records are cheap to collect (for example,
+millions of clinical scans, support tickets, or web documents) while expert
+annotation is slow or expensive. Techniques such as pseudo-labeling, consistency
+regularization, and pretrained self-supervised embeddings leverage the structure
+of unlabeled examples to sharpen decision boundaries beyond what scarce labels
+alone could support.
+
 Reinforcement Learning
 ~~~~~~~~~~~~~~~~~~~~~~
 
-In reinforcement learning, an agent observes a state, takes an action, and
-receives feedback from an environment. A reward signal guides a policy toward
-long-term objectives. This differs from ordinary supervised learning: the
-training signal is not simply a correct label for every input, and actions may
-change the state later examples depend on. This guide notes the distinction
-without covering reinforcement-learning algorithms.
+In reinforcement learning, an agent observes a state :math:`s_t`, takes an action
+:math:`a_t`, and receives feedback (next state :math:`s_{t+1}` and scalar reward
+:math:`r_t`) from an environment. A reward signal guides a policy toward
+long-term cumulative objectives. This differs from ordinary supervised learning:
+the training signal is not simply a correct label for every input, and actions
+change the states that future examples depend on. This guide notes the
+distinction without covering reinforcement-learning algorithms.
 
 .. _gradient-descent:
 

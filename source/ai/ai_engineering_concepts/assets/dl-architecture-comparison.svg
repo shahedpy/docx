@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-labelledby="dl-arch-title dl-arch-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="dl-arch-title">Deep Learning Architecture Families: CNN vs. RNN/LSTM/GRU vs. Transformer</title>
+  <desc id="dl-arch-desc">Three-column architectural comparison of Convolutional Neural Networks (spatial grids and local filters), Recurrent Networks (sequential hidden state loops), and Transformers (parallel self-attention across tokens), highlighting data topology, long-range capability, parallelism, and ideal use cases.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-blue-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-emerald-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --badge-blue-text: #0F172A;
+          --badge-purple-text: #2E1065;
+          --badge-emerald-text: #022C22;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --badge-blue-text: #0F172A;
+        --badge-purple-text: #2E1065;
+        --badge-emerald-text: #022C22;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --badge-blue-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-emerald-text: #FFFFFF;
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="430" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Title -->
+  <text x="32" y="34" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Deep Learning Architecture Selection: CNN vs. RNN/LSTM vs. Transformer</text>
+  <text x="948" y="34" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Inductive Bias, Parallelism &amp; Context Scaling</text>
+
+  <!-- Column 1: CNN -->
+  <g transform="translate(32, 56)">
+    <rect width="292" height="302" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 282 0 Q 292 0 292 10 L 292 36 L 0 36 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="16" y="23" class="font-sans" font-size="12.5" font-weight="800" fill="var(--c-blue-text)">CNN (Convolutional)</text>
+    <rect x="200" y="9" width="78" height="18" rx="9" fill="var(--c-blue)"/>
+    <text x="239" y="21" class="font-sans" font-size="9" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">SPATIAL</text>
+
+    <!-- Visual motif: 2D Grid + Sliding Kernel -->
+    <rect x="18" y="48" width="256" height="68" rx="7" fill="var(--diagram-surface-subtle)"/>
+    <g transform="translate(36, 58)">
+      <rect x="0" y="0" width="48" height="48" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <line x1="16" y1="0" x2="16" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="32" y1="0" x2="32" y2="48" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="0" y1="16" x2="48" y2="16" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <line x1="0" y1="32" x2="48" y2="32" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
+      <rect x="0" y="0" width="32" height="32" rx="3" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.6"/>
+      <text x="72" y="21" class="font-sans" font-size="10" font-weight="700" fill="var(--c-blue-text)">3×3 Sliding Kernel</text>
+      <text x="72" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">Local edges → Shapes</text>
+    </g>
+
+    <text x="16" y="138" class="font-sans" font-size="10" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Data Topology:</tspan>
+      <tspan> 2D/3D pixel &amp; grid arrays</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Parallelism:</tspan>
+      <tspan> High across spatial patches</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Path Length:</tspan>
+      <tspan> Grows with layer depth</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Key Strength:</tspan>
+      <tspan> Translation equivariance &amp;</tspan>
+      <tspan x="16" dy="14">parameter sharing via filters</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Best For:</tspan>
+      <tspan> Vision, medical scans, audio</tspan>
+    </text>
+
+    <rect x="16" y="264" width="260" height="24" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="146" y="279.5" class="font-sans" font-size="9.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">Limit: Weak on long arbitrary sequences</text>
+
+    <rect width="292" height="302" rx="10" fill="none" stroke="var(--c-blue-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Column 2: RNN / LSTM / GRU -->
+  <g transform="translate(344, 56)">
+    <rect width="292" height="302" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 282 0 Q 292 0 292 10 L 292 36 L 0 36 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="16" y="23" class="font-sans" font-size="12.5" font-weight="800" fill="var(--c-purple-text)">RNN / LSTM / GRU</text>
+    <rect x="184" y="9" width="94" height="18" rx="9" fill="var(--c-purple)"/>
+    <text x="231" y="21" class="font-sans" font-size="9" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">SEQUENTIAL</text>
+
+    <!-- Visual motif: Step-by-step chain -->
+    <rect x="18" y="48" width="256" height="68" rx="7" fill="var(--diagram-surface-subtle)"/>
+    <g transform="translate(26, 66)">
+      <rect x="0" y="0" width="40" height="28" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+      <text x="20" y="18" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">hₜ₋₁</text>
+      <line x1="40" y1="14" x2="58" y2="14" stroke="var(--c-purple)" stroke-width="1.8"/>
+      <rect x="58" y="0" width="40" height="28" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+      <text x="78" y="18" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">hₜ</text>
+      <line x1="98" y1="14" x2="116" y2="14" stroke="var(--c-purple)" stroke-width="1.8"/>
+      <rect x="116" y="0" width="40" height="28" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+      <text x="136" y="18" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">hₜ₊₁</text>
+      <text x="172" y="18" class="font-sans" font-size="9.5" font-weight="700" fill="var(--diagram-text-muted)">O(1) State</text>
+    </g>
+
+    <text x="16" y="138" class="font-sans" font-size="10" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Data Topology:</tspan>
+      <tspan> Ordered 1D time / tokens</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Parallelism:</tspan>
+      <tspan> Low (token-by-token step)</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Path Length:</tspan>
+      <tspan> O(N) across N sequence steps</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Key Strength:</tspan>
+      <tspan> Constant streaming memory;</tspan>
+      <tspan x="16" dy="14">LSTM/GRU gates curb forgetting</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Best For:</tspan>
+      <tspan> Edge telemetry, IoT, series</tspan>
+    </text>
+
+    <rect x="16" y="264" width="260" height="24" rx="5" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="146" y="279.5" class="font-sans" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">Limit: Slow GPU training on long texts</text>
+
+    <rect width="292" height="302" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Column 3: Transformer -->
+  <g transform="translate(656, 56)">
+    <rect width="292" height="302" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 282 0 Q 292 0 292 10 L 292 36 L 0 36 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="36" x2="292" y2="36" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="16" y="23" class="font-sans" font-size="12.5" font-weight="800" fill="var(--c-emerald-text)">Transformer</text>
+    <rect x="184" y="9" width="94" height="18" rx="9" fill="var(--c-emerald)"/>
+    <text x="231" y="21" class="font-sans" font-size="9" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">ATTENTION</text>
+
+    <!-- Visual motif: All-to-all attention links -->
+    <rect x="18" y="48" width="256" height="68" rx="7" fill="var(--diagram-surface-subtle)"/>
+    <g transform="translate(36, 58)">
+      <line x1="18" y1="12" x2="72" y2="36" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <line x1="18" y1="36" x2="72" y2="12" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <line x1="18" y1="12" x2="72" y2="12" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <line x1="18" y1="36" x2="72" y2="36" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <circle cx="18" cy="12" r="8" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <circle cx="18" cy="36" r="8" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <circle cx="72" cy="12" r="8" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <circle cx="72" cy="36" r="8" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.4"/>
+      <text x="98" y="21" class="font-sans" font-size="10" font-weight="700" fill="var(--c-emerald-text)">Self-Attention Matrix</text>
+      <text x="98" y="37" class="font-sans" font-size="9" fill="var(--diagram-text-muted)">All tokens attend at once</text>
+    </g>
+
+    <text x="16" y="138" class="font-sans" font-size="10" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Data Topology:</tspan>
+      <tspan> Token sequences &amp; patches</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Parallelism:</tspan>
+      <tspan> Full batch training on GPUs</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Path Length:</tspan>
+      <tspan> O(1) direct token-to-token</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Key Strength:</tspan>
+      <tspan> Captures global context &amp;</tspan>
+      <tspan x="16" dy="14">scales to foundation LLMs</tspan>
+      <tspan x="16" dy="20" font-weight="700" fill="var(--diagram-title)">Best For:</tspan>
+      <tspan> LLMs, RAG, code, multimodal</tspan>
+    </text>
+
+    <rect x="16" y="264" width="260" height="24" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="146" y="279.5" class="font-sans" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">Limit: O(N²) attention &amp; KV cache RAM</text>
+
+    <rect width="292" height="302" rx="10" fill="none" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Takeaway Banner -->
+  <g transform="translate(32, 372)">
+    <rect width="916" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="128" height="24" rx="5" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="76" y="25.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--c-amber-text)" text-anchor="middle">DESIGN GUIDANCE</text>
+    <text x="156" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="156" dy="0">• Choose CNNs for dense spatial grids, RNNs/GRUs for tiny streaming edge budgets, and Transformers for long-range context.</tspan>
+      <tspan x="156" dy="14">• Modern hybrid architectures pair convolutional patch stems or state-space layers with attention blocks for efficiency.</tspan>
+    </text>
+  </g>
+</svg>

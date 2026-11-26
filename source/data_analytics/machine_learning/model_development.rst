@@ -53,6 +53,14 @@ class proportions when the data and task allow it.
 Cross-Validation
 ----------------
 
+.. figure:: ../assets/k-fold-cross-validation.svg
+   :alt: Diagram of 5-fold cross-validation rotating the validation fold across five iterations inside the 80% training pool while keeping the 20% test set locked for final evaluation.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   K-fold cross-validation rotates each fold as validation inside the training pool while keeping preprocessing inside each fold and the test set locked.
+
 In ``k``-fold cross-validation, data is divided into ``k`` parts. The model is
 fit ``k`` times, each time holding out one part for validation and fitting on
 the others. Scores across folds show how results vary across these partitions.
@@ -149,26 +157,36 @@ appropriate metrics and data splits.
 Regularization
 --------------
 
-Regularization adds a penalty to some model objectives to discourage large or
-unnecessary coefficients. Its effect depends on the estimator and data.
+Regularization adds a complexity penalty to the training objective to
+discourage large or unnecessary weights and curb overfitting:
 
-.. list-table:: Common linear-model penalties
+.. math::
+
+   \mathcal{L}_{\text{total}}(\theta) = \mathcal{L}_{\text{data}}(\theta) + \lambda \, \mathcal{L}_{\text{reg}}(\theta)
+
+where :math:`\lambda \ge 0` controls the trade-off between fitting training
+examples and keeping model capacity constrained. Its effect depends on the
+estimator and data.
+
+.. list-table:: Common regularization techniques
    :header-rows: 1
    :widths: 20 40 40
 
-   * - Penalty
+   * - Technique
      - Effect
      - Common use
    * - **L1 (Lasso)**
-     - Can drive some coefficients to zero
-     - Sparse linear models when feature selection is useful
+     - Penalizes :math:`\sum |w_j|`; can drive weak coefficients to zero
+     - Sparse linear models when automatic feature selection is useful
    * - **L2 (Ridge)**
-     - Shrinks coefficients toward zero without usually setting them exactly
-       to zero
-     - Reduce coefficient size, especially with correlated features
+     - Penalizes :math:`\sum w_j^2`; shrinks coefficients smoothly toward zero
+     - Reduce coefficient variance, especially with correlated features
    * - **Elastic Net**
      - Combines L1 and L2 penalties
-     - Balance sparsity and shrinkage
+     - Balance sparsity and shrinkage in wide tabular models
+   * - **Dropout (Deep Learning)**
+     - Randomly zeroes hidden activations during training passes
+     - Prevent co-adaptation of neurons in deep neural networks (see :doc:`../../ai/ai_engineering_concepts/deep_learning_pipeline`)
 
 Tune the regularization strength using validation data or cross-validation.
 Regularization can reduce overfitting, but a penalty that is too strong can

@@ -1,0 +1,313 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-labelledby="kfold-title kfold-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="kfold-title">K-Fold Cross-Validation Workflow (K = 5)</title>
+  <desc id="kfold-desc">Diagram illustrating 5-fold cross-validation: the training set is partitioned into five equal folds, rotating the held-out validation fold across five iterations, and averaging all five fold metrics before a final unbiased evaluation on the locked test set.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --badge-emerald-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --badge-emerald-text: #022C22;
+          --badge-blue-text: #0F172A;
+          --badge-amber-text: #451A03;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --badge-emerald-text: #022C22;
+        --badge-blue-text: #0F172A;
+        --badge-amber-text: #451A03;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --badge-emerald-text: #FFFFFF;
+        --badge-blue-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-blue)"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-emerald)"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="430" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="32" y="34" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">K-Fold Cross-Validation (K = 5) &amp; Held-Out Test Isolation</text>
+  <text x="948" y="34" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Train-Fold Preprocessing Prevents Validation Leakage</text>
+
+  <!-- Top Full Dataset Strip -->
+  <g transform="translate(32, 54)">
+    <rect width="916" height="44" rx="8" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <rect x="8" y="7" width="716" height="30" rx="6" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1.2"/>
+    <text x="366" y="26" class="font-sans" font-size="11.5" font-weight="800" fill="var(--c-blue-text)" text-anchor="middle">Training &amp; Cross-Validation Pool (80% of Full Dataset — Split into K = 5 Folds)</text>
+
+    <rect x="732" y="7" width="176" height="30" rx="6" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1.2"/>
+    <text x="820" y="26" class="font-sans" font-size="11" font-weight="800" fill="var(--c-amber-text)" text-anchor="middle">Locked Test Set (20%)</text>
+    <rect width="916" height="44" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Left Matrix Card: 5-Fold Matrix -->
+  <g transform="translate(32, 118)">
+    <rect width="600" height="232" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 590 0 Q 600 0 600 10 L 600 32 L 0 32 Z" fill="var(--diagram-surface-subtle)"/>
+    <line x1="0" y1="32" x2="600" y2="32" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="20.5" class="font-sans" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Iterative Fold Rotation (Fit Preprocessing Inside Each Fold)</text>
+
+    <!-- Legend pills inside header -->
+    <rect x="424" y="7" width="74" height="18" rx="4" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="461" y="19" class="font-sans" font-size="9" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">Train (K-1)</text>
+    <rect x="506" y="7" width="78" height="18" rx="4" fill="var(--c-emerald)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="545" y="19" class="font-sans" font-size="9" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">Val Fold</text>
+
+    <!-- Fold 1 -->
+    <g transform="translate(18, 48)">
+      <text x="0" y="18" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Iter 1</text>
+      <rect x="58" y="0" width="76" height="26" rx="5" fill="var(--c-emerald)"/><text x="96" y="17" class="font-sans" font-size="10" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">Val 1</text>
+      <rect x="140" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="178" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="222" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="260" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="304" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="342" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="386" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="424" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <text x="484" y="17" class="font-mono" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">Score S₁</text>
+    </g>
+
+    <!-- Fold 2 -->
+    <g transform="translate(18, 84)">
+      <text x="0" y="18" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Iter 2</text>
+      <rect x="58" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="96" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="140" y="0" width="76" height="26" rx="5" fill="var(--c-emerald)"/><text x="178" y="17" class="font-sans" font-size="10" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">Val 2</text>
+      <rect x="222" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="260" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="304" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="342" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="386" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="424" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <text x="484" y="17" class="font-mono" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">Score S₂</text>
+    </g>
+
+    <!-- Fold 3 -->
+    <g transform="translate(18, 120)">
+      <text x="0" y="18" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Iter 3</text>
+      <rect x="58" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="96" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="140" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="178" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="222" y="0" width="76" height="26" rx="5" fill="var(--c-emerald)"/><text x="260" y="17" class="font-sans" font-size="10" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">Val 3</text>
+      <rect x="304" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="342" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="386" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="424" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <text x="484" y="17" class="font-mono" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">Score S₃</text>
+    </g>
+
+    <!-- Fold 4 -->
+    <g transform="translate(18, 156)">
+      <text x="0" y="18" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Iter 4</text>
+      <rect x="58" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="96" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="140" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="178" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="222" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="260" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="304" y="0" width="76" height="26" rx="5" fill="var(--c-emerald)"/><text x="342" y="17" class="font-sans" font-size="10" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">Val 4</text>
+      <rect x="386" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="424" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <text x="484" y="17" class="font-mono" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">Score S₄</text>
+    </g>
+
+    <!-- Fold 5 -->
+    <g transform="translate(18, 192)">
+      <text x="0" y="18" class="font-sans" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Iter 5</text>
+      <rect x="58" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="96" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="140" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="178" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="222" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="260" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="304" y="0" width="76" height="26" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/><text x="342" y="17" class="font-sans" font-size="10" font-weight="600" fill="var(--c-blue-text)" text-anchor="middle">Train</text>
+      <rect x="386" y="0" width="76" height="26" rx="5" fill="var(--c-emerald)"/><text x="424" y="17" class="font-sans" font-size="10" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">Val 5</text>
+      <text x="484" y="17" class="font-mono" font-size="10.5" font-weight="700" fill="var(--c-emerald-text)">Score S₅</text>
+    </g>
+
+    <rect width="600" height="232" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Connector from Matrix to Aggregation Card -->
+  <line x1="632" y1="234" x2="660" y2="234" stroke="var(--c-emerald)" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+  <circle class="flow-packet" r="3.5" fill="var(--c-emerald)" opacity="0">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 632 234 L 660 234"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Right Panel: Aggregation & Splitter Rules -->
+  <g transform="translate(662, 118)">
+    <rect width="286" height="232" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 276 0 Q 286 0 286 10 L 286 32 L 0 32 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="32" x2="286" y2="32" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="16" y="20.5" class="font-sans" font-size="11.5" font-weight="800" fill="var(--c-purple-text)">Aggregation &amp; Splitter Choice</text>
+
+    <!-- Mean Score Box -->
+    <rect x="14" y="44" width="258" height="52" rx="8" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1.1"/>
+    <text x="143" y="64" class="font-mono" font-size="11.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">CV Score = (S₁ + ... + Sₖ) / K</text>
+    <text x="143" y="83" class="font-sans" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">Report Mean ± Std across all K folds</text>
+
+    <!-- Splitter variants -->
+    <text x="14" y="116" class="font-sans" font-size="10" font-weight="800" fill="var(--diagram-title)">MATCH SPLITTER TO DATA STRUCTURE</text>
+    <text x="14" y="135" class="font-sans" font-size="9.5" fill="var(--diagram-text)">
+      <tspan x="14" dy="0" font-weight="700" fill="var(--c-blue-text)">• StratifiedKFold:</tspan>
+      <tspan> Preserves class ratios</tspan>
+      <tspan x="14" dy="16" font-weight="700" fill="var(--c-purple-text)">• GroupKFold:</tspan>
+      <tspan> Keeps entity rows together</tspan>
+      <tspan x="14" dy="16" font-weight="700" fill="var(--c-amber-text)">• TimeSeriesSplit:</tspan>
+      <tspan> Expanding past-to-future</tspan>
+      <tspan x="14" dy="16" font-weight="700" fill="var(--diagram-title)">• LOOCV (K = N):</tspan>
+      <tspan> Tiny datasets, high compute</tspan>
+    </text>
+
+    <rect x="14" y="196" width="258" height="24" rx="6" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="143" y="212" class="font-sans" font-size="9.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">Final Eval: Refit Best Model → Locked Test Set</text>
+
+    <rect width="286" height="232" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Principle Banner -->
+  <g transform="translate(32, 368)">
+    <rect width="916" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="122" height="24" rx="5" fill="var(--c-blue)"/>
+    <text x="73" y="25.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">LEAKAGE RULE</text>
+    <text x="150" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="150" dy="0">• Wrap imputers, scalers, and feature selection in a Pipeline so each fold fits strictly on its K−1 training partition.</tspan>
+      <tspan x="150" dy="14">• Tune hyperparameters using CV mean/variance; touch the locked Test Set once at the end for an unbiased estimate.</tspan>
+    </text>
+  </g>
+</svg>

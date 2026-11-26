@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-labelledby="act-title act-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="act-title">Neural Network Activation Functions Comparison</title>
+  <desc id="act-desc">Four-panel comparison of foundational neural network activation functions: Sigmoid (probability gate in [0,1]), Tanh (zero-centered [-1,1]), ReLU (piecewise linear sparsity for hidden layers), and Softmax (normalized multi-class probability distribution).</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-axis: #64748B;
+        --diagram-grid: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-axis: #94A3B8;
+          --diagram-grid: #243247;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-axis: #94A3B8;
+        --diagram-grid: #243247;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-axis: #64748B;
+        --diagram-grid: #E2E8F0;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="430" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Title -->
+  <text x="32" y="34" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Core Neural Network Activation Functions</text>
+  <text x="948" y="34" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">Introducing Non-Linearity &amp; Calibrated Output Probabilities</text>
+
+  <!-- Card 1: Sigmoid -->
+  <g transform="translate(32, 56)">
+    <rect width="218" height="296" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 208 0 Q 218 0 218 10 L 218 32 L 0 32 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="32" x2="218" y2="32" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="14" y="20.5" class="font-sans" font-size="12" font-weight="800" fill="var(--c-blue-text)">Sigmoid</text>
+    <text x="204" y="20.5" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="end">(0, 1)</text>
+
+    <!-- Plot area: x in [24, 194], y in [54, 164] -->
+    <rect x="20" y="48" width="178" height="118" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="28" y1="150" x2="190" y2="150" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <line x1="109" y1="56" x2="109" y2="158" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <line x1="28" y1="68" x2="190" y2="68" stroke="var(--diagram-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="115" y="66" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)">1.0</text>
+    <text x="115" y="106" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)">0.5</text>
+    <text x="115" y="146" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)">0.0</text>
+    <!-- Sigmoid S-curve -->
+    <path d="M 32 148 C 72 148, 88 140, 109 109 C 130 78, 146 70, 186 70" fill="none" stroke="var(--c-blue)" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Formula Pill -->
+    <rect x="16" y="178" width="186" height="30" rx="6" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="109" y="197" class="font-mono" font-size="11" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">σ(z) = 1 / (1 + e⁻ᶻ)</text>
+
+    <text x="16" y="226" class="font-sans" font-size="9.8" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Use:</tspan>
+      <tspan> Binary output probabilities</tspan>
+      <tspan x="16" dy="15" font-weight="700" fill="var(--diagram-title)">Trade-off:</tspan>
+      <tspan> Saturates at extremes,</tspan>
+      <tspan x="16" dy="13">causing vanishing gradients</tspan>
+      <tspan x="16" dy="13">in deep hidden layers.</tspan>
+    </text>
+
+    <rect width="218" height="296" rx="10" fill="none" stroke="var(--c-blue-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: Tanh -->
+  <g transform="translate(264, 56)">
+    <rect width="218" height="296" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 208 0 Q 218 0 218 10 L 218 32 L 0 32 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="32" x2="218" y2="32" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="14" y="20.5" class="font-sans" font-size="12" font-weight="800" fill="var(--c-purple-text)">Tanh</text>
+    <text x="204" y="20.5" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="end">(-1, +1)</text>
+
+    <rect x="20" y="48" width="178" height="118" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="28" y1="107" x2="190" y2="107" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <line x1="109" y1="56" x2="109" y2="158" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <line x1="28" y1="68" x2="190" y2="68" stroke="var(--diagram-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="28" y1="146" x2="190" y2="146" stroke="var(--diagram-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="115" y="66" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)">+1</text>
+    <text x="115" y="152" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)">-1</text>
+    <!-- Tanh S-curve -->
+    <path d="M 32 146 C 72 146, 88 138, 109 107 C 130 76, 146 68, 186 68" fill="none" stroke="var(--c-purple)" stroke-width="2.6" stroke-linecap="round"/>
+
+    <rect x="16" y="178" width="186" height="30" rx="6" fill="var(--c-purple-soft)" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <text x="109" y="197" class="font-mono" font-size="10.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">(eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ)</text>
+
+    <text x="16" y="226" class="font-sans" font-size="9.8" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Use:</tspan>
+      <tspan> RNN / LSTM / GRU gates</tspan>
+      <tspan x="16" dy="15" font-weight="700" fill="var(--diagram-title)">Trade-off:</tspan>
+      <tspan> Zero-centered outputs</tspan>
+      <tspan x="16" dy="13">aid optimization, but still</tspan>
+      <tspan x="16" dy="13">saturates for large |z|.</tspan>
+    </text>
+
+    <rect width="218" height="296" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 3: ReLU -->
+  <g transform="translate(496, 56)">
+    <rect width="218" height="296" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 208 0 Q 218 0 218 10 L 218 32 L 0 32 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="32" x2="218" y2="32" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="14" y="20.5" class="font-sans" font-size="12" font-weight="800" fill="var(--c-emerald-text)">ReLU</text>
+    <text x="204" y="20.5" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="end">[0, +∞)</text>
+
+    <rect x="20" y="48" width="178" height="118" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="28" y1="142" x2="190" y2="142" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <line x1="109" y1="56" x2="109" y2="158" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <text x="98" y="155" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)">0</text>
+    <!-- ReLU hinge -->
+    <polyline points="32,142 109,142 182,66" fill="none" stroke="var(--c-emerald)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="16" y="178" width="186" height="30" rx="6" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="109" y="197" class="font-mono" font-size="11" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">f(z) = max(0, z)</text>
+
+    <text x="16" y="226" class="font-sans" font-size="9.8" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Use:</tspan>
+      <tspan> Default for hidden layers</tspan>
+      <tspan x="16" dy="15" font-weight="700" fill="var(--diagram-title)">Trade-off:</tspan>
+      <tspan> Fast &amp; avoids positive</tspan>
+      <tspan x="16" dy="13">gradient decay; GELU variant</tspan>
+      <tspan x="16" dy="13">smooths hinge in Transformers.</tspan>
+    </text>
+
+    <rect width="218" height="296" rx="10" fill="none" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 4: Softmax -->
+  <g transform="translate(728, 56)">
+    <rect width="220" height="296" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 210 0 Q 220 0 220 10 L 220 32 L 0 32 Z" fill="var(--c-amber-soft)"/>
+    <line x1="0" y1="32" x2="220" y2="32" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="14" y="20.5" class="font-sans" font-size="12" font-weight="800" fill="var(--c-amber-text)">Softmax</text>
+    <text x="206" y="20.5" class="font-mono" font-size="9.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="end">Σ pᵢ = 1.0</text>
+
+    <!-- Probability distribution bar plot -->
+    <rect x="20" y="48" width="180" height="118" rx="6" fill="var(--diagram-surface-subtle)"/>
+    <line x1="34" y1="146" x2="186" y2="146" stroke="var(--diagram-axis)" stroke-width="1.2"/>
+    <rect x="48" y="122" width="24" height="24" rx="3" fill="var(--c-blue-soft)" stroke="var(--c-blue)" stroke-width="1.2"/>
+    <text x="60" y="116" class="font-mono" font-size="8.5" font-weight="700" fill="var(--c-blue-text)" text-anchor="middle">0.12</text>
+    <rect x="84" y="72" width="24" height="74" rx="3" fill="var(--c-amber-soft)" stroke="var(--c-amber)" stroke-width="1.4"/>
+    <text x="96" y="66" class="font-mono" font-size="8.5" font-weight="800" fill="var(--c-amber-text)" text-anchor="middle">0.71</text>
+    <rect x="120" y="118" width="24" height="28" rx="3" fill="var(--c-emerald-soft)" stroke="var(--c-emerald)" stroke-width="1.2"/>
+    <text x="132" y="112" class="font-mono" font-size="8.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">0.14</text>
+    <rect x="156" y="138" width="24" height="8" rx="2" fill="var(--c-purple-soft)" stroke="var(--c-purple)" stroke-width="1.2"/>
+    <text x="168" y="132" class="font-mono" font-size="8.5" font-weight="700" fill="var(--c-purple-text)" text-anchor="middle">0.03</text>
+    <text x="60" y="159" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">C₁</text>
+    <text x="96" y="159" class="font-sans" font-size="8.5" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">C₂</text>
+    <text x="132" y="159" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">C₃</text>
+    <text x="168" y="159" class="font-sans" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">C₄</text>
+
+    <rect x="16" y="178" width="188" height="30" rx="6" fill="var(--c-amber-soft)" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <text x="110" y="197" class="font-mono" font-size="10.8" font-weight="700" fill="var(--c-amber-text)" text-anchor="middle">pᵢ = e^(zᵢ) / Σⱼ e^(zⱼ)</text>
+
+    <text x="16" y="226" class="font-sans" font-size="9.8" fill="var(--diagram-text)">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-title)">Use:</tspan>
+      <tspan> Multi-class &amp; LLM logits</tspan>
+      <tspan x="16" dy="15" font-weight="700" fill="var(--diagram-title)">Behavior:</tspan>
+      <tspan> Exponentiates raw logits</tspan>
+      <tspan x="16" dy="13">into a normalized probability</tspan>
+      <tspan x="16" dy="13">distribution across classes.</tspan>
+    </text>
+
+    <rect width="220" height="296" rx="10" fill="none" stroke="var(--c-amber-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Banner -->
+  <g transform="translate(32, 368)">
+    <rect width="916" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="128" height="24" rx="5" fill="var(--c-emerald-soft)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <text x="76" y="25.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--c-emerald-text)" text-anchor="middle">WHY NON-LINEARITY</text>
+    <text x="156" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="156" dy="0">• Without non-linear activations, any stack of linear layers collapses mathematically into a single linear transformation.</tspan>
+      <tspan x="156" dy="14">• Hidden layers typically use ReLU or GELU for gradient flow; output heads use Sigmoid (binary) or Softmax (multi-class).</tspan>
+    </text>
+  </g>
+</svg>

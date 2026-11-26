@@ -1,0 +1,325 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" width="980" height="340" role="img" aria-labelledby="rec-title rec-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="rec-title">Applied End-to-End Case Study: Movie Recommendation Pipeline</title>
+  <desc id="rec-desc">Five-stage horizontal pipeline showing an applied movie recommendation system: User-Item Interactions dataset feeding Feature Preparation and Encoding, Matrix Factorization or Collaborative Filtering training, a FastAPI Scoring API, and the Client App with continuous interaction feedback.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-blue-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-emerald-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-subtle: #152238;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.35;
+
+          --c-blue: #60A5FA;
+          --c-blue-soft: #1E3A8A;
+          --c-blue-border: #3B82F6;
+          --c-blue-text: #BFDBFE;
+
+          --c-purple: #A78BFA;
+          --c-purple-soft: #3B0764;
+          --c-purple-border: #7C3AED;
+          --c-purple-text: #DDD6FE;
+
+          --c-emerald: #34D399;
+          --c-emerald-soft: #064E3B;
+          --c-emerald-border: #059669;
+          --c-emerald-text: #A7F3D0;
+
+          --c-amber: #FBBF24;
+          --c-amber-soft: #451A03;
+          --c-amber-border: #D97706;
+          --c-amber-text: #FDE68A;
+
+          --c-cyan: #22D3EE;
+          --c-cyan-soft: #164E63;
+          --c-cyan-border: #0891B2;
+          --c-cyan-text: #A5F3FC;
+
+          --badge-blue-text: #0F172A;
+          --badge-purple-text: #2E1065;
+          --badge-emerald-text: #022C22;
+          --badge-amber-text: #451A03;
+          --badge-cyan-text: #083344;
+        }
+      }
+
+      :root[data-theme="dark"] svg,
+      [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-subtle: #152238;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.35;
+
+        --c-blue: #60A5FA;
+        --c-blue-soft: #1E3A8A;
+        --c-blue-border: #3B82F6;
+        --c-blue-text: #BFDBFE;
+
+        --c-purple: #A78BFA;
+        --c-purple-soft: #3B0764;
+        --c-purple-border: #7C3AED;
+        --c-purple-text: #DDD6FE;
+
+        --c-emerald: #34D399;
+        --c-emerald-soft: #064E3B;
+        --c-emerald-border: #059669;
+        --c-emerald-text: #A7F3D0;
+
+        --c-amber: #FBBF24;
+        --c-amber-soft: #451A03;
+        --c-amber-border: #D97706;
+        --c-amber-text: #FDE68A;
+
+        --c-cyan: #22D3EE;
+        --c-cyan-soft: #164E63;
+        --c-cyan-border: #0891B2;
+        --c-cyan-text: #A5F3FC;
+
+        --badge-blue-text: #0F172A;
+        --badge-purple-text: #2E1065;
+        --badge-emerald-text: #022C22;
+        --badge-amber-text: #451A03;
+        --badge-cyan-text: #083344;
+      }
+
+      :root[data-theme="light"] svg,
+      [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-subtle: #F1F5F9;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+
+        --c-blue: #2563EB;
+        --c-blue-soft: #EFF6FF;
+        --c-blue-border: #93C5FD;
+        --c-blue-text: #1E40AF;
+
+        --c-purple: #7C3AED;
+        --c-purple-soft: #F5F3FF;
+        --c-purple-border: #DDD6FE;
+        --c-purple-text: #5B21B6;
+
+        --c-emerald: #059669;
+        --c-emerald-soft: #ECFDF5;
+        --c-emerald-border: #A7F3D0;
+        --c-emerald-text: #065F46;
+
+        --c-amber: #D97706;
+        --c-amber-soft: #FFFBEB;
+        --c-amber-border: #FDE68A;
+        --c-amber-text: #92400E;
+
+        --c-cyan: #0891B2;
+        --c-cyan-soft: #ECFEFF;
+        --c-cyan-border: #A5F3FC;
+        --c-cyan-text: #155E75;
+
+        --badge-blue-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+        --badge-emerald-text: #FFFFFF;
+        --badge-amber-text: #FFFFFF;
+        --badge-cyan-text: #FFFFFF;
+      }
+
+      .font-sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none !important; }
+      }
+    </style>
+
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-blue)"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--c-emerald)"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="340" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <text x="32" y="34" class="font-sans" font-size="18" font-weight="800" fill="var(--diagram-title)">Applied ML Blueprint: End-to-End Recommendation System</text>
+  <text x="948" y="34" class="font-sans" font-size="10.5" font-weight="600" fill="var(--diagram-text-muted)" text-anchor="end">From Interaction Logs to Ranked Serving &amp; Telemetry Feedback</text>
+
+  <!-- Main Flow Spine + Feedback Return -->
+  <line x1="114" y1="138" x2="866" y2="138" stroke="var(--c-blue)" stroke-width="2"/>
+  <path d="M 866 218 L 866 252 L 114 252 L 114 220" fill="none" stroke="var(--c-emerald)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-emerald)"/>
+
+  <rect x="382" y="241" width="216" height="22" rx="11" fill="var(--diagram-surface)" stroke="var(--c-emerald-border)" stroke-width="1"/>
+  <text x="490" y="255.5" class="font-sans" font-size="9.5" font-weight="700" fill="var(--c-emerald-text)" text-anchor="middle">Clicks &amp; Ratings Feedback Loop</text>
+
+  <circle class="flow-packet" r="3.5" fill="var(--c-blue)" opacity="0">
+    <animateMotion dur="3.6s" repeatCount="indefinite" path="M 114 138 L 866 138"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Stage 1 -->
+  <g transform="translate(32, 66)">
+    <rect width="164" height="152" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 154 0 Q 164 0 164 10 L 164 30 L 0 30 Z" fill="var(--c-blue-soft)"/>
+    <line x1="0" y1="30" x2="164" y2="30" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <rect x="44" y="6" width="76" height="18" rx="9" fill="var(--c-blue)"/>
+    <text x="82" y="18.5" class="font-sans" font-size="9.2" font-weight="800" fill="var(--badge-blue-text)" text-anchor="middle">1. DATASET</text>
+    <text x="82" y="54" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Interaction Logs</text>
+    <text x="82" y="76" class="font-sans" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">
+      <tspan x="82" dy="0">Users, items, ratings,</tspan>
+      <tspan x="82" dy="14">watch-time &amp; skips</tspan>
+      <tspan x="82" dy="14">partitioned by time</tspan>
+    </text>
+    <rect x="14" y="122" width="136" height="20" rx="5" fill="var(--diagram-surface-subtle)"/>
+    <text x="82" y="135.5" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">SQL / Parquet</text>
+    <rect width="164" height="152" rx="10" fill="none" stroke="var(--c-blue-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 2 -->
+  <g transform="translate(220, 66)">
+    <rect width="164" height="152" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 154 0 Q 164 0 164 10 L 164 30 L 0 30 Z" fill="var(--c-cyan-soft)"/>
+    <line x1="0" y1="30" x2="164" y2="30" stroke="var(--c-cyan-border)" stroke-width="1"/>
+    <rect x="44" y="6" width="76" height="18" rx="9" fill="var(--c-cyan)"/>
+    <text x="82" y="18.5" class="font-sans" font-size="9.2" font-weight="800" fill="var(--badge-cyan-text)" text-anchor="middle">2. PREPARE</text>
+    <text x="82" y="54" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Feature Pipeline</text>
+    <text x="82" y="76" class="font-sans" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">
+      <tspan x="82" dy="0">Clean sparse IDs,</tspan>
+      <tspan x="82" dy="14">encode genres &amp;</tspan>
+      <tspan x="82" dy="14">build user/item pairs</tspan>
+    </text>
+    <rect x="14" y="122" width="136" height="20" rx="5" fill="var(--diagram-surface-subtle)"/>
+    <text x="82" y="135.5" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">ColumnTransformer</text>
+    <rect width="164" height="152" rx="10" fill="none" stroke="var(--c-cyan-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 3 -->
+  <g transform="translate(408, 66)">
+    <rect width="164" height="152" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 154 0 Q 164 0 164 10 L 164 30 L 0 30 Z" fill="var(--c-purple-soft)"/>
+    <line x1="0" y1="30" x2="164" y2="30" stroke="var(--c-purple-border)" stroke-width="1"/>
+    <rect x="44" y="6" width="76" height="18" rx="9" fill="var(--c-purple)"/>
+    <text x="82" y="18.5" class="font-sans" font-size="9.2" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">3. MODEL</text>
+    <text x="82" y="54" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Ranker Training</text>
+    <text x="82" y="76" class="font-sans" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">
+      <tspan x="82" dy="0">Matrix factorization</tspan>
+      <tspan x="82" dy="14">+ collaborative</tspan>
+      <tspan x="82" dy="14">filtering embeddings</tspan>
+    </text>
+    <rect x="14" y="122" width="136" height="20" rx="5" fill="var(--diagram-surface-subtle)"/>
+    <text x="82" y="135.5" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">NDCG@10 / Recall@k</text>
+    <rect width="164" height="152" rx="10" fill="none" stroke="var(--c-purple-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 4 -->
+  <g transform="translate(596, 66)">
+    <rect width="164" height="152" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 154 0 Q 164 0 164 10 L 164 30 L 0 30 Z" fill="var(--c-amber-soft)"/>
+    <line x1="0" y1="30" x2="164" y2="30" stroke="var(--c-amber-border)" stroke-width="1"/>
+    <rect x="44" y="6" width="76" height="18" rx="9" fill="var(--c-amber)"/>
+    <text x="82" y="18.5" class="font-sans" font-size="9.2" font-weight="800" fill="var(--badge-amber-text)" text-anchor="middle">4. SERVE</text>
+    <text x="82" y="54" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Inference API</text>
+    <text x="82" y="76" class="font-sans" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">
+      <tspan x="82" dy="0">ANN candidate fetch</tspan>
+      <tspan x="82" dy="14">+ top-K scoring</tspan>
+      <tspan x="82" dy="14">with low latency</tspan>
+    </text>
+    <rect x="14" y="122" width="136" height="20" rx="5" fill="var(--diagram-surface-subtle)"/>
+    <text x="82" y="135.5" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">FastAPI / Vector DB</text>
+    <rect width="164" height="152" rx="10" fill="none" stroke="var(--c-amber-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 5 -->
+  <g transform="translate(784, 66)">
+    <rect width="164" height="152" rx="10" fill="var(--diagram-surface)" filter="url(#card-shadow)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 154 0 Q 164 0 164 10 L 164 30 L 0 30 Z" fill="var(--c-emerald-soft)"/>
+    <line x1="0" y1="30" x2="164" y2="30" stroke="var(--c-emerald-border)" stroke-width="1"/>
+    <rect x="44" y="6" width="76" height="18" rx="9" fill="var(--c-emerald)"/>
+    <text x="82" y="18.5" class="font-sans" font-size="9.2" font-weight="800" fill="var(--badge-emerald-text)" text-anchor="middle">5. PRODUCT</text>
+    <text x="82" y="54" class="font-sans" font-size="11.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Client Surface</text>
+    <text x="82" y="76" class="font-sans" font-size="9.5" fill="var(--diagram-text)" text-anchor="middle">
+      <tspan x="82" dy="0">Personalized feed,</tspan>
+      <tspan x="82" dy="14">A/B CTR telemetry &amp;</tspan>
+      <tspan x="82" dy="14">retraining triggers</tspan>
+    </text>
+    <rect x="14" y="122" width="136" height="20" rx="5" fill="var(--diagram-surface-subtle)"/>
+    <text x="82" y="135.5" class="font-mono" font-size="8.5" fill="var(--diagram-text-muted)" text-anchor="middle">Web / Mobile UI</text>
+    <rect width="164" height="152" rx="10" fill="none" stroke="var(--c-emerald-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Connectors between stages -->
+  <line x1="196" y1="138" x2="218" y2="138" stroke="var(--c-blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="384" y1="138" x2="406" y2="138" stroke="var(--c-blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="572" y1="138" x2="594" y2="138" stroke="var(--c-blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="760" y1="138" x2="782" y2="138" stroke="var(--c-blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Bottom Banner -->
+  <g transform="translate(32, 280)">
+    <rect width="916" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="136" height="24" rx="5" fill="var(--c-blue-soft)" stroke="var(--c-blue-border)" stroke-width="1"/>
+    <text x="80" y="25.5" class="font-sans" font-size="9.5" font-weight="800" fill="var(--c-blue-text)" text-anchor="middle">PRODUCTION REALITY</text>
+    <text x="164" y="19" class="font-sans" font-size="10" font-weight="600" fill="var(--diagram-text)">
+      <tspan x="164" dy="0">• Split interaction logs chronologically so future watches never leak into historical user embeddings.</tspan>
+      <tspan x="164" dy="14">• Pair offline ranking metrics (NDCG@k) with online A/B guardrails (CTR, latency, cold-start coverage).</tspan>
+    </text>
+  </g>
+</svg>

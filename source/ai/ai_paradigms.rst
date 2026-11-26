@@ -344,6 +344,97 @@ complexity rather than defaulting to the most complex technology.
      - Seconds to minutes
      - Runaway loops / error cascades
 
+Historical Evolution and Capability Tiers
+-----------------------------------------
+
+Modern AI architectures emerged over seven decades of alternating symbolic,
+statistical, and connectionist breakthroughs. Distinguishing the **historical
+eras** from **capability tiers** clarifies what today's production systems can
+reliably solve versus theoretical research frontiers.
+
+.. figure:: assets/ai-evolution-and-capability-tiers.svg
+   :alt: Two-band infographic showing the five historical eras of artificial intelligence from 1950s symbolic logic and expert systems to 1990s statistical ML, 2010s deep learning, and 2020s+ generative agents, alongside capability tiers ANI, AGI, and ASI.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Historical evolution of artificial intelligence (1950s–2020s+) and capability scope from deployed Narrow AI (ANI) to theoretical AGI and hypothetical ASI.
+
+Capability Scope: ANI, AGI, and ASI
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Artificial Narrow AI (ANI):** Systems engineered and trained to excel within
+  bounded task domains—such as fraud detection, recommendation engines, medical
+  imaging, speech recognition, and large language models. Every production AI
+  system deployed today belongs to ANI.
+* **Artificial General AI (AGI):** A theoretical milestone describing systems
+  capable of transferring reasoning, planning, and learning autonomously across
+  unfamiliar domains at human-level versatility without task-specific retraining.
+* **Artificial Superintelligence (ASI):** A hypothetical horizon beyond human
+  cognitive capacity across scientific discovery, synthesis, and strategic
+  planning, motivating ongoing research into alignment, interpretability, and
+  safety governance.
+
+Artificial Intelligence vs. Human Intelligence
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Operational comparison between AI systems and human cognition
+   :header-rows: 1
+   :widths: 18 41 41
+
+   * - Dimension
+     - Artificial Intelligence Systems
+     - Human Intelligence
+   * - **Learning Mechanism**
+     - Extracts statistical patterns or optimizes reward signals across large
+       datasets and compute budgets.
+     - Learns from sparse lived experience, physical intuition, emotion, and
+       rich social context.
+   * - **Reasoning Profile**
+     - High-speed logical, probabilistic, and pattern-matching computation
+       within the boundaries of training and tools.
+     - Combines analytical logic with creative synthesis, causal intuition, and
+       common-sense grounding.
+   * - **Adaptability**
+     - Constrained to trained distributions, context windows, and explicit
+       tool interfaces; fragile under severe distribution shift.
+     - Transfers concepts rapidly across novel, ambiguous, and unscripted
+       real-world situations.
+   * - **Throughput & Scale**
+     - Processes millions of records or tokens concurrently at millisecond-to-second
+       latency without fatigue.
+     - Bounded working memory and serial attention; susceptible to fatigue and
+       cognitive overload.
+   * - **Emotion & Ethics**
+     - Lacks genuine consciousness, empathy, or moral agency; simulates tone
+       statistically and requires explicit guardrails.
+     - Possesses lived empathy, intrinsic values, and accountable ethical
+       judgment.
+
+Real-World Industry Applications
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Representative production AI and machine learning applications by domain
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Domain
+     - Representative Use Cases
+   * - **E-commerce**
+     - Product recommendations, semantic search ranking, and inventory demand forecasting.
+   * - **Finance**
+     - Real-time payment fraud detection, credit risk scoring, and algorithmic risk modeling.
+   * - **Healthcare**
+     - Disease risk prediction, radiology image triage (X-ray, MRI), and clinical summarization.
+   * - **Social & Media**
+     - Personalized feed ranking, automated spam/abuse filtering, and sentiment analysis.
+   * - **Transportation**
+     - Dynamic route optimization, ETA prediction, and perception stacks for autonomous vehicles.
+   * - **Education**
+     - Adaptive pacing systems, automated rubric feedback, and personalized study aids.
+   * - **Enterprise Ops**
+     - Internal knowledge search via RAG, support ticket routing, and incident triage assistants.
+
 Decision Framework: Choosing the Right Paradigm
 -----------------------------------------------
 

@@ -65,9 +65,9 @@ Attention Mechanism and Transformers
 
 The attention mechanism enables neural networks to dynamically focus on
 relevant parts of an input sequence when processing each token. Prior to
-attention, recurrent architectures (such as RNNs and LSTMs) processed text
-strictly token by token, creating information bottlenecks over long distances
-and preventing parallel training across GPUs.
+attention, :doc:`recurrent architectures (such as RNNs, LSTMs, and GRUs) <recurrent_and_sequence_models>`
+processed text strictly token by token, creating information bottlenecks over
+long distances and preventing parallel training across GPUs.
 
 In 2017, Google researchers published the seminal paper `"Attention Is All
 You Need" <https://arxiv.org/abs/1706.03762>`__, introducing the **Transformer**

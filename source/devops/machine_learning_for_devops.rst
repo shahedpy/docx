@@ -38,6 +38,47 @@ enables DevOps engineers to properly size infrastructure, automate deployment
 pipelines, prevent catastrophic cloud bills, and maintain reliable service-level
 objectives (SLOs).
 
+Production ML Serving Architecture and MLOps Loop
+-------------------------------------------------
+
+In production, the trained model artifact is only one component of a broader
+serving and retraining system. A resilient ML platform connects an **API
+Gateway** to an **ML Inference Service** (exposing REST/gRPC endpoints backed by
+runtimes such as ONNX Runtime, Triton, or vLLM), an **Online/Offline Feature
+Store** to eliminate train-serving skew, a versioned **Model Registry** for
+safe promotion and rollbacks, and continuous **Observability** for latency and
+statistical data drift.
+
+.. figure:: assets/mlops-production-architecture.svg
+   :alt: Two-panel MLOps diagram showing production inference routing from Client through API Gateway to an ML Inference Service backed by Feature Store, Model Registry, and Drift Observability, paired with the 5-stage MLOps continuous loop (Build, Train, Deploy, Monitor, Iterate).
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Production ML serving architecture (online inference, feature stores, and model registries) paired with the continuous MLOps build-train-deploy-monitor-retrain cycle.
+
+MLOps Ecosystem Tooling Stack
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Representative tools across each MLOps lifecycle layer
+   :header-rows: 1
+   :widths: 26 74
+
+   * - Lifecycle Layer
+     - Representative Technologies
+   * - **Data & Feature Engineering**
+     - Python, Pandas, NumPy, Apache Spark, Feast / Tecton (Feature Stores)
+   * - **Modeling & Training**
+     - scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow
+   * - **Experiment & Model Tracking**
+     - MLflow, Weights & Biases (W&B), DVC (data and model lineage)
+   * - **Model Serving & Runtimes**
+     - FastAPI, ONNX Runtime, NVIDIA Triton, TensorRT-LLM, vLLM
+   * - **Monitoring & Drift Detection**
+     - Prometheus, Grafana, Evidently AI, OpenTelemetry
+   * - **Orchestration & Delivery**
+     - Docker, Kubernetes, Apache Airflow, GitHub Actions / CI/CD
+
 Prerequisites
 -------------
 

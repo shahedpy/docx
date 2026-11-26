@@ -928,6 +928,40 @@ Four-Week Machine Learning Study Plan
        FastAPI inference microservice. Simulate covariate drift and compute
        PSI statistics to trigger automated retraining alerts.
 
+---
+
+Applied Case Study: End-to-End Recommendation System
+----------------------------------------------------
+
+To see how data preparation, modeling, and serving connect in production,
+consider a **movie or product recommendation system** built over user-item
+interaction logs (views, ratings, skips, and watch duration):
+
+.. figure:: ../assets/ml-recommendation-pipeline.svg
+   :alt: Five-stage end-to-end recommendation system pipeline from Interaction Logs and Feature Pipeline through Matrix Factorization ranker training, FastAPI/Vector DB Inference API, and Client Surface with clicks and ratings telemetry feeding back for retraining.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   End-to-end recommendation architecture: connecting chronological interaction logs, feature pipelines, collaborative filtering rankers, low-latency inference APIs, and live telemetry feedback.
+
+1. **Dataset & Chronological Split:** Collect historical ``(user_id, item_id,
+   rating, timestamp)`` interaction events. Split strictly by timestamp so future
+   clicks never leak into historical user representations.
+2. **Data Prep & Feature Engineering:** Normalize sparse user/item IDs, encode
+   metadata (genres, release year, price tier), and filter noisy bot traffic or
+   cold-start items into side-feature buckets.
+3. **Model Training & Ranking:** Train **Collaborative Filtering / Matrix
+   Factorization** (or two-tower neural embeddings) to project users and items
+   into a shared latent space, evaluating offline ranking quality with
+   **NDCG@k** and **Recall@k**.
+4. **Low-Latency Serving API:** Store item embeddings in a vector index for
+   fast candidate retrieval, score the top-K candidates in a **FastAPI**
+   service, and return ranked recommendations within strict latency budgets.
+5. **Client Telemetry & Retraining:** Capture real clicks, skips, and A/B test
+   click-through rate (CTR) back into the interaction store to mitigate cold-start
+   decay and preference drift.
+
 Related Topics
 --------------
 

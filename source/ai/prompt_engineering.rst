@@ -21,6 +21,45 @@ current information, or access to tools.
 
    Prompt engineering shapes behaviour at request time; fine-tuning adapts model weights offline. Both require evaluation.
 
+Core Prompting Techniques
+-------------------------
+
+Most production prompts combine one or more of five foundational conditioning
+techniques depending on task ambiguity, reasoning depth, and downstream parsing
+needs:
+
+.. figure:: assets/prompting-techniques-taxonomy.svg
+   :alt: Five-card taxonomy comparing Zero-Shot Prompting, Few-Shot Prompting, Chain-of-Thought (CoT), Role and Boundary Conditioning, and Structured Output Contracts with concrete examples.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Core LLM prompting techniques: choosing between direct instructions, in-context exemplars, explicit reasoning steps, persona boundaries, and schema contracts.
+
+.. list-table:: Choosing a prompting technique
+   :header-rows: 1
+   :class: wrapped-table ai-guide-table
+   :widths: 22 38 40
+
+   * - Technique
+     - How It Conditions the Model
+     - Best Used For
+   * - **Zero-Shot Prompting**
+     - Gives direct task instructions and constraints with no input–output examples.
+     - Simple classification, summarization, and well-known transformations where baseline accuracy is high.
+   * - **Few-Shot Prompting**
+     - Supplies 2–5 representative input–output exemplars inside the prompt to demonstrate format and edge cases.
+     - Domain-specific labeling, consistent tone, and ambiguous boundary cases where zero-shot drifts.
+   * - **Chain-of-Thought (CoT)**
+     - Instructs the model to decompose intermediate steps before emitting a final conclusion.
+     - Multi-step arithmetic, code diagnosis, policy evaluation, and LLM-as-a-judge grading rubrics.
+   * - **Role & Boundary Conditioning**
+     - Assigns an operational perspective, target audience, and strict evidence-handling rules.
+     - Reviewing technical artifacts for a specific audience while constraining unsupported extrapolation.
+   * - **Structured Output Contracts**
+     - Enforces JSON Schema, Pydantic models, or fixed tables so downstream code can validate responses deterministically.
+     - API extraction pipelines, tool arguments, and automated evaluation harnesses.
+
 ART: Act as, Request, Terms
 ---------------------------
 

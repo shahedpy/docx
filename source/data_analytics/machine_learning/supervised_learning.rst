@@ -1834,12 +1834,42 @@ For neuron :math:`j` in layer :math:`l`:
 
       a_j^{(l)} = \phi\left(z_j^{(l)}\right)
 
-Common activation functions :math:`\phi` include:
+Common activation functions :math:`\phi` introduce non-linearity so stacked
+layers can approximate curved decision boundaries rather than collapsing into a
+single linear projection:
 
-* **ReLU (Rectified Linear Unit)**: :math:`\phi(z) = \max(0, z)`. Standard default for hidden layers; avoids vanishing gradients for positive inputs.
-* **Sigmoid**: :math:`\phi(z) = \frac{1}{1 + e^{-z}}`. Output layer for binary classification.
-* **Softmax**: :math:`\phi(z)_k = \frac{e^{z_k}}{\sum_j e^{z_j}}`. Output layer for multi-class classification.
-* **GELU / Tanh**: Common in modern transformers and recurrent models.
+.. figure:: ../assets/neural-activation-functions.svg
+   :alt: Four-panel comparison of Sigmoid, Tanh, ReLU, and Softmax activation functions showing mathematical shapes, formulas, output ranges, and gradient trade-offs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Comparison of core neural network activation functions: output bounds, functional curves, and architectural roles.
+
+.. list-table:: Neural network activation functions reference
+   :header-rows: 1
+   :widths: 15 28 15 42
+
+   * - Activation
+     - Formula
+     - Output Range
+     - Gradient Behavior & Typical Role
+   * - **Sigmoid**
+     - :math:`\sigma(z) = \frac{1}{1 + e^{-z}}`
+     - :math:`(0, 1)`
+     - Binary classification output heads; saturates at large :math:`|z|`, causing vanishing gradients in deep hidden stacks.
+   * - **Tanh**
+     - :math:`\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}`
+     - :math:`(-1, +1)`
+     - Zero-centered; standard inside LSTM/GRU gates and shallow recurrent cells, though still saturates at extremes.
+   * - **ReLU**
+     - :math:`f(z) = \max(0, z)`
+     - :math:`[0, +\infty)`
+     - Default hidden-layer activation; sparse, fast, and avoids vanishing gradients for :math:`z > 0` (GELU smooths the hinge in Transformers).
+   * - **Softmax**
+     - :math:`\sigma(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}`
+     - :math:`(0, 1),\; \sum = 1`
+     - Multi-class classification heads and LLM vocabulary output distributions.
 
 Backpropagation and Optimization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
