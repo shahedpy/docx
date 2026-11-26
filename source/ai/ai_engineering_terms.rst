@@ -61,6 +61,10 @@ Quick-Reference Glossary
      - Agents & Protocols
      - Coding agent workflow that inspects repositories, edits files, runs tests or linters, and iterates on failures.
      - :ref:`ai-agentic-coding`
+   * - **CAG** (*Cache-Augmented Generation*)
+     - Retrieval & Grounding
+     - Preloading a bounded, static knowledge corpus into a precomputed KV cache to answer queries with zero runtime retrieval.
+     - :ref:`ai-cag`
    * - **Chunking**
      - Retrieval & Grounding
      - Splitting source documents into bounded segments before embedding and indexing for retrieval.
@@ -239,6 +243,7 @@ Retrieval and Knowledge Grounding
 * **Ingestion & Storage:** :ref:`Chunking <rag-chunking-strategies>` and
   :ref:`Vector Database <ai-vector-database>`.
 * **Search & Synthesis:** :ref:`RAG <production-rag>`,
+  :ref:`CAG <ai-cag>`, and
   :ref:`Hybrid Search & Reranker <rag-online-retrieval>`.
 
 Agents, Context, and Protocols
@@ -279,4 +284,5 @@ Related Guides
 * :doc:`agents` — Agent architectures, loops, memory, skills, coding, computer use, sandboxes, and HITL.
 * :doc:`agent_orchestration` — Multi-agent coordination topologies, failure cascades, reliability controls, and frameworks.
 * :doc:`production_rag/index` — Production retrieval, chunking, hybrid search, reranking, and LLM gateways.
+* :doc:`cache_augmented_generation` — Precomputed KV-cache grounding (CAG) and RAG vs. CAG trade-offs.
 * :doc:`evaluation_and_observability` — Automated evals, LLM-as-a-judge, guardrails, and OpenTelemetry tracing.

@@ -706,6 +706,7 @@ Related Guides and Deep Dives
 - :doc:`Model Fundamentals <ai_engineering_concepts/model_fundamentals>`: Tokenization, vector embeddings, and self-attention mechanics.
 - :doc:`Model Quantization Guide <ai_engineering_concepts/quantization>`: In-depth precision formats (GGUF, GPTQ, AWQ, NF4).
 - :doc:`Fine-Tuning and LoRA <ai_engineering_concepts/fine_tuning>`: Parameter-efficient adaptation strategies vs. RAG.
+- :doc:`Cache-Augmented Generation (CAG) and RAG Comparison <cache_augmented_generation>`: Precomputing corpus KV caches for zero-retrieval knowledge grounding.
 - :doc:`Model Distillation <ai_engineering_concepts/distillation>`: Training student models using teacher outputs.
 - :doc:`Output Reliability and Sampling <ai_engineering_concepts/output_reliability>`: Temperature, Top-:math:`P`, and hallucination mitigation.
 - :doc:`AI Agents and Reusable Skills <agents>`: Autonomous loops, ReAct patterns, memory, and safety controls.

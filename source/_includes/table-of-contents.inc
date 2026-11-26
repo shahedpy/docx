@@ -117,6 +117,7 @@ Recommended learning path
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, hybrid and advanced retrieval (BM25, HyDE, ColBERT, GraphRAG), RAGAS evaluation, LLM gateway caching, and failure triage, see
     :doc:`Production RAG <ai/production_rag/index>`,
+    :doc:`Cache-Augmented Generation (CAG) <ai/cache_augmented_generation>`,
     :doc:`Agent Orchestration <ai/agent_orchestration>`, and
     :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product
@@ -168,7 +169,7 @@ Browse by goal
      The :doc:`AI Learning Path <ai/index>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
-     Ollama, vector databases, production RAG, and evaluation.
+     Ollama, vector databases, production RAG, CAG, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
      Graded project scopes connecting frontend, backend, database, and operations.
 

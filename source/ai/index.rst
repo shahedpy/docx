@@ -60,49 +60,55 @@ Follow this structured sequence to build hands-on mastery:
    :doc:`RAGAS evaluation, scaling, and PII privacy <production_rag/operations>`, and
    :doc:`end-to-end system design scenarios <production_rag/system_design_scenarios>`.
 
-8. **Autonomous AI Agents:**
+8. **Cache-Augmented Generation (CAG) and RAG Comparison:**
+   Learn when to bypass runtime search by preloading bounded, stable corpora
+   into a reusable KV cache in
+   :doc:`Cache-Augmented Generation (CAG) <cache_augmented_generation>`, and
+   compare RAG vs. CAG latency, memory, freshness, and hybrid trade-offs.
+
+9. **Autonomous AI Agents:**
    Build systems that reason and execute actions in :doc:`AI Agents <agents>`:
    perception-reasoning-action loops, the ReAct pattern, short-term and episodic memory,
    and human-in-the-loop safety controls.
 
-9. **Agent Orchestration and Multi-Agent Workflows:**
-   Coordinate teams of specialized agents in :doc:`Agent Orchestration <agent_orchestration>`:
-   hub vs. mesh topologies, six work-routing patterns (sequential, parallel, router,
-   supervisor–worker, hierarchical, peer-to-peer), silent error mitigation, durable state,
-   spend caps, and incremental adoption.
+10. **Agent Orchestration and Multi-Agent Workflows:**
+    Coordinate teams of specialized agents in :doc:`Agent Orchestration <agent_orchestration>`:
+    hub vs. mesh topologies, six work-routing patterns (sequential, parallel, router,
+    supervisor–worker, hierarchical, peer-to-peer), silent error mitigation, durable state,
+    spend caps, and incremental adoption.
 
-10. **Agent Protocols and Tool Connectivity:**
+11. **Agent Protocols and Tool Connectivity:**
     Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
     function calling, Model Context Protocol (MCP) clients and servers, Agent2Agent (A2A),
     and permission sandboxes.
 
-11. **Agentic, Adaptive, and Self-Correcting RAG:**
+12. **Agentic, Adaptive, and Self-Correcting RAG:**
     Combine multi-step agent reasoning, Adaptive routing, Corrective RAG (CRAG),
     Self-RAG reflection, and multi-hop retrieval in :doc:`Agentic RAG <agentic_rag>`.
 
-12. **AI Evaluation and Observability:**
+13. **AI Evaluation and Observability:**
     Measure and safeguard quality in :doc:`AI Evaluation and Observability <evaluation_and_observability>`:
     automated evaluation suites, LLM-as-a-judge rubrics, hallucination detection,
     and OpenTelemetry distributed tracing for latency (TTFT) and token spend.
 
-13. **Data Versioning and Reproducible AI Pipelines:**
+14. **Data Versioning and Reproducible AI Pipelines:**
     Couple code, datasets, parameters, evaluation sets, and model artifacts with
     :doc:`Data Versioning for AI Systems <data_versioning>`: DVC pointer architecture,
     ``dvc.yaml`` DAGs, ``dvc.lock`` lineage, ephemeral ``dvc exp`` sweeps, RAG corpus
     versioning, and daily team workflows.
 
-14. **Production Architecture and Deployment:**
+15. **Production Architecture and Deployment:**
     Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
     decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
     system design capacity planning, and engineering proof-of-work standards.
 
-14. **Local Model Runtimes and Serving:**
+16. **Local Model Runtimes and Serving:**
     Run and serve models on private hardware with :doc:`Ollama <ollama>`.
 
-15. **Tools and References:**
+17. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
-16. **Foundations and Systems Architecture:**
+18. **Foundations and Systems Architecture:**
     Master language model mechanics and enterprise system design in
     :doc:`Generative AI and LLM Foundations Guide <llm_foundations>`,
     covering the :ref:`13 Core LLM Foundations Topics <llm-foundations-13-questions>`
@@ -120,6 +126,7 @@ Follow this structured sequence to build hands-on mastery:
    practical_ai_workflows
    vector_database/index
    production_rag/index
+   cache_augmented_generation
    agents
    agent_orchestration
    agent_protocols/index

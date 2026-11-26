@@ -44,6 +44,7 @@ the sequential :doc:`AI Learning Path <ai/index>`,
 :doc:`AI workflows from prompt to product <ai/practical_ai_workflows>`,
 language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`,
+:doc:`cache-augmented generation (CAG) <ai/cache_augmented_generation>`,
 :doc:`agent orchestration <ai/agent_orchestration>`,
 :doc:`agentic RAG <ai/agentic_rag>`,
 :doc:`data versioning for AI systems <ai/data_versioning>`, and

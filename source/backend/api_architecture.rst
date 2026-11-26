@@ -45,7 +45,7 @@ separate server component or a direct database connection.
 
    A network API defines the request and response exchanged across the application boundary.
 
-See :ref:`api-how-rest-works` for the request lifecycle.
+See :ref:`api-term-rest` for the REST architectural style.
 
 Anatomy of an HTTP API Exchange
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

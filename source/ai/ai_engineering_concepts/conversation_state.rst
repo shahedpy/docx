@@ -62,7 +62,8 @@ Common strategies
   documents). Eligibility, minimum prefix lengths, latency reductions, and
   pricing vary by provider; check current provider documentation and measure on
   the target workload. See :ref:`genai-pillar-production` for prefix-caching
-  mechanics.
+  mechanics, and :doc:`../cache_augmented_generation` for how **Cache-Augmented
+  Generation (CAG)** uses precomputed KV caches for static knowledge grounding.
 
 .. _ai-context-compaction:
 
