@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" role="img" aria-labelledby="dvc-ci-title dvc-ci-desc">
+  <title id="dvc-ci-title">Reproducible AI Pipelines in CI (Pull Request Verification)</title>
+  <desc id="dvc-ci-desc">Six-step CI workflow on pull requests: checkout with full history, setup DVC, pull data from remote storage, run dvc repro, fail on dvc.lock drift, and post dvc metrics diff to the PR summary, catching lockfile drift, metric regressions, and broken stages before merge.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-danger-text: #450A0A;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .flow-rail { fill: none; stroke-width: 2; opacity: 0.3; }
+      .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 8; animation: ci-flow 2s linear infinite; }
+      @keyframes ci-flow { to { stroke-dashoffset: -28; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="ci-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="ci-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="390" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Title Bar -->
+  <text x="28" y="34" font-size="18" font-weight="700">Reproducible Pipelines in CI (Pull Request Gate)</text>
+  <text x="932" y="34" font-size="11" font-weight="500" class="muted" text-anchor="end">Catch lockfile drift and metric regressions before merge</text>
+
+  <!-- Top Band: 6-step CI workflow -->
+  <rect x="28" y="52" width="904" height="170" rx="10" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="72" font-size="11" font-weight="700" fill="var(--diagram-accent)">GITHUB ACTIONS WORKFLOW (.github/workflows/ci.yml on pull_request)</text>
+
+  <!-- Connectors behind cards (DOM order) -->
+  <path id="ci-row1" d="M 184 114 L 210 114 M 332 114 L 358 114 M 480 114 L 506 114 M 628 114 L 654 114 M 776 114 L 802 114" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <line x1="184" y1="114" x2="210" y2="114" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#ci-arrow-accent)"/>
+  <line x1="332" y1="114" x2="358" y2="114" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#ci-arrow-accent)"/>
+  <line x1="480" y1="114" x2="506" y2="114" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#ci-arrow-accent)"/>
+  <line x1="628" y1="114" x2="654" y2="114" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#ci-arrow-accent)"/>
+  <line x1="776" y1="114" x2="802" y2="114" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#ci-arrow-accent)"/>
+
+  <!-- Single continuous packet path across top row -->
+  <path id="ci-packet-rail" d="M 184 114 L 802 114" fill="none" stroke="none"/>
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#ci-packet-rail"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.95;1" dur="3.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Step 1 -->
+  <g transform="translate(44, 84)" filter="url(#ci-shadow)">
+    <rect width="140" height="118" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 132 0 Q 140 0 140 8 L 140 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="70" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1. CHECKOUT</text>
+    <text x="70" y="44" font-size="9" class="mono" text-anchor="middle">actions/checkout</text>
+    <text x="70" y="64" font-size="8.5" class="mono muted" text-anchor="middle">fetch-depth: 0</text>
+    <text x="70" y="88" font-size="9" class="muted" text-anchor="middle">Full git history</text>
+    <text x="70" y="102" font-size="9" class="muted" text-anchor="middle">for dvc diff</text>
+    <rect width="140" height="118" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(210, 84)" filter="url(#ci-shadow)">
+    <rect width="122" height="118" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 114 0 Q 122 0 122 8 L 122 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="61" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">2. SETUP DVC</text>
+    <text x="61" y="48" font-size="9" class="mono" text-anchor="middle">iterative/</text>
+    <text x="61" y="62" font-size="9" class="mono" text-anchor="middle">setup-dvc@v1</text>
+    <text x="61" y="92" font-size="9" class="muted" text-anchor="middle">Install DVC CLI</text>
+    <rect width="122" height="118" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(358, 84)" filter="url(#ci-shadow)">
+    <rect width="122" height="118" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 114 0 Q 122 0 122 8 L 122 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="61" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">3. PULL DATA</text>
+    <text x="61" y="48" font-size="9.5" font-weight="700" class="mono" text-anchor="middle">dvc pull</text>
+    <text x="61" y="72" font-size="8.5" class="mono muted" text-anchor="middle">secrets.AWS_*</text>
+    <text x="61" y="96" font-size="9" class="muted" text-anchor="middle">Fetch tracked bytes</text>
+    <rect width="122" height="118" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(506, 84)" filter="url(#ci-shadow)">
+    <rect width="122" height="118" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 114 0 Q 122 0 122 8 L 122 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="61" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">4. REPRODUCE</text>
+    <text x="61" y="48" font-size="9.5" font-weight="700" class="mono" text-anchor="middle">dvc repro</text>
+    <text x="61" y="74" font-size="9" class="muted" text-anchor="middle">Verify DAG stages</text>
+    <text x="61" y="90" font-size="9" class="muted" text-anchor="middle">run cleanly</text>
+    <rect width="122" height="118" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(654, 84)" filter="url(#ci-shadow)">
+    <rect width="122" height="118" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 114 0 Q 122 0 122 8 L 122 24 L 0 24 Z" fill="var(--diagram-danger-tint)"/>
+    <text x="61" y="16" font-size="10" font-weight="700" fill="var(--diagram-danger)" text-anchor="middle">5. DRIFT GATE</text>
+    <text x="61" y="46" font-size="8.5" font-weight="700" class="mono" text-anchor="middle">git diff</text>
+    <text x="61" y="60" font-size="8.5" class="mono" text-anchor="middle">--exit-code</text>
+    <text x="61" y="74" font-size="8.5" class="mono" text-anchor="middle">dvc.lock</text>
+    <text x="61" y="98" font-size="9" class="muted" text-anchor="middle">Fail if out of sync</text>
+    <rect width="122" height="118" rx="8" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Step 6 -->
+  <g transform="translate(802, 84)" filter="url(#ci-shadow)">
+    <rect width="114" height="118" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 106 0 Q 114 0 114 8 L 114 24 L 0 24 Z" fill="var(--diagram-success-tint)"/>
+    <text x="57" y="16" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">6. PR REPORT</text>
+    <text x="57" y="46" font-size="8.5" font-weight="700" class="mono" text-anchor="middle">dvc metrics</text>
+    <text x="57" y="60" font-size="8.5" class="mono" text-anchor="middle">diff main</text>
+    <text x="57" y="74" font-size="8.5" class="mono" text-anchor="middle">--show-md</text>
+    <text x="57" y="98" font-size="9" class="muted" text-anchor="middle">Post to PR summary</text>
+    <rect width="114" height="118" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom 3 Outcome Cards -->
+  <g transform="translate(28, 240)" filter="url(#ci-shadow)">
+    <rect width="288" height="126" rx="10" fill="var(--diagram-surface)"/>
+    <rect x="16" y="16" width="106" height="22" rx="4" fill="var(--diagram-danger)"/>
+    <text x="69" y="31" font-size="9.5" font-weight="800" fill="var(--badge-danger-text)" text-anchor="middle">BUILD FAILS</text>
+    <text x="16" y="60" font-size="11.5" font-weight="700">Lockfile Drift Detected</text>
+    <text x="16" y="80" font-size="10" class="muted">
+      <tspan x="16" dy="0">Someone edited data or params without</tspan>
+      <tspan x="16" dy="14">running dvc repro, so dvc.lock diverges</tspan>
+      <tspan x="16" dy="14">from committed outputs.</tspan>
+    </text>
+    <rect width="288" height="126" rx="10" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+  </g>
+
+  <g transform="translate(336, 240)" filter="url(#ci-shadow)">
+    <rect width="288" height="126" rx="10" fill="var(--diagram-surface)"/>
+    <rect x="16" y="16" width="124" height="22" rx="4" fill="var(--diagram-warning)"/>
+    <text x="78" y="31" font-size="9.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">POSTED ON PR</text>
+    <text x="16" y="60" font-size="11.5" font-weight="700">Metric Regression Visible</text>
+    <text x="16" y="80" font-size="10" class="muted">
+      <tspan x="16" dy="0">A parameter change dropped Recall@5</tspan>
+      <tspan x="16" dy="14">from 0.842 to 0.798. Reviewers see the</tspan>
+      <tspan x="16" dy="14">exact delta directly on the PR.</tspan>
+    </text>
+    <rect width="288" height="126" rx="10" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2"/>
+  </g>
+
+  <g transform="translate(644, 240)" filter="url(#ci-shadow)">
+    <rect width="288" height="126" rx="10" fill="var(--diagram-surface)"/>
+    <rect x="16" y="16" width="112" height="22" rx="4" fill="var(--diagram-success)"/>
+    <text x="72" y="31" font-size="9.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">REPRO FAILS</text>
+    <text x="16" y="60" font-size="11.5" font-weight="700">Broken Stage Blocked</text>
+    <text x="16" y="80" font-size="10" class="muted">
+      <tspan x="16" dy="0">A script or dependency broke in clean CI</tspan>
+      <tspan x="16" dy="14">environment; the failure is caught</tspan>
+      <tspan x="16" dy="14">before code reaches main.</tspan>
+    </text>
+    <rect width="288" height="126" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+</svg>

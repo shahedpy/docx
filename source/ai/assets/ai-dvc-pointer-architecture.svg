@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="dvc-ptr-title dvc-ptr-desc">
+  <title id="dvc-ptr-title">DVC Pointer Architecture and Content-Addressed Storage</title>
+  <desc id="dvc-ptr-desc">Comparison of storing raw datasets in Git versus using DVC pointer files. Without DVC, Git history bloats with binary copies; with DVC, Git tracks a 130-byte MD5 pointer while DVC stores deduplicated data in local cache and remote object storage.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-danger: #F87171;
+          --diagram-danger-tint: #450A0A;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-danger-text: #450A0A;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-danger: #F87171;
+        --diagram-danger-tint: #450A0A;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-danger-text: #450A0A;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-danger: #B91C1C;
+        --diagram-danger-tint: #FEF2F2;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-danger-text: #FFFFFF;
+      }
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .flow-rail { fill: none; stroke-width: 2; opacity: 0.3; }
+      .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 8; animation: dvc-sync 2s linear infinite; }
+      @keyframes dvc-sync { to { stroke-dashoffset: -28; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="dvc-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="dvc-arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="dvc-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Title Bar -->
+  <text x="28" y="34" font-size="18" font-weight="700">Track a Pointer, Store Data Elsewhere</text>
+  <text x="932" y="34" font-size="11" font-weight="500" class="muted" text-anchor="end">Git tracks a 130-byte MD5 pointer; object storage holds the bytes</text>
+
+  <!-- Left Panel: WITHOUT DVC -->
+  <g transform="translate(28, 54)" filter="url(#dvc-shadow)">
+    <rect width="290" height="270" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 280 0 Q 290 0 290 10 L 290 36 L 0 36 Z" fill="var(--diagram-danger-tint)"/>
+    <line x1="0" y1="36" x2="290" y2="36" stroke="var(--diagram-danger)" stroke-width="1" opacity="0.4"/>
+    <text x="16" y="23" font-size="11.5" font-weight="700" fill="var(--diagram-danger)">WITHOUT DVC (RAW GIT)</text>
+
+    <rect x="16" y="52" width="258" height="84" rx="6" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="28" y="72" font-size="10.5" font-weight="700" class="mono">git-repo/</text>
+    <text x="38" y="92" font-size="10.5" class="mono">train.py</text>
+    <text x="260" y="92" font-size="10.5" class="mono muted" text-anchor="end">4 KB</text>
+    <text x="38" y="112" font-size="10.5" font-weight="700" class="mono" fill="var(--diagram-danger)">data.csv</text>
+    <text x="260" y="112" font-size="10.5" font-weight="700" class="mono" fill="var(--diagram-danger)" text-anchor="end">800 MB</text>
+
+    <text x="16" y="160" font-size="10.5">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-danger)">Full Copies:</tspan>
+      <tspan class="muted"> 5 edits = 4 GB repo history.</tspan>
+    </text>
+    <text x="16" y="182" font-size="10.5">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-danger)">Hard Limits:</tspan>
+      <tspan class="muted"> GitHub blocks &gt;100 MB.</tspan>
+    </text>
+    <text x="16" y="204" font-size="10.5">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-danger)">Permanent:</tspan>
+      <tspan class="muted"> Deleting keeps old blobs.</tspan>
+    </text>
+    <text x="16" y="226" font-size="10.5">
+      <tspan x="16" dy="0" font-weight="700" fill="var(--diagram-danger)">Useless Diff:</tspan>
+      <tspan class="muted"> Binary/Parquet unreadable.</tspan>
+    </text>
+
+    <rect width="290" height="270" rx="10" fill="none" stroke="var(--diagram-danger)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Panel: WITH DVC -->
+  <g transform="translate(336, 54)">
+    <rect width="596" height="270" rx="10" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="24" font-size="11.5" font-weight="700" fill="var(--diagram-success)">WITH DVC (POINTER + CONTENT-ADDRESSED STORAGE)</text>
+  </g>
+
+  <!-- Connectors inside WITH DVC (DOM order before cards) -->
+  <!-- Git Pointer Card (x=354..574, y=94..220) to Local Cache (x=622..756, y=94..220) -->
+  <path id="dvc-ptr-to-cache" d="M 574 157 L 622 157" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 574 157 L 622 157" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dvc-arrow-accent)"/>
+  <!-- Local Cache (x=756, y=140) -> Remote Storage (x=796, y=140) [dvc push] -->
+  <path id="dvc-push-path" d="M 756 140 L 796 140" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M 756 140 L 796 140" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#dvc-arrow-success)"/>
+  <!-- Remote Storage (x=796, y=174) -> Local Cache (x=756, y=174) [dvc pull] -->
+  <path id="dvc-pull-path" d="M 796 174 L 756 174" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 796 174 L 756 174" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dvc-arrow-accent)"/>
+
+  <!-- Animated dots -->
+  <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#dvc-push-path"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#dvc-pull-path"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Connector labels above/below lines with >=6px clearance -->
+  <rect x="578" y="130" width="40" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="0.8"/>
+  <text x="598" y="141" font-size="8.5" font-weight="700" class="mono" fill="var(--diagram-accent)" text-anchor="middle">md5</text>
+
+  <rect x="758" y="114" width="36" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-success)" stroke-width="0.8"/>
+  <text x="776" y="125" font-size="8.5" font-weight="700" class="mono" fill="var(--diagram-success)" text-anchor="middle">push</text>
+
+  <rect x="758" y="184" width="36" height="16" rx="4" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="0.8"/>
+  <text x="776" y="195" font-size="8.5" font-weight="700" class="mono" fill="var(--diagram-accent)" text-anchor="middle">pull</text>
+
+  <!-- Card 1: Git Repository (Pointer) -->
+  <g transform="translate(354, 94)" filter="url(#dvc-shadow)">
+    <rect width="220" height="126" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 212 0 Q 220 0 220 8 L 220 26 L 0 26 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="12" y="17" font-size="10" font-weight="700" fill="var(--diagram-accent)">GIT REPOSITORY</text>
+    <text x="12" y="44" font-size="9.5" class="mono">train.py (4 KB)</text>
+    <text x="12" y="60" font-size="9.5" font-weight="700" class="mono" fill="var(--diagram-success)">data.csv.dvc (130 B)</text>
+    <rect x="10" y="68" width="200" height="48" rx="4" fill="var(--diagram-band)"/>
+    <text x="18" y="82" font-size="8.5" class="mono muted">outs:</text>
+    <text x="18" y="95" font-size="8.5" class="mono">- md5: a3f91e2b8c4d...</text>
+    <text x="18" y="108" font-size="8.5" class="mono muted">  size: 838860800</text>
+    <rect width="220" height="126" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: Local Cache -->
+  <g transform="translate(622, 94)" filter="url(#dvc-shadow)">
+    <rect width="134" height="126" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 126 0 Q 134 0 134 8 L 134 26 L 0 26 Z" fill="var(--diagram-band)"/>
+    <text x="67" y="17" font-size="10" font-weight="700" text-anchor="middle">LOCAL CACHE</text>
+    <text x="67" y="46" font-size="9.5" class="mono" text-anchor="middle">.dvc/cache/</text>
+    <text x="67" y="68" font-size="9" class="muted" text-anchor="middle">Hardlinked / CoW</text>
+    <text x="67" y="82" font-size="9" class="muted" text-anchor="middle">zero-copy checkout</text>
+    <rect x="14" y="94" width="106" height="20" rx="4" fill="var(--diagram-success-tint)"/>
+    <text x="67" y="108" font-size="8.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">dvc checkout</text>
+    <rect width="134" height="126" rx="8" fill="none" stroke="var(--diagram-border)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 3: Remote Storage -->
+  <g transform="translate(796, 94)" filter="url(#dvc-shadow)">
+    <rect width="122" height="126" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 114 0 Q 122 0 122 8 L 122 26 L 0 26 Z" fill="var(--diagram-success-tint)"/>
+    <text x="61" y="17" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">REMOTE STORE</text>
+    <text x="61" y="46" font-size="9.5" class="mono" text-anchor="middle">s3://dvc-store</text>
+    <text x="61" y="64" font-size="8.5" class="mono muted" text-anchor="middle">files/md5/a3/f9...</text>
+    <text x="61" y="84" font-size="9" class="muted" text-anchor="middle">Content-addressed</text>
+    <text x="61" y="98" font-size="9" class="muted" text-anchor="middle">free deduplication</text>
+    <text x="61" y="114" font-size="9" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">800 MB</text>
+    <rect width="122" height="126" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Deduplication Callout inside Right Panel -->
+  <g transform="translate(354, 236)">
+    <rect width="564" height="72" rx="6" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="124" height="20" rx="4" fill="var(--diagram-success)"/>
+    <text x="74" y="24" font-size="9" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">DEDUPLICATION</text>
+    <text x="148" y="24" font-size="10" font-weight="600">Unchanged files share the same MD5 hash (a3f91e...) and are stored once.</text>
+    <text x="12" y="48" font-size="10" class="muted">
+      <tspan x="12" dy="0">• v1 (800 MB) → stored once  • v2 (+3 rows) → unchanged chunks skipped, only new hash uploaded.</tspan>
+      <tspan x="12" dy="14">• .gitignore automatically excludes raw data from Git so clones stay fast.</tspan>
+    </text>
+  </g>
+
+  <!-- Bottom Principle Banner -->
+  <g transform="translate(28, 338)">
+    <rect width="904" height="44" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="10" width="126" height="24" rx="4" fill="var(--diagram-accent)"/>
+    <text x="75" y="26" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CORE MECHANISM</text>
+    <text x="152" y="19" font-size="10" font-weight="600">
+      <tspan x="152" dy="0">• The MD5 hash inside .dvc files uniquely identifies exact dataset bytes; Git tracks the pointer, DVC fetches the bytes.</tspan>
+      <tspan x="152" dy="14">• Run dvc install once to attach a Git hook that executes dvc checkout automatically after every git checkout.</tspan>
+    </text>
+  </g>
+</svg>

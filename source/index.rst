@@ -45,7 +45,8 @@ the sequential :doc:`AI Learning Path <ai/index>`,
 language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`,
 :doc:`agent orchestration <ai/agent_orchestration>`,
-:doc:`agentic RAG <ai/agentic_rag>`, and
+:doc:`agentic RAG <ai/agentic_rag>`,
+:doc:`data versioning for AI systems <ai/data_versioning>`, and
 :doc:`Generative AI and LLM systems architecture <ai/llm_foundations>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.

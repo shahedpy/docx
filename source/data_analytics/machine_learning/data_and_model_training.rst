@@ -583,7 +583,8 @@ Every production machine-learning repository should follow this standardized
 6-step training skeleton:
 
 1. **Load Versioned Data & Validate Schema**: Ingest data from a versioned store
-   (e.g., DVC, Delta Lake, Snowflake) and run strict schema assertion checks.
+   (e.g., DVC—see :doc:`Data Versioning for AI Systems <../../ai/data_versioning>`—Delta Lake,
+   or Snowflake) and run strict schema assertion checks.
 2. **Isolated Partitioning**: Partition data into train and test sets using the
    appropriate split topology (stratified, group, or temporal). Lock away the
    test set.

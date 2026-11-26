@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="dvc-wf-title dvc-wf-desc">
+  <title id="dvc-wf-title">DVC Experiment Sandbox and Team Daily Workflow</title>
+  <desc id="dvc-wf-desc">Workflow diagram showing how DVC experiments run outside Git branches until promoted to a commit, alongside the three daily team loops: onboarding, daily sync, and dataset updates.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-purple-text: #1E1035;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-purple-text: #1E1035;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .flow-rail { fill: none; stroke-width: 2; opacity: 0.3; }
+      .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 8; animation: wf-flow 2s linear infinite; }
+      @keyframes wf-flow { to { stroke-dashoffset: -28; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="wf-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="wf-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-purple)"/>
+    </marker>
+    <marker id="wf-arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Title Bar -->
+  <text x="28" y="34" font-size="18" font-weight="700">Experiment Promotion &amp; Daily Team Workflows</text>
+  <text x="932" y="34" font-size="11" font-weight="500" class="muted" text-anchor="end">Twenty runs without Git pollution, plus dual-remote team sync</text>
+
+  <!-- Top Band: Experiment Sandbox -->
+  <rect x="28" y="52" width="904" height="120" rx="10" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text x="44" y="72" font-size="11" font-weight="700" fill="var(--diagram-purple)">EPHEMERAL EXPERIMENT LOOP (OUTSIDE GIT BRANCHES)</text>
+
+  <!-- Connectors behind cards -->
+  <path id="wf-e1-e2" d="M 244 122 L 284 122" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M 244 122 L 284 122" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#wf-arrow-purple)"/>
+  <path id="wf-e2-e3" d="M 484 122 L 524 122" class="flow-rail" stroke="var(--diagram-purple)"/>
+  <path d="M 484 122 L 524 122" class="flow-stream" stroke="var(--diagram-purple)" marker-end="url(#wf-arrow-purple)"/>
+  <path id="wf-e3-e4" d="M 704 122 L 744 122" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M 704 122 L 744 122" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#wf-arrow-success)"/>
+
+  <circle r="3.5" fill="var(--diagram-purple)" class="flow-packet" opacity="0">
+    <animateMotion dur="2s" repeatCount="indefinite"><mpath href="#wf-e1-e2"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite"><mpath href="#wf-e3-e4"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Exp Step 1 -->
+  <g transform="translate(44, 86)" filter="url(#wf-shadow)">
+    <rect width="200" height="72" rx="8" fill="var(--diagram-surface)"/>
+    <text x="12" y="20" font-size="10" font-weight="700" fill="var(--diagram-purple)">1. QUEUE SWEEPS</text>
+    <text x="12" y="38" font-size="9" class="mono">dvc exp run --queue</text>
+    <text x="12" y="54" font-size="9" class="mono muted">--set-param size=300</text>
+    <rect width="200" height="72" rx="8" fill="none" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Exp Step 2 -->
+  <g transform="translate(284, 86)" filter="url(#wf-shadow)">
+    <rect width="200" height="72" rx="8" fill="var(--diagram-surface)"/>
+    <text x="12" y="20" font-size="10" font-weight="700" fill="var(--diagram-purple)">2. COMPARE METRICS</text>
+    <text x="12" y="38" font-size="9" class="mono">dvc exp show</text>
+    <text x="12" y="54" font-size="9" class="muted">Recall@5: 0.842 → 0.891</text>
+    <rect width="200" height="72" rx="8" fill="none" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Exp Step 3 -->
+  <g transform="translate(524, 86)" filter="url(#wf-shadow)">
+    <rect width="180" height="72" rx="8" fill="var(--diagram-surface)"/>
+    <text x="12" y="20" font-size="10" font-weight="700" fill="var(--diagram-purple)">3. PROMOTE WINNER</text>
+    <text x="12" y="38" font-size="9" class="mono">dvc exp apply a1b2c</text>
+    <text x="12" y="54" font-size="9" class="muted">Discard losing runs</text>
+    <rect width="180" height="72" rx="8" fill="none" stroke="var(--diagram-purple)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Exp Step 4 -->
+  <g transform="translate(744, 86)" filter="url(#wf-shadow)">
+    <rect width="172" height="72" rx="8" fill="var(--diagram-surface)"/>
+    <text x="12" y="20" font-size="10" font-weight="700" fill="var(--diagram-success)">4. CLEAN COMMIT</text>
+    <text x="12" y="38" font-size="9" class="mono">git commit -am "..."</text>
+    <text x="12" y="54" font-size="9" class="muted">1 commit, full lineage</text>
+    <rect width="172" height="72" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom 3 Team Loop Cards -->
+  <!-- Card 1: Onboarding -->
+  <g transform="translate(28, 190)" filter="url(#wf-shadow)">
+    <rect width="288" height="140" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 278 0 Q 288 0 288 10 L 288 32 L 0 32 Z" fill="var(--diagram-success-tint)"/>
+    <text x="16" y="21" font-size="11" font-weight="700" fill="var(--diagram-success)">ONBOARDING (3 COMMANDS)</text>
+    <rect x="14" y="44" width="260" height="82" rx="6" fill="var(--diagram-band)"/>
+    <text x="24" y="64" font-size="9.5" class="mono">git clone &lt;repo&gt;</text>
+    <text x="24" y="84" font-size="9.5" class="mono">dvc pull   <tspan class="muted"># fetch datasets</tspan></text>
+    <text x="24" y="104" font-size="9.5" class="mono">dvc repro  <tspan class="muted"># verify pipeline</tspan></text>
+    <rect width="288" height="140" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 2: Daily Loop -->
+  <g transform="translate(336, 190)" filter="url(#wf-shadow)">
+    <rect width="288" height="140" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 278 0 Q 288 0 288 10 L 288 32 L 0 32 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="16" y="21" font-size="11" font-weight="700" fill="var(--diagram-accent)">THE DAILY LOOP</text>
+    <rect x="14" y="44" width="260" height="82" rx="6" fill="var(--diagram-band)"/>
+    <text x="24" y="60" font-size="9.5" class="mono">git pull &amp;&amp; dvc pull</text>
+    <text x="24" y="76" font-size="9.5" class="mono muted"># edit code or params.yaml</text>
+    <text x="24" y="92" font-size="9.5" class="mono">dvc repro &amp;&amp; dvc push</text>
+    <text x="24" y="108" font-size="9.5" class="mono">git commit -am "..." &amp;&amp; git push</text>
+    <rect width="288" height="140" rx="10" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Card 3: Updating a Dataset -->
+  <g transform="translate(644, 190)" filter="url(#wf-shadow)">
+    <rect width="288" height="140" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 278 0 Q 288 0 288 10 L 288 32 L 0 32 Z" fill="var(--diagram-warning-tint)"/>
+    <text x="16" y="21" font-size="11" font-weight="700" fill="var(--diagram-warning)">UPDATING A DATASET</text>
+    <rect x="14" y="44" width="260" height="82" rx="6" fill="var(--diagram-band)"/>
+    <text x="24" y="60" font-size="9.5" class="mono muted"># add files to data/raw/</text>
+    <text x="24" y="76" font-size="9.5" class="mono">dvc add data/raw</text>
+    <text x="24" y="92" font-size="9.5" class="mono">dvc repro &amp;&amp; dvc push</text>
+    <text x="24" y="108" font-size="9.5" class="mono">git add *.dvc dvc.lock &amp;&amp; git commit</text>
+    <rect width="288" height="140" rx="10" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Bottom Warning Banner -->
+  <g transform="translate(28, 344)">
+    <rect width="904" height="40" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <rect x="12" y="8" width="128" height="24" rx="4" fill="var(--diagram-accent)"/>
+    <text x="76" y="24" font-size="9.5" font-weight="800" fill="var(--badge-accent-text)" text-anchor="middle">CRITICAL RULE</text>
+    <text x="152" y="24" font-size="10.5" font-weight="600">git push and dvc push are separate actions — always push data bytes before teammates pull the pointer.</text>
+  </g>
+</svg>

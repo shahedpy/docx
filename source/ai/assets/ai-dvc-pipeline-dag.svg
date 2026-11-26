@@ -1,0 +1,284 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="dvc-dag-title dvc-dag-desc">
+  <title id="dvc-dag-title">DVC Pipeline DAG and Incremental Execution</title>
+  <desc id="dvc-dag-desc">Diagram of a four-stage DVC pipeline (ingest, chunk, embed, evaluate) defined in dvc.yaml with parameters in params.yaml and hashes pinned in dvc.lock, showing how dvc repro skips cached stages when only downstream inputs or parameters change.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #1E1035;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #1E1035;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .flow-rail { fill: none; stroke-width: 2; opacity: 0.3; }
+      .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 8; animation: dag-flow 2s linear infinite; }
+      @keyframes dag-flow { to { stroke-dashoffset: -28; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="dag-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="dag-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="dag-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-purple)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="410" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Title Bar -->
+  <text x="28" y="34" font-size="18" font-weight="700">Declarative Pipeline DAG &amp; Incremental Execution</text>
+  <text x="932" y="34" font-size="11" font-weight="500" class="muted" text-anchor="end">dvc repro computes the dependency graph and skips cached stages</text>
+
+  <!-- Top Section: Pipeline DAG -->
+  <rect x="28" y="52" width="904" height="164" rx="10" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- DAG Connectors behind cards -->
+  <path id="dag-s1-s2" d="M 218 118 L 266 118" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 218 118 L 266 118" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dag-arrow-accent)"/>
+
+  <path id="dag-s2-s3" d="M 436 118 L 484 118" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 436 118 L 484 118" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dag-arrow-accent)"/>
+
+  <path id="dag-s3-s4" d="M 654 118 L 702 118" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 654 118 L 702 118" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dag-arrow-accent)"/>
+
+  <!-- params.yaml -> chunk & embed -->
+  <path d="M 426 176 L 351 176 Q 347 176 347 172 L 347 156" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#dag-arrow-purple)"/>
+  <path d="M 520 176 L 565 176 Q 569 176 569 172 L 569 156" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#dag-arrow-purple)"/>
+
+  <!-- Animated packets -->
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#dag-s1-s2"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion dur="1.8s" begin="0.5s" repeatCount="indefinite"><mpath href="#dag-s2-s3"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="1.8s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion dur="1.8s" begin="1.0s" repeatCount="indefinite"><mpath href="#dag-s3-s4"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="1.8s" begin="1.0s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Stage 1: ingest -->
+  <g transform="translate(48, 72)" filter="url(#dag-shadow)">
+    <rect width="170" height="84" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 162 0 Q 170 0 170 8 L 170 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="85" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1. INGEST</text>
+    <text x="12" y="42" font-size="9" class="mono muted">in:  data/raw/</text>
+    <text x="12" y="57" font-size="9" class="mono">cmd: ingest.py</text>
+    <text x="12" y="72" font-size="9" class="mono" fill="var(--diagram-success)">out: data/parsed/</text>
+    <rect width="170" height="84" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 2: chunk -->
+  <g transform="translate(266, 72)" filter="url(#dag-shadow)">
+    <rect width="170" height="84" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 162 0 Q 170 0 170 8 L 170 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="85" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">2. CHUNK</text>
+    <text x="12" y="42" font-size="9" class="mono muted">in:  data/parsed/</text>
+    <text x="12" y="57" font-size="9" class="mono">cmd: chunk.py</text>
+    <text x="12" y="72" font-size="9" class="mono" fill="var(--diagram-success)">out: chunks.jsonl</text>
+    <rect width="170" height="84" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 3: embed -->
+  <g transform="translate(484, 72)" filter="url(#dag-shadow)">
+    <rect width="170" height="84" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 162 0 Q 170 0 170 8 L 170 24 L 0 24 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="85" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">3. EMBED</text>
+    <text x="12" y="42" font-size="9" class="mono muted">in:  chunks.jsonl</text>
+    <text x="12" y="57" font-size="9" class="mono">cmd: embed.py</text>
+    <text x="12" y="72" font-size="9" class="mono" fill="var(--diagram-success)">out: data/index/</text>
+    <rect width="170" height="84" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Stage 4: evaluate -->
+  <g transform="translate(702, 72)" filter="url(#dag-shadow)">
+    <rect width="210" height="84" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 202 0 Q 210 0 210 8 L 210 24 L 0 24 Z" fill="var(--diagram-success-tint)"/>
+    <text x="105" y="16" font-size="10.5" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">4. EVALUATE</text>
+    <text x="12" y="42" font-size="9" class="mono muted">in:  index/ + eval_set.jsonl</text>
+    <text x="12" y="57" font-size="9" class="mono">cmd: evaluate.py</text>
+    <text x="12" y="72" font-size="9" class="mono" fill="var(--diagram-success)">out: retrieval.json + plots</text>
+    <rect width="210" height="84" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- params.yaml pill -->
+  <g transform="translate(402, 166)">
+    <rect width="144" height="24" rx="5" fill="var(--diagram-purple-tint)" stroke="var(--diagram-purple)" stroke-width="1"/>
+    <text x="72" y="16" font-size="9.5" font-weight="700" class="mono" fill="var(--diagram-purple)" text-anchor="middle">params.yaml</text>
+  </g>
+
+  <!-- dvc.lock badge -->
+  <g transform="translate(702, 166)">
+    <rect width="210" height="24" rx="5" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="105" y="16" font-size="9" font-weight="600" class="mono muted" text-anchor="middle">dvc.lock pins all md5 hashes</text>
+  </g>
+
+  <!-- Bottom Comparison: Two Incremental Scenarios -->
+  <!-- Left Card: Change chunking.size -->
+  <g transform="translate(28, 232)" filter="url(#dag-shadow)">
+    <rect width="442" height="150" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 432 0 Q 442 0 442 10 L 442 32 L 0 32 Z" fill="var(--diagram-warning-tint)"/>
+    <text x="16" y="21" font-size="11" font-weight="700" fill="var(--diagram-warning)">SCENARIO A: CHANGE chunking.size IN params.yaml</text>
+
+    <g transform="translate(16, 46)">
+      <text x="0" y="14" font-size="10.5" class="mono">ingest</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="700" class="muted" text-anchor="middle">SKIPPED</text>
+      <text x="194" y="14" font-size="10" class="muted">Inputs &amp; code unchanged</text>
+    </g>
+    <g transform="translate(16, 70)">
+      <text x="0" y="14" font-size="10.5" class="mono">chunk</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-warning)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">RUNS</text>
+      <text x="194" y="14" font-size="10" class="muted">chunking.size modified</text>
+    </g>
+    <g transform="translate(16, 94)">
+      <text x="0" y="14" font-size="10.5" class="mono">embed</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-warning)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">RUNS</text>
+      <text x="194" y="14" font-size="10" class="muted">Downstream chunks changed</text>
+    </g>
+    <g transform="translate(16, 118)">
+      <text x="0" y="14" font-size="10.5" class="mono">evaluate</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-warning)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="800" fill="var(--badge-warning-text)" text-anchor="middle">RUNS</text>
+      <text x="194" y="14" font-size="10" class="muted">Downstream index changed</text>
+    </g>
+
+    <rect width="442" height="150" rx="10" fill="none" stroke="var(--diagram-warning)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Card: Change only eval_set -->
+  <g transform="translate(490, 232)" filter="url(#dag-shadow)">
+    <rect width="442" height="150" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 432 0 Q 442 0 442 10 L 442 32 L 0 32 Z" fill="var(--diagram-success-tint)"/>
+    <text x="16" y="21" font-size="11" font-weight="700" fill="var(--diagram-success)">SCENARIO B: UPDATE ONLY eval_set.jsonl</text>
+
+    <g transform="translate(16, 46)">
+      <text x="0" y="14" font-size="10.5" class="mono">ingest</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="700" class="muted" text-anchor="middle">SKIPPED</text>
+      <text x="194" y="14" font-size="10" class="muted">Cached hash matches</text>
+    </g>
+    <g transform="translate(16, 70)">
+      <text x="0" y="14" font-size="10.5" class="mono">chunk</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="700" class="muted" text-anchor="middle">SKIPPED</text>
+      <text x="194" y="14" font-size="10" class="muted">Cached hash matches</text>
+    </g>
+    <g transform="translate(16, 94)">
+      <text x="0" y="14" font-size="10.5" class="mono">embed</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="700" class="muted" text-anchor="middle">SKIPPED</text>
+      <text x="194" y="14" font-size="10" fill="var(--diagram-success)">Expensive embedding avoided</text>
+    </g>
+    <g transform="translate(16, 118)">
+      <text x="0" y="14" font-size="10.5" class="mono">evaluate</text>
+      <rect x="96" y="0" width="84" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="138" y="14" font-size="9.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">RUNS</text>
+      <text x="194" y="14" font-size="10" class="muted">Only eval_set changed</text>
+    </g>
+
+    <rect width="442" height="150" rx="10" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+</svg>

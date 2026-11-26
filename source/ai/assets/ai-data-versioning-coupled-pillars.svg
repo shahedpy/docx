@@ -1,0 +1,318 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="dv-pillars-title dv-pillars-desc">
+  <title id="dv-pillars-title">Data Versioning for AI Systems: Five Coupled Artifacts</title>
+  <desc id="dv-pillars-desc">Diagram showing how reproducible AI systems couple five artifacts—Code, Data, Config, Eval Set, and Model—into versioned snapshots over time, paired with a five-step versioning loop.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0F172A;
+          --diagram-surface: #1E293B;
+          --diagram-band: #162032;
+          --diagram-text: #F8FAFC;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-line: #94A3B8;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-tint: #0C4A6E;
+          --diagram-success: #34D399;
+          --diagram-success-tint: #064E3B;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-tint: #451A03;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-tint: #2E1065;
+          --diagram-shadow-color: #000000;
+          --diagram-shadow-opacity: 0.3;
+          --badge-accent-text: #0F172A;
+          --badge-success-text: #022C22;
+          --badge-warning-text: #451A03;
+          --badge-purple-text: #1E1035;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0F172A;
+        --diagram-surface: #1E293B;
+        --diagram-band: #162032;
+        --diagram-text: #F8FAFC;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-line: #94A3B8;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-tint: #0C4A6E;
+        --diagram-success: #34D399;
+        --diagram-success-tint: #064E3B;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-tint: #451A03;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-tint: #2E1065;
+        --diagram-shadow-color: #000000;
+        --diagram-shadow-opacity: 0.3;
+        --badge-accent-text: #0F172A;
+        --badge-success-text: #022C22;
+        --badge-warning-text: #451A03;
+        --badge-purple-text: #1E1035;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-band: #F1F5F9;
+        --diagram-text: #0F172A;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-line: #64748B;
+        --diagram-accent: #0369A1;
+        --diagram-accent-tint: #E0F2FE;
+        --diagram-success: #047857;
+        --diagram-success-tint: #ECFDF5;
+        --diagram-warning: #B45309;
+        --diagram-warning-tint: #FFFBEB;
+        --diagram-purple: #6D28D9;
+        --diagram-purple-tint: #F5F3FF;
+        --diagram-shadow-color: #0F172A;
+        --diagram-shadow-opacity: 0.06;
+        --badge-accent-text: #FFFFFF;
+        --badge-success-text: #FFFFFF;
+        --badge-warning-text: #FFFFFF;
+        --badge-purple-text: #FFFFFF;
+      }
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      text:not(:where([fill])) { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .flow-rail { fill: none; stroke-width: 2; opacity: 0.35; }
+      .flow-stream { fill: none; stroke-width: 2; stroke-dasharray: 6 8; animation: dv-flow 2.2s linear infinite; }
+      @keyframes dv-flow { to { stroke-dashoffset: -28; } }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-stream { animation: none !important; stroke-dasharray: none !important; }
+        .flow-packet { display: none !important; }
+      }
+    </style>
+    <filter id="dv-shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--diagram-shadow-color)" flood-opacity="var(--diagram-shadow-opacity)"/>
+    </filter>
+    <marker id="dv-arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="dv-arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 1 2 L 8 5 L 1 8 Z" fill="var(--diagram-success)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="400" rx="12" fill="var(--diagram-bg)"/>
+
+  <!-- Title Bar -->
+  <text x="28" y="34" font-size="18" font-weight="700">Coupled AI Reproducibility Architecture</text>
+  <text x="932" y="34" font-size="11" font-weight="500" class="muted" text-anchor="end">All five artifacts must move together to reproduce a score</text>
+
+  <!-- Left Panel Background -->
+  <rect x="28" y="54" width="500" height="252" rx="10" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+  <!-- Connectors behind cards (DOM order) -->
+  <!-- CODE (170, 95) -> Hub (210, 174) -->
+  <path id="dv-p-code" d="M 170 95 L 186 95 Q 190 95 190 99 L 190 170 Q 190 174 194 174 L 210 174" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 170 95 L 186 95 Q 190 95 190 99 L 190 170 Q 190 174 194 174 L 210 174" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dv-arrow-accent)"/>
+  <!-- DATA (278, 116) -> Hub (278, 152) -->
+  <path id="dv-p-data" d="M 278 116 L 278 152" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M 278 116 L 278 152" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#dv-arrow-success)"/>
+  <!-- CONFIG (386, 95) -> Hub (346, 174) -->
+  <path id="dv-p-cfg" d="M 386 95 L 370 95 Q 366 95 366 99 L 366 170 Q 366 174 362 174 L 346 174" class="flow-rail" stroke="var(--diagram-accent)"/>
+  <path d="M 386 95 L 370 95 Q 366 95 366 99 L 366 170 Q 366 174 362 174 L 346 174" class="flow-stream" stroke="var(--diagram-accent)" marker-end="url(#dv-arrow-accent)"/>
+  <!-- EVAL SET (170, 267) -> Hub (210, 200) -->
+  <path id="dv-p-eval" d="M 170 267 L 186 267 Q 190 267 190 263 L 190 204 Q 190 200 194 200 L 210 200" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M 170 267 L 186 267 Q 190 267 190 263 L 190 204 Q 190 200 194 200 L 210 200" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#dv-arrow-success)"/>
+  <!-- MODEL (386, 267) -> Hub (346, 200) -->
+  <path id="dv-p-model" d="M 386 267 L 370 267 Q 366 267 366 263 L 366 204 Q 366 200 362 200 L 346 200" class="flow-rail" stroke="var(--diagram-success)"/>
+  <path d="M 386 267 L 370 267 Q 366 267 366 263 L 366 204 Q 366 200 362 200 L 346 200" class="flow-stream" stroke="var(--diagram-success)" marker-end="url(#dv-arrow-success)"/>
+
+  <!-- Animated packets -->
+  <circle r="3.5" fill="var(--diagram-accent)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#dv-p-code"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.2s" begin="0.4s" repeatCount="indefinite"><mpath href="#dv-p-data"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3.5" fill="var(--diagram-success)" class="flow-packet" opacity="0">
+    <animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#dv-p-eval"/></animateMotion>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Pillar 1: CODE -->
+  <g transform="translate(42, 68)" filter="url(#dv-shadow)">
+    <rect width="128" height="54" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 120 0 Q 128 0 128 8 L 128 22 L 0 22 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="64" y="15" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">CODE (GIT)</text>
+    <text x="64" y="38" font-size="10" class="mono" text-anchor="middle">train.py / src/</text>
+    <rect width="128" height="54" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pillar 2: DATA -->
+  <g transform="translate(214, 62)" filter="url(#dv-shadow)">
+    <rect width="128" height="54" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 120 0 Q 128 0 128 8 L 128 22 L 0 22 Z" fill="var(--diagram-success-tint)"/>
+    <text x="64" y="15" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">DATA (DVC)</text>
+    <text x="64" y="38" font-size="10" class="mono" text-anchor="middle">training_set.csv</text>
+    <rect width="128" height="54" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pillar 3: CONFIG -->
+  <g transform="translate(386, 68)" filter="url(#dv-shadow)">
+    <rect width="128" height="54" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 120 0 Q 128 0 128 8 L 128 22 L 0 22 Z" fill="var(--diagram-accent-tint)"/>
+    <text x="64" y="15" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">CONFIG (GIT)</text>
+    <text x="64" y="38" font-size="10" class="mono" text-anchor="middle">params.yaml</text>
+    <rect width="128" height="54" rx="8" fill="none" stroke="var(--diagram-accent)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Central Hub: Pinned Snapshot -->
+  <g transform="translate(210, 152)" filter="url(#dv-shadow)">
+    <rect width="136" height="68" rx="10" fill="var(--diagram-surface)"/>
+    <rect x="14" y="10" width="108" height="20" rx="4" fill="var(--diagram-purple)"/>
+    <text x="68" y="24" font-size="10" font-weight="800" fill="var(--badge-purple-text)" text-anchor="middle">SNAPSHOT v1.2</text>
+    <text x="68" y="45" font-size="11" font-weight="700" text-anchor="middle">Score: 0.91</text>
+    <text x="68" y="59" font-size="9.5" class="muted" text-anchor="middle">dvc.lock + git commit</text>
+    <rect width="136" height="68" rx="10" fill="none" stroke="var(--diagram-purple)" stroke-width="1.5"/>
+  </g>
+
+  <!-- Pillar 4: EVAL SET -->
+  <g transform="translate(42, 240)" filter="url(#dv-shadow)">
+    <rect width="128" height="54" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 120 0 Q 128 0 128 8 L 128 22 L 0 22 Z" fill="var(--diagram-success-tint)"/>
+    <text x="64" y="15" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">EVAL SET (DVC)</text>
+    <text x="64" y="38" font-size="10" class="mono" text-anchor="middle">eval_set.jsonl</text>
+    <rect width="128" height="54" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Pillar 5: MODEL -->
+  <g transform="translate(386, 240)" filter="url(#dv-shadow)">
+    <rect width="128" height="54" rx="8" fill="var(--diagram-surface)"/>
+    <path d="M 0 8 Q 0 0 8 0 L 120 0 Q 128 0 128 8 L 128 22 L 0 22 Z" fill="var(--diagram-success-tint)"/>
+    <text x="64" y="15" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">MODEL (DVC)</text>
+    <text x="64" y="38" font-size="10" class="mono" text-anchor="middle">weights / index</text>
+    <rect width="128" height="54" rx="8" fill="none" stroke="var(--diagram-success)" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right Panel: Versioned Timeline -->
+  <g transform="translate(546, 54)" filter="url(#dv-shadow)">
+    <rect width="386" height="252" rx="10" fill="var(--diagram-surface)"/>
+    <path d="M 0 10 Q 0 0 10 0 L 376 0 Q 386 0 386 10 L 386 34 L 0 34 Z" fill="var(--diagram-band)"/>
+    <line x1="0" y1="34" x2="386" y2="34" stroke="var(--diagram-border)" stroke-width="1"/>
+    <text x="16" y="22" font-size="11.5" font-weight="700">RELEASE HISTORY (PINNED METRICS)</text>
+
+    <!-- Timeline spine -->
+    <line x1="36" y1="62" x2="36" y2="222" stroke="var(--diagram-border)" stroke-width="2"/>
+
+    <!-- Row 1: v1.0 -->
+    <g transform="translate(0, 48)">
+      <circle cx="36" cy="14" r="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
+      <text x="54" y="18" font-size="11" font-weight="700" class="mono">v1.0</text>
+      <text x="100" y="18" font-size="10.5" class="muted">Jan 10</text>
+      <rect x="156" y="4" width="66" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="189" y="18" font-size="10.5" font-weight="700" text-anchor="middle">0.87</text>
+      <text x="234" y="18" font-size="10.5" class="muted">Initial baseline corpus</text>
+    </g>
+
+    <!-- Row 2: v1.1 -->
+    <g transform="translate(0, 88)">
+      <circle cx="36" cy="14" r="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
+      <text x="54" y="18" font-size="11" font-weight="700" class="mono">v1.1</text>
+      <text x="100" y="18" font-size="10.5" class="muted">Feb 05</text>
+      <rect x="156" y="4" width="66" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="189" y="18" font-size="10.5" font-weight="700" text-anchor="middle">0.89</text>
+      <text x="234" y="18" font-size="10.5" class="muted">Cleaned PDFs + chunk 500</text>
+    </g>
+
+    <!-- Row 3: v1.2 (Active/Highlighted) -->
+    <g transform="translate(0, 128)">
+      <rect x="14" y="-2" width="358" height="32" rx="6" fill="var(--diagram-success-tint)" stroke="var(--diagram-success)" stroke-width="1"/>
+      <circle cx="36" cy="14" r="6" fill="var(--diagram-success)"/>
+      <text x="54" y="18" font-size="11" font-weight="700" class="mono" fill="var(--diagram-success)">v1.2</text>
+      <text x="100" y="18" font-size="10.5" class="muted">Mar 12</text>
+      <rect x="156" y="4" width="66" height="20" rx="4" fill="var(--diagram-success)"/>
+      <text x="189" y="18" font-size="10.5" font-weight="800" fill="var(--badge-success-text)" text-anchor="middle">0.91</text>
+      <text x="234" y="18" font-size="10.5" font-weight="600">Restorable anytime</text>
+    </g>
+
+    <!-- Row 4: v1.3 -->
+    <g transform="translate(0, 168)">
+      <circle cx="36" cy="14" r="5" fill="var(--diagram-surface)" stroke="var(--diagram-warning)" stroke-width="2"/>
+      <text x="54" y="18" font-size="11" font-weight="700" class="mono">v1.3</text>
+      <text x="100" y="18" font-size="10.5" class="muted">Apr 18</text>
+      <rect x="156" y="4" width="66" height="20" rx="4" fill="var(--diagram-warning-tint)"/>
+      <text x="189" y="18" font-size="10.5" font-weight="700" fill="var(--diagram-warning)" text-anchor="middle">0.90</text>
+      <text x="234" y="18" font-size="10.5" class="muted">New docs shifted recall</text>
+    </g>
+
+    <!-- Row 5: v1.4 -->
+    <g transform="translate(0, 208)">
+      <circle cx="36" cy="14" r="5" fill="var(--diagram-surface)" stroke="var(--diagram-accent)" stroke-width="2"/>
+      <text x="54" y="18" font-size="11" font-weight="700" class="mono">v1.4</text>
+      <text x="100" y="18" font-size="10.5" class="muted">May 22</text>
+      <rect x="156" y="4" width="66" height="20" rx="4" fill="var(--diagram-band)"/>
+      <text x="189" y="18" font-size="10.5" font-weight="700" text-anchor="middle">0.92</text>
+      <text x="234" y="18" font-size="10.5" class="muted">Tuned chunking + eval v2</text>
+    </g>
+
+    <rect width="386" height="252" rx="10" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom 5-Step Workflow Rail -->
+  <g transform="translate(28, 322)">
+    <rect width="904" height="58" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1"/>
+
+    <!-- Connectors between 5 steps -->
+    <line x1="172" y1="29" x2="196" y2="29" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#dv-arrow-accent)"/>
+    <line x1="352" y1="29" x2="376" y2="29" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#dv-arrow-accent)"/>
+    <line x1="532" y1="29" x2="556" y2="29" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#dv-arrow-accent)"/>
+    <line x1="712" y1="29" x2="736" y2="29" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#dv-arrow-accent)"/>
+
+    <g transform="translate(16, 11)">
+      <rect width="154" height="36" rx="6" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="77" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">1. VERSION DATA</text>
+      <text x="77" y="29" font-size="9" class="muted" text-anchor="middle">Hash datasets via DVC</text>
+    </g>
+    <g transform="translate(198, 11)">
+      <rect width="154" height="36" rx="6" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="77" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">2. TRACK POINTERS</text>
+      <text x="77" y="29" font-size="9" class="muted" text-anchor="middle">Commit .dvc files in Git</text>
+    </g>
+    <g transform="translate(378, 11)">
+      <rect width="154" height="36" rx="6" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="77" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">3. PUSH TO REMOTE</text>
+      <text x="77" y="29" font-size="9" class="muted" text-anchor="middle">Store bytes in S3 / GCS</text>
+    </g>
+    <g transform="translate(558, 11)">
+      <rect width="154" height="36" rx="6" fill="var(--diagram-band)" stroke="var(--diagram-border)" stroke-width="1"/>
+      <text x="77" y="16" font-size="10" font-weight="700" fill="var(--diagram-accent)" text-anchor="middle">4. REPRODUCE STATE</text>
+      <text x="77" y="29" font-size="9" class="muted" text-anchor="middle">Restore exact code + data</text>
+    </g>
+    <g transform="translate(738, 11)">
+      <rect width="150" height="36" rx="6" fill="var(--diagram-success-tint)" stroke="var(--diagram-success)" stroke-width="1"/>
+      <text x="75" y="16" font-size="10" font-weight="700" fill="var(--diagram-success)" text-anchor="middle">5. TRUST METRICS</text>
+      <text x="75" y="29" font-size="9" class="muted" text-anchor="middle">Auditable eval &amp; rollback</text>
+    </g>
+  </g>
+</svg>

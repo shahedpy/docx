@@ -492,4 +492,5 @@ Related Topics
 * :doc:`AI Paradigms and Architecture Layers <../ai/ai_paradigms>`
 * :doc:`AI Engineering Concepts and Model Fundamentals <../ai/ai_engineering_concepts/index>`
 * :doc:`Production RAG Architecture and LLM Gateways <../ai/production_rag/index>`
+* :doc:`Data Versioning for AI Systems <../ai/data_versioning>`
 * :doc:`Machine Learning Fundamentals <../data_analytics/machine_learning/index>`
