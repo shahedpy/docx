@@ -21,8 +21,9 @@ Recommended learning path
    branches, and resolve merges with :doc:`Git <git/index>`, then collaborate
    through SSH authentication, pull requests, issue linking, GitHub CLI workflows, and Codespaces with :doc:`GitHub
    <git/github>`.
-3. **Data Structures and Algorithms**: Master memory representations, algorithmic
-   complexity (Big O), recursion, sorting, searching, graph traversal, reusable
+3. **Data Structures and Algorithms**: Master :doc:`time and space complexity <dsa/complexity_analysis>`,
+   memory representations, :doc:`C++ STL containers <dsa/cpp_stl>`, recursion,
+   :doc:`backtracking <dsa/backtracking>`, sorting, searching, graph traversal, reusable
    patterns, and a structured catalog of 500 computational challenges across nine domains in :doc:`Data Structures and Algorithms <dsa/index>`, :doc:`Core Algorithmic Topics <dsa/core_algorithmic_topics>`, and explore
    :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`.
 4. **Software Engineering and Quality Assurance**: Learn development lifecycles
