@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 430" width="1020" height="430" role="img" aria-labelledby="ensemble-title ensemble-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="ensemble-title">Ensemble Learning: Bagging, Boosting, and Stacking</title>
+  <desc id="ensemble-desc">A visual comparison of three ensemble strategies: bagging fits independent models on resampled data and aggregates them, boosting adds learners in sequence to reduce current loss, and stacking trains a meta-model on out-of-fold predictions.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
+        --title: #0F172A; --text: #1E293B; --muted: #475569;
+        --border: #CBD5E1; --blue: #2563EB; --blue-soft: #EFF6FF;
+        --blue-border: #BFDBFE; --purple: #7C3AED; --purple-soft: #F5F3FF;
+        --purple-border: #DDD6FE; --amber: #D97706; --amber-soft: #FFFBEB;
+        --amber-border: #FDE68A; --badge-blue: #FFFFFF; --badge-purple: #FFFFFF;
+        --badge-amber: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0B1120; --surface: #1E293B; --surface-2: #152238;
+          --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8;
+          --border: #334155; --blue: #60A5FA; --blue-soft: #1E3A8A;
+          --blue-border: #3B82F6; --purple: #A78BFA; --purple-soft: #3B0764;
+          --purple-border: #7C3AED; --amber: #FBBF24; --amber-soft: #451A03;
+          --amber-border: #D97706; --badge-blue: #0F172A; --badge-purple: #2E1065;
+          --badge-amber: #451A03;
+        }
+      }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
+        --bg: #0B1120; --surface: #1E293B; --surface-2: #152238;
+        --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8;
+        --border: #334155; --blue: #60A5FA; --blue-soft: #1E3A8A;
+        --blue-border: #3B82F6; --purple: #A78BFA; --purple-soft: #3B0764;
+        --purple-border: #7C3AED; --amber: #FBBF24; --amber-soft: #451A03;
+        --amber-border: #D97706; --badge-blue: #0F172A; --badge-purple: #2E1065;
+        --badge-amber: #451A03;
+      }
+      :root[data-theme="light"] svg, [data-theme="light"] svg {
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
+        --title: #0F172A; --text: #1E293B; --muted: #475569;
+        --border: #CBD5E1; --blue: #2563EB; --blue-soft: #EFF6FF;
+        --blue-border: #BFDBFE; --purple: #7C3AED; --purple-soft: #F5F3FF;
+        --purple-border: #DDD6FE; --amber: #D97706; --amber-soft: #FFFBEB;
+        --amber-border: #FDE68A; --badge-blue: #FFFFFF; --badge-purple: #FFFFFF;
+        --badge-amber: #FFFFFF;
+      }
+      .flow { stroke-dasharray: 5 4; animation: move-flow 2.4s linear infinite; }
+      @keyframes move-flow { to { stroke-dashoffset: -18; } }
+      @media (prefers-reduced-motion: reduce) { .flow { animation: none !important; } }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--purple)"/></marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--amber)"/></marker>
+  </defs>
+  <rect width="1020" height="430" rx="14" fill="var(--bg)"/>
+  <text x="28" y="22" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.08em" fill="var(--purple)">MODEL COMBINATION PATTERNS</text>
+  <text x="28" y="49" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="var(--title)">Ensemble Learning: Bagging, Boosting, and Stacking</text>
+  <text x="28" y="68" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--muted)">The relationship between learners determines how an ensemble reduces error and what it costs to train.</text>
+
+  <!-- Bagging: parallel tree fits from resampled data. -->
+  <rect x="20" y="86" width="320" height="256" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="38" y="111" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--blue)">BAGGING</text>
+  <text x="38" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">Independent fits on bootstrap samples</text>
+  <path d="M100 210 H120 V159 H140" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M100 210 H140" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M100 210 H120 V289 H140" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <path d="M196 159 H224 V194 H253" fill="none" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M196 224 H253" fill="none" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <path d="M196 289 H224 V224 H253" fill="none" stroke="var(--blue)" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+  <rect x="38" y="184" width="62" height="52" rx="7" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+  <text x="69" y="207" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--blue)">Data</text>
+  <text x="69" y="222" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--text)">resample</text>
+  <rect x="140" y="138" width="56" height="42" rx="7" fill="var(--surface-2)" stroke="var(--blue-border)"/>
+  <rect x="140" y="203" width="56" height="42" rx="7" fill="var(--surface-2)" stroke="var(--blue-border)"/>
+  <rect x="140" y="268" width="56" height="42" rx="7" fill="var(--surface-2)" stroke="var(--blue-border)"/>
+  <text x="168" y="163" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text)">Tree 1</text>
+  <text x="168" y="228" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text)">Tree 2</text>
+  <text x="168" y="293" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text)">Tree B</text>
+  <rect x="253" y="184" width="67" height="52" rx="8" fill="var(--blue)"/>
+  <text x="286.5" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-blue)">Vote /</text>
+  <text x="286.5" y="220" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-blue)">average</text>
+  <text x="38" y="328" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--text)">Parallel fits can reduce variance.</text>
+
+  <!-- Boosting: ordered error correction and additive updates. -->
+  <rect x="350" y="86" width="320" height="256" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="368" y="111" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--purple)">BOOSTING</text>
+  <text x="368" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">Each stage responds to the current loss</text>
+  <path class="flow" d="M426 210 H438" fill="none" stroke="var(--purple)" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <path class="flow" d="M500 210 H512" fill="none" stroke="var(--purple)" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <path class="flow" d="M570 210 H582" fill="none" stroke="var(--purple)" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <rect x="368" y="184" width="58" height="52" rx="8" fill="var(--surface-2)" stroke="var(--purple-border)"/>
+  <rect x="438" y="184" width="62" height="52" rx="8" fill="var(--purple-soft)" stroke="var(--purple-border)"/>
+  <rect x="512" y="184" width="58" height="52" rx="8" fill="var(--purple-soft)" stroke="var(--purple-border)"/>
+  <rect x="582" y="184" width="65" height="52" rx="8" fill="var(--purple)"/>
+  <text x="397" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--text)">Current</text>
+  <text x="397" y="220" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--text)">model</text>
+  <text x="469" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--purple)">Residuals</text>
+  <text x="469" y="220" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--text)">of current loss</text>
+  <text x="541" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--purple)">Fit tree</text>
+  <text x="541" y="220" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--text)">hₘ</text>
+  <text x="614.5" y="205" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-purple)">Updated</text>
+  <text x="614.5" y="220" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-purple)">model Fₘ</text>
+  <text x="368" y="265" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">Scale hₘ, add it to the model, then repeat</text>
+  <text x="368" y="280" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">with the updated model's loss.</text>
+  <text x="368" y="328" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--text)">Ordered fits can reduce bias.</text>
+
+  <!-- Stacking: out-of-fold predictions feed a meta-model. -->
+  <rect x="680" y="86" width="320" height="256" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="698" y="111" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--amber)">STACKING</text>
+  <text x="698" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">A meta-model learns from held-out outputs</text>
+  <path d="M770 157 H803" fill="none" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <path d="M770 205 H803" fill="none" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <path d="M770 253 H803" fill="none" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+  <path d="M866 157 H884 V205 H905" fill="none" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M866 205 H905" fill="none" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <path d="M866 253 H884 V205 H905" fill="none" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+  <rect x="698" y="141" width="72" height="32" rx="6" fill="var(--surface-2)" stroke="var(--amber-border)"/>
+  <rect x="698" y="189" width="72" height="32" rx="6" fill="var(--surface-2)" stroke="var(--amber-border)"/>
+  <rect x="698" y="237" width="72" height="32" rx="6" fill="var(--surface-2)" stroke="var(--amber-border)"/>
+  <text x="734" y="161" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text)">Tree model</text>
+  <text x="734" y="209" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text)">SVM model</text>
+  <text x="734" y="257" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" fill="var(--text)">Linear model</text>
+  <text x="834" y="141" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--amber)">OUT-OF-FOLD</text>
+  <rect x="803" y="145" width="63" height="24" rx="5" fill="var(--amber-soft)" stroke="var(--amber-border)"/>
+  <rect x="803" y="193" width="63" height="24" rx="5" fill="var(--amber-soft)" stroke="var(--amber-border)"/>
+  <rect x="803" y="241" width="63" height="24" rx="5" fill="var(--amber-soft)" stroke="var(--amber-border)"/>
+  <text x="834.5" y="161" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--text)">scores</text>
+  <text x="834.5" y="209" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--text)">scores</text>
+  <text x="834.5" y="257" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--text)">scores</text>
+  <rect x="905" y="178" width="77" height="54" rx="8" fill="var(--amber)"/>
+  <text x="943.5" y="200" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" fill="var(--badge-amber)">Meta-model</text>
+  <text x="943.5" y="216" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="700" fill="var(--badge-amber)">final score</text>
+  <text x="698" y="294" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">Out-of-fold predictions prevent target leakage.</text>
+  <text x="698" y="328" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="650" fill="var(--text)">Complementary errors make stacking useful.</text>
+
+  <rect x="20" y="358" width="980" height="54" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="40" y="381" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="750" fill="var(--title)">Choose by error pattern:</text>
+  <text x="177" y="381" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--text)">bagging stabilizes variable learners</text>
+  <text x="489" y="381" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--text)">boosting corrects loss in stages</text>
+  <text x="40" y="399" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">Ensemble gains depend on validation evidence, diverse errors, and an affordable serving path.</text>
+</svg>

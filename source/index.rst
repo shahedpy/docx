@@ -36,7 +36,11 @@ For AWS target health and multi-AZ EC2 capacity, see
 The Databases and Data Analysis learning path builds from data preparation to
 machine learning through :doc:`Machine Learning Fundamentals <data_analytics/machine_learning/fundamentals>`,
 :doc:`data and model training pipelines <data_analytics/machine_learning/data_and_model_training>`,
-and :doc:`model evaluation <data_analytics/model_evaluation>`.
+and :doc:`model evaluation <data_analytics/model_evaluation>`. Continue with
+:doc:`ensemble learning <data_analytics/machine_learning/ensemble_learning>`
+for model combination strategies and :doc:`collaborative filtering
+<data_analytics/machine_learning/collaborative_filtering>` for recommendation
+from interaction patterns.
 The AI learning path starts with :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
 then connects those ideas to classical machine learning before moving through
 :doc:`deep learning and model foundations <ai/ai_engineering_concepts/index>`,

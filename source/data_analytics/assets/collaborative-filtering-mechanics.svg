@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-labelledby="cf-title cf-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="cf-title">Collaborative Filtering: From Interaction Matrix to Recommendation</title>
+  <desc id="cf-desc">A sparse user-item rating matrix highlights an unseen item for one user. Two neighborhood views show how similar users or similar items contribute evidence for estimating that interaction.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
+        --title: #0F172A; --text: #1E293B; --muted: #475569;
+        --border: #CBD5E1; --blue: #2563EB; --blue-soft: #EFF6FF;
+        --blue-border: #BFDBFE; --purple: #7C3AED; --purple-soft: #F5F3FF;
+        --purple-border: #DDD6FE; --amber: #D97706; --amber-soft: #FFFBEB;
+        --amber-border: #FDE68A; --green: #059669; --green-soft: #ECFDF5;
+        --green-border: #A7F3D0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0B1120; --surface: #1E293B; --surface-2: #152238;
+          --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8;
+          --border: #334155; --blue: #60A5FA; --blue-soft: #1E3A8A;
+          --blue-border: #3B82F6; --purple: #A78BFA; --purple-soft: #3B0764;
+          --purple-border: #7C3AED; --amber: #FBBF24; --amber-soft: #451A03;
+          --amber-border: #D97706; --green: #34D399; --green-soft: #064E3B;
+          --green-border: #059669;
+        }
+      }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
+        --bg: #0B1120; --surface: #1E293B; --surface-2: #152238;
+        --title: #F8FAFC; --text: #E2E8F0; --muted: #94A3B8;
+        --border: #334155; --blue: #60A5FA; --blue-soft: #1E3A8A;
+        --blue-border: #3B82F6; --purple: #A78BFA; --purple-soft: #3B0764;
+        --purple-border: #7C3AED; --amber: #FBBF24; --amber-soft: #451A03;
+        --amber-border: #D97706; --green: #34D399; --green-soft: #064E3B;
+        --green-border: #059669;
+      }
+      :root[data-theme="light"] svg, [data-theme="light"] svg {
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9;
+        --title: #0F172A; --text: #1E293B; --muted: #475569;
+        --border: #CBD5E1; --blue: #2563EB; --blue-soft: #EFF6FF;
+        --blue-border: #BFDBFE; --purple: #7C3AED; --purple-soft: #F5F3FF;
+        --purple-border: #DDD6FE; --amber: #D97706; --amber-soft: #FFFBEB;
+        --amber-border: #FDE68A; --green: #059669; --green-soft: #ECFDF5;
+        --green-border: #A7F3D0;
+      }
+    </style>
+    <marker id="cf-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--blue)"/></marker>
+    <marker id="cf-arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--purple)"/></marker>
+  </defs>
+  <rect width="980" height="420" rx="14" fill="var(--bg)"/>
+  <text x="28" y="21" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.08em" fill="var(--green)">RECOMMENDATION FROM INTERACTION PATTERNS</text>
+  <text x="28" y="48" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="var(--title)">Collaborative Filtering: From Interactions to Recommendations</text>
+  <text x="28" y="67" font-family="Inter,Arial,sans-serif" font-size="10.5" fill="var(--muted)">A missing matrix entry can be estimated from similar users, similar items, or learned latent factors.</text>
+
+  <!-- Sparse user-item interaction matrix: the target cell is explicitly unknown. -->
+  <rect x="20" y="83" width="432" height="291" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="38" y="108" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--title)">SPARSE USER-ITEM MATRIX</text>
+  <text x="38" y="126" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--muted)">Observed ratings are evidence; blank cells are unknown.</text>
+  <text x="131" y="147" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">Item A</text>
+  <text x="197" y="147" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">Item B</text>
+  <text x="263" y="147" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">Item C</text>
+  <text x="329" y="147" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">Item D</text>
+  <text x="66" y="174" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--blue)">User 1</text>
+  <text x="66" y="216" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">User 2</text>
+  <text x="66" y="258" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">User 3</text>
+  <text x="66" y="300" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--muted)">User 4</text>
+  <!-- Row outlines identify the active user and a useful neighbor. -->
+  <rect x="98" y="155" width="264" height="32" rx="5" fill="none" stroke="var(--blue)" stroke-width="1.5"/>
+  <rect x="98" y="197" width="264" height="32" rx="5" fill="none" stroke="var(--blue-border)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- User 1 ratings and target. -->
+  <rect x="102" y="159" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="168" y="159" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="234" y="159" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="300" y="159" width="58" height="24" rx="4" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="131" y="176" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">5</text>
+  <text x="197" y="176" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">4</text>
+  <text x="263" y="176" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--muted)">—</text>
+  <text x="329" y="176" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--amber)">?</text>
+  <!-- User 2 has a similar history and an observed rating for the target item. -->
+  <rect x="102" y="201" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="168" y="201" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="234" y="201" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="300" y="201" width="58" height="24" rx="4" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+  <text x="131" y="218" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">5</text>
+  <text x="197" y="218" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">3</text>
+  <text x="263" y="218" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--muted)">1</text>
+  <text x="329" y="218" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--blue)">5</text>
+  <!-- Additional users show that the matrix is incomplete rather than binary. -->
+  <rect x="102" y="243" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="168" y="243" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="234" y="243" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="300" y="243" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="131" y="260" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--text)">1</text>
+  <text x="197" y="260" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--muted)">—</text>
+  <text x="263" y="260" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">5</text>
+  <text x="329" y="260" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--text)">1</text>
+  <rect x="102" y="285" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="168" y="285" width="58" height="24" rx="4" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <rect x="234" y="285" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <rect x="300" y="285" width="58" height="24" rx="4" fill="var(--surface-2)" stroke="var(--border)"/>
+  <text x="131" y="302" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">4</text>
+  <text x="197" y="302" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="750" fill="var(--green)">5</text>
+  <text x="263" y="302" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--muted)">—</text>
+  <text x="329" y="302" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" fill="var(--text)">2</text>
+  <text x="38" y="340" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--muted)">? = estimate target</text>
+  <line x1="151" y1="337" x2="171" y2="337" stroke="var(--blue)" stroke-width="1.5"/>
+  <text x="178" y="340" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--muted)">similar user</text>
+  <rect x="272" y="329" width="11" height="15" rx="2" fill="var(--green-soft)" stroke="var(--green-border)"/>
+  <text x="291" y="340" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--muted)">observed preference</text>
+
+  <!-- Neighborhood paths: a user can be compared with users or items. -->
+  <rect x="470" y="83" width="490" height="291" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="490" y="108" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="var(--title)">TWO NEIGHBORHOOD VIEWS</text>
+  <text x="490" y="128" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--blue)">USER-BASED</text>
+  <text x="490" y="145" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--muted)">Find people with similar histories.</text>
+  <path d="M561 179 H653" fill="none" stroke="var(--blue)" stroke-width="1.8"/>
+  <circle cx="538" cy="179" r="23" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="1.5"/>
+  <circle cx="676" cy="179" r="23" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="1.5"/>
+  <text x="538" y="183" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--blue)">U₁</text>
+  <text x="676" y="183" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--blue)">U₂</text>
+  <rect x="737" y="155" width="193" height="48" rx="8" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+  <path d="M699 179 H737" fill="none" stroke="var(--blue)" stroke-width="1.8" marker-end="url(#cf-arrow-blue)"/>
+  <text x="833.5" y="174" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--text)">Neighbor U₂ rated D = 5</text>
+  <text x="833.5" y="190" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--blue)">weighted evidence for U₁</text>
+  <text x="607" y="216" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--muted)">similar histories</text>
+  <line x1="490" y1="229" x2="940" y2="229" stroke="var(--border)" stroke-width="1"/>
+
+  <text x="490" y="252" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="var(--purple)">ITEM-BASED</text>
+  <text x="490" y="269" font-family="Inter,Arial,sans-serif" font-size="9" fill="var(--muted)">Find items that receive similar feedback.</text>
+  <rect x="490" y="287" width="116" height="42" rx="7" fill="var(--surface-2)" stroke="var(--purple-border)"/>
+  <text x="548" y="304" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--muted)">U₁ rated Item A</text>
+  <text x="548" y="319" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--green)">rating = 5</text>
+  <path d="M606 308 H643" fill="none" stroke="var(--purple)" stroke-width="1.8" marker-end="url(#cf-arrow-purple)"/>
+  <rect x="643" y="287" width="109" height="42" rx="7" fill="var(--purple-soft)" stroke="var(--purple-border)"/>
+  <text x="697.5" y="304" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--muted)">Item A similar to</text>
+  <text x="697.5" y="319" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--purple)">Item D</text>
+  <path d="M752 308 H789" fill="none" stroke="var(--purple)" stroke-width="1.8" marker-end="url(#cf-arrow-purple)"/>
+  <rect x="789" y="287" width="141" height="42" rx="7" fill="var(--purple-soft)" stroke="var(--purple-border)"/>
+  <text x="859.5" y="304" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="var(--muted)">estimate U₁'s score</text>
+  <text x="859.5" y="319" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10" font-weight="800" fill="var(--purple)">for Item D</text>
+
+  <rect x="20" y="386" width="940" height="20" rx="8" fill="var(--surface-2)"/>
+  <text x="34" y="400" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="750" fill="var(--title)">Cold start:</text>
+  <text x="93" y="400" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--text)">new users and items need a fallback or useful side information until interactions accumulate.</text>
+</svg>

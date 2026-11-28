@@ -951,8 +951,9 @@ interaction logs (views, ratings, skips, and watch duration):
 2. **Data Prep & Feature Engineering:** Normalize sparse user/item IDs, encode
    metadata (genres, release year, price tier), and filter noisy bot traffic or
    cold-start items into side-feature buckets.
-3. **Model Training & Ranking:** Train **Collaborative Filtering / Matrix
-   Factorization** (or two-tower neural embeddings) to project users and items
+3. **Model Training & Ranking:** Train a :doc:`Collaborative Filtering
+   <collaborative_filtering>` model such as matrix factorization (or two-tower
+   neural embeddings) to project users and items
    into a shared latent space, evaluating offline ranking quality with
    **NDCG@k** and **Recall@k**.
 4. **Low-Latency Serving API:** Store item embeddings in a vector index for

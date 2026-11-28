@@ -12,10 +12,9 @@ A model learns patterns from examples; its usefulness depends on the analytical
 question, the quality and representativeness of its data, and objective evaluation
 on data it did not fit.
 
-This guide provides an architectural overview of classical machine learning,
-introducing the main learning paradigms, surveying the seven foundational machine
-learning algorithms with dedicated visual infographics, and linking to specialized
-deep-dive implementations for both supervised and unsupervised workflows.
+This guide introduces the main learning paradigms, surveys foundational classical
+models with focused visual infographics, and links to specialized guides for
+supervised, unsupervised, ensemble, and recommendation workflows.
 
 Learning Path
 -------------
@@ -27,7 +26,9 @@ Learning Path
    fundamentals
    data_and_model_training
    supervised_learning
+   ensemble_learning
    unsupervised_learning
+   collaborative_filtering
    model_development
    time_complexity
 
@@ -548,6 +549,12 @@ scale, interpretability requirements, and feature distributions:
      - Sequential additive decision trees fitting pseudo-residual gradients
      - State-of-the-art tabular accuracy, flexible differentiable loss
      - :ref:`gradient-boosting`
+   * - **Ensemble Learning**
+     - Multiple model families
+     - Classification, regression, or ranking
+     - Combines independent, sequential, or stacked model predictions
+     - Can improve robustness when component errors differ
+     - :doc:`Ensemble Learning <ensemble_learning>`
    * - **K-Means Clustering**
      - Unsupervised
      - Clustering
@@ -572,6 +579,12 @@ scale, interpretability requirements, and feature distributions:
      - Covariance eigendecomposition & SVD variance projection
      - Removes multicollinearity, data compression, 2D/3D visualization
      - :ref:`principal-component-analysis`
+   * - **Collaborative Filtering**
+     - Recommendation
+     - Ranking or rating prediction
+     - Learns from user-item interaction patterns
+     - Personalizes results without requiring item descriptions
+     - :doc:`Collaborative Filtering <collaborative_filtering>`
    * - **Gradient Descent**
      - Optimization
      - Parameter Optimization
