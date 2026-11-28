@@ -130,6 +130,70 @@ Follow this structured sequence to build hands-on mastery:
 19. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
+AI Engineering Practice Project
+-------------------------------
+
+Build a support-ticket router that proposes a queue and sends uncertain cases
+to a human reviewer. An AI engineer defines the routing objective with the
+support team, builds and evaluates the model, ships it behind an API, and
+monitors whether it continues to help in production. Use synthetic or
+de-identified tickets with a short description and a reviewed queue label.
+
+1. **Python and programming.** Use :doc:`Python <../programming/python>` to
+   parse ticket records, validate required fields, and implement a keyword
+   baseline. Use :doc:`Git <../git/index>` to track code and fixtures. Test
+   empty descriptions, unknown queues, and malformed records before training.
+2. **Machine learning.** After studying
+   :doc:`data and model training <../data_analytics/machine_learning/data_and_model_training>`,
+   train a text classifier with TF-IDF features. Split by ticket thread to keep
+   related messages together. Use separate validation data to tune thresholds
+   for human review, and report macro F1 and per-queue recall on held-out data.
+   The :doc:`machine learning guides <../data_analytics/machine_learning/index>`
+   also cover regression for numeric targets and clustering for exploring
+   unlabeled tickets.
+3. **Deep learning.** Use the :doc:`PyTorch training pipeline <ai_engineering_concepts/deep_learning_pipeline>`
+   to build a neural comparator, such as an embedding layer with a small
+   classification head. Compare it with the keyword and TF-IDF baselines on
+   the same held-out tickets. Review :doc:`CNNs <ai_engineering_concepts/convolutional_neural_networks>`
+   for local patterns and :doc:`RNNs and gated sequence models <ai_engineering_concepts/recurrent_and_sequence_models>`
+   for recurrent processing.
+
+.. figure:: assets/ai-ticket-model-comparison.svg
+   :alt: Keyword rules, a TF-IDF classifier, and a neural classifier share the same held-out tickets and evaluation criteria.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Compare routing approaches on identical held-out tickets with a common evaluation protocol.
+
+4. **LLMs and generative AI.** Use :doc:`LLM foundations <llm_foundations>`
+   and :doc:`prompt engineering <prompt_engineering>` to prototype a
+   structured routing suggestion. Use embeddings and :doc:`RAG <production_rag/index>`
+   to retrieve current queue policies and cite the policy behind a suggestion.
+   Evaluate :doc:`fine-tuning techniques <core_ai_concepts>` when repeated
+   behavior errors persist, and use an :doc:`agent <agents>` if the workflow
+   genuinely needs multiple tool calls. Keep queue reassignment subject to
+   human approval.
+5. **APIs and deployment.** Follow
+   :doc:`production deployment <production_deployment>` to expose a FastAPI
+   endpoint that returns the proposed queue, the model version, and a review
+   flag. Package it with Docker, deploy the container to a staging host or
+   cloud platform, and verify invalid requests, model readiness, and inference
+   latency.
+6. **MLOps.** Apply :doc:`MLOps fundamentals <../devops/machine_learning_for_devops>`
+   to version the data, model, and serving image. Run evaluation and API
+   contract checks in CI/CD. Release gradually and monitor latency, review rate,
+   and misroutes confirmed by reviewers. Compare release signals with agreed
+   limits and keep the previous model and serving image available for rollback.
+
+.. figure:: assets/ai-ticket-release-decision.svg
+   :alt: Route a small share of traffic to a new version, compare operational and routing metrics with agreed limits, then expand or roll back.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Use production signals and reviewer feedback to decide whether to expand a release.
+
 .. toctree::
    :maxdepth: 2
    :caption: AI Learning Path
