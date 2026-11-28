@@ -93,6 +93,12 @@ For supply-chain controls, workload identity, and security across the release
 lifecycle, see :doc:`DevSecOps and Software Supply Chain Security
 <../security>`.
 
+Managed AI Inference
+--------------------
+
+See :doc:`Amazon Bedrock <../../ai/amazon_bedrock>` for managed model inference,
+IAM permissions, and regional routing from AWS applications.
+
 .. toctree::
    :maxdepth: 2
    :caption: AWS Guides

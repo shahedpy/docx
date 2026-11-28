@@ -126,6 +126,7 @@ Recommended learning path
     validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`,
     :doc:`Practical AI Workflows <ai/practical_ai_workflows>`, and
     :doc:`Data Versioning for AI Systems <ai/data_versioning>`.
+    Use :doc:`Amazon Bedrock <ai/amazon_bedrock>` for managed model inference on AWS.
     Synthesize the full stack with
     :doc:`Project Ideas <ideas/index>`.
 
@@ -171,7 +172,8 @@ Browse by goal
      The :doc:`AI Learning Path <ai/index>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
-     Ollama, vector databases, production RAG, CAG, and evaluation.
+     :doc:`managed inference with Amazon Bedrock <ai/amazon_bedrock>`, Ollama,
+     vector databases, production RAG, CAG, and evaluation.
    * :doc:`Choose an end-to-end practice project <ideas/index>`
      Graded project scopes connecting frontend, backend, database, and operations.
 

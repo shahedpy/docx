@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 398" role="img" aria-labelledby="bedrock-architecture-title bedrock-architecture-desc">
+  <title id="bedrock-architecture-title">Amazon Bedrock architecture</title>
+  <desc id="bedrock-architecture-desc">An application calls Bedrock Runtime, which invokes the selected foundation model within Amazon Bedrock. IAM authorizes the workload. Lambda can run application or tool code, S3 can supply knowledge documents, and CloudWatch can collect runtime metrics and configured logs.</desc>
+  <style>
+    :root {
+      --diagram-bg: #f8fafc;
+      --diagram-panel: #ffffff;
+      --diagram-managed: #e6effd;
+      --diagram-border: #8295ab;
+      --diagram-title: #142539;
+      --diagram-text: #3d5067;
+      --diagram-accent: #245bad;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --diagram-bg: #101923;
+        --diagram-panel: #1b2a3b;
+        --diagram-managed: #1a3455;
+        --diagram-border: #69839d;
+        --diagram-title: #edf4fc;
+        --diagram-text: #bccde0;
+        --diagram-accent: #a6ccff;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-packet { display: none !important; }
+    }
+    text { font-family: system-ui, -apple-system, sans-serif; fill: var(--diagram-title); }
+    .title { font-size: 27px; font-weight: 750; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .detail { font-size: 18px; fill: var(--diagram-text); }
+    .managed-label { font-size: 20px; font-weight: 700; fill: var(--diagram-accent); }
+    .edge-label { font-size: 17px; font-weight: 650; fill: var(--diagram-accent); }
+    .panel { fill: var(--diagram-panel); stroke: var(--diagram-border); }
+    .connector { fill: none; stroke: var(--diagram-accent); stroke-width: 2.5; }
+    .flow-packet { fill: var(--diagram-accent); }
+  </style>
+  <defs>
+    <marker id="bedrock-architecture-arrow" viewBox="0 0 9 8" refX="9" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 9 4 L 0 8 Z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="838" height="396" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="44">Amazon Bedrock architecture</text>
+
+  <rect x="290" y="67" width="526" height="191" rx="13" fill="var(--diagram-managed)" stroke="var(--diagram-border)"/>
+  <text class="managed-label" x="313" y="100">Amazon Bedrock</text>
+
+  <path class="connector" d="M 231 180 H 304" marker-end="url(#bedrock-architecture-arrow)"/>
+  <path class="connector" d="M 530 180 H 603" marker-end="url(#bedrock-architecture-arrow)"/>
+  <circle class="flow-packet" r="4" opacity="0">
+    <animateMotion path="M 231 180 H 304" dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.07;.34;.42;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="flow-packet" r="4" opacity="0">
+    <animateMotion path="M 530 180 H 603" dur="3s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.42;.84;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.42;.49;.76;.84;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <text class="edge-label" x="267.5" y="162" text-anchor="middle">Call</text>
+  <text class="edge-label" x="566.5" y="162" text-anchor="middle">Invoke</text>
+
+  <g>
+    <rect class="panel" x="25" y="122" width="206" height="116" rx="10"/>
+    <text class="heading" x="47" y="158">Application</text>
+    <text class="detail" x="47" y="191"><tspan x="47" dy="0">Chat, content,</tspan><tspan x="47" dy="24">or search features</tspan></text>
+  </g>
+  <g>
+    <rect class="panel" x="304" y="122" width="226" height="116" rx="10"/>
+    <text class="heading" x="324" y="158">Bedrock Runtime</text>
+    <text class="detail" x="324" y="191"><tspan x="324" dy="0">Model inference</tspan><tspan x="324" dy="24">and streaming APIs</tspan></text>
+  </g>
+  <g>
+    <rect class="panel" x="603" y="122" width="193" height="116" rx="10"/>
+    <text class="heading" x="624" y="153"><tspan x="624" dy="0">Foundation</tspan><tspan x="624" dy="25">model</tspan></text>
+    <text class="detail" x="624" y="210">From the catalog</text>
+  </g>
+
+  <text class="heading" x="28" y="297">AWS services around the workload</text>
+  <path d="M 28 314 H 812 M 214 326 V 370 M 411 326 V 370 M 608 326 V 370" fill="none" stroke="var(--diagram-border)"/>
+  <g>
+    <text class="heading" x="28" y="345">IAM</text>
+    <text class="detail" x="28" y="370">Authorize calls</text>
+  </g>
+  <g>
+    <text class="heading" x="234" y="345">Lambda</text>
+    <text class="detail" x="234" y="370">Run code</text>
+  </g>
+  <g>
+    <text class="heading" x="431" y="345">Amazon S3</text>
+    <text class="detail" x="431" y="370">Store source files</text>
+  </g>
+  <g>
+    <text class="heading" x="628" y="345">CloudWatch</text>
+    <text class="detail" x="628" y="370">Metrics and logs</text>
+  </g>
+</svg>

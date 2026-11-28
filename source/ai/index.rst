@@ -123,6 +123,7 @@ Follow this structured sequence to build hands-on mastery:
     Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
     decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
     system design capacity planning, and engineering proof-of-work standards.
+    For managed model inference on AWS, follow :doc:`Amazon Bedrock <amazon_bedrock>`.
 
 18. **Local Model Runtimes and Serving:**
     Run and serve models on private hardware with :doc:`Ollama <ollama>`.
@@ -215,5 +216,6 @@ de-identified tickets with a short description and a reviewed queue label.
    agentic_rag
    data_versioning
    production_deployment
+   amazon_bedrock
    ollama
    resources

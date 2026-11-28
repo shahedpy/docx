@@ -51,7 +51,8 @@ language models, embeddings, vector search,
 :doc:`cache-augmented generation (CAG) <ai/cache_augmented_generation>`,
 :doc:`agent orchestration <ai/agent_orchestration>`,
 :doc:`agentic RAG <ai/agentic_rag>`, and
-:doc:`data versioning for AI systems <ai/data_versioning>`.
+:doc:`data versioning for AI systems <ai/data_versioning>`. For managed model
+inference on AWS, see :doc:`Amazon Bedrock <ai/amazon_bedrock>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best
