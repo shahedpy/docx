@@ -34,10 +34,14 @@ For AWS target health and multi-AZ EC2 capacity, see
 :doc:`Elastic Load Balancing and EC2 Auto Scaling
 <devops/aws/elastic_load_balancing_and_auto_scaling>`.
 The Databases and Data Analysis learning path builds from data preparation to
-machine learning, :doc:`data and model training pipelines <data_analytics/machine_learning/data_and_model_training>`,
-and model evaluation.
-The AI learning path introduces :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
-alongside the :doc:`8 core AI concepts and model mechanisms <ai/core_ai_concepts>`,
+machine learning through :doc:`Machine Learning Fundamentals <data_analytics/machine_learning/fundamentals>`,
+:doc:`data and model training pipelines <data_analytics/machine_learning/data_and_model_training>`,
+and :doc:`model evaluation <data_analytics/model_evaluation>`.
+The AI learning path starts with :doc:`AI paradigms from rule-based systems to autonomous agents <ai/ai_paradigms>`,
+then connects those ideas to classical machine learning before moving through
+:doc:`deep learning and model foundations <ai/ai_engineering_concepts/index>`,
+:doc:`core AI concepts and model mechanisms <ai/core_ai_concepts>`,
+:doc:`Generative AI and LLM systems architecture <ai/llm_foundations>`,
 the :doc:`AI engineering terms reference <ai/ai_engineering_terms>`,
 the sequential :doc:`AI Learning Path <ai/index>`,
 :doc:`practical prompting <ai/prompt_engineering>`,
@@ -46,9 +50,8 @@ language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`,
 :doc:`cache-augmented generation (CAG) <ai/cache_augmented_generation>`,
 :doc:`agent orchestration <ai/agent_orchestration>`,
-:doc:`agentic RAG <ai/agentic_rag>`,
-:doc:`data versioning for AI systems <ai/data_versioning>`, and
-:doc:`Generative AI and LLM systems architecture <ai/llm_foundations>`.
+:doc:`agentic RAG <ai/agentic_rag>`, and
+:doc:`data versioning for AI systems <ai/data_versioning>`.
 Django's Model Design guides cover :doc:`reusable base models
 <backend/django/model_base>`, including version checks and soft deletion.
 For application layout choices, follow Django → Project Structure and Best
