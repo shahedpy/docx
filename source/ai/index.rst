@@ -66,7 +66,7 @@ Follow this structured sequence to build hands-on mastery:
 
 7. **Practical AI Workflows:**
    Carry tasks from prompt to product in :doc:`Practical AI Workflows <practical_ai_workflows>`
-   using iterative verification gates and automated test loops.
+   and see :ref:`ai-api-integration` for model requests and output validation.
 
 8. **Vector Databases and Similarity Search:**
    Learn external data indexing in :doc:`Vector Databases <vector_database/index>`:

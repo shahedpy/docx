@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 364" role="img" aria-labelledby="title desc">
+  <title id="title">AI-assisted support ticket triage</title>
+  <desc id="desc">The support app sends a redacted ticket and receives a category and summary from a model API. It checks the output and shows valid suggestions to a reviewer. If the check fails, the reviewer gets the original ticket only.</desc>
+  <style>
+    :root {
+      --bg: #f1f6fc;
+      --paper: #ffffff;
+      --ink: #14253b;
+      --muted: #445970;
+      --diagram-accent: #1459a0;
+      --diagram-accent-surface: #e4f0ff;
+      --diagram-success: #14624c;
+      --diagram-success-surface: #e0f4eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121d2e;
+        --paper: #1d2c40;
+        --ink: #edf4ff;
+        --muted: #c0cfe0;
+        --diagram-accent: #91c7ff;
+        --diagram-accent-surface: #203b59;
+        --diagram-success: #8de3bb;
+        --diagram-success-surface: #1a3b36;
+      }
+    }
+    .canvas { fill: var(--bg); }
+    .node { fill: var(--paper); stroke: var(--muted); }
+    .model { fill: var(--diagram-accent-surface); stroke: var(--diagram-accent); }
+    .accepted { fill: var(--diagram-success-surface); stroke: var(--diagram-success); }
+    .wire { fill: none; stroke: var(--diagram-accent); stroke-width: 2.5; }
+    .review-wire { fill: none; stroke: var(--muted); stroke-width: 2; }
+    .packet { fill: var(--diagram-accent); }
+    @media (prefers-reduced-motion: reduce) { .packet { display: none; } }
+    text { font-family: system-ui, sans-serif; fill: var(--ink); }
+    .heading { font-size: 28px; font-weight: 700; }
+    .label { font-size: 23px; font-weight: 700; text-anchor: middle; }
+    .detail { font-size: 21px; text-anchor: middle; fill: var(--muted); }
+  </style>
+  <defs>
+    <marker id="exchange-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="review-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect class="canvas" width="640" height="364" rx="18"/>
+  <text class="heading" x="24" y="44">AI-assisted support ticket triage</text>
+
+  <path class="wire" d="M184 102H456" marker-end="url(#exchange-arrow)"/>
+  <path class="wire" d="M456 175H184" marker-end="url(#exchange-arrow)"/>
+  <circle class="packet" r="4" opacity="0">
+    <animateMotion path="M184 102H456" dur="3s" repeatCount="indefinite" keyTimes="0;0.45;1" keyPoints="0;1;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.4;0.45;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="packet" r="4" opacity="0">
+    <animateMotion path="M456 175H184" dur="3s" repeatCount="indefinite" keyTimes="0;0.5;0.95;1" keyPoints="0;0;1;1" calcMode="linear"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5;0.55;0.9;0.95;1" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <path class="review-wire" d="M104 199V219H320V232" marker-end="url(#review-arrow)"/>
+  <path class="review-wire" d="M320 267V280H168V297" marker-end="url(#review-arrow)"/>
+  <path class="review-wire" d="M320 267V280H472V297" marker-end="url(#review-arrow)"/>
+
+  <rect class="node" x="24" y="78" width="160" height="121" rx="12"/>
+  <text class="label" x="104" y="146">Support app</text>
+  <rect class="model" x="456" y="78" width="160" height="121" rx="12"/>
+  <text class="label" x="536" y="146">Model API</text>
+
+  <text class="detail" x="320" y="91">Redacted ticket</text>
+  <text class="detail" x="320" y="164">Category and summary</text>
+
+  <rect class="node" x="210" y="232" width="220" height="35" rx="10"/>
+  <text class="label" x="320" y="257">Check output</text>
+
+  <rect class="accepted" x="24" y="297" width="288" height="48" rx="12"/>
+  <text class="detail" x="168" y="328">Valid · Review suggestion</text>
+  <rect class="node" x="328" y="297" width="288" height="48" rx="12"/>
+  <text class="detail" x="472" y="328">Invalid · Review original</text>
+</svg>

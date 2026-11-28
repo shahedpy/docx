@@ -88,6 +88,22 @@ Documentation:
 
 - `OpenAI platform documentation <https://platform.openai.com/docs>`__
 
+For model inputs, output validation, and other providers, see
+:ref:`ai-api-integration`.
+
+CRM and Social Platforms
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+A CRM API can sync contacts, companies, and deals into business applications
+and reporting systems. Preserve provider record IDs when reconciling changes
+or joining CRM data with internal records. Social APIs can publish approved
+content or retrieve engagement metrics when the app has the required scopes.
+For sign-in, use the provider's supported identity flow, such as OpenID Connect.
+
+- `HubSpot developer documentation <https://developers.hubspot.com/docs/api/overview>`__
+- `LinkedIn Posts API <https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api>`__
+- :doc:`Authentication and credential management <../authentication/index>`
+
 GitHub REST API
 ~~~~~~~~~~~~~~~
 
@@ -159,3 +175,4 @@ Related Topics
 - :doc:`REST API Design Patterns <rest_api_design_patterns>`
 - :doc:`Authentication <../authentication/index>`
 - :doc:`Caching <../system_analysis_and_design/caching>`
+- :ref:`api-data-ingestion`

@@ -205,6 +205,55 @@ the same workflow, but neither term implies the other. Clustering is one
 analysis technique covered in :doc:`Unsupervised Learning
 <machine_learning/unsupervised_learning>`.
 
+.. _api-data-ingestion:
+
+API Data for Analytics and Automation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Start with :ref:`essential-api-terms` to read a provider's endpoints, query
+parameters, and response formats. A sales dashboard might import deals from
+a CRM and join them to billing records. The same pattern applies to HR
+headcount, campaign performance, and operations reporting. Check which
+records your credentials can access and how often the source changes.
+
+.. figure:: assets/api-data-ingestion-paths.svg
+   :alt: An orders API feeds Power Query directly on one path. A separate path uses Python to validate and load pages into SQL. Both paths can supply Power BI reports.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Power BI can import directly through Power Query or read from a shared SQL staging table.
+
+**Direct to Power BI.** Use the Web connector for a supported HTTP source.
+In Power Query, expand JSON records and lists into rows and set explicit
+types for IDs, timestamps, and amounts. For a parameterized request, keep a
+stable base URL and pass the path and parameters with ``RelativePath`` and
+``Query`` in ``Web.Contents``. After publishing, configure credentials and
+test a refresh in the Power BI service. Scheduled refresh takes snapshots
+at configured intervals, so display the last successful load time in the
+report. See Microsoft's `Web connector guide
+<https://learn.microsoft.com/power-query/connectors/web/web>`__ and
+`Power BI refresh documentation
+<https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data>`__.
+
+**Python and SQL.** Use ``requests`` with a timeout and check the HTTP
+status before decoding JSON. Follow the provider's pagination contract and
+use pandas ``json_normalize`` to flatten nested records before validating
+column types. Load each batch into SQL staging and reconcile it by stable
+source ID. Advance an incremental checkpoint only after the corresponding
+rows commit. Verify row counts, keys, and aggregate totals before publishing
+the results. See :doc:`python_for_data_analysis` and :doc:`../sql/index`.
+
+**Workflow automation.** A scheduled Power Automate cloud flow can fetch
+new CRM records through a managed connector or an HTTP action. Use the
+provider's event trigger when an incoming change should start the flow.
+Validate the response, then map fields into a destination such as SharePoint
+or send a Teams notification. Use the source ID or event ID to deduplicate
+deliveries and retries. Test a successful run, a duplicate, and a provider
+failure, then inspect the flow's run history. See Microsoft's
+`cloud flows overview <https://learn.microsoft.com/en-us/power-automate/overview-cloud>`__
+and :doc:`../system_analysis_and_design/event_driven_systems`.
+
 Ingestion Paradigms
 ^^^^^^^^^^^^^^^^^^^^
 

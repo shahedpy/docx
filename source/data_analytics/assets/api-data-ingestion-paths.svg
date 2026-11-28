@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 306" role="img" aria-labelledby="title desc">
+  <title id="title">Two paths from an orders API to Power BI</title>
+  <desc id="desc">Power Query can shape API records directly. Alternatively, Python collects and validates paged responses, writes a SQL staging table, and Power BI reads from that shared table.</desc>
+  <style>
+    :root {
+      --bg: #f1f6fc;
+      --paper: #ffffff;
+      --ink: #14253b;
+      --muted: #445970;
+      --diagram-accent: #1459a0;
+      --diagram-accent-surface: #e4f0ff;
+      --diagram-success: #14624c;
+      --diagram-success-surface: #e0f4eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121d2e;
+        --paper: #1d2c40;
+        --ink: #edf4ff;
+        --muted: #c0cfe0;
+        --diagram-accent: #91c7ff;
+        --diagram-accent-surface: #203b59;
+        --diagram-success: #8de3bb;
+        --diagram-success-surface: #1a3b36;
+      }
+    }
+    .canvas { fill: var(--bg); }
+    .edge-node { fill: var(--paper); stroke: var(--muted); stroke-width: 2; }
+    .direct-node { fill: var(--diagram-accent-surface); stroke: var(--diagram-accent); }
+    .staged-node { fill: var(--diagram-success-surface); stroke: var(--diagram-success); }
+    .join { fill: none; stroke: var(--muted); stroke-width: 2.5; }
+    .route, .pulse { fill: none; stroke-width: 2.5; }
+    .direct { stroke: var(--diagram-accent); }
+    .staged { stroke: var(--diagram-success); }
+    .pulse { stroke-width: 4.5; stroke-dasharray: 8 16; animation: travel 2.4s linear infinite; }
+    @keyframes travel { to { stroke-dashoffset: -48; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display: none; animation: none; } }
+    text { fill: var(--ink); font-family: system-ui, sans-serif; }
+    .heading { font-size: 29px; font-weight: 700; }
+    .label { font-size: 23px; font-weight: 700; text-anchor: middle; }
+    .detail { fill: var(--muted); font-size: 21px; text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="direct-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="var(--diagram-accent)"/>
+    </marker>
+    <marker id="staged-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="var(--diagram-success)"/>
+    </marker>
+    <marker id="join-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="var(--muted)"/>
+    </marker>
+  </defs>
+
+  <rect class="canvas" width="640" height="306" rx="18"/>
+  <text class="heading" x="24" y="45">From orders API to dashboard</text>
+
+  <path class="route direct" d="M144 174H160Q168 174 168 166V117Q168 109 176 109H196" marker-end="url(#direct-arrow)"/>
+  <path class="route direct" d="M444 109H464Q472 109 472 117V166Q472 174 480 174"/>
+  <path class="route staged" d="M144 174H160Q168 174 168 182V237Q168 245 176 245H196" marker-end="url(#staged-arrow)"/>
+  <path class="route staged" d="M444 245H464Q472 245 472 237V182Q472 174 480 174"/>
+  <path class="join" d="M480 174H496" marker-end="url(#join-arrow)"/>
+  <path class="pulse direct" d="M144 174H160Q168 174 168 166V117Q168 109 176 109H190M444 109H464Q472 109 472 117V166Q472 174 480 174"/>
+  <path class="pulse staged" d="M144 174H160Q168 174 168 182V237Q168 245 176 245H190M444 245H464Q472 245 472 237V182Q472 174 480 174"/>
+
+  <rect class="edge-node" x="20" y="122" width="124" height="104" rx="12"/>
+  <text class="label" x="82" y="169"><tspan x="82">Orders</tspan><tspan x="82" dy="26">API</tspan></text>
+
+  <rect class="direct-node" x="196" y="68" width="248" height="82" rx="12"/>
+  <text class="label" x="320" y="102">Power Query</text>
+  <text class="detail" x="320" y="130">Expand and type rows</text>
+
+  <rect class="staged-node" x="196" y="204" width="248" height="82" rx="12"/>
+  <text class="label" x="320" y="238">Python + SQL</text>
+  <text class="detail" x="320" y="266">Validate and stage rows</text>
+
+  <rect class="edge-node" x="496" y="122" width="124" height="104" rx="12"/>
+  <text class="label" x="558" y="182">Power BI</text>
+</svg>

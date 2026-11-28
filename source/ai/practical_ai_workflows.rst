@@ -302,6 +302,58 @@ and the :doc:`backend shipping checklist <../backend/shipping_checklist>`
 before exposing a working version to users. A generated preview is not
 evidence of a secure, maintained production deployment.
 
+.. _ai-api-integration:
+
+AI APIs in Application Workflows
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Start with :ref:`api-what-is-an-api` for the client and server model. An AI
+API exposes a task such as summarization, transcription, optical character
+recognition (OCR), or embedding generation. A support app can send a
+redacted ticket to a model, check the returned category and summary, then
+show both to the reviewer beside the original ticket. If the check fails,
+use the original ticket for manual review. The same pattern
+supports assistants and document extraction. Search and recommendation
+systems can use embeddings as one input to ranking.
+
+.. figure:: assets/ai-api-workflow.svg
+   :alt: The application sends a redacted ticket to a model API. A returned category and summary are checked before reaching a reviewer, and invalid output goes to manual review.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A successful API call still needs an application-level output check before downstream use.
+
+Keep credentials on the server. Send only the data the task needs and check
+provider retention settings. Validate the output's shape and allowed values.
+Evaluate quality against representative inputs, because schema validity alone
+cannot establish that a summary is accurate. Track latency, errors, and cost
+per task. For production trade-offs, see :doc:`production_deployment`.
+
+Provider references include the `OpenAI API <https://platform.openai.com/docs>`__,
+the `Gemini API <https://aistudio.google.com/docs>`__ for multimodal tasks,
+`Microsoft Foundry Tools <https://learn.microsoft.com/en-us/azure/ai-services/what-are-ai-services>`__
+for services such as speech and document extraction, and
+`Hugging Face Inference Providers <https://huggingface.co/docs/inference-providers/index>`__
+for serving supported models. Check the selected model's input and output
+formats before choosing a provider.
+
+Evolving API Capabilities
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* **Multimodal and real-time APIs** accept inputs such as images or audio, or
+  stream partial results as they become available. Match the model and
+  transport to the media type, latency target, and interruption behavior.
+* **Agent tool interfaces** let an application expose approved actions to a
+  model-driven workflow. Keep permissions narrow, validate tool arguments,
+  and require approval for actions with significant effects. See :doc:`agents`.
+* **On-device inference** runs through a local runtime API, which can help
+  when connectivity or data transfer is constrained. Check device memory,
+  supported models, and how model updates reach devices.
+* **Domain-specific APIs** can expose specialized schemas and tasks, such as
+  invoice field extraction. Evaluate results on documents from the actual
+  workflow and route uncertain fields to a reviewer.
+
 Trigger repeatable work
 ------------------------
 

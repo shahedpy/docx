@@ -133,3 +133,4 @@ Related Topics
 * :doc:`Python for Data Analysis <python_for_data_analysis>`
 * :doc:`Data Visualization <data_visualization>`
 * :doc:`The Modern Data Analytics Stack <index>`
+* :ref:`api-data-ingestion`

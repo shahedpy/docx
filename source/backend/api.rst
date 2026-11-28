@@ -28,18 +28,22 @@ and reuse functionality without exposing internal source code or database schema
 For a concise architectural reference, see :doc:`API Architecture Reference:
 Fundamentals and HTTP Semantics <api_architecture>`.
 
+After the fundamentals, compare :ref:`api-protocols` and review
+:ref:`api-security-controls` before choosing a third-party API.
+
 Real-Life Mental Model
 ^^^^^^^^^^^^^^^^^^^^^^
 
 Consider a restaurant service model:
 
 - **Client:** The patron sitting at the table requesting food.
-- **REST API (Interface):** The waiter taking the order, validating whether the item is on the menu, and carrying the request to the kitchen.
+- **API contract:** The menu lists available dishes and options. A single dish on the menu is like an operation exposed by the API.
+- **Request:** The order tells the kitchen which dish to prepare and supplies options, such as a side or portion size.
 - **Server:** The kitchen preparing the requested dish according to business logic.
 - **Response:** The waiter delivering the finalized dish or returning an error if ingredients are unavailable.
 
-In this model, the waiter encapsulates the kitchen's internal operations. The patron
-never needs to know how the stove operates; they only interact with the menu contract.
+The waiter illustrates the exchange. In software the API is the contract,
+and the server or its framework can implement that contract directly.
 
 .. legacy-anchor:: how-it-works
 
@@ -54,10 +58,10 @@ Request Processing Workflow
 
    An API validates incoming requests, coordinates domain logic and data stores, and returns structured responses.
 
-A standard HTTP API transaction follows a defined five-stage lifecycle:
+A production HTTP API may handle a request in five stages:
 
 1. **Client Dispatch:** The client issues an HTTP request containing a method, resource URI, metadata headers, and an optional serialized payload.
-2. **Ingress and Routing:** An API gateway or reverse proxy terminates TLS, inspects headers, validates authentication tokens, checks rate limits, and routes the request to the target backend service.
+2. **Ingress and Routing:** The server or an optional gateway receives the request. Depending on the deployment, a gateway can terminate TLS, verify credentials, enforce rate limits, and route traffic.
 3. **Validation and Domain Logic:** The backend framework deserializes the request body, validates input schemas against domain rules, and invokes application services.
 4. **Data Persistence and Downstream Calls:** The application queries databases, reads caches, or dispatches events to message brokers.
 5. **Response Serialization:** The server packages the outcome into an HTTP status code (such as ``200 OK`` or ``422 Unprocessable Content``), attaches response headers, serializes the response body (typically JSON), and transmits it to the client.
@@ -231,7 +235,15 @@ resources rather than procedural verbs:
 - **Resource Collection (``/customers``):** Plural noun declaring the entity collection.
 - **Path Parameter (``/{customer_id}``):** Unique identifier (UUID, integer ID, or slug) that scopes operations to a single resource.
 - **Sub-Resource Path (``/orders``):** Hierarchical path declaring entities owned by the parent resource.
-- **Query Parameters (``?status=shipped&limit=20``):** Non-destructive key-value pairs used for filtering, sorting, projection, and pagination.
+- **Query Parameters (``?status=shipped&limit=20``):** Values in the URL commonly used for filtering, sorting, projection, and pagination.
+
+For example, ``GET /v1/current?city=Dhaka&units=metric`` can ask a weather
+service for current conditions. ``Accept: application/json`` requests a JSON
+response. A successful response has a status such as ``200 OK``, a header such
+as ``Content-Type: application/json``, and a body such as
+``{"city": "Dhaka", "temperature_c": 28}``. In a write operation, a request
+such as ``POST /users`` can carry JSON input in its own body, described by the
+request's ``Content-Type`` header. These are illustrative URLs and values.
 
 .. _api-term-http-methods:
 
@@ -255,17 +267,17 @@ HTTP methods define what operation the client intends to perform on the target r
      - Yes
      - ``200 OK``, ``304 Not Modified``
    * - ``POST``
-     - Create new resource or submit non-idempotent task
+     - Submit data for processing, often to create a resource or enqueue work
      - No
      - No
      - ``201 Created``, ``202 Accepted``
    * - ``PUT``
-     - Completely replace target resource
+     - Create or replace the target resource at the supplied URI
      - No
      - Yes
      - ``200 OK``, ``204 No Content``
    * - ``PATCH``
-     - Partially update specified fields of resource
+     - Apply partial changes described by a patch document
      - No
      - Conditional
      - ``200 OK``, ``204 No Content``
@@ -285,8 +297,13 @@ HTTP methods define what operation the client intends to perform on the target r
      - Yes
      - ``204 No Content``, ``200 OK``
 
-- **Safety:** An operation is safe if it does not alter server-side resource state. Calling ``GET`` or ``HEAD`` multiple times must never trigger mutations.
-- **Idempotency:** An operation is idempotent if executing it once produces the exact same server-side state as executing it multiple times in succession. ``PUT``, ``DELETE``, and safe methods are idempotent. ``POST`` and ``PATCH`` require dedicated idempotency keys when retrying stateful requests.
+- **Safety:** A safe method is defined to be read-only in its intended effect. Incidental effects such as access logging are allowed.
+- **Idempotency:** Repeating an identical request has the same intended effect on the server as sending it once. ``PUT``, ``DELETE``, and safe methods are idempotent. Retry a state-changing ``POST`` or ``PATCH`` only when the operation's contract makes repetition safe, for example through a supported idempotency key.
+
+With a users API, ``GET /users`` lists users, ``POST /users`` can register a
+user, and ``PUT /users/101`` can replace the writable representation for user
+101. ``PATCH /users/101`` can change only the email if the API supports that
+patch format. ``DELETE /users/101`` requests removal of that user resource.
 
 Essential HTTP Status Codes for APIs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -345,8 +362,10 @@ for distributed hypermedia systems. REST defines six architectural constraints:
 
 .. _api-term-json:
 
-JSON: Data Serialization and Payloads
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: json-data-serialization-and-payloads
+
+JSON and XML Payloads
+^^^^^^^^^^^^^^^^^^^^^
 
 **JSON** (JavaScript Object Notation, `RFC 8259 <https://www.rfc-editor.org/rfc/rfc8259.html>`__)
 is the text-based data format used to serialize structured data between web applications:
@@ -359,22 +378,44 @@ is the text-based data format used to serialize structured data between web appl
 
    JSON transforms structured application memory into cross-platform text payloads.
 
-JSON supports six core primitive data types:
+JSON has six value types:
 
 - **Object:** Key-value pairs enclosed in braces (``{"id": "usr_102"}``).
 - **Array:** Ordered list of values enclosed in brackets (``["admin", "billing"]``).
 - **String:** Unicode text enclosed in double quotes (``"Amina"``).
 - **Number:** Numeric values written without quotes (``42``, ``3.14``).
 - **Boolean:** Lowercase literals ``true`` and ``false``.
-- **Null:** Lowercase literal ``null`` indicating an explicitly empty value.
+- **Null:** Lowercase literal ``null`` indicating an explicit null value. A missing field is a separate case.
+
+**XML** (Extensible Markup Language) represents structured data with nested
+elements and can also store values in attributes. The API's schema defines
+conventions such as how lists repeat and which values are interpreted as numbers.
+Use the media type required by the operation's contract, commonly
+``application/json`` or ``application/xml`` for these two formats. SOAP uses
+an XML envelope around its message content. See the
+`XML specification <https://www.w3.org/TR/xml/>`__ and
+`HTTP Semantics <https://www.rfc-editor.org/rfc/rfc9110.html#name-content-type>`__.
+
+.. figure:: assets/api-payload-json-xml.svg
+   :alt: A user ID and two skills shown as JSON object members with an array and as XML child elements with repeated skill tags.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The same user record can be represented by a JSON array or repeated XML elements, following each API's schema.
 
 ---
+
+.. _api-protocols:
 
 Stage 2: API Architectures and Protocols
 ----------------------------------------
 
-Different engineering problems demand different communication paradigms. Modern systems
-rely on six primary architectural styles:
+Choose based on the interaction the application needs. REST describes an
+architectural style, GraphQL defines a query language and execution model,
+and WebSocket provides a bidirectional protocol. These choices can coexist.
+For example, a storefront can read products through a REST API, subscribe
+to live inventory over WebSocket, and receive payment events via webhooks.
 
 .. list-table:: API Architecture Comparison Matrix
    :header-rows: 1
@@ -621,11 +662,18 @@ For the producer-side architecture covering transactional outbox ingestion, per-
 
 ---
 
+.. _api-security-controls:
+
 Stage 3: API Security Architecture
 ----------------------------------
 
 Securing APIs requires defense-in-depth across authentication, granular authorization,
 traffic rate limiting, and end-to-end encryption.
+
+Authentication establishes who is calling. Authorization checks whether that
+caller may perform the requested operation on the specific resource. For API
+keys, Basic authentication, OAuth 2.0, and bearer credentials, see
+:doc:`../authentication/index`.
 
 Authentication Mechanisms
 ~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1279,6 +1327,8 @@ Related Topics
 - :doc:`API Architecture Reference: Fundamentals and HTTP Semantics <api_architecture>` — Concise structural reference.
 - :doc:`API Testing and Automation <../software_testing/api_testing/index>` — Canonical guide for test design, collections, and tools.
 - :doc:`Authentication and Credential Management <../authentication/index>` — API keys vs. OAuth 2.0 vs. JWT, OAuth grant selection, and service-to-service auth.
+- :doc:`Third-party API integrations <third_party_api_examples>` — Maps, payments, weather, communications, and other provider APIs.
+- :ref:`api-data-ingestion` and :ref:`ai-api-integration` — Practical workflows for API consumers.
 - :doc:`Backend Security Threats and Defense <web_security_threats>` — OWASP API Security Top 10, CORS, BOLA, SSRF, SQL injection, and mass assignment mitigations.
 - :doc:`HTTP Protocol Semantics <../networking/http>` — HTTP/1.1 vs. HTTP/2 vs. HTTP/3, HTTP caching (``Cache-Control``, ``ETag``), verbs, and status codes.
 - :doc:`Rate Limiting Architecture <../system_analysis_and_design/rate_limiting>` and :doc:`Architecture Patterns <../system_analysis_and_design/architecture_patterns>` — Rate-limiting algorithms, BFF pattern, circuit breakers, bulkheads, and overload shedding.
