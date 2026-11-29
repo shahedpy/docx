@@ -105,8 +105,10 @@ Follow this structured sequence to build hands-on mastery:
     and human-in-the-loop safety controls. Apply scoped tool permissions,
     bounded execution, and output checks from
     :doc:`Guardrails for RAG and Agents <ai_engineering_concepts/prompt_injection_security>`.
-    For repository-specific boundaries,
-    code review, and CI security, see :doc:`Coding Agent Workflows and Repository
+    For coding-agent product architecture across completion, repository
+    context, execution, and review, see :doc:`AI Coding Agent System Design
+    <coding_agent_system_design>`. For repository-specific boundaries, code
+    review, and CI security, see :doc:`Coding Agent Workflows and Repository
     Safety <coding_agent_workflows>`.
 
 13. **Agent Orchestration and Multi-Agent Workflows:**
@@ -234,6 +236,7 @@ de-identified tickets with a short description and a reviewed queue label.
    cache_augmented_generation
    evaluation_and_observability
    agents
+   coding_agent_system_design
    coding_agent_workflows
    agent_orchestration
    langgraph/index
