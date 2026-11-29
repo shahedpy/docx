@@ -420,6 +420,22 @@ functions to learn arbitrary continuous representations:
 * **Deep Dive Guide**: See :ref:`neural-networks` for backpropagation derivations,
   activation comparisons, and scikit-learn ``MLPClassifier`` implementations.
 
+**Connection to language models.** A multiclass classifier can apply softmax to
+its class logits to estimate a distribution over labels. A decoder-only language
+model uses a Transformer to produce logits over its vocabulary for the next
+token, then appends the selected token to its context and predicts again. The
+output pattern is related, while the architecture and prediction target differ.
+For tokenization and the full autoregressive pipeline, see
+:doc:`Generative AI and LLM Foundations <../../ai/llm_foundations>`.
+
+.. figure:: ../assets/neural-network-to-next-token.svg
+   :alt: Two neural prediction paths compared: an MLP maps numeric features to class logits, softmax probabilities, and a class; a decoder Transformer maps context tokens to vocabulary logits, next-token probabilities, and a selected token that is appended before repeating.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Classification and autoregressive language modeling share a scores-to-probabilities pattern, but use different architectures and output spaces.
+
 12. Principal Component Analysis (PCA)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
