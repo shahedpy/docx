@@ -238,6 +238,8 @@ Related Topics
 * :doc:`Production RAG <production_rag/index>` — ingestion, chunking, retrieval,
   generation, operations, and evaluation.
 * :doc:`AI Agents <agents>` — agent loops, tool use, memory, and safety controls.
+* :doc:`LangGraph Guide <langgraph/index>` — explicit graph state, routing,
+  checkpointing, composition, and recovery mechanics.
 * :doc:`Agent Orchestration <agent_orchestration>` — multi-agent workflows,
   topologies, checkpoints, and production reliability.
 * :doc:`AI Evaluation and Observability <evaluation_and_observability>` —

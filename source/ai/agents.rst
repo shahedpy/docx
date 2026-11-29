@@ -12,6 +12,8 @@ For retrieval-augmented agents and multi-agent federation, see :doc:`agentic_rag
 For agent communication protocols (AG-UI, Function Calling, MCP, A2A), see
 :doc:`agent_protocols/index`. For how autonomous agents fit into the broader
 continuum of artificial intelligence, see :doc:`ai_paradigms`.
+For implementation with explicit graph state, conditional routes, and resumable
+execution, see the :doc:`LangGraph Guide <langgraph/index>`.
 
 Prompt, context, harness, and loop engineering describe different parts of an
 AI system. Prompt engineering specifies the instructions for a model call;

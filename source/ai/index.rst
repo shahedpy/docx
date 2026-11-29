@@ -114,37 +114,42 @@ Follow this structured sequence to build hands-on mastery:
     supervisor–worker, hierarchical, peer-to-peer), silent error mitigation, durable state,
     spend caps, and incremental adoption.
 
-14. **Framework Selection for RAG and Agents:**
+14. **Stateful Agent Workflows:**
+    Build explicit nodes, state, conditional routes, loops, checkpoints, and
+    review gates in the :doc:`LangGraph Guide <langgraph/index>`. Use it when
+    workflow control and resumability are part of the application design.
+
+15. **Framework Selection for RAG and Agents:**
     Compare RAG and agent framework roles in
     :doc:`Selecting Frameworks for RAG and Agent Workflows <framework_selection>`:
     retrieval and data composition, prompt-program optimization, workflow control,
     current Microsoft project lineage, and a workload-driven selection path.
 
-15. **Agent Protocols and Tool Connectivity:**
+16. **Agent Protocols and Tool Connectivity:**
     Standardize agent boundaries in :doc:`Agent Protocols <agent_protocols/index>`:
     function calling, Model Context Protocol (MCP) clients and servers, Agent2Agent (A2A),
     and permission sandboxes.
 
-16. **Agentic, Adaptive, and Self-Correcting RAG:**
+17. **Agentic, Adaptive, and Self-Correcting RAG:**
     Combine multi-step agent reasoning, Adaptive routing, Corrective RAG (CRAG),
     Self-RAG reflection, and multi-hop retrieval in :doc:`Agentic RAG <agentic_rag>`.
 
-17. **Data Versioning and Reproducible AI Pipelines:**
+18. **Data Versioning and Reproducible AI Pipelines:**
     Couple code, datasets, parameters, evaluation sets, and model artifacts with
     :doc:`Data Versioning for AI Systems <data_versioning>`: DVC pointer architecture,
     ``dvc.yaml`` DAGs, ``dvc.lock`` lineage, ephemeral ``dvc exp`` sweeps, RAG corpus
     versioning, and daily team workflows.
 
-18. **Production Architecture and Deployment:**
+19. **Production Architecture and Deployment:**
     Deliver scalable systems in :doc:`Production AI Architecture and Deployment <production_deployment>`:
     decoupled FastAPI REST APIs, multi-stage Docker containerization, GPU model serving (vLLM, Ollama),
     system design capacity planning, and engineering proof-of-work standards.
     For managed model inference on AWS, follow :doc:`Amazon Bedrock <amazon_bedrock>`.
 
-19. **Local Model Runtimes and Serving:**
+20. **Local Model Runtimes and Serving:**
     Run and serve models on private hardware with :doc:`Ollama <ollama>`.
 
-20. **Tools and References:**
+21. **Tools and References:**
     Explore curated libraries, frameworks, and benchmarks in :doc:`AI Resources <resources>`.
 
 AI Engineering Practice Project
@@ -230,6 +235,7 @@ de-identified tickets with a short description and a reviewed queue label.
    agents
    coding_agent_workflows
    agent_orchestration
+   langgraph/index
    framework_selection
    agent_protocols/index
    agentic_rag

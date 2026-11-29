@@ -123,6 +123,7 @@ Recommended learning path
     :doc:`Production RAG <ai/production_rag/index>`,
     :doc:`Cache-Augmented Generation (CAG) <ai/cache_augmented_generation>`,
     :doc:`Agent Orchestration <ai/agent_orchestration>`,
+    :doc:`Stateful agent workflows with LangGraph <ai/langgraph/index>`,
     :doc:`RAG and agent framework selection <ai/framework_selection>`,
     :doc:`Agentic RAG <ai/agentic_rag>`, and
     :doc:`Data Versioning for AI Systems <ai/data_versioning>`. For tool selection, ART and
@@ -178,6 +179,7 @@ Browse by goal
      The :doc:`AI Learning Path <ai/index>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
+     :doc:`stateful agent workflows with LangGraph <ai/langgraph/index>`,
      :doc:`RAG and agent framework selection <ai/framework_selection>`,
      :doc:`safe coding-agent repository workflows <ai/coding_agent_workflows>`,
      :doc:`managed inference with Amazon Bedrock <ai/amazon_bedrock>`, Ollama,
@@ -198,6 +200,9 @@ Reference and further reading
 - :doc:`Selecting Frameworks for RAG and Agent Workflows <ai/framework_selection>`:
   compare retrieval, model-program optimization, and agent workflow tools by
   workload, operational controls, project status, and migration boundaries.
+- :doc:`LangGraph Stateful Workflow Guide <ai/langgraph/index>`:
+  model explicit graph state, conditional control flow, parallel work,
+  checkpointed pauses, and bounded recovery in Python.
 - :doc:`Guardrails for RAG and Agents <ai/ai_engineering_concepts/prompt_injection_security>`:
   layer input, retrieval, output, and tool controls; bound execution; and
   verify failures with adversarial regression cases.
