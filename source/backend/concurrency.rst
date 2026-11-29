@@ -290,6 +290,62 @@ Server Execution Architectures and Decoupling
 How a server runtime processes incoming client requests determines its throughput, latency
 characteristics, and resource consumption under peak load.
 
+.. _backend-process-thread-async-models:
+
+Execution Units: Processes, Threads, and Async Tasks
+-----------------------------------------------------
+
+Processes, threads, and asynchronous tasks describe different execution boundaries. A process
+owns an address space and operating-system resources; its threads are the execution paths the OS
+schedules. An async task is managed by a language runtime and may share an existing thread with
+other tasks. These models can be combined within one service.
+
+For deeper coverage of process address spaces and per-thread state, see
+:doc:`Threads and Multithreading <../operating_system/threads_and_multithreading>`.
+
+.. container:: infographic-desktop-layout
+
+   .. figure:: assets/process-thread-async-execution-models.svg
+      :alt: Three panels compare processes with separate address spaces that coordinate through IPC, threads with private stacks inside one shared address space, and async tasks yielding during nonblocking I/O so an event loop can run other work.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      Memory ownership, scheduling, and typical workload fit differ across these execution models.
+
+.. container:: infographic-mobile-layout
+
+   .. figure:: assets/process-thread-async-execution-models-mobile.svg
+      :alt: Three panels compare processes with separate address spaces that coordinate through IPC, threads with private stacks inside one shared address space, and async tasks yielding during nonblocking I/O so an event loop can run other work.
+      :align: center
+      :width: 100%
+      :class: topic-infographic
+
+      Memory ownership, scheduling, and typical workload fit differ across these execution models.
+
+The differences that matter when choosing an execution model are:
+
+* **Processes** provide separate address spaces by default, which helps isolate faults and
+  independently running workloads. They typically coordinate through inter-process communication
+  (IPC), including messages, pipes, sockets, or explicitly shared memory.
+* **Threads** share their process's address space and operating-system resources, while keeping
+  private execution state such as their stacks and registers. Shared mutable data needs
+  synchronization. Whether CPU-heavy threads run in parallel depends on the language runtime and
+  hardware.
+* **Async tasks** let a runtime manage many units of work over one or more threads. In a common
+  event-loop design, a task yields when it is waiting on non-blocking I/O so another task can run.
+  Async scheduling alone does not execute CPU-heavy work in parallel; a blocking call can stall the
+  event loop.
+
+Choose the boundary that matches the work. Use processes for independent CPU-heavy jobs when the
+runtime and available cores support parallel execution, or when stronger fault isolation is needed.
+Use a bounded thread pool for blocking libraries or work that must share in-process resources. Use
+async tasks when many operations spend time waiting on non-blocking I/O. Services often combine all
+three; for pool sizing, queue behavior, and event-loop mechanics, see
+:ref:`Thread Pools vs. Event Loops <backend-thread-pools-event-loops>`.
+
+.. _backend-thread-pools-event-loops:
+
 Concept 07: Thread Pools vs. Event Loops
 ----------------------------------------
 
