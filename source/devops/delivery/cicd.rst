@@ -782,6 +782,35 @@ back; a pipeline or rollout controller must implement that policy. With
 :doc:`GitOps <gitops>`, also reconcile the desired-state repository so a live
 rollback is not immediately overwritten.
 
+.. _cicd-critical-path-and-flakes:
+
+Diagnosing a slow or flaky pipeline
+-----------------------------------
+
+Read the dependency graph and job timings for several runs. The critical
+path is the longest chain of dependent work for a run. Shortening a job
+outside that chain leaves the current pipeline duration unchanged. Account
+for runner queue time and repeated setup when comparing runs.
+
+For example, a build taking four minutes feeds two independent jobs taking
+five and eight minutes. A deploy taking two minutes needs both. With no queue
+time, the run takes 14 minutes. Saving one minute in the five minute job
+leaves the run at 14 minutes. Saving two minutes in the eight minute job
+reduces it to 12 minutes. Validate the result from actual run timings before
+adding more shards, since runner limits and setup can erase the gain.
+
+Use a cache for reusable downloads and a versioned artifact for the
+exact build passed between jobs and environments. A cache miss should
+affect speed while preserving correctness. Deploy the artifact whose
+digest passed verification.
+
+For intermittent failures, compare runs of the same commit and environment.
+Retain the first failing log, test seed, and relevant timing. Look for
+shared state, implicit test order, timing assumptions, and external
+dependencies. Any temporary retry should report the initial failure so
+a green rerun cannot hide the flake rate. Improve the regression signal
+before treating retry success as release evidence.
+
 Troubleshooting
 ~~~~~~~~~~~~~~~
 
