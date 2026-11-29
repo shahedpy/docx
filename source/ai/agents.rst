@@ -412,6 +412,31 @@ Start with a direct model call or a fixed workflow when it is sufficient. Add a
 model-directed loop only when it improves results enough to justify the extra
 complexity.
 
+.. _agent-publishing-workflow:
+
+A bounded workflow with an agent step
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A team preparing release notes can define most of the process in advance.
+Ordinary code loads the approved change log, groups entries by component, and
+checks that each included change belongs to the release. A model drafts
+summaries. Give an agent a narrow role if ambiguous entries need a variable
+number of searches through approved issue records.
+
+When a search returns no supporting evidence, record that entry as unresolved
+and send it to a reviewer with its source link. Keep exact issue identifiers
+and review status in checkpoint state so a resumed run can pick up where it
+paused. Keep a separate index for searchable documentation and fetch small
+excerpts on demand. Long tool logs may be summarized after retaining the
+evidence required to explain a decision.
+
+Evaluate the workflow with releases that contain no changes, incomplete
+issues, and conflicting descriptions. Check evidence coverage, whether the
+agent stopped at the right time, and whether reviewers received enough
+information to decide. Publishing happens after the workflow records approval
+for the current revision. See :doc:`evaluation_and_observability` and the
+`agent workflow evaluation guide <https://developers.openai.com/api/docs/guides/agent-evals>`__.
+
 LLMs as the reasoning engine
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
