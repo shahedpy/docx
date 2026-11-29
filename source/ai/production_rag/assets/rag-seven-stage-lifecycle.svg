@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="rag-lifecycle-title rag-lifecycle-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="rag-lifecycle-title">Seven Stages in a Production RAG System</title>
+  <desc id="rag-lifecycle-desc">An offline lane prepares data through ingest, chunk, embed, and store. An online lane retrieves evidence and generates an answer for each query. Evaluation checks retrieval and answer quality with a golden set and metrics.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-surface-strong: #152238;
+          --diagram-surface-subtle: #0F172A;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-text-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-border-subtle: #243247;
+          --diagram-accent: #38BDF8;
+          --diagram-accent-surface: #082F49;
+          --diagram-accent-border: #0369A1;
+          --diagram-success: #34D399;
+          --diagram-success-surface: #064E3B;
+          --diagram-success-border: #047857;
+          --diagram-warning: #FBBF24;
+          --diagram-warning-surface: #451A03;
+          --diagram-warning-border: #78350F;
+          --diagram-indigo: #818CF8;
+          --diagram-indigo-surface: #1E1B4B;
+          --diagram-indigo-border: #3730A3;
+          --diagram-shadow: rgba(0, 0, 0, 0.35);
+          --diagram-sky-label: #38BDF8;
+          --diagram-emerald-label: #34D399;
+          --diagram-amber-label: #FBBF24;
+        }
+      }
+      [data-theme="dark"] {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-surface-strong: #152238;
+        --diagram-surface-subtle: #0F172A;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-text-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-border-subtle: #243247;
+        --diagram-accent: #38BDF8;
+        --diagram-accent-surface: #082F49;
+        --diagram-accent-border: #0369A1;
+        --diagram-success: #34D399;
+        --diagram-success-surface: #064E3B;
+        --diagram-success-border: #047857;
+        --diagram-warning: #FBBF24;
+        --diagram-warning-surface: #451A03;
+        --diagram-warning-border: #78350F;
+        --diagram-indigo: #818CF8;
+        --diagram-indigo-surface: #1E1B4B;
+        --diagram-indigo-border: #3730A3;
+        --diagram-shadow: rgba(0, 0, 0, 0.35);
+        --diagram-sky-label: #38BDF8;
+        --diagram-emerald-label: #34D399;
+        --diagram-amber-label: #FBBF24;
+      }
+      [data-theme="light"] {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-surface-strong: #F1F5F9;
+        --diagram-surface-subtle: #F8FAFC;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-text-muted: #526176;
+        --diagram-border: #CBD5E1;
+        --diagram-border-subtle: #E2E8F0;
+        --diagram-accent: #0284C7;
+        --diagram-accent-surface: #E0F2FE;
+        --diagram-accent-border: #BAE6FD;
+        --diagram-success: #059669;
+        --diagram-success-surface: #ECFDF5;
+        --diagram-success-border: #A7F3D0;
+        --diagram-warning: #D97706;
+        --diagram-warning-surface: #FFFBEB;
+        --diagram-warning-border: #FDE68A;
+        --diagram-indigo: #4F46E5;
+        --diagram-indigo-surface: #EEF2FF;
+        --diagram-indigo-border: #C7D2FE;
+        --diagram-shadow: rgba(15, 23, 42, 0.06);
+        --diagram-sky-label: #0369A1;
+        --diagram-emerald-label: #047857;
+        --diagram-amber-label: #B45309;
+      }
+      .stage-card { filter: url(#card-shadow); }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-dash { stroke-dasharray: none !important; }
+      }
+    </style>
+    <filter id="card-shadow" x="-5%" y="-8%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="var(--diagram-shadow)"/>
+    </filter>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--diagram-title)"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--diagram-accent)"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="470" rx="14" fill="var(--diagram-bg)"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="36" y="14" width="172" height="20" rx="10" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)"/>
+    <text x="122" y="27.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="750" letter-spacing="0.45" style="fill: var(--diagram-emerald-label)">PRODUCTION RAG LIFECYCLE</text>
+    <text x="36" y="59" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">Seven stages in a RAG system</text>
+    <text x="924" y="58" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="9.5" fill="var(--diagram-text-muted)">Prepare offline · answer online · improve with evaluation</text>
+  </g>
+
+  <!-- Offline indexing lane -->
+  <g id="offline-lane">
+    <rect x="36" y="82" width="888" height="137" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)"/>
+    <text x="54" y="102" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="0.45" style="fill: var(--diagram-amber-label)">01–04  OFFLINE INDEXING · RUN ON NEW OR CHANGED SOURCES</text>
+
+    <path d="M 258 160 L 268 160" stroke="var(--diagram-title)" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+    <path d="M 474 160 L 484 160" stroke="var(--diagram-title)" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+    <path d="M 690 160 L 700 160" stroke="var(--diagram-title)" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+    <g class="stage-card" transform="translate(54, 116)">
+      <rect width="204" height="84" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)"/>
+      <rect x="12" y="10" width="30" height="18" rx="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)"/>
+      <text x="27" y="22.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" style="fill: var(--diagram-amber-label)">01</text>
+      <text x="52" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Ingest</text>
+      <line x1="12" y1="35" x2="192" y2="35" stroke="var(--diagram-border-subtle)"/>
+      <text x="14" y="53" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text)">Parse · clean · metadata</text>
+      <text x="14" y="69" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text-muted)">Access · incremental sync</text>
+    </g>
+
+    <g class="stage-card" transform="translate(270, 116)">
+      <rect width="204" height="84" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-warning-border)"/>
+      <rect x="12" y="10" width="30" height="18" rx="9" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)"/>
+      <text x="27" y="22.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" style="fill: var(--diagram-amber-label)">02</text>
+      <text x="52" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Chunk</text>
+      <line x1="12" y1="35" x2="192" y2="35" stroke="var(--diagram-border-subtle)"/>
+      <text x="14" y="53" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text)">Fixed · structure-aware</text>
+      <text x="14" y="69" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text-muted)">Semantic · parent-child</text>
+    </g>
+
+    <g class="stage-card" transform="translate(486, 116)">
+      <rect width="204" height="84" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)"/>
+      <rect x="12" y="10" width="30" height="18" rx="9" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text x="27" y="22.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" style="fill: var(--diagram-sky-label)">03</text>
+      <text x="52" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-title)">Embed</text>
+      <line x1="12" y1="35" x2="192" y2="35" stroke="var(--diagram-border-subtle)"/>
+      <text x="14" y="53" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text)">Model · dimensions</text>
+      <text x="14" y="69" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text-muted)">Batch · version · re-embed</text>
+    </g>
+
+    <g class="stage-card" transform="translate(702, 116)">
+      <rect width="204" height="84" rx="7" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)" stroke-width="1.25"/>
+      <rect x="12" y="10" width="30" height="18" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-accent-border)"/>
+      <text x="27" y="22.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" style="fill: var(--diagram-sky-label)">04</text>
+      <text x="52" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-sky-label)">Store</text>
+      <line x1="12" y1="35" x2="192" y2="35" stroke="var(--diagram-accent-border)"/>
+      <text x="14" y="53" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text)">Vector + keyword indexes</text>
+      <text x="14" y="69" font-family="Inter,Arial,sans-serif" font-size="8.7" fill="var(--diagram-text-muted)">ANN · quantization · filters</text>
+    </g>
+  </g>
+
+  <!-- Indexed corpus bridge to live retrieval -->
+  <path id="indexed-corpus-bridge" d="M 804 200 C 804 232 324 224 324 275" fill="none" stroke="var(--diagram-accent)" stroke-width="1.7" stroke-dasharray="5 4" class="flow-dash" marker-end="url(#arrow-accent)"/>
+  <text x="740" y="235" text-anchor="end" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="700" style="fill: var(--diagram-sky-label)">INDEXED CORPUS</text>
+
+  <!-- Online query lane -->
+  <g id="online-lane">
+    <rect x="36" y="240" width="888" height="125" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)"/>
+    <text x="54" y="259" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="800" letter-spacing="0.45" style="fill: var(--diagram-emerald-label)">05–06  ONLINE QUERY · RUN FOR EACH QUESTION</text>
+
+    <path d="M 150 314 L 171 314" stroke="var(--diagram-title)" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+    <path d="M 474 314 L 500 314" stroke="var(--diagram-title)" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+    <path d="M 802 314 L 824 314" stroke="var(--diagram-title)" stroke-width="1.5" marker-end="url(#arrow-dark)"/>
+
+    <g transform="translate(52, 286)">
+      <rect width="98" height="56" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+      <text x="49" y="24" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text-muted)">USER</text>
+      <text x="49" y="39" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="750" fill="var(--diagram-text-muted)">QUERY</text>
+    </g>
+
+    <g class="stage-card" transform="translate(174, 275)">
+      <rect width="300" height="78" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)"/>
+      <rect x="12" y="10" width="30" height="18" rx="9" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)"/>
+      <text x="27" y="22.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" style="fill: var(--diagram-emerald-label)">05</text>
+      <text x="52" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" style="fill: var(--diagram-emerald-label)">Retrieve</text>
+      <line x1="12" y1="35" x2="288" y2="35" stroke="var(--diagram-border-subtle)"/>
+      <text x="14" y="53" font-family="Inter,Arial,sans-serif" font-size="8.8" fill="var(--diagram-text)">Rewrite · hybrid search · top-k</text>
+      <text x="14" y="68" font-family="Inter,Arial,sans-serif" font-size="8.8" fill="var(--diagram-text-muted)">RRF · rerank candidates</text>
+    </g>
+
+    <g class="stage-card" transform="translate(502, 275)">
+      <rect width="300" height="78" rx="7" fill="var(--diagram-surface)" stroke="var(--diagram-indigo-border)"/>
+      <rect x="12" y="10" width="30" height="18" rx="9" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)"/>
+      <text x="27" y="22.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" fill="var(--diagram-indigo)">06</text>
+      <text x="52" y="23" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="var(--diagram-indigo)">Generate</text>
+      <line x1="12" y1="35" x2="288" y2="35" stroke="var(--diagram-border-subtle)"/>
+      <text x="14" y="53" font-family="Inter,Arial,sans-serif" font-size="8.8" fill="var(--diagram-text)">Augment context · ground claims</text>
+      <text x="14" y="68" font-family="Inter,Arial,sans-serif" font-size="8.8" fill="var(--diagram-text-muted)">Cite · abstain · cache</text>
+    </g>
+
+    <g transform="translate(826, 286)">
+      <rect width="82" height="56" rx="7" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)" stroke-width="1.25"/>
+      <text x="41" y="24" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" style="fill: var(--diagram-emerald-label)">CITED</text>
+      <text x="41" y="39" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="800" style="fill: var(--diagram-emerald-label)">ANSWER</text>
+    </g>
+  </g>
+
+  <!-- Continuous evaluation -->
+  <path d="M 867 342 L 867 377" stroke="var(--diagram-success)" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <g id="evaluation-band">
+    <rect x="36" y="382" width="888" height="70" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-success-border)" stroke-width="1.25"/>
+    <rect x="52" y="397" width="30" height="18" rx="9" fill="var(--diagram-success-surface)" stroke="var(--diagram-success-border)"/>
+    <text x="67" y="409.5" text-anchor="middle" font-family="Courier,monospace" font-size="8" font-weight="800" style="fill: var(--diagram-emerald-label)">07</text>
+    <text x="92" y="410" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="800" style="fill: var(--diagram-emerald-label)">Evaluate</text>
+    <text x="52" y="434" font-family="Inter,Arial,sans-serif" font-size="8" fill="var(--diagram-text-muted)">Measure, diagnose, improve</text>
+
+    <g transform="translate(264, 396)">
+      <rect width="104" height="22" rx="11" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)"/>
+      <text x="52" y="14.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.3" font-weight="700" fill="var(--diagram-text)">Golden set</text>
+    </g>
+    <g transform="translate(376, 396)">
+      <rect width="104" height="22" rx="11" fill="var(--diagram-accent-surface)" stroke="var(--diagram-accent-border)"/>
+      <text x="52" y="14.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.3" font-weight="700" style="fill: var(--diagram-sky-label)">Recall@k</text>
+    </g>
+    <g transform="translate(488, 396)">
+      <rect width="122" height="22" rx="11" fill="var(--diagram-warning-surface)" stroke="var(--diagram-warning-border)"/>
+      <text x="61" y="14.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.3" font-weight="700" style="fill: var(--diagram-amber-label)">Faithfulness</text>
+    </g>
+    <g transform="translate(618, 396)">
+      <rect width="142" height="22" rx="11" fill="var(--diagram-indigo-surface)" stroke="var(--diagram-indigo-border)"/>
+      <text x="71" y="14.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.3" font-weight="700" fill="var(--diagram-indigo)">Answer relevance</text>
+    </g>
+    <g transform="translate(768, 396)">
+      <rect width="114" height="22" rx="11" fill="var(--diagram-surface-strong)" stroke="var(--diagram-border)"/>
+      <text x="57" y="14.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.3" font-weight="700" fill="var(--diagram-text)">LLM as judge</text>
+    </g>
+    <text x="573" y="438" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.4" fill="var(--diagram-text-muted)">Use retrieval and answer failures to tune a stage, then rerun the golden set.</text>
+  </g>
+</svg>

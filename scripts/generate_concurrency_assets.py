@@ -209,10 +209,10 @@ __COMMON_DEFS__
     <rect x="16" y="44" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
     <circle cx="34" cy="75" r="10" fill="var(--diagram-accent)" />
     <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">07</text>
-    <text x="54" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Thread Pools vs. Event Loops</text>
+    <text x="54" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Process, Thread &amp; Async Models</text>
     <text x="54" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
-      <tspan x="54" dy="0">Worker thread reuse vs. single-threaded</tspan>
-      <tspan x="54" dy="14">asynchronous non-blocking I/O multiplexing</tspan>
+      <tspan x="54" dy="0">Isolation, shared memory, and cooperative</tspan>
+      <tspan x="54" dy="14">scheduling, including event-loop I/O</tspan>
     </text>
 
     <!-- Item 3.2 -->
@@ -900,6 +900,233 @@ __COMMON_DEFS__
 """
     return svg.replace("__COMMON_DEFS__", COMMON_DEFS)
 
+def generate_process_thread_async_models():
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Process, Thread, and Async Execution Models</title>
+  <desc id="desc">Three execution models compared by their boundaries: processes have separate address spaces and communicate through IPC, threads share a process address space while keeping private stacks, and async tasks yield on nonblocking I/O so an event loop can run other tasks.</desc>
+__COMMON_DEFS__
+  <style>
+    :root[data-theme="light"], svg[data-theme="light"], [data-theme="light"] svg {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-surface-subtle: #f1f5f9;
+      --diagram-text: #0f172a;
+      --diagram-muted: #526176;
+      --diagram-border: #cbd5e1;
+      --diagram-line: #64748b;
+      --diagram-accent: #0f6cbd;
+      --diagram-accent-bg: #eff6ff;
+      --diagram-accent-border: #bfdbfe;
+      --diagram-success: #059669;
+      --diagram-success-bg: #ecfdf5;
+      --diagram-success-border: #6ee7b7;
+      --diagram-warning: #b45309;
+      --diagram-warning-bg: #fffbeb;
+      --diagram-warning-border: #fcd34d;
+    }
+    svg { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+
+  <rect width="960" height="500" rx="12" fill="var(--diagram-bg)" />
+  <text x="24" y="39" font-size="12" font-weight="700" letter-spacing="1" fill="var(--diagram-accent)">CONCURRENCY MODEL FOUNDATIONS</text>
+  <text x="24" y="70" font-size="26" font-weight="800" fill="var(--diagram-text)">Process, Thread, and Async Execution</text>
+  <text x="24" y="91" font-size="11" fill="var(--diagram-muted)">Different ownership and scheduling models that can work together in one service.</text>
+
+  <!-- Process: separate address spaces with explicit communication -->
+  <g transform="translate(24, 106)">
+    <rect width="292" height="312" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <path d="M 12 0 H 280 Q 292 0 292 12 V 48 H 0 V 12 Q 0 0 12 0 Z" fill="var(--diagram-accent-bg)" />
+    <text x="18" y="30" font-size="16" font-weight="750" fill="var(--diagram-accent)">Process</text>
+
+    <rect x="20" y="66" width="100" height="104" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.3" />
+    <text x="70" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Process A</text>
+    <rect x="29" y="96" width="82" height="46" rx="6" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="70" y="115" text-anchor="middle" font-size="9.3" fill="var(--diagram-accent)">Private</text>
+    <text x="70" y="129" text-anchor="middle" font-size="9.3" fill="var(--diagram-accent)">address space</text>
+    <text x="70" y="158" text-anchor="middle" font-size="8.8" fill="var(--diagram-muted)">own resources</text>
+
+    <rect x="172" y="66" width="100" height="104" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.3" />
+    <text x="222" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--diagram-text)">Process B</text>
+    <rect x="181" y="96" width="82" height="46" rx="6" fill="var(--diagram-accent-bg)" stroke="var(--diagram-accent-border)" stroke-width="1" />
+    <text x="222" y="115" text-anchor="middle" font-size="9.3" fill="var(--diagram-accent)">Private</text>
+    <text x="222" y="129" text-anchor="middle" font-size="9.3" fill="var(--diagram-accent)">address space</text>
+    <text x="222" y="158" text-anchor="middle" font-size="8.8" fill="var(--diagram-muted)">own resources</text>
+    <line x1="122" y1="133" x2="170" y2="133" stroke="var(--diagram-accent)" stroke-width="1.5" marker-start="url(#arrow-accent)" marker-end="url(#arrow-accent)" />
+    <text x="146" y="119" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--diagram-accent)">IPC</text>
+
+    <text x="16" y="201" font-size="10.2" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Separate address spaces provide isolation.</tspan>
+      <tspan x="16" dy="15">The OS schedules each process's threads.</tspan>
+      <tspan x="16" dy="15">Coordinate across processes with IPC.</tspan>
+    </text>
+    <rect x="16" y="270" width="260" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="146" y="288" text-anchor="middle" font-size="9.4" fill="var(--diagram-text)"><tspan font-weight="700" fill="var(--diagram-accent)">Best fit:</tspan> isolation and independent jobs</text>
+  </g>
+
+  <!-- Threads: private execution state inside shared address space -->
+  <g transform="translate(334, 106)">
+    <rect width="292" height="312" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <path d="M 12 0 H 280 Q 292 0 292 12 V 48 H 0 V 12 Q 0 0 12 0 Z" fill="var(--diagram-warning-bg)" />
+    <text x="18" y="30" font-size="16" font-weight="750" fill="var(--diagram-warning)">Thread</text>
+
+    <rect x="16" y="66" width="260" height="108" rx="8" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-warning-border)" stroke-width="1.3" />
+    <text x="146" y="83" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--diagram-warning)">ONE PROCESS / SHARED ADDRESS SPACE</text>
+    <rect x="26" y="92" width="72" height="42" rx="6" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="62" y="108" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--diagram-text)">T1</text>
+    <text x="62" y="123" text-anchor="middle" font-size="8.1" fill="var(--diagram-muted)">private stack</text>
+    <rect x="110" y="92" width="72" height="42" rx="6" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="146" y="108" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--diagram-text)">T2</text>
+    <text x="146" y="123" text-anchor="middle" font-size="8.1" fill="var(--diagram-muted)">private stack</text>
+    <rect x="194" y="92" width="72" height="42" rx="6" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="230" y="108" text-anchor="middle" font-size="8.8" font-weight="700" fill="var(--diagram-text)">T3</text>
+    <text x="230" y="123" text-anchor="middle" font-size="8.1" fill="var(--diagram-muted)">private stack</text>
+    <rect x="26" y="143" width="240" height="22" rx="5" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" stroke-width="1" />
+    <text x="146" y="158" text-anchor="middle" font-size="9.3" fill="var(--diagram-warning)">Shared heap and open resources</text>
+
+    <text x="16" y="201" font-size="10.2" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Threads share one process address space.</tspan>
+      <tspan x="16" dy="15">Each keeps private stack and CPU state.</tspan>
+      <tspan x="16" dy="15">Synchronize access to shared mutable data.</tspan>
+    </text>
+    <rect x="16" y="270" width="260" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="146" y="288" text-anchor="middle" font-size="9.4" fill="var(--diagram-text)"><tspan font-weight="700" fill="var(--diagram-warning)">Best fit:</tspan> shared memory and worker pools</text>
+  </g>
+
+  <!-- Async: a cooperative event loop lets other tasks run during nonblocking I/O -->
+  <g transform="translate(644, 106)">
+    <rect width="292" height="312" rx="12" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <path d="M 12 0 H 280 Q 292 0 292 12 V 48 H 0 V 12 Q 0 0 12 0 Z" fill="var(--diagram-success-bg)" />
+    <text x="18" y="30" font-size="16" font-weight="750" fill="var(--diagram-success)">Async task</text>
+
+    <text x="146" y="78" text-anchor="middle" font-size="9.8" font-weight="700" fill="var(--diagram-success)">ONE EVENT-LOOP THREAD</text>
+    <rect x="40" y="87" width="212" height="22" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="146" y="102" text-anchor="middle" font-size="9.5" fill="var(--diagram-text)">Task A runs</text>
+    <line x1="146" y1="109" x2="146" y2="117" stroke="var(--diagram-success)" stroke-width="1.4" marker-end="url(#arrow-success)" />
+    <rect x="40" y="119" width="212" height="22" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="146" y="134" text-anchor="middle" font-size="9.5" fill="var(--diagram-text)">Task A awaits nonblocking I/O</text>
+    <line x1="146" y1="141" x2="146" y2="149" stroke="var(--diagram-success)" stroke-width="1.4" marker-end="url(#arrow-success)" />
+    <rect x="40" y="151" width="212" height="22" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="146" y="166" text-anchor="middle" font-size="9.5" fill="var(--diagram-text)">Task B runs meanwhile</text>
+    <line x1="146" y1="173" x2="146" y2="181" stroke="var(--diagram-success)" stroke-width="1.4" marker-end="url(#arrow-success)" />
+    <rect x="40" y="183" width="212" height="22" rx="6" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1" />
+    <text x="146" y="198" text-anchor="middle" font-size="9.5" fill="var(--diagram-text)">Task A resumes when ready</text>
+
+    <text x="16" y="229" font-size="10.2" fill="var(--diagram-text)">
+      <tspan x="16" dy="0">Tasks yield so the loop can switch work.</tspan>
+      <tspan x="16" dy="15">Blocking calls stall the event-loop thread.</tspan>
+    </text>
+    <rect x="16" y="270" width="260" height="28" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
+    <text x="146" y="288" text-anchor="middle" font-size="9.4" fill="var(--diagram-text)"><tspan font-weight="700" fill="var(--diagram-success)">Best fit:</tspan> many nonblocking I/O waits</text>
+  </g>
+
+  <rect x="24" y="432" width="912" height="48" rx="8" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.2" />
+  <text x="44" y="452" font-size="10.5" font-weight="700" fill="var(--diagram-text)">These models can combine:</text>
+  <text x="44" y="469" font-size="10.5" fill="var(--diagram-muted)">A process can contain threads; an event loop can offload blocking or CPU-heavy work to bounded worker pools.</text>
+</svg>
+"""
+    return svg.replace("__COMMON_DEFS__", COMMON_DEFS)
+
+def generate_process_thread_async_models_mobile():
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1090" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Process, Thread, and Async Models for Narrow Screens</title>
+  <desc id="desc">A stacked comparison for narrow screens: isolated processes exchange messages through IPC, threads share a process address space but keep private stacks, and async tasks take turns when nonblocking I/O yields control to an event loop.</desc>
+__COMMON_DEFS__
+  <style>
+    :root[data-theme="light"], svg[data-theme="light"], [data-theme="light"] svg {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-surface-subtle: #f1f5f9;
+      --diagram-text: #0f172a;
+      --diagram-muted: #526176;
+      --diagram-border: #cbd5e1;
+      --diagram-line: #64748b;
+      --diagram-accent: #0f6cbd;
+      --diagram-accent-bg: #eff6ff;
+      --diagram-accent-border: #bfdbfe;
+      --diagram-success: #059669;
+      --diagram-success-bg: #ecfdf5;
+      --diagram-success-border: #6ee7b7;
+      --diagram-warning: #b45309;
+      --diagram-warning-bg: #fffbeb;
+      --diagram-warning-border: #fcd34d;
+    }
+    svg { font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+
+  <rect width="720" height="1090" rx="12" fill="var(--diagram-bg)" />
+  <text x="24" y="42" font-size="15" font-weight="700" letter-spacing="1" fill="var(--diagram-accent)">CONCURRENCY MODEL FOUNDATIONS</text>
+  <text x="24" y="78" font-size="29" font-weight="800" fill="var(--diagram-text)">Three Execution Models</text>
+  <text x="24" y="105" font-size="16" fill="var(--diagram-muted)">Different ownership and scheduling boundaries; often combined.</text>
+
+  <!-- Process -->
+  <g transform="translate(24, 126)">
+    <rect width="672" height="248" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <path d="M 14 0 H 658 Q 672 0 672 14 V 52 H 0 V 14 Q 0 0 14 0 Z" fill="var(--diagram-accent-bg)" />
+    <text x="24" y="35" font-size="24" font-weight="750" fill="var(--diagram-accent)">Process</text>
+    <rect x="48" y="74" width="228" height="92" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.4" />
+    <text x="162" y="105" text-anchor="middle" font-size="20" font-weight="700" fill="var(--diagram-text)">Process A</text>
+    <text x="162" y="138" text-anchor="middle" font-size="16" fill="var(--diagram-accent)">Private address space</text>
+    <rect x="396" y="74" width="228" height="92" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-accent-border)" stroke-width="1.4" />
+    <text x="510" y="105" text-anchor="middle" font-size="20" font-weight="700" fill="var(--diagram-text)">Process B</text>
+    <text x="510" y="138" text-anchor="middle" font-size="16" fill="var(--diagram-accent)">Private address space</text>
+    <line x1="280" y1="120" x2="392" y2="120" stroke="var(--diagram-accent)" stroke-width="2" marker-start="url(#arrow-accent)" marker-end="url(#arrow-accent)" />
+    <text x="336" y="99" text-anchor="middle" font-size="15" font-weight="700" fill="var(--diagram-accent)">IPC</text>
+    <text x="32" y="205" font-size="16" fill="var(--diagram-text)">Separate memory isolates; use IPC to coordinate.</text>
+    <text x="32" y="232" font-size="16" font-weight="650" fill="var(--diagram-accent)">Best fit: independent work or stronger fault isolation</text>
+  </g>
+
+  <!-- Thread -->
+  <g transform="translate(24, 392)">
+    <rect width="672" height="248" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <path d="M 14 0 H 658 Q 672 0 672 14 V 52 H 0 V 14 Q 0 0 14 0 Z" fill="var(--diagram-warning-bg)" />
+    <text x="24" y="35" font-size="24" font-weight="750" fill="var(--diagram-warning)">Thread</text>
+    <rect x="32" y="70" width="608" height="111" rx="10" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-warning-border)" stroke-width="1.4" />
+    <text x="336" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="var(--diagram-warning)">ONE PROCESS / SHARED ADDRESS SPACE</text>
+    <rect x="54" y="106" width="156" height="42" rx="7" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" />
+    <text x="132" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="var(--diagram-text)">T1</text>
+    <text x="132" y="141" text-anchor="middle" font-size="14" fill="var(--diagram-muted)">private stack</text>
+    <rect x="258" y="106" width="156" height="42" rx="7" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" />
+    <text x="336" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="var(--diagram-text)">T2</text>
+    <text x="336" y="141" text-anchor="middle" font-size="14" fill="var(--diagram-muted)">private stack</text>
+    <rect x="462" y="106" width="156" height="42" rx="7" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" />
+    <text x="540" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="var(--diagram-text)">T3</text>
+    <text x="540" y="141" text-anchor="middle" font-size="14" fill="var(--diagram-muted)">private stack</text>
+    <rect x="54" y="155" width="564" height="20" rx="5" fill="var(--diagram-warning-bg)" stroke="var(--diagram-warning-border)" />
+    <text x="336" y="170" text-anchor="middle" font-size="14" fill="var(--diagram-warning)">Shared heap and open resources</text>
+    <text x="32" y="210" font-size="16" fill="var(--diagram-text)">Shared memory is efficient; synchronize access to mutable state.</text>
+    <text x="32" y="235" font-size="16" font-weight="650" fill="var(--diagram-warning)">Best fit: shared in-process work or bounded worker pools</text>
+  </g>
+
+  <!-- Async tasks -->
+  <g transform="translate(24, 658)">
+    <rect width="672" height="248" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.5" />
+    <path d="M 14 0 H 658 Q 672 0 672 14 V 52 H 0 V 14 Q 0 0 14 0 Z" fill="var(--diagram-success-bg)" />
+    <text x="24" y="35" font-size="24" font-weight="750" fill="var(--diagram-success)">Async task</text>
+    <text x="336" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="var(--diagram-success)">ONE EVENT-LOOP THREAD</text>
+    <rect x="38" y="94" width="176" height="56" rx="9" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.3" />
+    <text x="126" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="var(--diagram-text)">Task A runs</text>
+    <text x="126" y="139" text-anchor="middle" font-size="14" fill="var(--diagram-muted)">active</text>
+    <line x1="216" y1="122" x2="250" y2="122" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
+    <rect x="254" y="94" width="176" height="56" rx="9" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1.3" />
+    <text x="342" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="var(--diagram-text)">Task A awaits</text>
+    <text x="342" y="139" text-anchor="middle" font-size="14" fill="var(--diagram-muted)">nonblocking I/O</text>
+    <line x1="432" y1="122" x2="466" y2="122" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#arrow-success)" />
+    <rect x="470" y="94" width="164" height="56" rx="9" fill="var(--diagram-success-bg)" stroke="var(--diagram-success-border)" stroke-width="1.3" />
+    <text x="552" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="var(--diagram-text)">Task B runs</text>
+    <text x="552" y="139" text-anchor="middle" font-size="14" fill="var(--diagram-muted)">meanwhile</text>
+    <text x="32" y="185" font-size="15.5" fill="var(--diagram-text)">Task A resumes when I/O is ready; blocking calls stall the event loop.</text>
+    <text x="32" y="222" font-size="16" font-weight="650" fill="var(--diagram-success)">Best fit: many operations waiting on nonblocking I/O</text>
+  </g>
+
+  <rect x="24" y="928" width="672" height="134" rx="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="1.3" />
+  <text x="48" y="963" font-size="18" font-weight="750" fill="var(--diagram-text)">How they combine</text>
+  <text x="48" y="994" font-size="16" fill="var(--diagram-muted)">A process can contain threads and run an event loop.</text>
+  <text x="48" y="1022" font-size="16" fill="var(--diagram-muted)">Async coordinates waiting; CPU-heavy work needs suitable workers.</text>
+  <text x="48" y="1048" font-size="16" fill="var(--diagram-muted)">Thread CPU parallelism depends on runtime and hardware support.</text>
+</svg>
+"""
+    return svg.replace("__COMMON_DEFS__", COMMON_DEFS)
+
 def generate_producer_consumer():
     svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">Producer-Consumer Pattern and Decoupled Buffer Architecture</title>
@@ -1336,6 +1563,8 @@ def main():
         "semaphore-permit-pool-lifecycle.svg": generate_semaphore_permit_pool,
         "compare-and-swap-atomic-state-machine.svg": generate_cas_atomic,
         "thread-pool-vs-event-loop-runtimes.svg": generate_thread_pool_vs_event_loop,
+        "process-thread-async-execution-models.svg": generate_process_thread_async_models,
+        "process-thread-async-execution-models-mobile.svg": generate_process_thread_async_models_mobile,
         "producer-consumer-buffer-architecture.svg": generate_producer_consumer,
         "pessimistic-vs-optimistic-locking-flow.svg": generate_pessimistic_vs_optimistic,
         "distributed-locks-and-fencing-tokens.svg": generate_distributed_locks_fencing,

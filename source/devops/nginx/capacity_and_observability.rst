@@ -68,6 +68,14 @@ solve different problems. These examples use the binary client address as
 the key; configure trusted real-client-IP handling first when Nginx sits
 behind a proxy.
 
+.. figure:: assets/nginx-request-rate-limiting.svg
+   :alt: Eight simultaneous requests are grouped into one processed within the current rate, a temporary burst allowed at the configured rate, and requests beyond the burst rejected.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The rate controls steady processing, while burst absorbs a limited temporary spike.
+
 .. code-block:: nginx
 
    http {

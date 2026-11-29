@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Nginx upstream selection strategies</title>
+  <desc id="desc">Three panels compare round-robin distribution, least-connections selection, and consistent hashing when a backend leaves the pool.</desc>
+  <defs>
+    <style>
+      :root{--bg:#F8FAFC;--surface:#FFFFFF;--text:#0F172A;--muted:#475569;--line:#64748B;--border:#CBD5E1;--blue:#0369A1;--blue-tint:#E0F2FE;--green:#047857;--green-tint:#ECFDF5;--amber:#B45309;--amber-tint:#FFFBEB;--rose:#BE123C;--rose-tint:#FFF1F2;--purple:#6D28D9;--purple-tint:#F5F3FF}
+      @media (prefers-color-scheme:dark){:root{--bg:#0B1120;--surface:#111C2D;--text:#F8FAFC;--muted:#CBD5E1;--line:#94A3B8;--border:#334155;--blue:#7DD3FC;--blue-tint:#0C4A6E;--green:#34D399;--green-tint:#064E3B;--amber:#FBBF24;--amber-tint:#451A03;--rose:#FDA4AF;--rose-tint:#4C0519;--purple:#C4B5FD;--purple-tint:#2E1065}}
+      text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;fill:var(--text)}
+      .muted{fill:var(--muted)}.small{font-size:13px}.panel{fill:var(--surface);stroke:var(--border);stroke-width:1.5}.green-text{fill:var(--green)}.amber-text{fill:var(--amber)}.purple-text{fill:var(--purple)}.blue-line{fill:none;stroke:var(--blue);stroke-width:2.5}
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1L8 5L0 9Z" fill="var(--blue)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1038" height="418" rx="16" fill="var(--bg)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="32" y="42" font-size="24" font-weight="750">Choose an upstream policy that fits the workload</text>
+  <text x="32" y="68" class="small muted">Each policy makes a different trade-off between distribution, active load, and request affinity.</text>
+
+  <rect class="panel" x="32" y="98" width="310" height="294" rx="16"/>
+  <text x="52" y="130" font-size="15" font-weight="700" class="green-text">ROUND ROBIN</text>
+  <text x="52" y="154" class="small muted">Smooth sequence for similar servers</text>
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <rect x="58" y="174" width="52" height="34" rx="9" fill="var(--green-tint)" stroke="var(--green)"/><text x="84" y="196">1</text>
+    <rect x="145" y="174" width="52" height="34" rx="9" fill="var(--green-tint)" stroke="var(--green)"/><text x="171" y="196">2</text>
+    <rect x="232" y="174" width="52" height="34" rx="9" fill="var(--green-tint)" stroke="var(--green)"/><text x="258" y="196">3</text>
+  </g>
+  <g text-anchor="middle" font-size="13" font-weight="700">
+    <rect x="50" y="232" width="68" height="40" rx="10" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2"/><text x="84" y="257">A</text>
+    <rect x="137" y="232" width="68" height="40" rx="10" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2"/><text x="171" y="257">B</text>
+    <rect x="224" y="232" width="68" height="40" rx="10" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2"/><text x="258" y="257">C</text>
+  </g>
+  <path d="M84 208V232" class="blue-line" marker-end="url(#arrow-blue)"/>
+  <path d="M171 208V232" class="blue-line" marker-end="url(#arrow-blue)"/>
+  <path d="M258 208V232" class="blue-line" marker-end="url(#arrow-blue)"/>
+  <text x="52" y="302" font-size="14" font-weight="700">A → B → C → A</text>
+  <text x="52" y="328" class="small muted">Works when server capacity and</text>
+  <text x="52" y="350" class="small muted">request cost are similar.</text>
+
+  <rect class="panel" x="365" y="98" width="310" height="294" rx="16"/>
+  <text x="385" y="130" font-size="15" font-weight="700" class="amber-text">LEAST CONNECTIONS</text>
+  <text x="385" y="154" class="small muted">Useful when request durations vary</text>
+  <g text-anchor="middle">
+    <rect x="386" y="190" width="72" height="88" rx="11" fill="var(--amber-tint)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="422" y="219" font-size="14" font-weight="700">A</text><text x="422" y="249" class="small">8 active</text>
+    <rect x="484" y="190" width="72" height="88" rx="11" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2.5"/>
+    <text x="520" y="219" font-size="14" font-weight="700">B</text><text x="520" y="249" class="small">2 active</text>
+    <rect x="582" y="190" width="72" height="88" rx="11" fill="var(--amber-tint)" stroke="var(--amber)" stroke-width="2"/>
+    <text x="618" y="219" font-size="14" font-weight="700">C</text><text x="618" y="249" class="small">6 active</text>
+  </g>
+  <path d="M520 172V190" class="blue-line" marker-end="url(#arrow-blue)"/>
+  <text x="385" y="305" font-size="14" font-weight="700">New request → B</text>
+  <text x="385" y="330" class="small muted">Connection count is a load proxy;</text>
+  <text x="385" y="352" class="small muted">it does not measure CPU work.</text>
+
+  <rect class="panel" x="698" y="98" width="310" height="294" rx="16"/>
+  <text x="718" y="130" font-size="15" font-weight="700" class="purple-text">CONSISTENT HASH</text>
+  <text x="718" y="154" class="small muted">A stable key maps to a ring position</text>
+  <circle cx="853" cy="230" r="58" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="853" cy="172" r="12" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2"/>
+  <text x="853" y="177" text-anchor="middle" font-size="11" font-weight="700">A</text>
+  <circle cx="903" cy="259" r="12" fill="var(--rose-tint)" stroke="var(--rose)" stroke-width="2"/>
+  <path d="M894 250L912 268M912 250L894 268" stroke="var(--rose)" stroke-width="2.5"/>
+  <text x="903" y="263" text-anchor="middle" font-size="10" font-weight="700">B</text>
+  <circle cx="803" cy="259" r="12" fill="var(--green-tint)" stroke="var(--green)" stroke-width="2"/>
+  <text x="803" y="263" text-anchor="middle" font-size="11" font-weight="700">C</text>
+  <circle cx="876" cy="184" r="5" fill="var(--amber)"/>
+  <text x="885" y="189" class="small amber-text">key</text>
+  <text x="718" y="319" font-size="14" font-weight="700">If B leaves, its arc is reassigned.</text>
+  <text x="718" y="345" class="small muted">Use a deliberate key. Affinity does not</text>
+  <text x="718" y="367" class="small muted">replace shared application state.</text>
+</svg>

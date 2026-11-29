@@ -17,6 +17,48 @@ progressively more complex practice designs. Then follow the :doc:`backend appli
 <../devops/index>`. These guides use those concepts to reason about scale and
 failure.
 
+Four Views of a Growing System
+------------------------------
+
+Use these views to connect the main architecture decisions. Each guide below
+includes focused diagrams alongside the detailed trade-offs and operating
+considerations.
+
+.. list-table:: System design topics and their canonical guides
+   :header-rows: 1
+   :widths: 20 43 37
+
+   * - View
+     - Follow the path
+     - Start with
+   * - **Request path**
+     - Client and DNS, then edge delivery, load balancing, application
+       instances, data stores, and deferred work.
+     - :ref:`Client–Server Model <client-server-model>`,
+       :doc:`CDNs <../networking/cdn>`,
+       :doc:`load balancing <../networking/load_balancing>`, and
+       :doc:`event-driven systems <event_driven_systems>`.
+   * - **Traffic scaling**
+     - Estimate average and peak demand; address the measured bottleneck with
+       compute scaling, caching, or edge delivery.
+     - :ref:`Capacity Planning and Performance Optimization
+       <system-design-capacity-planning>`,
+       :ref:`Compute Scaling Strategies <system-design-scaling-strategies>`,
+       and :doc:`caching <caching>`.
+   * - **Data scaling**
+     - Improve queries and indexes first, then consider read replicas or
+       partitioning while accounting for lag and consistency.
+     - :ref:`Data Scaling and Partitioning
+       <system-design-data-scaling-and-partitioning>`,
+       :ref:`Consistency Models and CAP <system-design-consistency-models>`,
+       and :doc:`database guidance <database>`.
+   * - **Async reliability**
+     - Buffer work with bounded queues, control request rates, and make
+       retries safe with deadlines, backoff, and idempotency.
+     - :doc:`event-driven systems <event_driven_systems>`,
+       :doc:`rate limiting <rate_limiting>`, and
+       :ref:`Resilience Patterns <architecture-resilience-patterns>`.
+
 .. _foundations-and-architecture:
 
 .. _what-is-system-design:
@@ -61,6 +103,8 @@ decisions can reveal a need to revisit the higher-level design.
 Use the :doc:`modeling guide <modeling>` to choose a diagram for the question
 being answered. A design document may contain both levels, but should label
 assumptions and decisions clearly.
+
+.. _client-server-model:
 
 Client–Server Model
 -------------------

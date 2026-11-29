@@ -48,6 +48,14 @@ it does not remove context limits or make every turn free.
 Common strategies
 -----------------
 
+.. figure:: assets/context-window-and-sliding-history.svg
+   :alt: Full conversation history preserves prior turns but grows toward the context limit; a sliding window retains recent turns within a fixed budget and relies on summaries or durable state for important older details.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Full history and sliding windows trade transcript completeness for a bounded context budget.
+
 * **Full history:** Keep prior turns in the request. This preserves the available
   transcript but increases input size and can exceed the context limit.
 * **Sliding window:** Keep recent turns and drop older ones. This bounds the
