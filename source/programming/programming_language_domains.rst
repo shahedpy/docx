@@ -548,7 +548,7 @@ References
 - `Python Official Documentation <https://docs.python.org/3/>`__
 - `MDN Web Docs: JavaScript <https://developer.mozilla.org/en-US/docs/Web/JavaScript>`__
 - `Swift.org: The Swift Programming Language <https://www.swift.org/documentation/>`__
-- `Embedded Swift User Guide <https://github.com/apple/swift/blob/main/docs/EmbeddedSwift/EmbeddedSwiftUserGuide.md>`__
+- `Embedded Swift User Guide <https://docs.swift.org/latest/documentation/embeddedswift/>`__
 - `Node.js Documentation <https://nodejs.org/en/docs>`__
 - `Vapor Web Framework Documentation <https://docs.vapor.codes/>`__
 

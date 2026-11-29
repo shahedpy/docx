@@ -415,7 +415,7 @@ Colors
 Motion Design
 -------------
 
-* `Magic Animator <https://magicanimator.com/>`_ - AI-assisted animation for
+* `Magic Animator by Lottielab <https://www.lottielab.com/figma-to-lottie>`_ - AI-assisted animation for
   designs with video, GIF, and Lottie-oriented export workflows.
 * `Keyshape <https://www.keyshapeapp.com/>`_ - Desktop editor for animated 2D
   vector graphics.
@@ -953,7 +953,7 @@ UI components and design systems
 * `Bootstrap 5 Templates - Free Bootstrap Themes for Responsive & Optimized HTML5 Websites <https://themewagon.com/theme-framework/bootstrap-5>`__
 * `Bootstrap 5 Templates - Open-source and FREE <https://www.admin-dashboards.com/bootstrap-5-templates>`__
 * `Bootstrap Admin & Dashboard Template · CoreUI <https://coreui.io/>`__
-* `Bootstrap Css Form Style : Demo 4 <https://bestjquery.com/tutorial/form/demo4>`__
+* `Bootstrap Forms · Bootstrap v5.3 <https://getbootstrap.com/docs/5.3/forms/overview/>`__
 * `Bootstrap Modal with File Upload and Preview (example) <https://codepen.io/kkumdol/pen/WNxyZJZ>`__
 * `Bootstrap Studio - The Revolutionary Web Design Tool <https://bootstrapstudio.io/>`__
 * `BootstrapVue <https://bootstrap-vue.org/>`__

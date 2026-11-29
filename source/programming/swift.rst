@@ -467,5 +467,5 @@ References
 - `Swift Package Manager Documentation <https://www.swift.org/package-manager/>`__
 - `Swift Evolution Proposals <https://github.com/apple/swift-evolution>`__
 - `Server-Side Swift with Vapor <https://vapor.codes/>`__
-- `Embedded Swift User Guide <https://github.com/apple/swift/blob/main/docs/EmbeddedSwift/EmbeddedSwiftUserGuide.md>`__
+- `Embedded Swift User Guide <https://docs.swift.org/latest/documentation/embeddedswift/>`__
 
