@@ -38,6 +38,40 @@ This client–server boundary is the basis of most web applications. See
 :doc:`../system_analysis_and_design/system_design` for the design considerations behind this
 model.
 
+A mobile app action through the request path
+--------------------------------------------
+
+Consider a user opening a feed in a mobile app. The exact services and
+protocols depend on the product, but a request commonly passes through these
+stages:
+
+1. **The app creates an API request.** It turns the user action into a request
+   for a page of data, attaches the needed authentication state, and may update
+   the interface optimistically while waiting.
+2. **The client finds and connects to the service.** DNS may already be cached,
+   and the app may reuse an open connection, so neither lookup nor a new
+   handshake is required for every action. HTTPS over HTTP/1.1 or HTTP/2
+   commonly uses TCP and TLS; HTTP/3 uses QUIC over UDP.
+3. **An edge service routes the request.** A CDN can serve cached images or
+   other static resources. Dynamic API traffic may pass through a gateway or
+   load balancer to an application service.
+4. **The application checks and handles the request.** It authenticates the
+   caller, checks authorization, validates parameters such as a pagination
+   cursor, and applies the product's rules.
+5. **The service reads data when needed.** It may use a cache and one or more
+   data stores, then returns a response containing the fields needed by the
+   client. A tap does not necessarily cause a database query; caches and
+   intermediate services may satisfy some work.
+6. **The response returns to the app.** The client checks the response, updates
+   the screen, and may request image resources separately. Each image can have
+   its own cache and delivery path.
+
+A trace across client, edge, application, and data layers helps distinguish a
+slow connection from slow application or database work. For a closer look at
+the server-side portion, see :doc:`server request lifecycle
+<server_request_lifecycle>`; for request methods, status codes, and retry
+semantics, see :doc:`HTTP <http>`.
+
 Architectural Importance
 ------------------------
 

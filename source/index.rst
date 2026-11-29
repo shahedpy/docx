@@ -3,8 +3,10 @@ Table of Contents
 
 Use the recommended learning path for a guided progression, browse by goal or
 the sidebar to enter a subject, and search for a known tool, command, API, or
-error. For stateful agent workflows, see
-:doc:`LangGraph <ai/langgraph/index>`.
+error. For coding-agent architecture and repository controls, see
+:doc:`AI Coding Agent System Design <ai/coding_agent_system_design>` and
+:doc:`Coding Agent Workflows <ai/coding_agent_workflows>`. For stateful agent
+workflows, see :doc:`LangGraph <ai/langgraph/index>`.
 
 .. include:: _includes/table-of-contents.inc
 
