@@ -16,7 +16,10 @@ System Analysis and Design progresses from requirements analysis to the SRS,
 modeling, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`,
 and :doc:`Core Concepts <system_analysis_and_design/system_design_concepts>`
 alongside a comprehensive system design guide for service boundaries, scaling,
-consistency, resilience, and performance. The :doc:`architecture patterns guide
+consistency, resilience, and performance. Continue with :doc:`database scaling
+strategies <system_analysis_and_design/database>` before exploring the wider
+:doc:`backend and system design topics
+<system_analysis_and_design/backend_and_system_design_topics>`. The :doc:`architecture patterns guide
 <system_analysis_and_design/architecture_patterns>` covers modular monoliths,
 gateways, CQRS, sagas, and durable execution alongside the canonical
 :doc:`event-driven systems guide <system_analysis_and_design/event_driven_systems>`.

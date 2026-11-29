@@ -23,7 +23,10 @@ when new constraints or evidence appear.
 6. :doc:`Master core system design concepts <system_design_concepts>`.
    Review foundational building blocks, analogies, architectural trade-offs,
    and scenario-based design exercises.
-7. :doc:`Explore backend and system design topics <backend_and_system_design_topics>`.
+7. :doc:`Scale and organize database workloads <database>`. Compare query and
+   schema improvements with caching, replication, and sharding before adding
+   distributed complexity.
+8. :doc:`Explore backend and system design topics <backend_and_system_design_topics>`.
    Explain assumptions, trade-offs, and how the design would be verified.
 
 .. toctree::

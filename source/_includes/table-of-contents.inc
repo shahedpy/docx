@@ -68,9 +68,11 @@ Recommended learning path
    <system_analysis_and_design/software_requirements_specification>`, follow the
    :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, master
    :doc:`System Design Core Concepts <system_analysis_and_design/system_design_concepts>`,
-   create structural models, and design service boundaries, data consistency,
-   messaging, resilience, and capacity in :doc:`System Analysis and Design
-   <system_analysis_and_design/index>`. Its :doc:`system design guide
+   create structural models, and scale database workloads through query and
+   schema tuning, caching, replication, and sharding in the
+   :doc:`Database Scaling Guide <system_analysis_and_design/database>`. Then
+   design service boundaries, data consistency, messaging, resilience, and capacity in
+   :doc:`System Analysis and Design <system_analysis_and_design/index>`. Its :doc:`system design guide
    <system_analysis_and_design/system_design>` links to load balancing,
    gateways, caching, :doc:`rate limiting <system_analysis_and_design/rate_limiting>`,
    storage, security, and observability guidance.
@@ -156,7 +158,7 @@ Browse by goal
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
      Analysis fundamentals, Excel, Python and pandas, visualization, :doc:`Machine Learning Fundamentals <data_analytics/machine_learning/fundamentals>`, :doc:`model families and ensemble learning <data_analytics/machine_learning/ensemble_learning>`, :doc:`collaborative filtering <data_analytics/machine_learning/collaborative_filtering>`, :doc:`data and model training <data_analytics/machine_learning/data_and_model_training>`, model evaluation, data pipelines, BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
-     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, data scaling, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
+     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, :doc:`database scaling <system_analysis_and_design/database>`, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      Follow the :doc:`API Engineering Roadmap <backend/api>` through architectures, security, gateways, and frameworks.
      Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for REST and HTTP fundamentals,
