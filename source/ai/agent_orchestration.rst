@@ -254,6 +254,10 @@ durability, and interoperability needs. Importantly, **using no framework is
 also valid**: a single agent often needs only a clean application loop, typed
 schemas, and well-scoped tools.
 
+For a workload-driven comparison of retrieval, model-program, and agent
+frameworks—including current Microsoft project status—see
+:doc:`Selecting Frameworks for RAG and Agent Workflows <framework_selection>`.
+
 .. figure:: assets/agent-orchestration-stack-and-adoption.svg
    :alt: Left panel organizes orchestration tooling into three layers: code-first frameworks, durable workflow engines, and open protocols (MCP for agent-to-tool connections and A2A for agent-to-agent communication). Right panel shows the five-step incremental adoption sequence starting with a single agent and adding specialists, tracing, and spend caps deliberately.
    :align: center
