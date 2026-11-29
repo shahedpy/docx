@@ -141,33 +141,6 @@
   <text x="32" y="36" font-size="20" class="bold">Mass Assignment: Entity Auto-Binding vs. DTO Field Allowlists</text>
   <text x="32" y="56" font-size="13" class="muted">Never allow clients to update fields they do not own: decouple network models from database persistence entities</text>
 
-  <!-- Connectors (DOM Order 1: behind nodes) -->
-  <!-- Left Side: Insecure Flow Connectors -->
-  <path d="M 148 258 H 188" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#mass-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
-    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 148 258 H 188"/>
-  </circle>
-
-  <path d="M 298 258 H 338" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#mass-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s"/>
-    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 298 258 H 338"/>
-  </circle>
-
-  <!-- Right Side: Secure Flow Connectors -->
-  <path d="M 608 258 H 648" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#mass-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
-    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 608 258 H 648"/>
-  </circle>
-
-  <path d="M 758 258 H 798" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#mass-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s"/>
-    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 758 258 H 798"/>
-  </circle>
-
-  <!-- NODES & CARDS (DOM Order 2) -->
-
   <!-- LEFT PANEL: Vulnerable Flow -->
   <g id="mass-panel-vulnerable">
     <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
@@ -185,6 +158,18 @@
 
     <text x="44" y="186" font-size="9.5" class="muted">When endpoints automatically bind JSON to internal entities, unexpected properties</text>
     <text x="44" y="200" font-size="9.5" class="muted">like role, is_admin, or balance are written directly to database columns.</text>
+
+    <!-- Left Side: Insecure Flow Connectors -->
+    <path d="M 148 258 H 188" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#mass-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 148 258 H 188"/>
+    </circle>
+
+    <path d="M 298 258 H 338" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#mass-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s"/>
+      <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 298 258 H 338"/>
+    </circle>
 
     <!-- Step 1: Client Request JSON -->
     <rect x="44" y="222" width="104" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -228,6 +213,18 @@
 
     <text x="504" y="186" font-size="9.5" class="muted">Dedicated Data Transfer Objects strictly declare permitted payload fields.</text>
     <text x="504" y="200" font-size="9.5" class="muted">Undeclared client properties are dropped during deserialization or validation.</text>
+
+    <!-- Right Side: Secure Flow Connectors -->
+    <path d="M 608 258 H 648" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#mass-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 608 258 H 648"/>
+    </circle>
+
+    <path d="M 758 258 H 798" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#mass-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s"/>
+      <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 758 258 H 798"/>
+    </circle>
 
     <!-- Step 1: Client Request JSON -->
     <rect x="504" y="222" width="104" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>

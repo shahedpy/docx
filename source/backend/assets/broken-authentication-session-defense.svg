@@ -141,45 +141,6 @@
   <text x="32" y="36" font-size="20" class="bold">Broken Authentication: Session Hijacking vs. Hardened Lifecycle</text>
   <text x="32" y="56" font-size="13" class="muted">Logging in is only half the battle: why credential defense requires MFA, rate limiting, token rotation, and cookie flags</text>
 
-  <!-- Connectors (DOM Order 1: behind nodes) -->
-  <!-- Left Side: Insecure Flow Connectors -->
-  <path d="M 132 256 H 150" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
-    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 132 256 H 150"/>
-  </circle>
-
-  <path d="M 244 256 H 263" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s"/>
-    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 244 256 H 263"/>
-  </circle>
-
-  <path d="M 349 256 H 368" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
-    <set attributeName="opacity" to="1" begin="1.6s"/>
-    <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 349 256 H 368"/>
-  </circle>
-
-  <!-- Right Side: Secure Flow Connectors -->
-  <path d="M 592 256 H 610" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
-    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 592 256 H 610"/>
-  </circle>
-
-  <path d="M 704 256 H 723" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s"/>
-    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 704 256 H 723"/>
-  </circle>
-
-  <path d="M 809 256 H 828" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
-    <set attributeName="opacity" to="1" begin="1.6s"/>
-    <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 809 256 H 828"/>
-  </circle>
-
-  <!-- NODES & CARDS (DOM Order 2) -->
-
   <!-- LEFT PANEL: Vulnerable Flow -->
   <g id="auth-panel-vulnerable">
     <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
@@ -197,6 +158,24 @@
 
     <text x="44" y="186" font-size="9.5" class="muted">Missing rate limiting enables brute force and credential stuffing. Tokens stored in</text>
     <text x="44" y="200" font-size="9.5" class="muted">browser storage can be exfiltrated via XSS, and never expire or rotate.</text>
+
+    <!-- Left Side: Insecure Flow Connectors -->
+    <path d="M 132 256 H 150" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 132 256 H 150"/>
+    </circle>
+
+    <path d="M 244 256 H 263" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s"/>
+      <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 244 256 H 263"/>
+    </circle>
+
+    <path d="M 349 256 H 368" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#auth-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.6s"/>
+      <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 349 256 H 368"/>
+    </circle>
 
     <!-- Step 1: User Login -->
     <rect x="44" y="222" width="88" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -247,6 +226,24 @@
 
     <text x="504" y="186" font-size="9.5" class="muted">HttpOnly blocks JavaScript theft; Secure enforces HTTPS; SameSite mitigates CSRF.</text>
     <text x="504" y="200" font-size="9.5" class="muted">Session IDs rotate upon authentication, and server-side stores enable instant revocation.</text>
+
+    <!-- Right Side: Secure Flow Connectors -->
+    <path d="M 592 256 H 610" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 592 256 H 610"/>
+    </circle>
+
+    <path d="M 704 256 H 723" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s"/>
+      <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 704 256 H 723"/>
+    </circle>
+
+    <path d="M 809 256 H 828" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#auth-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+      <set attributeName="opacity" to="1" begin="1.6s"/>
+      <animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M 809 256 H 828"/>
+    </circle>
 
     <!-- Step 1: Login + MFA -->
     <rect x="504" y="222" width="88" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>

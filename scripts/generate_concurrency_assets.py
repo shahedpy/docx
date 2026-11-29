@@ -814,9 +814,9 @@ __COMMON_DEFS__
       </g>
 
       <!-- Dispatch Arrows -->
-      <line x1="130" y1="45" x2="230" y2="35" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
-      <line x1="130" y1="75" x2="230" y2="75" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
-      <line x1="130" y1="105" x2="230" y2="115" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+      <line x1="130" y1="45" x2="238.2" y2="27" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+      <line x1="130" y1="79" x2="238.2" y2="71" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+      <line x1="130" y1="113" x2="238.2" y2="115" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
 
       <!-- Worker Threads -->
       <g transform="translate(240, 10)">
@@ -1170,9 +1170,9 @@ __COMMON_DEFS__
     </g>
 
     <!-- Push Arrows to Queue -->
-    <path d="M 220 126 L 330 145" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
-    <path d="M 220 174 L 330 174" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
-    <path d="M 220 222 L 330 203" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 220 126 L 338.2 145" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 220 174 L 338.2 174" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 220 222 L 338.2 203" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
 
     <!-- Shared Queue / Buffer (Center) -->
     <g transform="translate(340, 78)">
@@ -1198,9 +1198,9 @@ __COMMON_DEFS__
     </g>
 
     <!-- Pull Arrows from Queue to Consumers -->
-    <path d="M 560 145 L 670 126" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
-    <path d="M 560 174 L 670 174" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
-    <path d="M 560 203 L 670 222" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 560 145 L 678.2 126" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 560 174 L 678.2 174" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
+    <path d="M 560 203 L 678.2 222" fill="none" stroke="var(--diagram-line)" stroke-width="1.5" marker-end="url(#arrow)" />
 
     <!-- Consumers Column (Right) -->
     <g transform="translate(680, 78)">
