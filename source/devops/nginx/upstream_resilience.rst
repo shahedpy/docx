@@ -64,6 +64,14 @@ method only when measurements or application behavior justify it.
      - Uses a chosen key and consistent hashing to select a server.
      - Choose a stable key deliberately; a client-controlled key can create skew.
 
+.. figure:: assets/nginx-upstream-selection.svg
+   :alt: Three panels show round-robin distributing requests in sequence, least-connections selecting the server with fewer active connections, and consistent hashing remapping only a portion of keys when one backend leaves.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Select a balancing signal that matches request duration, server capacity, and state ownership.
+
 For example, use ``least_conn`` only for a workload where active connection
 count is a useful selection signal:
 
@@ -137,6 +145,14 @@ Reuse upstream connections
 Upstream keepalive caches idle connections per worker. It does not cap the
 total number of connections Nginx may open, so size it with backend capacity
 in mind.
+
+.. figure:: assets/nginx-upstream-keepalive.svg
+   :alt: Comparison of backend connections that are opened and closed for every request with an HTTP/1.1 connection reused across multiple requests from an Nginx worker.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Connection reuse removes repeated handshakes while keeping an idle cache per worker.
 
 .. code-block:: nginx
 

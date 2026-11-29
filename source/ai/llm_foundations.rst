@@ -77,6 +77,14 @@ matrix :math:`V` (typically 32,000 to 128,000 tokens in modern LLMs such as Llam
    tokens = ["str", "aw", "berry"]  # Subword chunks
    token_ids = [4821, 1024, 7592]    # Indices into vocabulary matrix
 
+.. figure:: assets/llm-tokenization-and-generation.svg
+   :alt: Text is split into model-specific subword tokens, mapped to token IDs, processed by the model, and used to score candidate next tokens before one is selected.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Tokenization converts text into IDs; autoregressive decoding selects one next token at a time.
+
 Tokens preserve whitespace, leading spaces, and capitalization (e.g., ``" Apple"`` and
 ``"Apple"`` map to different token IDs). 
 
@@ -93,6 +101,9 @@ Why This Matters in Practice:
 
 2. Context Windows and Attention Limits
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For practical conversation history strategies, including sliding windows and
+summaries, see :ref:`ai-context-window`.
 
 .. admonition:: Core Intuitive Answer
    :class: tip

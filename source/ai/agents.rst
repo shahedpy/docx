@@ -13,6 +13,20 @@ For agent communication protocols (AG-UI, Function Calling, MCP, A2A), see
 :doc:`agent_protocols/index`. For how autonomous agents fit into the broader
 continuum of artificial intelligence, see :doc:`ai_paradigms`.
 
+Prompt, context, harness, and loop engineering describe different parts of an
+AI system. Prompt engineering specifies the instructions for a model call;
+context engineering selects the information supplied with those instructions;
+the harness implements the surrounding runtime; and loop engineering governs
+how repeated actions use feedback and stop.
+
+.. figure:: assets/ai-engineering-scopes.svg
+   :alt: A model call receives instructions shaped by prompt engineering and selected task information shaped by context engineering. The host harness executes approved tools and checks results, while loop engineering uses those results to continue, revise, ask for input, or stop.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Prompt and context shape each model call; the harness and loop govern execution across calls.
+
 .. figure:: assets/ai-agent-core-anatomy.svg
    :alt: An agent combines a model with task state, planning, tool execution, and feedback from the environment.
    :align: center
@@ -207,6 +221,10 @@ An agent commonly combines these components:
 The exact architecture depends on the task. A short, read-only lookup may need
 only a model, one search tool, and a clear stopping rule. A longer workflow may
 also need durable state, checkpoints, monitoring, and human review.
+
+An agent's **role and purpose** are part of its instructions and application
+configuration. They clarify the task and boundaries, but do not create new model
+capabilities, grant tool access, or replace permission checks in the host.
 
 Agent loop
 ~~~~~~~~~~
@@ -451,6 +469,14 @@ for each model step. Include the current goal, relevant conversation state,
 trusted retrieved material, and concise tool results. Remove or summarize stale
 history and irrelevant output, and leave enough context capacity for the
 response. See :ref:`ai-context-window` and :doc:`Production RAG <production_rag/index>`.
+
+.. figure:: assets/context-engineering-input.svg
+   :alt: Context assembly combines the current goal, relevant state, trusted retrieved evidence, and concise tool observations, then ranks and trims them to a token budget before a model call; the result can update state for the next step.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Select evidence and state for the current step, then refresh them from verified results.
 
 .. _ai-tool-calling:
 

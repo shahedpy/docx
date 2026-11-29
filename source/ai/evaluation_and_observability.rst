@@ -54,6 +54,14 @@ A production evaluation architecture combines three complementary tiers:
      - Foundation models instructed to score candidate responses against explicit rubrics.
      - Evaluates reasoning depth, tone, groundedness, and multi-step adherence.
 
+.. figure:: assets/ai-evaluation-feedback-and-readiness.svg
+   :alt: Curated cases and deterministic or rubric-based evaluation feed a release gate; production traces record latency, cost, and failures; reviewed user feedback informs prompts, controls, and future test cases.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Close the loop between offline evaluation, production telemetry, and reviewed user outcomes.
+
 Automated Evaluation Suite with LLM-as-a-Judge
 ----------------------------------------------
 
@@ -96,10 +104,14 @@ Designing LLM Judge Rubrics
 
 When using a model as a judge:
 
-* **Explicit Scoring Scales:** Use a discrete 1–5 scale with clear anchor definitions for each score.
-* **Chain-of-Thought Grading:** Require the judge to write out its reasoning before emitting the numerical grade.
+* **Explicit Scoring Scales:** Use a discrete scale with clear anchor definitions for each score.
+* **Evidence-Based Scores:** Ask for the score and concise rubric evidence; do not require hidden reasoning traces.
 * **Pairwise Comparisons:** When comparing two model versions, present responses side-by-side and swap order to eliminate position bias.
 * **Negative Controls:** Include queries that the system must refuse to answer. If the system answers a trick question, the test fails.
+
+Production readiness also includes operational checks: agreed quality and safety
+thresholds, latency and cost budgets, a rollback path, and a process for
+reviewing user reports before they become prompt changes or evaluation cases.
 
 Hallucination Detection & Content Safety
 ----------------------------------------
@@ -130,6 +142,12 @@ Instrument every request with nested OpenTelemetry spans:
 * **Child Span 1 (Retrieval):** Vector embedding generation, vector database search latency, and top-k scores.
 * **Child Span 2 (Inference):** Downstream model provider invocation, TTFT, completion duration, and token counts.
 * **Child Span 3 (Tool Execution):** External API or database queries executed during agent loops.
+
+For an agent run, correlate spans with a run ID, model and prompt versions,
+tool names, validated arguments, observations, state transitions, and the final
+outcome. Record concise decision summaries when useful; avoid treating hidden
+reasoning traces as operational logs. Redact credentials and sensitive user
+data before exporting telemetry.
 
 Key Production Metrics
 ~~~~~~~~~~~~~~~~~~~~~~

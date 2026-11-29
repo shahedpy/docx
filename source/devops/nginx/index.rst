@@ -585,6 +585,25 @@ hop failed before changing timeouts. See
 :doc:`upstream resilience <upstream_resilience>` and
 :doc:`capacity and observability <capacity_and_observability>`.
 
+Start with the active configuration, build details, error log, and a request
+that selects the intended virtual server:
+
+.. code-block:: console
+
+   sudo nginx -t
+   sudo nginx -T | less
+   nginx -V 2>&1
+   sudo tail -f /var/log/nginx/error.log
+   curl -sv -H 'Host: app.example.com' http://127.0.0.1/
+
+Adapt the host, listener, and log path to the deployment. The expanded
+configuration can contain internal addresses or credentials; review it before
+sharing. A ``502`` commonly points to an upstream refusal, reset, or invalid
+response; a ``504`` means an upstream operation exceeded its configured
+timeout. A ``499`` records a client that closed the request before Nginx sent
+its response, while ``413`` usually indicates a request body exceeded
+``client_max_body_size``. Check logs to confirm which layer produced a status.
+
 For a local file route, a 403 often points to an access rule or a file that
 the worker cannot read; a 404 often points to a missing file or an incorrect
 URI-to-path mapping. A proxied application can return these statuses too, so

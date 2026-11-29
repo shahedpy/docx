@@ -122,8 +122,10 @@ Recommended learning path
     production ingestion, hybrid and advanced retrieval (BM25, HyDE, ColBERT, GraphRAG), RAGAS evaluation, LLM gateway caching, and failure triage, see
     :doc:`Production RAG <ai/production_rag/index>`,
     :doc:`Cache-Augmented Generation (CAG) <ai/cache_augmented_generation>`,
-    :doc:`Agent Orchestration <ai/agent_orchestration>`, and
-    :doc:`Agentic RAG <ai/agentic_rag>`. For tool selection, ART and
+    :doc:`Agent Orchestration <ai/agent_orchestration>`,
+    :doc:`RAG and agent framework selection <ai/framework_selection>`,
+    :doc:`Agentic RAG <ai/agentic_rag>`, and
+    :doc:`Data Versioning for AI Systems <ai/data_versioning>`. For tool selection, ART and
     CO-STAR prompting, repeatable workflows, creative production, and product
     validation, follow :doc:`Practical Prompt Engineering <ai/prompt_engineering>`,
     :doc:`Practical AI Workflows <ai/practical_ai_workflows>`, and
@@ -176,6 +178,7 @@ Browse by goal
      The :doc:`AI Learning Path <ai/index>`, language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
+     :doc:`RAG and agent framework selection <ai/framework_selection>`,
      :doc:`safe coding-agent repository workflows <ai/coding_agent_workflows>`,
      :doc:`managed inference with Amazon Bedrock <ai/amazon_bedrock>`, Ollama,
      vector databases, production RAG, CAG, and evaluation.
@@ -192,6 +195,9 @@ Reference and further reading
   quick-reference glossary across model architecture, inference, retrieval, agents, protocols, evaluation, safety, and gateway routing.
 - :doc:`Generative AI and LLM Systems Architecture <ai/llm_foundations>`:
   13 foundational architectural topics (tokens, context window, embeddings, transformers, 5-stage inference, MCP, agents, guardrails) alongside senior engineering pillars and production triage.
+- :doc:`Selecting Frameworks for RAG and Agent Workflows <ai/framework_selection>`:
+  compare retrieval, model-program optimization, and agent workflow tools by
+  workload, operational controls, project status, and migration boundaries.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`system design core concepts <system_analysis_and_design/system_design_concepts>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
   end-to-end curriculum, architectural matrix, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:

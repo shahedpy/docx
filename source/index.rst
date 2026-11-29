@@ -59,6 +59,7 @@ language models, embeddings, vector search,
 :doc:`production retrieval-augmented generation <ai/production_rag/index>`,
 :doc:`cache-augmented generation (CAG) <ai/cache_augmented_generation>`,
 :doc:`agent orchestration <ai/agent_orchestration>`,
+:doc:`RAG and agent framework selection <ai/framework_selection>`,
 :doc:`agentic RAG <ai/agentic_rag>`, and
 :doc:`data versioning for AI systems <ai/data_versioning>`. For managed model
 inference on AWS, see :doc:`Amazon Bedrock <ai/amazon_bedrock>`.

@@ -14,6 +14,14 @@ paths, and proxy ranges with values from the deployment.
 
    Forwarded client identity and scheme are trustworthy only across configured proxy hops.
 
+.. figure:: assets/nginx-tls-termination.svg
+   :alt: A client connects to Nginx over TLS. Nginx selects a certificate using SNI and decrypts the connection before proxying to a private application over HTTP in this example.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   TLS termination moves public connection encryption to Nginx; encrypt the backend hop when the network requires it.
+
 Preserve client identity behind trusted proxies
 ------------------------------------------------
 
