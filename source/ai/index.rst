@@ -83,6 +83,9 @@ Follow this structured sequence to build hands-on mastery:
    centralized :doc:`LLM Gateway architecture <production_rag/llm_gateway>`,
    :doc:`RAGAS evaluation, scaling, and PII privacy <production_rag/operations>`, and
    :doc:`end-to-end system design scenarios <production_rag/system_design_scenarios>`.
+   Apply layered controls for retrieval access, prompt injection, output
+   validation, and tool actions in
+   :doc:`Guardrails for RAG and Agents <ai_engineering_concepts/prompt_injection_security>`.
 
 10. **Cache-Augmented Generation (CAG) and RAG Comparison:**
     Learn when to bypass runtime search by preloading bounded, stable corpora
@@ -98,7 +101,10 @@ Follow this structured sequence to build hands-on mastery:
 12. **Autonomous AI Agents:**
     Build systems that reason and execute actions in :doc:`AI Agents <agents>`:
     perception-reasoning-action loops, the ReAct pattern, short-term and episodic memory,
-    and human-in-the-loop safety controls. For repository-specific boundaries,
+    and human-in-the-loop safety controls. Apply scoped tool permissions,
+    bounded execution, and output checks from
+    :doc:`Guardrails for RAG and Agents <ai_engineering_concepts/prompt_injection_security>`.
+    For repository-specific boundaries,
     code review, and CI security, see :doc:`Coding Agent Workflows and Repository
     Safety <coding_agent_workflows>`.
 

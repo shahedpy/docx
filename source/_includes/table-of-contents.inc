@@ -198,6 +198,9 @@ Reference and further reading
 - :doc:`Selecting Frameworks for RAG and Agent Workflows <ai/framework_selection>`:
   compare retrieval, model-program optimization, and agent workflow tools by
   workload, operational controls, project status, and migration boundaries.
+- :doc:`Guardrails for RAG and Agents <ai/ai_engineering_concepts/prompt_injection_security>`:
+  layer input, retrieval, output, and tool controls; bound execution; and
+  verify failures with adversarial regression cases.
 - :doc:`System design roadmap <system_analysis_and_design/roadmap>`, :doc:`system design core concepts <system_analysis_and_design/system_design_concepts>`, :doc:`architecture patterns <system_analysis_and_design/architecture_patterns>`, and :doc:`system design <system_analysis_and_design/system_design>`:
   end-to-end curriculum, architectural matrix, modular monoliths, gateways, CQRS, sagas, durable execution, and scaling trade-offs.
 - :doc:`Microservices architecture <system_analysis_and_design/microservices>`:

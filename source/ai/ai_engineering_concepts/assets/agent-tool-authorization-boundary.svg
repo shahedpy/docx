@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Agent Tool Authorization Boundary</title>
+  <desc id="desc">A model proposes a tool call. An application host checks the tool allowlist and caller, validates arguments and resource scope, and routes read-only calls directly while consequential writes require authorized human approval. Tool results return to the model as untrusted data.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      :root { --bg:#F8FAFC; --surface:#FFFFFF; --text:#172033; --muted:#5B6678; --border:#D5DCE7; --line:#8996A9; --host:#EEF2FF; --host-border:#A9A6E6; --accent:#5C55C9; --green:#16876D; --amber:#B66B0D; --untrusted:#9C4862; }
+      @media (prefers-color-scheme: dark) { :root { --bg:#111827; --surface:#1C2738; --text:#F3F6FC; --muted:#B2BDCD; --border:#3A485D; --line:#77869B; --host:#242A4A; --host-border:#5B58A0; --accent:#B6B1FF; --green:#76D5B8; --amber:#F1BE6B; --untrusted:#F2A9BE; } }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg { --bg:#111827; --surface:#1C2738; --text:#F3F6FC; --muted:#B2BDCD; --border:#3A485D; --line:#77869B; --host:#242A4A; --host-border:#5B58A0; --accent:#B6B1FF; --green:#76D5B8; --amber:#F1BE6B; --untrusted:#F2A9BE; }
+      :root[data-theme="light"] svg, [data-theme="light"] svg { --bg:#F8FAFC; --surface:#FFFFFF; --text:#172033; --muted:#5B6678; --border:#D5DCE7; --line:#8996A9; --host:#EEF2FF; --host-border:#A9A6E6; --accent:#5C55C9; --green:#16876D; --amber:#B66B0D; --untrusted:#9C4862; }
+      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill:var(--text); }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing:.05em; font-weight:700; }
+    </style>
+  </defs>
+  <rect width="960" height="450" rx="18" fill="var(--bg)"/>
+  <text x="36" y="38" font-size="22" font-weight="750">The model proposes; the host authorizes</text>
+  <text x="36" y="62" font-size="13" fill="var(--muted)">Keep permission checks and tool execution in the application boundary.</text>
+
+  <path d="M 115 391 V 278" fill="none" stroke="var(--untrusted)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <path d="M 922 166 H 940 V 391 H 115" fill="none" stroke="var(--untrusted)" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <path d="M 922 315 H 940" fill="none" stroke="var(--untrusted)" stroke-width="1.8" stroke-dasharray="6 5"/>
+
+  <rect x="38" y="158" width="154" height="120" rx="15" fill="var(--surface)" stroke="var(--untrusted)" stroke-width="2"/>
+  <text x="115" y="194" text-anchor="middle" font-size="14" class="mono" fill="var(--untrusted)">MODEL</text>
+  <text x="115" y="223" text-anchor="middle" font-size="13">Proposed tool</text>
+  <text x="115" y="244" text-anchor="middle" font-size="13">tool name + args</text>
+  <text x="115" y="265" text-anchor="middle" font-size="11" fill="var(--untrusted)">untrusted request</text>
+
+  <path d="M 192 218 H 249" fill="none" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="220" y="204" text-anchor="middle" font-size="11" fill="var(--muted)">proposal</text>
+
+  <rect x="252" y="92" width="470" height="272" rx="18" fill="var(--host)" stroke="var(--host-border)" stroke-width="1.8"/>
+  <text x="274" y="121" font-size="12" class="mono" fill="var(--accent)">APPLICATION HOST · ENFORCEMENT BOUNDARY</text>
+
+  <rect x="270" y="155" width="126" height="101" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="333" y="181" text-anchor="middle" font-size="12" class="mono" fill="var(--accent)">1 · SELECT</text>
+  <text x="333" y="207" text-anchor="middle" font-size="11" fill="var(--muted)">Server allowlist</text>
+  <text x="333" y="227" text-anchor="middle" font-size="11" fill="var(--muted)">Authorize caller</text>
+
+  <path d="M 396 205 H 413" fill="none" stroke="var(--line)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="416" y="155" width="126" height="101" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="479" y="181" text-anchor="middle" font-size="12" class="mono" fill="var(--accent)">2 · VALIDATE</text>
+  <text x="479" y="207" text-anchor="middle" font-size="11" fill="var(--muted)">Argument types</text>
+  <text x="479" y="227" text-anchor="middle" font-size="11" fill="var(--muted)">Resource scope</text>
+
+  <path d="M 542 205 H 559" fill="none" stroke="var(--line)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="562" y="155" width="142" height="101" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="633" y="181" text-anchor="middle" font-size="12" class="mono" fill="var(--accent)">3 · CLASSIFY</text>
+  <text x="633" y="207" text-anchor="middle" font-size="11" fill="var(--muted)">Read or write</text>
+  <text x="633" y="227" text-anchor="middle" font-size="11" fill="var(--muted)">Apply risk policy</text>
+
+  <path d="M 704 185 H 744 V 165 H 767" fill="none" stroke="var(--green)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="739" y="148" text-anchor="middle" font-size="10" fill="var(--green)">read</text>
+  <rect x="772" y="128" width="150" height="76" rx="13" fill="var(--surface)" stroke="var(--green)" stroke-width="1.7"/>
+  <text x="847" y="158" text-anchor="middle" font-size="12" class="mono" fill="var(--green)">READ-ONLY</text>
+  <text x="847" y="180" text-anchor="middle" font-size="11" fill="var(--muted)">Scoped tool</text>
+
+  <path d="M 633 256 V 284" fill="none" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="555" y="288" width="150" height="54" rx="12" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.7"/>
+  <text x="630" y="311" text-anchor="middle" font-size="11" class="mono" fill="var(--amber)">APPROVAL</text>
+  <text x="630" y="330" text-anchor="middle" font-size="10" fill="var(--muted)">Authorized reviewer</text>
+  <path d="M 705 315 H 767" fill="none" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="737" y="302" text-anchor="middle" font-size="10" fill="var(--amber)">approved</text>
+  <rect x="772" y="276" width="150" height="76" rx="13" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.7"/>
+  <text x="847" y="306" text-anchor="middle" font-size="12" class="mono" fill="var(--amber)">WRITE TOOL</text>
+  <text x="847" y="328" text-anchor="middle" font-size="11" fill="var(--muted)">Narrow permission</text>
+
+  <text x="480" y="430" text-anchor="middle" font-size="12" fill="var(--untrusted)">Tool results return to the model as untrusted data.</text>
+</svg>
