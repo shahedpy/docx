@@ -190,6 +190,31 @@ Track percentiles such as p95 and p99 rather than relying only on the mean.
 State whether the target covers successful requests, all requests, or a specific
 operation.
 
+.. _video-service-design-worked-example:
+
+From requirements to a video service design
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Suppose a small learning platform needs recorded lessons. Start with the two
+core actions, upload a lesson and play it, and give each action a measurable
+target. One possible playback target is a p95 time to first frame under two
+seconds on a defined device and network profile. An upload can complete before
+processing finishes if the author can see a processing status.
+
+At an illustrative load of 500 concurrent viewers and an average delivered
+bitrate of 3 megabits per second, the playback path needs roughly 1.5 gigabits
+per second before protocol overhead. If a CDN serves 95% of media bytes from
+cache, roughly 75 megabits per second must come from the origin under that
+assumption. Cold starts, new releases, and traffic spread across regions can
+reduce the hit rate. Measure the origin independently.
+
+At the system level, store original video in object storage, enqueue
+transcoding, and serve finished renditions through the CDN. At the component
+level, define the transitions from uploaded to processing to ready or failed.
+Give each transcoding job a stable identity so that retries do not publish
+duplicate renditions. A small deployment can start with one worker pool and
+split it when queue wait breaches the processing target.
+
 .. _system-design-capacity-planning:
 
 Capacity Planning and Performance Optimization
