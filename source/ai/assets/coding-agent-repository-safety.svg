@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Coding agent repository safety boundaries</title>
+  <desc id="desc">A scoped repository workspace excludes secrets and out-of-scope paths. Code changes produce a diff and isolated test evidence for human review. Fork pull request code enters restricted CI, while privileged workflows do not execute it.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.4" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="var(--diagram-line, #64748b)"/>
+    </marker>
+    <style>
+      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .canvas { fill: var(--diagram-bg, #f8fafc); stroke: var(--diagram-border, #cbd5e1); }
+      .panel { fill: var(--diagram-surface, #ffffff); stroke: var(--diagram-border, #cbd5e1); }
+      .workspace { fill: var(--diagram-blue-bg, #eff6ff); stroke: var(--diagram-blue, #2563eb); }
+      .evidence { fill: var(--diagram-teal-bg, #f0fdfa); stroke: var(--diagram-teal, #0f766e); }
+      .integration { fill: var(--diagram-purple-bg, #f5f3ff); stroke: var(--diagram-purple, #6d28d9); }
+      .blocked { fill: var(--diagram-red-bg, #fff1f2); stroke: var(--diagram-red, #be123c); }
+      .ink { fill: var(--diagram-text, #172033); }
+      .muted { fill: var(--diagram-text-muted, #526176); }
+      .blue { fill: var(--diagram-blue-label, #1d4ed8); }
+      .teal { fill: var(--diagram-teal-label, #0f766e); }
+      .purple { fill: var(--diagram-purple-label, #6d28d9); }
+      .red { fill: var(--diagram-red-label, #be123c); }
+      .rule { stroke: var(--diagram-border, #cbd5e1); }
+      .connector { fill: none; stroke: var(--diagram-line, #64748b); stroke-width: 2; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 5 4; }
+      @media (prefers-color-scheme: dark) {
+        .canvas { fill: #0b1120; stroke: #334155; }
+        .panel { fill: #172033; stroke: #475569; }
+        .workspace { fill: #14243d; stroke: #60a5fa; }
+        .evidence { fill: #123a34; stroke: #34d399; }
+        .integration { fill: #292342; stroke: #a78bfa; }
+        .blocked { fill: #3d2028; stroke: #fb7185; }
+        .ink { fill: #f8fafc; }
+        .muted { fill: #cbd5e1; }
+        .blue { fill: #93c5fd; }
+        .teal { fill: #6ee7b7; }
+        .purple { fill: #c4b5fd; }
+        .red { fill: #fda4af; }
+        .rule { stroke: #475569; }
+      }
+    </style>
+  </defs>
+
+  <rect class="canvas" x="1" y="1" width="958" height="418" rx="16"/>
+  <text class="ink" x="30" y="35" font-size="19" font-weight="800">Coding agent repository safety</text>
+  <text class="muted" x="30" y="59" font-size="12">Bound the workspace, check independent evidence, then approve integration.</text>
+
+  <g aria-label="Scoped repository workspace">
+    <rect class="panel" x="24" y="82" width="292" height="222" rx="13"/>
+    <text class="blue" x="42" y="108" font-size="12" font-weight="800" letter-spacing=".5">1  SCOPE ACCESS</text>
+    <rect class="workspace dash" x="38" y="120" width="264" height="170" rx="10" stroke-width="1.5"/>
+    <text class="blue" x="52" y="143" font-size="10" font-weight="800">AGENT WORKSPACE</text>
+    <text class="ink" x="52" y="169" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">src/auth/**</text>
+    <text class="muted" x="52" y="184" font-size="10">approved source path</text>
+    <text class="ink" x="52" y="210" font-size="12" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">tests/auth/**</text>
+    <text class="muted" x="52" y="225" font-size="10">approved test path</text>
+    <line class="rule" x1="52" y1="238" x2="181" y2="238"/>
+    <text class="muted" x="52" y="257" font-size="9.5">Other paths: ask first.</text>
+    <rect class="blocked" x="196" y="137" width="92" height="145" rx="8" stroke-width="1.2"/>
+    <path d="M224 169 v-6 a18 18 0 0 1 36 0 v6 M221 169 h42 v31 h-42 Z" fill="none" stroke="var(--diagram-red-label, #be123c)" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="242" cy="183" r="3" fill="var(--diagram-red-label, #be123c)"/>
+    <text class="red" x="242" y="220" text-anchor="middle" font-size="10" font-weight="800">SECRETS</text>
+    <text class="muted" x="242" y="237" text-anchor="middle" font-size="9">.env</text>
+    <text class="muted" x="242" y="251" text-anchor="middle" font-size="9">private keys</text>
+    <text class="red" x="242" y="269" text-anchor="middle" font-size="9" font-weight="750">EXCLUDED</text>
+  </g>
+
+  <path class="connector" d="M320 193 H337"/>
+
+  <g aria-label="Diff and test evidence">
+    <rect class="panel" x="343" y="82" width="280" height="222" rx="13"/>
+    <text class="teal" x="361" y="108" font-size="12" font-weight="800" letter-spacing=".4">2  VERIFY THE CHANGE</text>
+    <rect class="evidence" x="357" y="122" width="126" height="168" rx="9"/>
+    <text class="teal" x="370" y="145" font-size="10" font-weight="800">READ THE DIFF</text>
+    <line class="rule" x1="370" y1="155" x2="470" y2="155"/>
+    <text class="teal" x="370" y="178" font-size="10" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">+ auth check</text>
+    <text class="teal" x="370" y="199" font-size="10" font-family="ui-monospace, SFMono-Regular, Consolas, monospace">+ test case</text>
+    <text class="muted" x="370" y="228" font-size="9.5">Paths match the task.</text>
+    <text class="muted" x="370" y="246" font-size="9.5"><tspan x="370" dy="0">Review every</tspan><tspan x="370" dy="12">changed file.</tspan></text>
+    <rect class="panel" x="494" y="122" width="115" height="168" rx="9"/>
+    <text class="teal" x="507" y="145" font-size="10" font-weight="800">RUN CHECKS</text>
+    <line class="rule" x1="507" y1="155" x2="596" y2="155"/>
+    <text class="ink" x="507" y="180" font-size="10">format   <tspan class="teal" font-weight="800">✓</tspan></text>
+    <text class="ink" x="507" y="202" font-size="10">tests    <tspan class="teal" font-weight="800">✓</tspan></text>
+    <text class="ink" x="507" y="224" font-size="10">build    <tspan class="teal" font-weight="800">✓</tspan></text>
+    <text class="muted" x="507" y="247" font-size="9">Isolated run</text>
+    <text class="muted" x="507" y="260" font-size="9">no production data</text>
+    <text class="muted" x="507" y="277" font-size="9">Record results</text>
+  </g>
+
+  <path class="connector" d="M627 193 H644"/>
+
+  <g aria-label="Restricted CI and human integration gate">
+    <rect class="panel" x="650" y="82" width="286" height="222" rx="13"/>
+    <text class="purple" x="668" y="108" font-size="12" font-weight="800" letter-spacing=".3">3  REVIEW INTEGRATION</text>
+    <g aria-label="Fork pull request enters restricted CI">
+      <circle cx="685" cy="151" r="9" fill="var(--diagram-purple-label, #6d28d9)"/>
+      <circle cx="685" cy="184" r="9" fill="var(--diagram-purple-label, #6d28d9)"/>
+      <circle cx="723" cy="168" r="9" fill="var(--diagram-teal-label, #0f766e)"/>
+      <path d="M685 160 V175 M694 151 C712 151 704 168 714 168 M694 184 C712 184 704 168 714 168" fill="none" stroke="var(--diagram-line, #64748b)" stroke-width="2"/>
+      <text class="muted" x="685" y="211" text-anchor="middle" font-size="9">fork PR</text>
+    </g>
+    <path class="connector" d="M735 168 H749"/>
+    <rect class="evidence" x="755" y="130" width="89" height="77" rx="9"/>
+    <text class="teal" x="800" y="152" text-anchor="middle" font-size="9.5" font-weight="800">RESTRICTED CI</text>
+    <text class="muted" x="800" y="170" text-anchor="middle" font-size="9">read-only token</text>
+    <text class="muted" x="800" y="187" text-anchor="middle" font-size="9">no secrets</text>
+    <path class="connector" d="M846 168 H858"/>
+    <g aria-label="Human review before merge">
+      <circle cx="880" cy="151" r="12" fill="none" stroke="var(--diagram-purple-label, #6d28d9)" stroke-width="2.5"/>
+      <path d="M860 191 C862 169 898 169 900 191" fill="none" stroke="var(--diagram-purple-label, #6d28d9)" stroke-width="2.5"/>
+      <text class="purple" x="880" y="211" text-anchor="middle" font-size="8.5" font-weight="750">HUMAN REVIEW</text>
+    </g>
+    <rect class="blocked" x="666" y="225" width="254" height="63" rx="9" stroke-width="1.2"/>
+    <path d="M682 249 v-4 a10 10 0 0 1 20 0 v4 M680 249 h24 v19 h-24 Z" fill="none" stroke="var(--diagram-red-label, #be123c)" stroke-width="2" stroke-linejoin="round"/>
+    <text class="red" x="716" y="246" font-size="10" font-weight="800">PRIVILEGED WORKFLOW</text>
+    <text class="ink" x="716" y="262" font-size="9.5">Do not execute fork code.</text>
+    <text class="muted" x="716" y="278" font-size="9">pull_request_target: metadata only.</text>
+  </g>
+
+  <text class="muted" x="30" y="332" font-size="10" font-weight="750" letter-spacing=".5">CHANGE SEQUENCE</text>
+  <line x1="78" y1="363" x2="871" y2="363" stroke="var(--diagram-border, #cbd5e1)" stroke-width="2"/>
+  <g aria-label="Scope, audit, design, develop, verify, review and document, then synchronize">
+    <g transform="translate(82 363)"><circle r="12" fill="var(--diagram-blue-label, #2563eb)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">1</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="10" font-weight="700">Scope</text></g>
+    <g transform="translate(207 363)"><circle r="12" fill="var(--diagram-blue-label, #2563eb)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">2</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="10" font-weight="700">Audit</text></g>
+    <g transform="translate(332 363)"><circle r="12" fill="var(--diagram-teal-label, #0f766e)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">3</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="10" font-weight="700">Design</text></g>
+    <g transform="translate(457 363)"><circle r="12" fill="var(--diagram-teal-label, #0f766e)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">4</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="10" font-weight="700">Develop</text></g>
+    <g transform="translate(582 363)"><circle r="12" fill="var(--diagram-teal-label, #0f766e)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">5</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="10" font-weight="700">Check + test</text></g>
+    <g transform="translate(707 363)"><circle r="12" fill="var(--diagram-purple-label, #6d28d9)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">6</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="9.5" font-weight="700">Review + document</text></g>
+    <g transform="translate(832 363)"><circle r="12" fill="var(--diagram-purple-label, #6d28d9)"/><text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800">7</text><text class="ink" x="0" y="30" text-anchor="middle" font-size="10" font-weight="700">Sync</text></g>
+  </g>
+  <text class="muted" x="480" y="408" text-anchor="middle" font-size="9.5">If a check fails, diagnose the cause, revise the smallest change, and verify again.</text>
+</svg>

@@ -660,6 +660,10 @@ generation alone:
 * **Diff inspection and scoping:** Keep changes minimal, preserve existing
   conventions, and require human review or CI checks before merging.
 
+For repository boundaries, secret handling, diff review, and pull request CI
+controls, see :doc:`Coding Agent Workflows and Repository Safety
+<coding_agent_workflows>`.
+
 .. _ai-computer-use:
 
 Computer use agents

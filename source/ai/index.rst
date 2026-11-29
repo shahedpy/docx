@@ -98,7 +98,9 @@ Follow this structured sequence to build hands-on mastery:
 12. **Autonomous AI Agents:**
     Build systems that reason and execute actions in :doc:`AI Agents <agents>`:
     perception-reasoning-action loops, the ReAct pattern, short-term and episodic memory,
-    and human-in-the-loop safety controls.
+    and human-in-the-loop safety controls. For repository-specific boundaries,
+    code review, and CI security, see :doc:`Coding Agent Workflows and Repository
+    Safety <coding_agent_workflows>`.
 
 13. **Agent Orchestration and Multi-Agent Workflows:**
     Coordinate teams of specialized agents in :doc:`Agent Orchestration <agent_orchestration>`:
@@ -220,6 +222,7 @@ de-identified tickets with a short description and a reviewed queue label.
    cache_augmented_generation
    evaluation_and_observability
    agents
+   coding_agent_workflows
    agent_orchestration
    framework_selection
    agent_protocols/index
