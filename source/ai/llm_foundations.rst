@@ -9,7 +9,8 @@ This guide provides a comprehensive, production-grounded reference for
 Generative AI engineering, foundation model architecture, and LLM
 systems design. It progresses from foundational mental models (the 13 core LLM
 architectural principles) through the autoregressive inference pipeline to senior architectural
-deep dives across enterprise scaling, evaluation, and security.
+deep dives across enterprise scaling, evaluation, and security. To see the
+mechanics in sequence, start with the :ref:`worked prompt walkthrough <llm-prompt-walkthrough>`.
 
 .. figure:: assets/genai-architecture-core-pillars.svg
    :alt: Generative AI systems architecture covering six core pillars: LLM Fundamentals, RAG Architecture, Autonomous Agents, Model Evaluation, Fine-Tuning and Alignment, and Production Deployment.
@@ -239,11 +240,12 @@ Generating a completion involves five discrete pipeline stages:
 1. **Tokenize:** The raw text prompt is partitioned into subword tokens by the tokenizer.
 2. **Turn Tokens into IDs:** Subwords are looked up in the vocabulary table and mapped to integer IDs.
 3. **Embed:** Token IDs index a weight matrix to yield continuous dense embedding vectors :math:`e_i`,
-   augmented with Rotary Positional Embeddings (RoPE) to encode token ordering.
-4. **Transform Layers:** The vectors pass through 32 to 128 stacked transformer layers. Each layer
-   performs Multi-Head Self-Attention (or Grouped-Query Attention) and Feed-Forward Network (FFN)
-   projections, computing cross-token contextual relevance.
-5. **Predict Next Token (Autoregressive Loop):** The final layer projects hidden states through an
+   one row per input token. The model encodes ordering with its positional method,
+   such as rotary position embeddings (RoPE) applied to queries and keys in attention.
+4. **Transform Layers:** The vectors pass through a model-specific stack of layers.
+   Causal self-attention mixes information across permitted positions. Feed-forward
+   sublayers update each position independently.
+5. **Predict Next Token (Autoregressive Loop):** The output head projects the final hidden state through an
    unembedding matrix to produce raw vocabulary logits :math:`z \in \mathbb{R}^{|V|}`. Softmax converts
    logits into a probability distribution over all possible next tokens:
 
@@ -257,12 +259,154 @@ Generating a completion involves five discrete pipeline stages:
 
 Decoding Dynamics: Temperature is a Setting, Not a Stage
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-- **Greedy Decoding (:math:`T \to 0`):** Always chooses the token with the absolute highest logit
-  (:math:`\arg\max`). Sharp, peaky probability distribution. Highly deterministic; ideal for code,
-  SQL generation, mathematical logic, and structured JSON.
-- **Higher Temperature (:math:`T > 0.7`):** Divides logits by :math:`T`, flattening the distribution
-  curve. Gives lower-probability tokens a higher chance of selection, increasing lexical variety and
-  exploratory output, but elevating the probability of fluent hallucination.
+- **Greedy decoding:** Chooses the highest scoring eligible token. Some APIs expose
+  this as temperature zero. Use the API's greedy mode or preset rather than dividing by zero.
+- **Temperature during sampling:** For :math:`T > 0`, divide logits by :math:`T`
+  before softmax. A smaller temperature sharpens the distribution. A larger one
+  flattens it and gives lower-scoring candidates more probability. See
+  :ref:`ai-temperature-and-sampling` for the interaction with top-p and top-k.
+
+.. _llm-prompt-walkthrough:
+
+Worked Example: From Prompt to Next Token
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Follow the prompt ``The kettle began to`` through a dense, decoder-only
+transformer. The pieces, IDs, vector coordinates, and logits below are made-up
+values for a small example. A real tokenizer, chat template, and model determine
+what actually enters the network.
+
+**1. From text to token vectors.** Suppose the tokenizer produces ``"The"``,
+``" kettle"``, ``" began"``, and ``" to"``, with IDs ``[11, 47, 28, 9]``.
+A token can contain a whole word, a word fragment, punctuation, whitespace,
+or bytes, depending on the tokenizer. ID ``47`` selects a learned row from the
+input embedding table. Its numeric value carries no distance or meaning on its
+own. Each row has the model's hidden width. The four rows form a sequence of
+four vectors, and later layers make each vector depend on its context.
+
+.. figure:: assets/llm-prompt-embedding-lookup.svg
+   :name: llm-prompt-embedding-lookup
+   :alt: A toy tokenizer assigns four IDs to the kettle prompt. ID 47 selects the embedding row for the token with a leading space before kettle.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Token IDs are addresses in the learned input embedding table.
+
+Position lets the model distinguish different orders of the same tokens.
+Some models add position vectors to input embeddings. Models that use RoPE
+instead rotate query and key coordinates inside attention. The embedding
+lookup itself is still the same wherever a particular ID occurs.
+
+**2. Through the transformer blocks.** At the final prompt position (``" to"``),
+each attention head compares that position's **query** with **keys** at permitted
+positions. For full causal attention those are the current and earlier positions.
+The head scales and masks the scores, applies softmax, then combines the
+corresponding **value** vectors using those weights. The weights describe that
+head's mixture for a single layer and position. A large weight alone does not
+explain the final prediction. See :ref:`genai-pillar-llm-fundamentals` for the
+attention equations.
+
+A feed-forward network (FFN) transforms each position's vector independently
+using the same sublayer weights at every position. A typical dense FFN expands
+the vector, applies a nonlinearity (sometimes with a gate), and projects back to
+the hidden width. Attention has already mixed context into the vector the FFN
+receives. In the pre-normalization block shown below, both sublayers add an
+update to their input through a residual connection. The identity path helps
+gradients propagate during training, although an update can still change or
+cancel earlier features. The block pattern repeats with its own weights at each
+layer in a typical transformer. Layer count, width, and learned behavior vary by
+model. There is no universal assignment of grammar or meaning to specific layers.
+
+.. figure:: assets/llm-prompt-residual-block.svg
+   :name: llm-prompt-residual-block
+   :alt: A pre-normalization transformer block adds a causal attention update and then a per-position feed-forward update to the residual stream.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Attention mixes positions. The feed-forward network changes each position's features.
+
+**3. Score the vocabulary and pick one ID.** The output head projects the final
+hidden vector at ``" to"`` to one raw logit per vocabulary ID. A logit can be
+negative. Softmax normalizes the scores across eligible tokens. For this
+calculation, restrict them to three continuations. Logits :math:`\ln 4`,
+:math:`\ln 2`, and
+:math:`0` give probabilities :math:`4/7`, :math:`2/7`, and :math:`1/7` at
+:math:`T=1`. With top-p set to 0.8, the first two candidates reach the threshold
+(:math:`6/7`). After renormalization, the sampler draws with probabilities
+:math:`2/3` and :math:`1/3` respectively. Greedy decoding instead chooses the
+highest scoring valid token. In the same toy example, lowering temperature
+from 1 to 0.5 raises the top probability from 4/7 to 16/21 before filtering.
+For decoding controls and their limits, see
+:ref:`ai-temperature-and-sampling`.
+
+.. figure:: assets/llm-prompt-sampling.svg
+   :name: llm-prompt-sampling
+   :alt: Three toy logits become probabilities of four sevenths for whistle, two sevenths for boil, and one seventh for hiss. With top-p 0.8 only whistle and boil remain, with sampling probabilities of two thirds and one third.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Top-p sampling keeps the smallest leading group that reaches the probability threshold, then renormalizes the group.
+
+**4. Append and repeat.** Suppose the selected ID decodes to ``" whistle"``.
+The next prediction is conditioned on ``The kettle began to whistle``. The
+server appends the ID directly to the sequence. It can decode and stream text
+as tokens arrive without tokenizing the full prefix again. The loop ends when
+it encounters an end token, another configured stop condition, or an output
+limit. One generation step selects one token in ordinary decoding. A word may
+span several tokens, and runtimes can use optimizations such as speculative decoding.
+
+.. figure:: assets/llm-prompt-prefill-decode.svg
+   :name: llm-prompt-prefill-decode
+   :alt: Prefill processes four prompt IDs and emits the first token. Each later decode step reads earlier key and value pairs and adds one new pair for the token it consumes.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Prefill gives the first prediction. Later steps reuse earlier projections.
+   Hover over or focus the diagram to trace the output-to-input arrows.
+
+During **prefill**, the runtime can process prompt positions in parallel within
+a layer under the causal mask. It stores their per-layer keys and values and
+uses the last prompt position to score the first continuation. In ordinary
+**decode**, the most recently emitted ID goes through the model to score the
+next ID. The cache grows when that token is processed. Each full-attention
+decode step still reads prior keys and values, and its attention work grows
+with the retained prefix. See :ref:`concept-kv-cache` for the memory trade-off.
+
+.. list-table:: What the inference loop explains in practice
+   :name: llm-inference-practical-effects
+   :header-rows: 1
+   :widths: 31 69
+
+   * - What you observe
+     - What to measure or check
+   * - API usage is reported in tokens
+     - Inspect input and output token counts for the actual model and chat
+       template. Billing rules vary by provider.
+   * - The same prompt may vary
+     - Sampling can choose different continuations. Greedy decoding reduces this
+       source of variation. Backend or model changes can still affect results.
+   * - Long prompts or replies take longer
+     - Separate time to first token from time between output tokens. Queueing
+       and prompt processing affect the former. Longer replies take more decode steps.
+   * - Confident text can be wrong
+     - A likely continuation is not factual verification. Check claims against
+       evidence, and use retrieval or tools when the application needs them.
+   * - Early turns can disappear
+     - The model only sees what the application keeps or retrieves within its
+       context budget. See :ref:`ai-context-window`.
+   * - A chat can remember a detail
+     - Ordinary inference reads the trained weights without updating them.
+       In-context examples and app-managed history can change the next request.
+       Fine-tuning updates parameters in a separate process.
+
+For primary references, see the original `Transformer paper
+<https://arxiv.org/abs/1706.03762>`__ and the Transformers documentation on
+`generation settings <https://huggingface.co/docs/transformers/main_classes/text_generation>`__
+and `KV cache strategies <https://huggingface.co/docs/transformers/kv_cache>`__.
 
 ---
 
@@ -605,11 +749,11 @@ Core Architectural Mechanics
 
       \text{Attention}(Q, K, V) = \text{softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
 
-   During autoregressive generation, generating each new token only requires computing
-   the Query for the new token, but requires Keys and Values for **all previous tokens**.
-   The **KV Cache** stores previous :math:`K` and :math:`V` projection matrices in GPU VRAM,
-   turning an :math:`O(N^2)` decoding step into an :math:`O(1)` memory-bound matrix-vector
-   product.
+   With a **KV cache**, a decode step computes :math:`Q`, :math:`K`, and :math:`V`
+   for the newly processed token. The step reuses the keys and values of the
+   retained prefix. For full attention and fixed head width, the attention
+   work per layer is linear in the retained length :math:`N`. Recomputing
+   attention for the entire prefix instead costs quadratic work per layer.
 
    KV cache memory consumption per sequence is calculated as:
 

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 481" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Prefill and cached decoding</title>
+  <desc id="desc">Prefill computes four prompt key/value pairs and emits whistle. The first decode step processes whistle, reads four earlier pairs, adds the fifth pair and emits a period. The second decode step adds the sixth pair for the period and emits EOS. Connectors show how an output becomes input to the next decode step.</desc>
+  <defs>
+    <style>text { font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+      text[font-family] { font-family:ui-monospace,Menlo,Consolas,monospace; }
+      :root { --paper:#f7faff;--panel:#ffffff;--ink:#142034;--muted:#42546c;--line:#b8c8dc;--blue:#1d55a6;--blue-tint:#e8f2ff;--green:#137153;--green-tint:#e5f7ef;--purple:#6c3a98;--purple-tint:#f3ebfb;--red:#8e5360;--red-tint:#f6e9ec; }
+      @media (prefers-color-scheme: dark) { :root { --paper:#111a2c;--panel:#1a283e;--ink:#f1f6ff;--muted:#c2cfe2;--line:#52647e;--blue:#96c7ff;--blue-tint:#203b5c;--green:#78dbb0;--green-tint:#1b3d38;--purple:#dab3ff;--purple-tint:#3c2b57;--red:#edafb9;--red-tint:#422e40; } }
+      :root[data-theme="dark"] { --paper:#111a2c;--panel:#1a283e;--ink:#f1f6ff;--muted:#c2cfe2;--line:#52647e;--blue:#96c7ff;--blue-tint:#203b5c;--green:#78dbb0;--green-tint:#1b3d38;--purple:#dab3ff;--purple-tint:#3c2b57;--red:#edafb9;--red-tint:#422e40; }
+      :root[data-theme="light"] { --paper:#f7faff;--panel:#ffffff;--ink:#142034;--muted:#42546c;--line:#b8c8dc;--blue:#1d55a6;--blue-tint:#e8f2ff;--green:#137153;--green-tint:#e5f7ef;--purple:#6c3a98;--purple-tint:#f3ebfb;--red:#8e5360;--red-tint:#f6e9ec; }
+      .flow { opacity:0; stroke-dasharray:8 18; }
+      svg:hover .flow, a:focus-visible svg .flow { animation:travel 2.4s linear 1; }
+      svg:hover .flow.second, a:focus-visible svg .flow.second { animation-delay:2.4s; }
+      @keyframes travel { from {stroke-dashoffset:26; opacity:.9} to {stroke-dashoffset:0; opacity:.55} }
+      @media (prefers-reduced-motion: reduce) { .flow {display:none; animation:none !important;} }</style>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--muted)"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--green)"/></marker>
+  </defs>
+  <rect x="1" y="1" width="758" height="479" rx="17" fill="var(--paper)" stroke="var(--line)"/>
+  <text x="30" y="49" font-size="31" font-weight="800" text-anchor="start" fill="var(--ink)" data-safe-width="700">Prefill and cached decoding</text>
+  <text x="30" y="90" font-size="19" font-weight="650" text-anchor="start" fill="var(--muted)" data-safe-width="160">Model work</text>
+  <text x="242" y="90" font-size="19" font-weight="650" text-anchor="start" fill="var(--muted)" data-safe-width="310">Keys and values in each layer</text>
+  <text x="564" y="90" font-size="19" font-weight="650" text-anchor="start" fill="var(--muted)" data-safe-width="164">Emitted token</text>
+  <rect x="30" y="114" width="178" height="68" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="44" y="140" font-size="21" font-weight="650" text-anchor="start" fill="var(--ink)" data-safe-width="148">Prefill</text>
+  <text x="44" y="167" font-size="16" font-weight="650" text-anchor="start" fill="var(--muted)" data-safe-width="148">4 prompt IDs</text>
+  <path d="M208 148H242" fill="none" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M419 148H556" fill="none" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="556" y="126" width="174" height="44" rx="9" fill="var(--purple-tint)" stroke="var(--purple)"/>
+  <text x="643" y="154" font-size="20" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="146" font-family="ui-monospace, Menlo, Consolas, monospace">␠whistle</text>
+  <rect x="242" y="126" width="39" height="44" rx="7" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="261.5" y="155" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">1</text>
+  <rect x="288" y="126" width="39" height="44" rx="7" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="307.5" y="155" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">2</text>
+  <rect x="334" y="126" width="39" height="44" rx="7" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="353.5" y="155" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">3</text>
+  <rect x="380" y="126" width="39" height="44" rx="7" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="399.5" y="155" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">4</text>
+  <rect x="30" y="197" width="178" height="68" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="44" y="223" font-size="21" font-weight="650" text-anchor="start" fill="var(--ink)" data-safe-width="148">Decode 1</text>
+  <text x="44" y="250" font-size="16" font-weight="650" text-anchor="start" fill="var(--muted)" data-safe-width="148">Feed ␠whistle</text>
+  <path d="M208 231H242" fill="none" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M465 231H556" fill="none" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="556" y="209" width="174" height="44" rx="9" fill="var(--purple-tint)" stroke="var(--purple)"/>
+  <text x="643" y="237" font-size="20" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="146" font-family="ui-monospace, Menlo, Consolas, monospace">.</text>
+  <rect x="242" y="209" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="261.5" y="238" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">1</text>
+  <rect x="288" y="209" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="307.5" y="238" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">2</text>
+  <rect x="334" y="209" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="353.5" y="238" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">3</text>
+  <rect x="380" y="209" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="399.5" y="238" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">4</text>
+  <rect x="426" y="209" width="39" height="44" rx="7" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="445.5" y="238" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">5</text>
+  <rect x="30" y="280" width="178" height="68" rx="12" fill="var(--panel)" stroke="var(--line)"/>
+  <text x="44" y="306" font-size="21" font-weight="650" text-anchor="start" fill="var(--ink)" data-safe-width="148">Decode 2</text>
+  <text x="44" y="333" font-size="16" font-weight="650" text-anchor="start" fill="var(--muted)" data-safe-width="148">Feed .</text>
+  <path d="M208 314H242" fill="none" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M511 314H556" fill="none" stroke="var(--muted)" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="556" y="292" width="174" height="44" rx="9" fill="var(--purple-tint)" stroke="var(--purple)"/>
+  <text x="643" y="320" font-size="20" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="146" font-family="ui-monospace, Menlo, Consolas, monospace">EOS</text>
+  <rect x="242" y="292" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="261.5" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">1</text>
+  <rect x="288" y="292" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="307.5" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">2</text>
+  <rect x="334" y="292" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="353.5" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">3</text>
+  <rect x="380" y="292" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="399.5" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">4</text>
+  <rect x="426" y="292" width="39" height="44" rx="7" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="445.5" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">5</text>
+  <rect x="472" y="292" width="39" height="44" rx="7" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="491.5" y="321" font-size="18" font-weight="650" text-anchor="middle" fill="var(--ink)" data-safe-width="19">6</text>
+  <path d="M730 148H744V190H15V231H30" fill="none" stroke="var(--green)" stroke-width="2.5" marker-end="url(#arrow-green)"/><path aria-hidden="true" class="flow first" d="M730 148H744V190H15V231H30" fill="none" stroke="var(--green)" stroke-width="4"/>
+  <path d="M730 231H744V273H15V314H30" fill="none" stroke="var(--green)" stroke-width="2.5" marker-end="url(#arrow-green)"/><path aria-hidden="true" class="flow second" d="M730 231H744V273H15V314H30" fill="none" stroke="var(--green)" stroke-width="4"/>
+  <rect x="30" y="374" width="24" height="19" rx="4" fill="var(--blue-tint)" stroke="var(--blue)"/>
+  <text x="65" y="390" font-size="19" font-weight="650" text-anchor="start" fill="var(--ink)" data-safe-width="212">Reused projections</text>
+  <rect x="300" y="374" width="24" height="19" rx="4" fill="var(--green-tint)" stroke="var(--green)"/>
+  <text x="335" y="390" font-size="19" font-weight="650" text-anchor="start" fill="var(--ink)" data-safe-width="221">New projections</text>
+  <path d="M30 422L730 422" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <text x="30" y="455" font-size="19" font-weight="550" text-anchor="start" fill="var(--muted)" data-safe-width="700">The cache saves projections. Attention still reads the retained prefix.</text>
+</svg>

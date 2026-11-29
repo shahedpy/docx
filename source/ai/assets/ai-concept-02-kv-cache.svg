@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="kv-title kv-desc" preserveAspectRatio="xMidYMid meet">
   <title id="kv-title">KV Cache: Autoregressive State Reuse</title>
-  <desc id="kv-desc">Comparison of LLM token generation with and without KV cache, showing how caching prior Key and Value states cuts redundant work from 15 to 5 units.</desc>
+  <desc id="kv-desc">Comparison of LLM token generation with and without KV cache, showing 15 processed token positions without caching and five newly processed positions when prior keys and values are cached.</desc>
   <defs>
     <style>
       :root {
@@ -180,7 +180,7 @@
         <g transform="translate(530, 2)">
           <rect width="280" height="34" rx="6" fill="var(--accent-rose-surface)" stroke="var(--accent-rose-border)" stroke-width="1"/>
           <circle cx="18" cy="17" r="4" fill="var(--accent-rose)"/>
-          <text x="30" y="22" class="font-sans" font-size="12" font-weight="700" fill="var(--accent-rose)">Work: 15 Operations (1+2+3+4+5)</text>
+          <text x="30" y="22" class="font-sans" font-size="12" font-weight="700" fill="var(--accent-rose)">15 processed positions (1+2+3+4+5)</text>
         </g>
       </g>
     </g>
@@ -227,14 +227,14 @@
         <g transform="translate(530, 2)" class="pulse-chip">
           <rect width="280" height="34" rx="6" fill="var(--accent-emerald-surface)" stroke="var(--accent-emerald-border)" stroke-width="1.5"/>
           <circle cx="18" cy="17" r="4" fill="var(--accent-emerald)"/>
-          <text x="30" y="22" class="font-sans" font-size="12" font-weight="800" fill="var(--accent-emerald)">Work: 5 Operations (3× Reduction)</text>
+          <text x="30" y="22" class="font-sans" font-size="12" font-weight="800" fill="var(--accent-emerald)">5 newly processed positions</text>
         </g>
       </g>
     </g>
 
     <!-- Comparison Conclusion Banner inside Card -->
     <text x="444" y="224" class="font-sans" font-size="11.5" font-weight="700" fill="var(--text-primary)" text-anchor="middle">
-      15 units of compute vs. 5 units — the latency gap widens quadratically with every generated word!
+      These counts describe token positions, not total compute or measured latency.
     </text>
   </g>
 
@@ -246,10 +246,10 @@
       <tspan fill="var(--text-secondary)">Autoregressive inference splits into Prefill and Token Decoding. Storing previous Key and Value</tspan>
     </text>
     <text x="20" y="37" class="font-sans" font-size="10.5" fill="var(--text-secondary)">
-      tensors in GPU VRAM eliminates redundant O(N²) quadratic compute, enabling high-speed text streaming.
+      tensors avoids reprocessing past positions. Full attention still reads the cached prefix.
     </text>
     <text x="20" y="53" class="font-mono" font-size="9.5" fill="var(--accent-blue)">
-      VRAM = 2 · 2 · n_layers · n_heads · d_head · seq_len | PagedAttention solves VRAM fragmentation.
+      Bytes = 2 · n_layers · n_kv_heads · d_head · seq_len · bytes_per_element (one sequence).
     </text>
   </g>
 </svg>

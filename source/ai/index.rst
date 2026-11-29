@@ -58,7 +58,8 @@ Follow this structured sequence to build hands-on mastery:
 5. **Generative AI and Language Model Foundations:**
    Learn token mechanics, context windows, embeddings, transformer inference,
    grounding, and production system architecture in
-   :doc:`Generative AI and LLM Foundations <llm_foundations>`.
+   :doc:`Generative AI and LLM Foundations <llm_foundations>`. Follow one prompt
+   through the stack in the :ref:`worked prompt walkthrough <llm-prompt-walkthrough>`.
 
 6. **Prompt Engineering and Structured Outputs:**
    Learn systematic instruction design in :doc:`Prompt Engineering <prompt_engineering>`:

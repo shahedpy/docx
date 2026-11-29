@@ -152,7 +152,8 @@ Concept and Mental Model
 When generating text, an autoregressive language model produces output one token at
 a time. Without caching, generating token :math:`N` would require recomputing the
 Key (:math:`K`) and Value (:math:`V`) projections for all previous :math:`N-1` tokens
-from scratch on every step, leading to an unacceptable :math:`O(N^2)` latency penalty.
+from scratch on every step. With full attention, recomputing attention across
+the entire prefix also does quadratic work per layer in the prefix length.
 
 The **KV Cache** stores the already computed Key and Value tensor representations of
 previous tokens in GPU high-bandwidth memory (VRAM). On subsequent generation steps,
@@ -167,12 +168,12 @@ tensors directly from the cache.
    page 1 of the textbook every time you write a new sentence.
 
 .. figure:: assets/ai-concept-02-kv-cache.svg
-   :alt: Comparison of LLM token generation with and without KV cache, showing work reduction from 15 to 5 operations.
+   :alt: Five example steps process 15 total positions without a KV cache or five new positions with a cache.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   KV caching transforms autoregressive token decoding from quadratic recomputation into constant-time steps.
+   KV caching reuses prior projections. A full-attention step still reads the retained prefix.
 
 Compute Comparison: With vs. Without Cache
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -181,10 +182,13 @@ Consider generating 5 tokens: *"The sky is so blue"*:
 
 * **Without KV Cache:**
   Step 1 (1 token) + Step 2 (2 tokens) + Step 3 (3 tokens) + Step 4 (4 tokens) + Step 5 (5 tokens)
-  = **15 units of compute**. For 2,048 tokens, this requires over 2 million matrix operations.
+  = **15 processed positions**.
 * **With KV Cache:**
   Tokens 1 through 4 are pre-computed and saved in memory. Step 5 only computes the single
-  new token *"blue"* and concatenates its :math:`K, V` vectors to the cache: **5 units of compute**.
+  new token *"blue"* and adds its :math:`K, V` vectors to the cache: **5 newly
+  processed positions** across the five steps. These counts describe token
+  positions processed, not FLOPs or wall-clock time. Attention still compares
+  the new query with the retained keys.
 
 VRAM Sizing and Memory Scaling
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -194,10 +198,11 @@ bottleneck. The memory footprint in bytes per active sequence is:
 
 .. math::
 
-   \text{Memory}_{\text{KV Cache}} = 2 \times 2 \times n_{\text{layers}} \times n_{\text{heads}} \times d_{\text{head}} \times N_{\text{seq}} \times \text{BytesPerElement}
+   \text{Memory}_{\text{KV Cache}} = 2 \times n_{\text{layers}} \times n_{\text{kv heads}} \times d_{\text{head}} \times N_{\text{seq}} \times \text{BytesPerElement}
 
-where the first 2 accounts for storing both Keys and Values, and the second 2 accounts
-for floating-point precision (e.g. 16-bit FP16).
+The factor of two covers keys and values. Each element takes two bytes in
+FP16 or BF16. Use the number of key/value heads when they differ from query
+heads. This counts tensor payload and excludes allocator overhead.
 
 .. list-table:: Architectural KV Cache Mitigations in Production Serving
    :header-rows: 1
