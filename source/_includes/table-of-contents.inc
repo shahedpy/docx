@@ -151,7 +151,9 @@ Browse by goal
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
-     Quality, test design, unit/integration and API testing, release evidence, user acceptance, and automation.
+     Quality, test design, unit/integration and API testing, release evidence,
+     :doc:`user acceptance testing <software_testing/user_acceptance_testing>`,
+     and automation.
    * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
      Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
    * :doc:`Understand internet protocols and networking <networking/index>`
@@ -161,9 +163,21 @@ Browse by goal
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
-     Analysis fundamentals, Excel, Python and pandas, visualization, :doc:`Machine Learning Fundamentals <data_analytics/machine_learning/fundamentals>`, :doc:`model families and ensemble learning <data_analytics/machine_learning/ensemble_learning>`, :doc:`collaborative filtering <data_analytics/machine_learning/collaborative_filtering>`, :doc:`data and model training <data_analytics/machine_learning/data_and_model_training>`, model evaluation, data pipelines, BI, and orchestration.
+     Analysis fundamentals, Excel, Python and pandas, visualization,
+     :doc:`Machine Learning Fundamentals <data_analytics/machine_learning/fundamentals>`,
+     :doc:`model families and ensemble learning <data_analytics/machine_learning/ensemble_learning>`,
+     :doc:`collaborative filtering <data_analytics/machine_learning/collaborative_filtering>`,
+     :doc:`data and model training <data_analytics/machine_learning/data_and_model_training>`,
+     :doc:`model evaluation <data_analytics/model_evaluation>`, data pipelines,
+     BI, and orchestration.
    * :doc:`Architect distributed systems <system_analysis_and_design/index>`
-     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`, system modeling, service architecture, :doc:`database scaling <system_analysis_and_design/database>`, :doc:`caching <system_analysis_and_design/caching>`, :doc:`Redis data structures <system_analysis_and_design/redis>`, event systems, reliability, and capacity planning.
+     Requirements analysis, the :doc:`System Design Roadmap <system_analysis_and_design/roadmap>`,
+     system modeling, service architecture,
+     :doc:`database scaling <system_analysis_and_design/database>`,
+     :doc:`caching <system_analysis_and_design/caching>`,
+     :doc:`Redis data structures <system_analysis_and_design/redis>`,
+     :doc:`event-driven systems <system_analysis_and_design/event_driven_systems>`,
+     reliability, and capacity planning.
    * :doc:`Develop secure backend services <backend/index>`
      Follow the :doc:`API Engineering Roadmap <backend/api>` through architectures, security, gateways, and frameworks.
      Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for REST and HTTP fundamentals,
@@ -171,12 +185,15 @@ Browse by goal
    * :doc:`Deploy and operate production infrastructure <devops/index>`
      Linux servers, Proxmox virtualization, cloud platforms, Docker, Kubernetes,
      :doc:`AWS Elastic Load Balancing and EC2 Auto Scaling <devops/aws/elastic_load_balancing_and_auto_scaling>`,
-     :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. Nginx guides
-     cover production routing, upstream resilience, TLS, caching, and deployment.
+     :doc:`CI/CD <devops/delivery/cicd>`, VAPT, and observability. See
+     :doc:`Nginx <devops/nginx/index>` for production routing, upstream
+     resilience, TLS, caching, and deployment.
      Find external roadmaps and tutorials in
      :doc:`DevOps Learning Repositories <devops/learning_resources>`.
    * :doc:`Build AI and retrieval workflows <ai/index>`
-     The :doc:`AI Learning Path <ai/index>`, language models, agent communication protocols,
+     The :doc:`AI Learning Path <ai/index>`,
+     :doc:`deep learning and model foundations <ai/ai_engineering_concepts/index>`,
+     language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,
      :doc:`stateful agent workflows with LangGraph <ai/langgraph/index>`,
