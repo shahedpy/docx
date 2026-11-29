@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" role="img" aria-labelledby="nn-token-title nn-token-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="nn-token-title">From Neural Network Scores to the Next Token</title>
+  <desc id="nn-token-desc">A comparison of two prediction paths. An MLP maps numeric features to class logits, softmax probabilities, and a class label. A decoder Transformer maps context tokens to vocabulary logits, next-token probabilities, and a selected token that is appended to the context before prediction repeats. Example probabilities are illustrative.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-blue: #2563EB;
+        --diagram-blue-soft: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-blue-text: #1E40AF;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-soft: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-purple-text: #5B21B6;
+        --diagram-green: #059669;
+        --diagram-green-soft: #ECFDF5;
+        --diagram-green-border: #A7F3D0;
+        --diagram-green-text: #065F46;
+        --diagram-amber: #D97706;
+        --diagram-amber-soft: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-amber-text: #92400E;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #0B1120;
+          --diagram-surface: #1E293B;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #E2E8F0;
+          --diagram-muted: #94A3B8;
+          --diagram-border: #334155;
+          --diagram-blue: #60A5FA;
+          --diagram-blue-soft: #1E3A8A;
+          --diagram-blue-border: #3B82F6;
+          --diagram-blue-text: #BFDBFE;
+          --diagram-purple: #A78BFA;
+          --diagram-purple-soft: #3B0764;
+          --diagram-purple-border: #7C3AED;
+          --diagram-purple-text: #DDD6FE;
+          --diagram-green: #34D399;
+          --diagram-green-soft: #064E3B;
+          --diagram-green-border: #059669;
+          --diagram-green-text: #A7F3D0;
+          --diagram-amber: #FBBF24;
+          --diagram-amber-soft: #451A03;
+          --diagram-amber-border: #D97706;
+          --diagram-amber-text: #FDE68A;
+        }
+      }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
+        --diagram-bg: #0B1120;
+        --diagram-surface: #1E293B;
+        --diagram-title: #F8FAFC;
+        --diagram-text: #E2E8F0;
+        --diagram-muted: #94A3B8;
+        --diagram-border: #334155;
+        --diagram-blue: #60A5FA;
+        --diagram-blue-soft: #1E3A8A;
+        --diagram-blue-border: #3B82F6;
+        --diagram-blue-text: #BFDBFE;
+        --diagram-purple: #A78BFA;
+        --diagram-purple-soft: #3B0764;
+        --diagram-purple-border: #7C3AED;
+        --diagram-purple-text: #DDD6FE;
+        --diagram-green: #34D399;
+        --diagram-green-soft: #064E3B;
+        --diagram-green-border: #059669;
+        --diagram-green-text: #A7F3D0;
+        --diagram-amber: #FBBF24;
+        --diagram-amber-soft: #451A03;
+        --diagram-amber-border: #D97706;
+        --diagram-amber-text: #FDE68A;
+      }
+      :root[data-theme="light"] svg, [data-theme="light"] svg {
+        --diagram-bg: #F8FAFC;
+        --diagram-surface: #FFFFFF;
+        --diagram-title: #0F172A;
+        --diagram-text: #1E293B;
+        --diagram-muted: #475569;
+        --diagram-border: #CBD5E1;
+        --diagram-blue: #2563EB;
+        --diagram-blue-soft: #EFF6FF;
+        --diagram-blue-border: #93C5FD;
+        --diagram-blue-text: #1E40AF;
+        --diagram-purple: #7C3AED;
+        --diagram-purple-soft: #F5F3FF;
+        --diagram-purple-border: #DDD6FE;
+        --diagram-purple-text: #5B21B6;
+        --diagram-green: #059669;
+        --diagram-green-soft: #ECFDF5;
+        --diagram-green-border: #A7F3D0;
+        --diagram-green-text: #065F46;
+        --diagram-amber: #D97706;
+        --diagram-amber-soft: #FFFBEB;
+        --diagram-amber-border: #FDE68A;
+        --diagram-amber-text: #92400E;
+      }
+      text { font-family: Inter, Arial, system-ui, sans-serif; }
+      .title { fill: var(--diagram-title); }
+      .body { fill: var(--diagram-text); }
+      .muted { fill: var(--diagram-muted); }
+      .panel { fill: var(--diagram-surface); stroke: var(--diagram-border); }
+      .arrow { fill: none; stroke: var(--diagram-muted); stroke-width: 1.5; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="var(--diagram-muted)"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="460" rx="12" fill="var(--diagram-bg)"/>
+  <text x="32" y="43" class="title" font-size="19" font-weight="800">From Neural Network Scores to the Next Token</text>
+  <text x="1048" y="43" class="muted" font-size="10" text-anchor="end">Related output pattern, different architecture and target</text>
+
+  <text x="32" y="91" fill="var(--diagram-blue-text)" font-size="9" font-weight="800" letter-spacing="0.08em">MULTICLASS CLASSIFICATION</text>
+  <text x="32" y="242" fill="var(--diagram-amber-text)" font-size="9" font-weight="800" letter-spacing="0.08em">AUTOREGRESSIVE LANGUAGE MODEL</text>
+
+  <!-- Classifier path: features → MLP → class scores → probabilities → label. -->
+  <g aria-label="Multiclass classifier prediction path">
+    <rect x="32" y="103" width="142" height="110" rx="11" class="panel"/>
+    <text x="103" y="125" class="muted" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.06em">FEATURES</text>
+    <text x="103" y="158" class="body" font-size="15" font-weight="650" text-anchor="middle">x₁   x₂   …   xₚ</text>
+    <text x="103" y="186" class="muted" font-size="8.5" text-anchor="middle">numeric inputs</text>
+
+    <path d="M 175 158 H 194" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="197" y="103" width="193" height="110" rx="11" fill="var(--diagram-blue-soft)" stroke="var(--diagram-blue-border)"/>
+    <text x="293.5" y="124" fill="var(--diagram-blue-text)" font-size="10" font-weight="800" text-anchor="middle">MULTILAYER PERCEPTRON</text>
+    <g fill="var(--diagram-surface)" stroke="var(--diagram-blue)" stroke-width="1.4">
+      <path d="M 231 151 L 285 143 M 231 151 L 285 160 M 231 151 L 285 177 M 231 169 L 285 143 M 231 169 L 285 160 M 231 169 L 285 177 M 231 187 L 285 143 M 231 187 L 285 160 M 231 187 L 285 177 M 285 143 L 350 151 M 285 160 L 350 169 M 285 177 L 350 187" fill="none" opacity="0.52"/>
+      <circle cx="231" cy="151" r="4"/><circle cx="231" cy="169" r="4"/><circle cx="231" cy="187" r="4"/>
+      <circle cx="285" cy="143" r="4"/><circle cx="285" cy="160" r="4"/><circle cx="285" cy="177" r="4"/>
+      <circle cx="350" cy="151" r="4"/><circle cx="350" cy="169" r="4"/><circle cx="350" cy="187" r="4"/>
+    </g>
+    <text x="293.5" y="204" class="muted" font-size="8.2" text-anchor="middle">linear layers + activations</text>
+
+    <path d="M 391 158 H 409" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="412" y="103" width="145" height="110" rx="11" fill="var(--diagram-purple-soft)" stroke="var(--diagram-purple-border)"/>
+    <text x="484.5" y="125" fill="var(--diagram-purple-text)" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.04em">CLASS LOGITS</text>
+    <g class="muted" font-size="8.2">
+      <text x="424" y="151">A</text><text x="424" y="173">B</text><text x="424" y="195">C</text>
+    </g>
+    <g fill="var(--diagram-border)" opacity="0.65">
+      <rect x="439" y="143" width="101" height="9" rx="4.5"/><rect x="439" y="165" width="101" height="9" rx="4.5"/><rect x="439" y="187" width="101" height="9" rx="4.5"/>
+    </g>
+    <g fill="var(--diagram-purple)">
+      <rect x="439" y="143" width="78" height="9" rx="4.5"/><rect x="439" y="165" width="49" height="9" rx="4.5"/><rect x="439" y="187" width="23" height="9" rx="4.5"/>
+    </g>
+
+    <path d="M 558 158 H 577" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="580" y="103" width="220" height="110" rx="11" fill="var(--diagram-green-soft)" stroke="var(--diagram-green-border)"/>
+    <text x="690" y="125" fill="var(--diagram-green-text)" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.04em">SOFTMAX PROBABILITIES</text>
+    <g class="body" font-size="8">
+      <text x="594" y="153">Class A</text><text x="594" y="175">Class B</text><text x="594" y="197">Class C</text>
+    </g>
+    <g fill="var(--diagram-border)" opacity="0.55">
+      <rect x="649" y="145" width="93" height="9" rx="4.5"/><rect x="649" y="167" width="93" height="9" rx="4.5"/><rect x="649" y="189" width="93" height="9" rx="4.5"/>
+    </g>
+    <g fill="var(--diagram-green)">
+      <rect x="649" y="145" width="60" height="9" rx="4.5"/><rect x="649" y="167" width="23" height="9" rx="4.5"/><rect x="649" y="189" width="10" height="9" rx="4.5"/>
+    </g>
+    <g class="body" font-size="8" text-anchor="end">
+      <text x="784" y="153">64%</text><text x="784" y="175">25%</text><text x="784" y="197">11%</text>
+    </g>
+
+    <path d="M 801 158 H 820" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="823" y="103" width="225" height="110" rx="11" class="panel"/>
+    <text x="935.5" y="125" class="muted" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.06em">PREDICTED CLASS</text>
+    <text x="935.5" y="164" fill="var(--diagram-green-text)" font-size="16" font-weight="800" text-anchor="middle">Class A</text>
+    <text x="935.5" y="190" class="muted" font-size="8.2" text-anchor="middle">largest probability</text>
+  </g>
+
+  <!-- Language-model path: context → Transformer → vocabulary scores → distribution → token. -->
+  <g aria-label="Autoregressive language-model prediction path">
+    <rect x="32" y="254" width="142" height="110" rx="11" fill="var(--diagram-amber-soft)" stroke="var(--diagram-amber-border)"/>
+    <text x="103" y="276" fill="var(--diagram-amber-text)" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.05em">CONTEXT TOKENS</text>
+    <text x="103" y="310" class="body" font-size="9.5" font-weight="650" text-anchor="middle">I want a cup of …</text>
+    <text x="103" y="340" class="muted" font-size="8.1" text-anchor="middle">current prefix</text>
+
+    <path d="M 175 309 H 194" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="197" y="254" width="193" height="110" rx="11" fill="var(--diagram-purple-soft)" stroke="var(--diagram-purple-border)"/>
+    <text x="293.5" y="276" fill="var(--diagram-purple-text)" font-size="9" font-weight="800" text-anchor="middle">DECODER TRANSFORMER</text>
+    <g fill="var(--diagram-surface)" stroke="var(--diagram-purple-border)" stroke-width="1">
+      <rect x="220" y="286" width="147" height="15" rx="5"/><rect x="220" y="306" width="147" height="15" rx="5"/><rect x="220" y="326" width="147" height="15" rx="5"/>
+    </g>
+    <g fill="var(--diagram-purple-text)" font-size="7.8" font-weight="650" text-anchor="middle">
+      <text x="293.5" y="296.5">causal self-attention</text><text x="293.5" y="316.5">feed-forward layers</text><text x="293.5" y="336.5">contextual token state</text>
+    </g>
+
+    <path d="M 391 309 H 409" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="412" y="254" width="145" height="110" rx="11" fill="var(--diagram-purple-soft)" stroke="var(--diagram-purple-border)"/>
+    <text x="484.5" y="276" fill="var(--diagram-purple-text)" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.03em">TOKEN LOGITS</text>
+    <g class="body" font-size="7.8">
+      <text x="423" y="300">coffee</text><text x="423" y="319">tea</text><text x="423" y="338">water</text><text x="423" y="357">…</text>
+    </g>
+    <g fill="var(--diagram-border)" opacity="0.65">
+      <rect x="460" y="292" width="82" height="8" rx="4"/><rect x="460" y="311" width="82" height="8" rx="4"/><rect x="460" y="330" width="82" height="8" rx="4"/><rect x="460" y="349" width="82" height="8" rx="4"/>
+    </g>
+    <g fill="var(--diagram-purple)">
+      <rect x="460" y="292" width="67" height="8" rx="4"/><rect x="460" y="311" width="50" height="8" rx="4"/><rect x="460" y="330" width="16" height="8" rx="4"/><rect x="460" y="349" width="28" height="8" rx="4"/>
+    </g>
+
+    <path d="M 558 309 H 577" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="580" y="254" width="220" height="110" rx="11" fill="var(--diagram-green-soft)" stroke="var(--diagram-green-border)"/>
+    <text x="690" y="276" fill="var(--diagram-green-text)" font-size="8.2" font-weight="800" text-anchor="middle" letter-spacing="0.025em">VOCABULARY PROBABILITIES</text>
+    <g class="body" font-size="7.8">
+      <text x="594" y="300">coffee</text><text x="594" y="319">tea</text><text x="594" y="338">water</text><text x="594" y="357">other tokens</text>
+    </g>
+    <g fill="var(--diagram-border)" opacity="0.55">
+      <rect x="650" y="292" width="91" height="8" rx="4"/><rect x="650" y="311" width="91" height="8" rx="4"/><rect x="650" y="330" width="91" height="8" rx="4"/><rect x="650" y="349" width="91" height="8" rx="4"/>
+    </g>
+    <g fill="var(--diagram-green)">
+      <rect x="650" y="292" width="39" height="8" rx="4"/><rect x="650" y="311" width="29" height="8" rx="4"/><rect x="650" y="330" width="2" height="8" rx="1"/><rect x="650" y="349" width="22" height="8" rx="4"/>
+    </g>
+    <g class="body" font-size="7.8" text-anchor="end">
+      <text x="784" y="300">43%</text><text x="784" y="319">32%</text><text x="784" y="338">1%</text><text x="784" y="357">24%</text>
+    </g>
+
+    <path d="M 801 309 H 820" class="arrow" marker-end="url(#arrowhead)"/>
+
+    <rect x="823" y="254" width="225" height="110" rx="11" class="panel"/>
+    <text x="935.5" y="276" class="muted" font-size="8.5" font-weight="800" text-anchor="middle" letter-spacing="0.06em">NEXT TOKEN</text>
+    <rect x="889" y="291" width="93" height="28" rx="8" fill="var(--diagram-amber-soft)" stroke="var(--diagram-amber-border)"/>
+    <text x="935.5" y="310" fill="var(--diagram-amber-text)" font-size="13" font-weight="800" text-anchor="middle">coffee</text>
+    <text x="935.5" y="343" class="muted" font-size="8.1" text-anchor="middle">chosen or sampled</text>
+  </g>
+
+  <!-- The selected token becomes part of the next context. -->
+  <path d="M 935 365 V 390 H 103 V 367" class="arrow" marker-end="url(#arrowhead)"/>
+  <text x="540" y="424" class="muted" font-size="9.2" font-weight="650" text-anchor="middle">Append the emitted token to the context, then predict again</text>
+</svg>
