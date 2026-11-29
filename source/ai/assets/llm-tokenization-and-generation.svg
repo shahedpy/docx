@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">From Text Tokens to Probabilistic LLM Generation</title>
+  <desc id="desc">A sentence is split into subword tokens, mapped to token IDs, processed with the prompt by a language model, and converted into a probability distribution from which one next token is selected.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .bg { fill:#f8fafc; stroke:#cbd5e1; }
+      .panel { fill:#fff; stroke:#cbd5e1; }
+      .ink { fill:#0f172a; }
+      .muted { fill:#475569; }
+      .blue { fill:#1d4ed8; }
+      .green { fill:#047857; }
+      .purple { fill:#6d28d9; }
+      .amber { fill:#b45309; }
+      .arrow { fill:none; stroke:#64748b; stroke-width:2; marker-end:url(#arrow); }
+      .input-box { fill:#eff6ff; stroke:#93c5fd; }
+      .token-a { fill:#dcfce7; stroke:#86efac; }
+      .token-b { fill:#fef3c7; stroke:#fcd34d; }
+      .token-c { fill:#fce7f3; stroke:#f9a8d4; }
+      .generation { fill:#eef2ff; stroke:#c7d2fe; }
+      @media(prefers-color-scheme:dark) {
+        .bg{fill:#0b1120;stroke:#334155}.panel{fill:#1e293b;stroke:#475569}
+        .ink{fill:#f8fafc}.muted{fill:#cbd5e1}.blue{fill:#93c5fd}.green{fill:#6ee7b7}.purple{fill:#c4b5fd}.amber{fill:#fcd34d}.arrow{stroke:#94a3b8}
+        .input-box{fill:#172554;stroke:#2563eb}.token-a{fill:#14532d;stroke:#15803d}.token-b{fill:#713f12;stroke:#b45309}.token-c{fill:#831843;stroke:#be185d}.generation{fill:#1e1b4b;stroke:#4338ca}
+      }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5L0 9Z" fill="#64748b"/></marker>
+  </defs>
+  <rect class="bg" x="1" y="1" width="958" height="358" rx="16"/>
+  <text class="ink" x="32" y="38" font-size="19" font-weight="800">Text becomes tokens; generation chooses one token at a time</text>
+  <text class="muted" x="32" y="59" font-size="11.5">Token boundaries are learned by the tokenizer, so a token may be a word, part of a word, punctuation, or whitespace.</text>
+
+  <g>
+    <rect class="panel" x="32" y="90" width="205" height="130" rx="12"/>
+    <text class="blue" x="50" y="116" font-size="11" font-weight="800" letter-spacing=".5">1 · INPUT TEXT</text>
+    <rect class="input-box" x="50" y="137" width="168" height="52" rx="8"/>
+    <text class="ink" x="134" y="168" text-anchor="middle" font-size="16" font-weight="650">The quick fox</text>
+    <text class="muted" x="50" y="207" font-size="10.5">Words can split into tokens.</text>
+  </g>
+  <path class="arrow" d="M242 155H270"/>
+  <g>
+    <rect class="panel" x="278" y="90" width="245" height="130" rx="12"/>
+    <text class="green" x="296" y="116" font-size="11" font-weight="800" letter-spacing=".5">2 · TOKENIZER</text>
+    <rect class="token-a" x="296" y="137" width="58" height="34" rx="7"/><text class="ink" x="325" y="159" text-anchor="middle" font-size="12" font-weight="700">The</text>
+    <rect class="token-b" x="360" y="137" width="70" height="34" rx="7"/><text class="ink" x="395" y="159" text-anchor="middle" font-size="12" font-weight="700">quick</text>
+    <rect class="token-c" x="436" y="137" width="70" height="34" rx="7"/><text class="ink" x="471" y="159" text-anchor="middle" font-size="12" font-weight="700">fox</text>
+    <text class="muted" x="296" y="198" font-size="10.5">Illustrative pieces vary by model.</text>
+  </g>
+  <path class="arrow" d="M528 155H556"/>
+  <g>
+    <rect class="panel" x="564" y="90" width="151" height="130" rx="12"/>
+    <text class="purple" x="582" y="116" font-size="11" font-weight="800" letter-spacing=".5">3 · TOKEN IDS</text>
+    <text class="ink" x="639" y="153" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700">[id₁, id₂,</text>
+    <text class="ink" x="639" y="173" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" font-weight="700">id₃]</text>
+    <text class="muted" x="582" y="202" font-size="10.5">Each token gets an ID.</text>
+  </g>
+  <path class="arrow" d="M720 155H748"/>
+  <g>
+    <rect class="panel" x="756" y="90" width="172" height="130" rx="12"/>
+    <text class="amber" x="774" y="116" font-size="11" font-weight="800" letter-spacing=".5">4 · NEXT TOKEN</text>
+    <text class="muted" x="774" y="142" font-size="10.5">Model scores candidates</text>
+    <rect x="774" y="153" width="91" height="9" rx="4" fill="#2563eb"/><text class="ink" x="875" y="161" font-size="10.5">0.62</text>
+    <rect x="774" y="169" width="53" height="9" rx="4" fill="#10b981"/><text class="ink" x="875" y="177" font-size="10.5">0.24</text>
+    <rect x="774" y="185" width="28" height="9" rx="4" fill="#a78bfa"/><text class="ink" x="875" y="193" font-size="10.5">0.14</text>
+    <text class="muted" x="774" y="211" font-size="10">Select the next ID.</text>
+  </g>
+
+  <rect class="generation" x="32" y="246" width="896" height="82" rx="12"/>
+  <text class="purple" x="52" y="272" font-size="11" font-weight="800" letter-spacing=".5">AUTOREGRESSIVE GENERATION</text>
+  <text class="ink" x="52" y="298" font-size="12.5" font-weight="650">Prompt tokens → score vocabulary → select a token → append it to context → repeat until a stop condition.</text>
+  <text class="muted" x="52" y="317" font-size="11">Temperature and other decoding settings change selection behavior; they do not make the model retrieve facts.</text>
+</svg>

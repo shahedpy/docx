@@ -154,6 +154,14 @@ Standing instructions and task requests
 
 Keep stable project rules separate from one-off inputs:
 
+.. figure:: assets/prompt-instruction-layers.svg
+   :alt: System, developer, and user messages supply different instruction scopes; attached or retrieved material is evidence, while the application validates model output and actions.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The host assembles role-scoped instructions and evidence into a model request; application code enforces permissions and output contracts.
+
 .. list-table:: Choose the right instruction scope
    :header-rows: 1
    :class: wrapped-table ai-guide-table

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-labelledby="scopes-title scopes-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="scopes-title">Prompt, Context, Harness, and Loop Engineering</title>
+  <desc id="scopes-desc">Prompt engineering defines instructions and output expectations. Context engineering selects task state and evidence. Both shape a model call inside a host harness that executes tools and checks results. Loop engineering uses checked results to continue, revise, ask, or stop.</desc>
+  <defs>
+    <marker id="scopes-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M 0 1 L 9 5 L 0 9 z"/></marker>
+    <marker id="scopes-loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="loop-arrowhead" d="M 0 1 L 9 5 L 0 9 z"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .ink { fill:#172554; } .muted { fill:#475569; }
+      .canvas { fill:#f8fafc; stroke:#cbd5e1; }
+      .frame { fill:#f8fafc; stroke:#94a3b8; }
+      .prompt { fill:#e7f0ff; stroke:#2858bd; }
+      .context { fill:#e4f6e9; stroke:#14875f; }
+      .model { fill:#fff4c7; stroke:#c99a13; }
+      .runtime { fill:#fae6ef; stroke:#c44375; }
+      .loop { fill:#f0eaff; stroke:#7353b8; }
+      .boundary { fill:#172554; }
+      .arrow { fill:none; stroke:#475569; stroke-width:2; }
+      .feedback { fill:none; stroke:#c2415d; stroke-width:2.4; stroke-dasharray:7 5; }
+      .arrowhead { fill:#475569; }
+      .loop-arrowhead { fill:#c2415d; }
+      .junction { fill:#475569; }
+      .feedback-label { fill:#ffffff; stroke:#c2415d; }
+      .feedback-label-text { fill:#9f1239; }
+      @media (prefers-color-scheme: dark) {
+        .ink { fill:#eff6ff; } .muted { fill:#cbd5e1; }
+        .canvas { fill:#0b1120; stroke:#334155; }
+        .frame { fill:#111b2e; stroke:#64748b; }
+        .prompt { fill:#172d55; stroke:#76a7ff; } .context { fill:#123b32; stroke:#55d6a2; }
+        .model { fill:#443713; stroke:#f2ca55; } .runtime { fill:#48243a; stroke:#f18bb5; }
+        .loop { fill:#31264f; stroke:#b7a0f4; } .boundary { fill:#172554; }
+        .arrow { stroke:#cbd5e1; } .feedback { stroke:#fb7185; }
+        .arrowhead { fill:#cbd5e1; } .loop-arrowhead { fill:#fb7185; }
+        .junction { fill:#cbd5e1; }
+        .feedback-label { fill:#2b1824; stroke:#fb7185; }
+        .feedback-label-text { fill:#fda4af; }
+      }
+    </style>
+  </defs>
+  <rect class="canvas" x="1" y="1" width="958" height="408" rx="16"/>
+  <text class="ink" x="32" y="38" font-size="20" font-weight="800">Four engineering scopes around an AI task</text>
+  <text class="muted" x="32" y="59" font-size="11.5">Instructions and selected information shape a call; runtime controls and feedback shape the run.</text>
+
+  <rect class="frame" x="30" y="79" width="900" height="302" rx="18" stroke-width="1.5"/>
+  <rect class="boundary" x="49" y="91" width="334" height="26" rx="13"/>
+  <text x="216" y="108" fill="#ffffff" text-anchor="middle" font-size="10" font-weight="750" letter-spacing=".5">HARNESS · HOST-OWNED RUNTIME BOUNDARY</text>
+
+  <rect class="prompt" x="53" y="143" width="178" height="90" rx="13" stroke-width="2"/>
+  <text class="ink" x="142" y="168" text-anchor="middle" font-size="13" font-weight="800">PROMPT</text>
+  <text class="muted" x="142" y="190" text-anchor="middle" font-size="10">Instructions, constraints,</text>
+  <text class="muted" x="142" y="205" text-anchor="middle" font-size="10">expected response</text>
+
+  <rect class="context" x="53" y="249" width="178" height="90" rx="13" stroke-width="2"/>
+  <text class="ink" x="142" y="274" text-anchor="middle" font-size="13" font-weight="800">CONTEXT</text>
+  <text class="muted" x="142" y="296" text-anchor="middle" font-size="10">Goal, state, evidence,</text>
+  <text class="muted" x="142" y="311" text-anchor="middle" font-size="10">useful observations</text>
+
+  <path class="arrow" d="M232 188 H278 V215 H309" marker-end="url(#scopes-arrow)"/>
+  <path class="arrow" d="M232 294 H278 V215"/>
+  <circle class="junction" cx="278" cy="215" r="4"/>
+
+  <rect class="model" x="319" y="166" width="164" height="98" rx="15" stroke-width="2"/>
+  <text class="ink" x="401" y="197" text-anchor="middle" font-size="14" font-weight="800">MODEL CALL</text>
+  <text class="muted" x="401" y="219" text-anchor="middle" font-size="10">Generate an answer</text>
+  <text class="muted" x="401" y="234" text-anchor="middle" font-size="10">or request an action</text>
+
+  <path class="arrow" d="M484 215 H531" marker-end="url(#scopes-arrow)"/>
+  <rect class="runtime" x="542" y="143" width="180" height="144" rx="14" stroke-width="2"/>
+  <text class="ink" x="632" y="170" text-anchor="middle" font-size="12" font-weight="800">HOST EXECUTION</text>
+  <text class="muted" x="632" y="194" text-anchor="middle" font-size="10">Validate tool request</text>
+  <text class="muted" x="632" y="210" text-anchor="middle" font-size="10">Check permissions</text>
+  <text class="muted" x="632" y="226" text-anchor="middle" font-size="10">Run tool or return answer</text>
+  <text class="muted" x="632" y="258" text-anchor="middle" font-size="9">Harness responsibilities</text>
+
+  <path class="arrow" d="M724 215 H763" marker-end="url(#scopes-arrow)"/>
+  <rect class="loop" x="774" y="143" width="134" height="144" rx="14" stroke-width="2"/>
+  <text class="ink" x="841" y="170" text-anchor="middle" font-size="12" font-weight="800">CHECK</text>
+  <text class="muted" x="841" y="194" text-anchor="middle" font-size="10">Compare result</text>
+  <text class="muted" x="841" y="210" text-anchor="middle" font-size="10">with goal</text>
+  <text class="muted" x="841" y="242" text-anchor="middle" font-size="9">Loop feedback</text>
+  <text class="muted" x="841" y="257" text-anchor="middle" font-size="9">continue · revise · stop</text>
+
+  <path class="feedback" d="M840 289 V372 H142 V342" marker-end="url(#scopes-loop-arrow)"/>
+  <rect class="feedback-label" x="385" y="341" width="228" height="26" rx="13"/>
+  <text class="feedback-label-text" x="499" y="358" text-anchor="middle" font-size="10.5" font-weight="750">Verified results update context</text>
+</svg>

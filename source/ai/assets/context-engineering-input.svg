@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="context-title context-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="context-title">Context Engineering: Selecting Inputs for a Model Step</title>
+  <desc id="context-desc">A context builder combines the current goal, relevant task state, trusted retrieved evidence, and concise tool observations. It ranks and trims those inputs to a token budget before sending them to a model. Verified results can update state for the next step.</desc>
+  <defs>
+    <marker id="context-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrowhead" d="M 0 1 L 9 5 L 0 9 z"/></marker>
+    <marker id="context-return-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="return-arrowhead" d="M 0 1 L 9 5 L 0 9 z"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .ink { fill:#172554; } .muted { fill:#475569; }
+      .canvas { fill:#f8fafc; stroke:#cbd5e1; }
+      .goal { fill:#e7f0ff; stroke:#2858bd; } .state { fill:#e4f6e9; stroke:#14875f; }
+      .evidence { fill:#fff4c7; stroke:#c99a13; } .observed { fill:#fae6ef; stroke:#c44375; }
+      .builder { fill:#f0eaff; stroke:#7353b8; } .model { fill:#eef2f7; stroke:#64748b; }
+      .line { fill:none; stroke:#475569; stroke-width:2; }
+      .return { fill:none; stroke:#c2415d; stroke-width:2; stroke-dasharray:7 5; }
+      .arrowhead { fill:#475569; } .return-arrowhead { fill:#c2415d; }
+      .success { fill:#e4f6e9; stroke:#14875f; }
+      .success-mark { fill:none; stroke:#14875f; }
+      .token { fill:#ffffff; stroke:#7353b8; }
+      .token-text { fill:#5b3b9e; }
+      .feedback-text { fill:#9f1239; }
+      @media (prefers-color-scheme: dark) {
+        .ink { fill:#eff6ff; } .muted { fill:#cbd5e1; }
+        .canvas { fill:#0b1120; stroke:#334155; }
+        .goal { fill:#172d55; stroke:#76a7ff; } .state { fill:#123b32; stroke:#55d6a2; }
+        .evidence { fill:#443713; stroke:#f2ca55; } .observed { fill:#48243a; stroke:#f18bb5; }
+        .builder { fill:#31264f; stroke:#b7a0f4; } .model { fill:#1e293b; stroke:#94a3b8; }
+        .line { stroke:#cbd5e1; } .return { stroke:#fb7185; }
+        .arrowhead { fill:#cbd5e1; } .return-arrowhead { fill:#fb7185; }
+        .success { fill:#123b32; stroke:#55d6a2; }
+        .success-mark { stroke:#55d6a2; }
+        .token { fill:#241d3c; stroke:#b7a0f4; }
+        .token-text { fill:#d8cafa; }
+        .feedback-text { fill:#fda4af; }
+      }
+    </style>
+  </defs>
+  <rect class="canvas" x="1" y="1" width="958" height="378" rx="16"/>
+  <text class="ink" x="32" y="38" font-size="20" font-weight="800">Build the context for this step</text>
+  <text class="muted" x="32" y="59" font-size="11.5">Select what can change the decision; keep provenance and leave room for the response.</text>
+
+  <text class="muted" x="42" y="96" font-size="9" font-weight="750" letter-spacing=".5">POSSIBLE INPUTS</text>
+  <rect class="goal" x="38" y="111" width="183" height="45" rx="10" stroke-width="1.7"/>
+  <text class="ink" x="129" y="130" text-anchor="middle" font-size="10.5" font-weight="750">Current goal</text>
+  <text class="muted" x="129" y="145" text-anchor="middle" font-size="8.5">task and success condition</text>
+
+  <rect class="state" x="38" y="169" width="183" height="45" rx="10" stroke-width="1.7"/>
+  <text class="ink" x="129" y="188" text-anchor="middle" font-size="10.5" font-weight="750">Relevant state</text>
+  <text class="muted" x="129" y="203" text-anchor="middle" font-size="8.5">history and prior decisions</text>
+
+  <rect class="evidence" x="38" y="227" width="183" height="45" rx="10" stroke-width="1.7"/>
+  <text class="ink" x="129" y="246" text-anchor="middle" font-size="10.5" font-weight="750">Retrieved evidence</text>
+  <text class="muted" x="129" y="261" text-anchor="middle" font-size="8.5">trusted sources and examples</text>
+
+  <rect class="observed" x="38" y="285" width="183" height="45" rx="10" stroke-width="1.7"/>
+  <text class="ink" x="129" y="304" text-anchor="middle" font-size="10.5" font-weight="750">Tool observations</text>
+  <text class="muted" x="129" y="319" text-anchor="middle" font-size="8.5">concise, recent results</text>
+
+  <path class="line" d="M222 133 H251 M222 191 H251 M222 249 H251 M222 307 H251 M251 133 V307 M251 220 H280" marker-end="url(#context-arrow)"/>
+  <rect class="builder" x="290" y="150" width="258" height="140" rx="15" stroke-width="2"/>
+  <text class="ink" x="419" y="180" text-anchor="middle" font-size="13" font-weight="800">SELECT · RANK · TRIM</text>
+  <text class="muted" x="419" y="205" text-anchor="middle" font-size="10">Keep relevant, trustworthy material</text>
+  <text class="muted" x="419" y="222" text-anchor="middle" font-size="10">Remove stale or redundant content</text>
+  <text class="muted" x="419" y="239" text-anchor="middle" font-size="10">Preserve source and time where useful</text>
+  <rect class="token" x="343" y="254" width="152" height="23" rx="11.5"/>
+  <text class="token-text" x="419" y="270" text-anchor="middle" font-size="9" font-weight="750">TOKEN BUDGET + HEADROOM</text>
+
+  <path class="line" d="M550 220 H619" marker-end="url(#context-arrow)"/>
+  <rect class="model" x="630" y="168" width="145" height="104" rx="14" stroke-width="2"/>
+  <text class="ink" x="702" y="202" text-anchor="middle" font-size="12" font-weight="800">MODEL STEP</text>
+  <text class="muted" x="702" y="225" text-anchor="middle" font-size="9.5">Answer or request</text>
+  <text class="muted" x="702" y="240" text-anchor="middle" font-size="9.5">an action</text>
+
+  <path class="line" d="M777 220 H817" marker-end="url(#context-arrow)"/>
+  <circle class="success" cx="850" cy="220" r="28" stroke-width="2"/>
+  <path class="success-mark" d="M838 220 l8 8 16 -17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="ink" x="850" y="273" text-anchor="middle" font-size="9.5" font-weight="750">Check result</text>
+  <text class="muted" x="850" y="288" text-anchor="middle" font-size="8.5">then update state</text>
+  <path class="return" d="M878 220 H920 V341 H129 V332" marker-end="url(#context-return-arrow)"/>
+  <text class="feedback-text" x="522" y="367" text-anchor="middle" font-size="9" font-weight="750">Verified output can update future context</text>
+</svg>

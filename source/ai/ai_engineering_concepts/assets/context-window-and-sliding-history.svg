@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Full Conversation History and Sliding Context Window</title>
+  <desc id="desc">A comparison of a growing conversation history approaching a context limit and a sliding window that retains recent turns while dropping older turns, with a reminder to preserve important facts in a summary or durable store.</desc>
+  <defs>
+    <style>
+      text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.bg{fill:#f8fafc;stroke:#cbd5e1}.panel{fill:#fff;stroke:#cbd5e1}.ink{fill:#0f172a}.muted{fill:#475569}.blue{fill:#1d4ed8}.amber{fill:#b45309}.green{fill:#047857}.rule{fill:#ecfdf5;stroke:#a7f3d0}.chip-blue{fill:#bfdbfe}.chip-green{fill:#bbf7d0}.chip-amber{fill:#fde68a}.chip-pink{fill:#fbcfe8}.chip-purple{fill:#e9d5ff}.chip-muted{fill:#e2e8f0}.chip-current{fill:#dbeafe}
+      @media(prefers-color-scheme:dark){.bg{fill:#0b1120;stroke:#334155}.panel{fill:#1e293b;stroke:#475569}.ink{fill:#f8fafc}.muted{fill:#cbd5e1}.blue{fill:#93c5fd}.amber{fill:#fcd34d}.green{fill:#6ee7b7}.rule{fill:#12352f;stroke:#166534}.chip-blue{fill:#1e3a8a}.chip-green{fill:#14532d}.chip-amber{fill:#713f12}.chip-pink{fill:#831843}.chip-purple{fill:#4c1d95}.chip-muted{fill:#334155}.chip-current{fill:#1e3a8a}}
+    </style>
+  </defs>
+  <rect class="bg" x="1" y="1" width="958" height="338" rx="16"/>
+  <text class="ink" x="32" y="38" font-size="19" font-weight="800">Conversation history must fit the active context</text>
+  <text class="muted" x="32" y="59" font-size="11.5">The context budget includes instructions, messages, retrieved content, tool results, and reserved output.</text>
+  <g>
+    <rect class="panel" x="32" y="82" width="432" height="174" rx="12"/>
+    <text class="amber" x="52" y="108" font-size="12" font-weight="800">FULL HISTORY</text>
+    <text class="muted" x="52" y="128" font-size="11">Preserves the transcript, while input grows each turn.</text>
+    <rect x="52" y="145" width="372" height="38" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect class="chip-blue" x="60" y="153" width="56" height="22" rx="5"/><text class="ink" x="88" y="168" text-anchor="middle" font-size="10">Turn 1</text>
+    <rect class="chip-green" x="122" y="153" width="56" height="22" rx="5"/><text class="ink" x="150" y="168" text-anchor="middle" font-size="10">Turn 2</text>
+    <rect class="chip-amber" x="184" y="153" width="56" height="22" rx="5"/><text class="ink" x="212" y="168" text-anchor="middle" font-size="10">Turn 3</text>
+    <rect class="chip-pink" x="246" y="153" width="56" height="22" rx="5"/><text class="ink" x="274" y="168" text-anchor="middle" font-size="10">Turn 4</text>
+    <rect class="chip-purple" x="308" y="153" width="100" height="22" rx="5"/><text class="ink" x="358" y="168" text-anchor="middle" font-size="10">Current turn</text>
+    <path d="M52 203H424" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/><path d="M52 203H383" stroke="#f59e0b" stroke-width="8" stroke-linecap="round"/>
+    <line x1="424" y1="191" x2="424" y2="215" stroke="#b45309" stroke-width="2"/><text class="amber" x="424" y="231" text-anchor="end" font-size="10.5">Context limit</text>
+    <text class="muted" x="52" y="247" font-size="10.5">Risk: old detail consumes budget or forces truncation.</text>
+  </g>
+  <g>
+    <rect class="panel" x="496" y="82" width="432" height="174" rx="12"/>
+    <text class="blue" x="516" y="108" font-size="12" font-weight="800">SLIDING WINDOW</text>
+    <text class="muted" x="516" y="128" font-size="11">Bounds recent history; older details may be lost.</text>
+    <rect x="516" y="145" width="372" height="38" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect class="chip-muted" x="524" y="153" width="49" height="22" rx="5"/><text class="muted" x="548" y="168" text-anchor="middle" font-size="10">…</text>
+    <rect class="chip-green" x="579" y="153" width="56" height="22" rx="5"/><text class="ink" x="607" y="168" text-anchor="middle" font-size="10">Turn 8</text>
+    <rect class="chip-amber" x="641" y="153" width="56" height="22" rx="5"/><text class="ink" x="669" y="168" text-anchor="middle" font-size="10">Turn 9</text>
+    <rect class="chip-pink" x="703" y="153" width="56" height="22" rx="5"/><text class="ink" x="731" y="168" text-anchor="middle" font-size="10">Turn 10</text>
+    <rect class="chip-current" x="765" y="153" width="112" height="22" rx="5"/><text class="ink" x="821" y="168" text-anchor="middle" font-size="10">Current turn</text>
+    <rect x="572" y="140" width="316" height="48" rx="9" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M516 203H888" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/><path d="M516 203H704" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+    <text class="blue" x="704" y="231" text-anchor="middle" font-size="10.5">Fixed budget</text>
+    <text class="muted" x="516" y="247" font-size="10.5">Use summaries or durable state for important older facts.</text>
+  </g>
+  <rect class="rule" x="32" y="278" width="896" height="40" rx="10"/>
+  <text class="green" x="52" y="303" font-size="11" font-weight="800">ENGINEERING RULE</text>
+  <text class="ink" x="210" y="303" font-size="11.5">Trim noise, preserve task constraints, and keep source records when exact history matters.</text>
+</svg>
