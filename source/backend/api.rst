@@ -428,7 +428,7 @@ to live inventory over WebSocket, and receive payment events via webhooks.
      - Primary Engineering Best Fit
    * - **REST**
      - HTTP/1.1, HTTP/2
-     - JSON, XML, Form-data
+     - Any supported representation, often JSON
      - Stateless Request-Response
      - CRUD web APIs, public platforms, mobile backends
    * - **GraphQL**
@@ -437,25 +437,106 @@ to live inventory over WebSocket, and receive payment events via webhooks.
      - Client-Driven Request-Response
      - Complex frontends, aggregator gateways, mobile apps
    * - **SOAP**
-     - HTTP, SMTP, TCP
+     - HTTP or another protocol binding
      - XML
-     - Envelope-Based RPC
+     - Envelope-based messaging
      - Enterprise banking, legacy systems, strict contracts
    * - **gRPC**
-     - HTTP/2, HTTP/3
-     - Protocol Buffers (Binary)
+     - Typically HTTP/2
+     - Typically Protocol Buffers
      - Multiplexed RPC & Streaming
      - Low-latency internal microservices, real-time pipelines
    * - **WebSockets**
-     - TCP (Upgrade from HTTP)
+     - HTTP/1.1 Upgrade or extended CONNECT in supported stacks
      - Text (JSON) / Binary
      - Full-Duplex Bidirectional
      - Real-time chat, gaming, financial market feeds
    * - **Webhooks**
-     - HTTP (POST)
-     - JSON
+     - Usually HTTPS POST
+     - Provider-defined, commonly JSON
      - Asynchronous Event Push
      - Third-party event notifications, payment callbacks
+
+.. _api-patterns-order-tracking:
+
+Worked Example: Order Tracking Across API Styles
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An order tracking system needs to answer four practical questions. How does
+an app fetch the current order? How does an internal service look it up? How
+does a browser receive live updates? How does a payment provider notify the
+store? Each boundary can use a different interface while sharing the same
+order ID, ``ord_42``.
+
+**Reading the order.** A REST client sends ``GET /orders/ord_42`` and receives
+a resource representation, commonly JSON. A repeat read can send
+``If-None-Match`` with an earlier ETag and receive ``304 Not Modified`` if the
+representation is unchanged. A GraphQL client instead requests fields such as
+``order(id: "ord_42") { status totalCents }``. The returned ``data`` follows
+that selection, while a response may also contain errors or extensions. An
+HTTP success status alone does not establish that all requested fields resolved.
+Both interfaces can serve the same order data, and a GraphQL edge can call
+other services to resolve it.
+
+.. figure:: assets/api-order-rest-graphql.svg
+   :name: api-order-rest-graphql
+   :alt: A REST client reads an order resource and receives a representation. A GraphQL client selects status and totalCents and receives those fields under data.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Read the same order by resource URI or by selecting fields from the schema.
+
+**Calling a service with a contract.** A partner that already exposes SOAP
+might accept an XML ``Envelope`` with a ``GetOrderStatus`` operation in its
+``Body``. The optional ``Header`` carries metadata defined by the integration.
+A SOAP ``Fault`` appears inside the body when the service reports a SOAP error.
+An internal fulfillment service can instead call ``OrderService.GetOrder``
+through a generated gRPC client. Its ``.proto`` contract defines the request
+and response types. Give the call a deadline and handle the final gRPC status.
+SOAP and gRPC can coexist with the storefront API. Measure actual payload and
+latency before choosing a transport for performance alone.
+
+.. figure:: assets/api-order-soap-grpc.svg
+   :name: api-order-soap-grpc
+   :alt: The SOAP partner reads a GetOrderStatus operation inside an XML envelope body. The gRPC caller uses a typed client to invoke OrderService GetOrder and reads the final RPC status.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   SOAP defines the message envelope. A gRPC service contract defines typed methods and messages.
+
+**Receiving live updates and payment events.** The browser opens a WebSocket
+session, subscribes to ``ord_42``, and receives status messages. It can also
+send messages on the same open connection. After a disconnect, fetch a fresh
+snapshot or resume from a cursor if the server supports replay. For updates
+that only travel from server to browser, consider
+:ref:`Server-Sent Events <api-realtime-streaming-comparison>`.
+
+A payment provider uses a separate HTTPS request to notify a registered
+receiver after payment succeeds. That callback can arrive with the browser
+closed. The receiver verifies the event and durably accepts it before returning
+the provider's required success status. A worker reconciles the payment to
+``ord_42``. A live status update can then reach connected browsers. Treat
+retries as possible duplicates, and keep a reconciliation path for missed or
+out-of-order deliveries.
+
+.. figure:: assets/api-order-live-delivery.svg
+   :name: api-order-live-delivery
+   :alt: A browser and storefront exchange messages on an open WebSocket. A separate payment provider initiates a webhook POST to a store receiver, which acknowledges after durable acceptance.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A WebSocket serves a connected browser. A webhook delivers an event to a server endpoint.
+
+For specification details, see `Fielding's REST dissertation
+<https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm>`__, the
+`GraphQL specification <https://spec.graphql.org/>`__,
+`SOAP 1.2 <https://www.w3.org/TR/soap12-part1/>`__,
+`gRPC core concepts <https://grpc.io/docs/what-is-grpc/core-concepts/>`__,
+`RFC 6455 <https://www.rfc-editor.org/info/rfc6455/>`__, and
+`Stripe's webhook delivery guidance <https://docs.stripe.com/webhooks>`__.
 
 REST (Representational State Transfer)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -465,7 +546,8 @@ hierarchies and standard HTTP methods.
 
 Key characteristics:
 
-- Stateless execution model ensures trivial horizontal scaling behind load balancers.
+- Stateless requests carry the information needed to handle them. This helps
+  requests move between replicas. Shared data and capacity still need design.
 - Extensive native caching support via HTTP headers (``Cache-Control``, ``ETag``, ``Last-Modified``).
 - Universal client compatibility across web browsers, mobile SDKs, and command-line tools.
 
@@ -474,14 +556,20 @@ Key characteristics:
 GraphQL
 ~~~~~~~
 
-GraphQL is a query language and server runtime developed by Meta that exposes an application's
-data through a strongly typed Schema Definition Language (SDL) via a single endpoint (typically ``POST /graphql``).
+GraphQL defines a query language and execution model for a typed schema. An
+HTTP deployment commonly serves operations at a shared path such as
+``/graphql``, with POST widely used and GET available for queries in stacks
+that support it.
 
 Key characteristics:
 
-- **Precise Data Fetching:** Clients specify exact fields required, eliminating over-fetching (retrieving unnecessary payload data) and under-fetching (requiring N+1 sequential endpoint calls).
+- **Field selection:** The client selects which fields to return. This can
+  reduce excess response data and separate requests for related data.
+  The server may still do additional work to resolve those fields.
 - **Strong Typing:** The schema functions as an enforceable type contract shared between frontend and backend teams.
-- **Operations:** Supports Queries (read-only), Mutations (state modifications), and Subscriptions (real-time WebSocket updates).
+- **Operations:** Queries read data, mutations can change state, and
+  subscriptions produce a stream of results. Subscription transport is a
+  separate choice, such as WebSocket or an HTTP event stream.
 
 Example GraphQL Query:
 
@@ -515,29 +603,38 @@ REST vs. GraphQL vs. gRPC Selection Criteria
 - **Choose GraphQL** when diverse frontend clients (web, iOS, Android) render deeply nested or rapidly evolving views over shared domain graphs and need exact field selection from one BFF-style endpoint.
 - **Choose gRPC** for low-latency internal service-to-service communication, polyglot microservice meshes, and high-throughput streaming pipelines where strict ``.proto`` contracts and compact binary serialization matter.
 
-SOAP (Simple Object Access Protocol)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _soap-simple-object-access-protocol:
 
-SOAP is a standardized messaging protocol relying exclusively on XML envelopes
-comprising an optional Header (routing and security tokens), a mandatory Body (payload data),
-and an optional Fault block (error details).
+SOAP Messaging
+~~~~~~~~~~~~~~
+
+SOAP 1.2 defines a message with an XML Envelope, an optional Header, and a
+required Body. A SOAP Fault is carried inside the Body. HTTP is one possible
+protocol binding.
 
 Key characteristics:
 
-- **Strict Formal Contracts:** Uses Web Services Description Language (WSDL) to enforce rigid interface definitions.
-- **Enterprise Standards:** Native WS-Security, WS-ReliableMessaging, and WS-AtomicTransaction specifications.
+- **Interface description:** A service commonly publishes WSDL to describe its
+  operations, messages, and bindings.
+- **Optional specifications:** WS-Security, WS-ReliableMessaging, and
+  WS-AtomicTransaction are separate specifications supported and configured
+  by the participants as needed.
 - **Ecosystem:** Heavily utilized in banking, telecommunications, and legacy government enterprise integrations where transactional guarantees outweigh wire brevity.
 
-gRPC (Google Remote Procedure Call)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _grpc-google-remote-procedure-call:
+
+gRPC Service Calls
+~~~~~~~~~~~~~~~~~~
 
 gRPC is an open-source, high-performance RPC framework leveraging HTTP/2 for transport
 and Protocol Buffers (Protobuf) for compact binary serialization.
 
 Key characteristics:
 
-- **Binary Wire Efficiency:** Protobuf payloads are significantly smaller and faster to serialize/deserialize than JSON or XML text.
-- **Multiplexing over HTTP/2:** Multiple concurrent calls operate over a single TCP connection, eliminating HTTP head-of-line blocking.
+- **Binary encoding:** Protobuf often reduces payload size. Compare payload
+  size and serialization cost on real messages.
+- **Multiplexing over HTTP/2:** Concurrent RPCs can share a connection as
+  separate streams. TCP packet loss can still stall streams on that connection.
 - **Contract-First Stubs and Deadlines:** Interface definitions live in ``.proto`` files; ``protoc`` generates typed client and server stubs across Go, Java, Python, C++, and Node.js, while callers propagate request deadlines and metadata natively.
 - **Browser Limitation:** Web browsers cannot invoke raw HTTP/2 gRPC frames directly from JavaScript; browser clients require a translation proxy such as **gRPC-Web** or an API Gateway / BFF bridging HTTP/JSON to internal gRPC services.
 
@@ -561,6 +658,11 @@ Example ``.proto`` Service Contract:
      string order_id = 1;
      string status = 2;
      int64 total_cents = 3;
+   }
+
+   message OrderEvent {
+     string order_id = 1;
+     string status = 2;
    }
 
 gRPC Streaming Modes:
@@ -617,10 +719,11 @@ When applications need timely updates from a server, choose the simplest transpo
      - Native browser ``EventSource``, HTTP/2 multiplexing, proxy-friendly, automatic resume.
      - Unidirectional only (client sends mutations via normal ``POST``); ideal for AI token streaming, notifications, and live feeds.
    * - **WebSockets**
-     - TCP after ``101 Switching Protocols``, **full-duplex**
+     - Established WebSocket connection, **full-duplex**
      - Persistent bidirectional socket exchanging text or binary frames.
-     - Lowest per-message overhead; true two-way real-time push.
-     - Stateful connections complicate load balancing and horizontal routing (requires Redis Pub/Sub); ideal for chat, gaming, and collaborative editors.
+     - Either peer can send messages during the session.
+     - Long-lived connections complicate routing and reconnects. Multiple
+       replicas may share events through a broker or shared service.
 
 .. _api-websocket:
 
@@ -632,8 +735,11 @@ a persistent, full-duplex, bidirectional communication channel over a single TCP
 
 Key characteristics:
 
-- **Protocol Handshake:** Begins as an HTTP request featuring an ``Upgrade: websocket`` header and ``101 Switching Protocols`` response before switching to binary framing.
-- **Zero Polling Overhead:** Eliminates HTTP header re-transmission overhead; frames feature minimal 2- to 10-byte overheads.
+- **Protocol handshake:** The HTTP/1.1 handshake uses ``Upgrade: websocket``
+  and ``101 Switching Protocols``. Supporting HTTP/2 stacks use extended
+  CONNECT as described in `RFC 8441 <https://www.rfc-editor.org/rfc/rfc8441.html>`__.
+- **Message framing:** Once connected, either peer can send text or binary
+  messages without a new HTTP request for each message.
 - **Best Fit:** Real-time collaborative documents, financial tickers, live auction bidding, multiplayer games, and chat messaging.
 
 .. _api-webhooks:
@@ -655,8 +761,12 @@ designated URL whenever a specific business event occurs.
 Production webhook engineering standards:
 
 - **Cryptographic Signature Verification:** Providers sign the payload using an HMAC-SHA256 signature transmitted in a header (e.g. ``X-Hub-Signature-256``). The consumer re-computes the hash using a shared secret to prevent spoofing.
-- **Immediate Acknowledgment:** Consumers return an HTTP ``200 OK`` or ``202 Accepted`` immediately upon receipt and enqueue the event for asynchronous background processing to prevent timeouts.
-- **Idempotency Handling:** Providers frequently guarantee at-least-once delivery; consumers must track processed event IDs to prevent duplicate actions (such as double-crediting an account).
+- **Prompt acknowledgment:** Verify the event and durably store or enqueue
+  it before responding with the provider's expected success status. Process
+  longer work in a background worker.
+- **Idempotent handling:** A provider may retry and deliver events more than
+  once. Use stable event IDs and idempotent business operations to prevent
+  duplicate effects, such as double-crediting an account.
 
 For the producer-side architecture covering transactional outbox ingestion, per-subscriber queue partitioning, backoff with circuit breaking, and SSRF hardening, see :doc:`Production API Design Case Studies <api_design_case_studies>`.
 
