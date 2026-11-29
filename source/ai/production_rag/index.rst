@@ -82,54 +82,50 @@ A production RAG knowledge base unifies disparate internal formats:
 * **Knowledge Management Wikis (Confluence, Notion):** Architecture decision records (ADRs), product specifications, and team guidelines.
 * **Communication Threads (Slack, Teams):** Post-mortem summaries, incident triage channels, and engineering consensus.
 
-Dual Pipelines: Ingest Offline, Query Online
---------------------------------------------
+Seven Stages: Prepare, Retrieve, Generate, Evaluate
+-------------------------------------------------------
 
-Every RAG architecture consists of two distinct operational pipelines operating
-at different cadences: an asynchronous offline ingestion path and a low-latency
-online query path.
+Production RAG combines an offline path that prepares and indexes source data,
+an online path that retrieves evidence and generates answers, and a recurring
+evaluation loop. The stages below link each part of the lifecycle to its
+canonical guide.
 
-.. figure:: assets/rag-two-pipelines-and-core-actions.svg
-   :alt: Detailed architectural flow contrasting the offline ingestion pipeline (docs, chunking, embeddings, vector DB) with the live runtime query pipeline (question, search, prompt, LLM, answer) and three core action verbs.
+.. figure:: assets/rag-seven-stage-lifecycle.svg
+   :alt: Seven-stage RAG lifecycle: offline ingestion, chunking, embedding, and storage feed online retrieval and generation; evaluation uses a golden set, retrieval recall, faithfulness, and relevance to guide improvements.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   RAG separates offline document preparation from live runtime search, prompt augmentation, and grounded answer generation.
+   The first four stages prepare the index; retrieval and generation run for each query; evaluation checks both evidence and answers.
 
-1. **Ingestion Pipeline (Asynchronous, Offline):**
-   Runs once when documents are ingested or updated. Source files are extracted,
-   sanitized, split into semantic chunks (typically 300 to 800 tokens with 10% to
-   15% sliding overlap), encoded into dense embedding vectors, and stored in a
-   vector database (such as PostgreSQL with ``pgvector``, FAISS, or Qdrant).
-   Because this pipeline executes asynchronously, indexing throughput does not
-   affect live query latency.
-2. **Query Pipeline (Synchronous, Live Runtime):**
-   Executes on every runtime question. The user's query prompt is vectorized using
-   the same embedding model, matched against the vector index using cosine
-   similarity, injected into an augmented prompt, and synthesized by the language
-   model into a citation-backed response.
+.. list-table:: RAG lifecycle stages and canonical guides
+   :header-rows: 1
+   :widths: 13 47 40
 
-The Three Core Actions
-~~~~~~~~~~~~~~~~~~~~~~
-
-The lifecycle of each query resolves into three disciplined stages:
-
-* **Retrieve:**
-  The retriever evaluates the semantic distance between the query vector and
-  indexed document vectors. It extracts a bounded candidate pool (commonly the
-  top 4 to 8 most similar passages) along with metadata attributes such as source
-  IDs and timestamps.
-* **Augment:**
-  The orchestrator formats the retrieved passages into an explicit context block
-  within the system prompt. It combines the original query with evidence passages
-  and optional relational rows, instructing the model to treat the context as
-  evidence rather than executable commands.
-* **Generate:**
-  The frontier language model reads the augmented prompt and synthesizes a concise,
-  grounded answer. The model is constrained to draw facts exclusively from the
-  supplied context and must attribute specific factual assertions to numbered
-  source citations.
+   * - Stage
+     - Focus areas
+     - Guide
+   * - **01 Ingest**
+     - Parse and clean sources; retain metadata and access scope; synchronize changes.
+     - :doc:`data_cleaning` and :doc:`ingestion`
+   * - **02 Chunk**
+     - Fixed-size, structure-aware, semantic, overlap, and parent-child approaches.
+     - :doc:`chunking_strategies`
+   * - **03 Embed**
+     - Model and dimension choice, compatible query and document vectors, batching, and re-embedding.
+     - :doc:`ingestion` and :doc:`../vector_database/index`
+   * - **04 Store**
+     - Dense and keyword indexes, approximate nearest-neighbor search, quantization, and metadata filters.
+     - :doc:`../vector_database/index` and :doc:`retrieval_and_generation`
+   * - **05 Retrieve**
+     - Query rewriting, hybrid search, candidate limits, Reciprocal Rank Fusion, and reranking.
+     - :doc:`retrieval_and_generation` and :doc:`advanced_retrieval`
+   * - **06 Generate**
+     - Augment and pack context; ground prompts; add citations; abstain when unsupported; cache repeated prompts.
+     - :doc:`retrieval_and_generation` and :doc:`llm_gateway`
+   * - **07 Evaluate**
+     - Golden datasets, Recall@k, faithfulness, answer relevance, and model-assisted judging.
+     - :doc:`operations`
 
 Complete RAG Architecture
 -------------------------
@@ -142,18 +138,11 @@ Complete RAG Architecture
 
    End-to-end RAG architecture detailing offline vector indexing and runtime similarity search with cross-encoder re-ranking.
 
-Choose a guide
---------------
+Implementation and Advanced Topics
+----------------------------------
 
-* :doc:`data_cleaning` covers upstream extraction, sanitization, boilerplate removal, structure preservation, deduplication, and quality validation.
-* :doc:`chunking_strategies` covers text splitting algorithms, token-versus-character traps, sliding window overlap, parent document retrieval, and hallucination prevention.
-* :doc:`ingestion` covers dense neural encoding, vector normalization, and vector index lifecycle.
-* :doc:`retrieval_and_generation` covers BM25 sparse search, hybrid RRF, MMR diversity, two-stage cross-encoder reranking, lost-in-the-middle ordering, conversational RAG, and synthesis chains.
-* :doc:`advanced_retrieval` covers query rewriting, RAG Fusion, query decomposition, step-back prompting, HyDE, ColBERT late interaction, GraphRAG, multimodal RAG, and RAG vs. long-context trade-offs.
-* :doc:`llm_gateway` covers telemetry (Count), exact and semantic caching (Cache), model routing (Route), and RAG cost explainability (Explain).
-* :doc:`faiss_example` demonstrates a hands-on local retrieval implementation in Python.
-* :doc:`operations` covers Recall@k, MRR, NDCG, RAGAS triad evaluation, golden datasets, latency/cost scaling, PII privacy, and answer debugging.
-* :doc:`system_design_scenarios` covers reference architectures (10,000+ PDFs, code repositories, multilingual RAG), Text-to-SQL routing, RAFT, contradiction handling, and failure diagnosis.
+* :doc:`faiss_example` demonstrates a hands-on local vector indexing and retrieval implementation in Python.
+* :doc:`system_design_scenarios` develops reference architectures for large corpora, code and multilingual search, structured-data routing, and production failure analysis.
 
 An implementation usually combines a retriever, an index or search service,
 an LLM gateway, and a language model. The application owns the surrounding work:
