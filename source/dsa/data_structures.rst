@@ -365,11 +365,37 @@ for every node :math:`x`:
 
    \text{Keys in Left Subtree}(x) < \text{Key}(x) < \text{Keys in Right Subtree}(x)
 
-- **Routing Chute Metaphor**: Items drop down from the root; smaller values steer down the left chute,
-  larger values steer down the right chute, until settling on an empty leaf shelf.
-- **In-Order Traversal**: Visiting Left :math:`\to` Root :math:`\to` Right visits keys in strictly sorted ascending order.
-- **Height Bounds**: Search, insertion, and deletion run in :math:`O(h)` where :math:`h` is height.
-  Balanced trees (AVL, Red-Black) maintain :math:`h = O(\log n)`. Skewed trees degrade to linear lists with :math:`h = O(n)`.
+.. figure:: assets/binary-search-tree-lookup.svg
+   :alt: A binary search tree containing 8, 4, 12, 2, 6, 10, and 14 shows the lookup for 6: compare at 8 and move left, compare at 4 and move right, then find 6. The opposite subtrees are skipped at each comparison.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Each comparison chooses one child and rules out the opposite subtree.
+
+Search follows one path from the root. At each node, compare the target with the
+current key: move left when it is smaller, move right when it is larger, and stop
+when the keys match. If the path reaches an empty child, the key is absent. For
+example, looking up :math:`6` visits :math:`8 \to 4 \to 6`.
+
+Insertion follows the same comparisons and attaches a new node at the first empty
+child. Because the invariant uses strict inequalities, an implementation must
+define duplicate handling explicitly—for example, reject duplicates, replace the
+existing value, or store a count in the node.
+
+Deletion has three structural cases:
+
+- **Leaf**: Remove the node from its parent.
+- **One child**: Link the parent directly to the node's child.
+- **Two children**: Replace the node's key with its in-order successor (the
+  smallest key in its right subtree) or predecessor, then remove that replacement
+  node from its original position. The replacement has at most one child.
+
+Search, insertion, and deletion each take :math:`O(h)` time, where :math:`h` is
+the tree height. A plain BST can become skewed and reach :math:`O(n)` height.
+Self-balancing variants such as AVL and Red-Black trees keep the height at
+:math:`O(\log n)`. In-order traversal—Left, Root, Right—returns keys in ascending
+order; this also makes BSTs useful for ordered iteration and range queries.
 
 Binary Heap & Priority Queue
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -528,11 +554,11 @@ Data Structure Selection Matrix
      - Database query caching, CDN edge caches, virtual memory paging
    * - **Binary Search Tree**
      - Dual Sorting Chutes
-     - O(log n)
-     - O(log n)
-     - O(log n)
-     - O(log n)
-     - Ordered key lookups, range queries, symbol tables
+     - O(h)
+     - O(h)
+     - O(h)
+     - O(h)
+     - Ordered key lookups, range queries, and symbol tables; balanced variants are O(log n), worst case O(n)
    * - **Binary Heap**
      - King of the Hill Summit
      - O(1) max

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="bst-title bst-desc" preserveAspectRatio="xMidYMid meet">
+  <title id="bst-title">Binary Search Tree Lookup</title>
+  <desc id="bst-desc">A tree of ordered keys shows the search for 6. Starting at 8, the search moves left to 4, then right to 6 and finds the key. Muted nodes show subtrees ruled out by each comparison. The bottom rail compares the O of h cost with balanced and skewed tree heights.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #F8FAFC;
+        --surface: #FFFFFF;
+        --surface-soft: #F1F5F9;
+        --title: #0F172A;
+        --text: #1E293B;
+        --muted: #64748B;
+        --border: #CBD5E1;
+        --line: #94A3B8;
+        --blue: #2563EB;
+        --blue-soft: #EFF6FF;
+        --blue-border: #93C5FD;
+        --green: #059669;
+        --green-soft: #ECFDF5;
+        --green-border: #6EE7B7;
+        --amber: #D97706;
+        --amber-soft: #FFFBEB;
+        --amber-border: #FDE68A;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0D1117; --surface: #161B22; --surface-soft: #21262D;
+          --title: #F0F6FC; --text: #C9D1D9; --muted: #8B949E;
+          --border: #30363D; --line: #6E7681;
+          --blue: #60A5FA; --blue-soft: #172554; --blue-border: #1E40AF;
+          --green: #34D399; --green-soft: #064E3B; --green-border: #047857;
+          --amber: #FBBF24; --amber-soft: #451A03; --amber-border: #78350F;
+        }
+      }
+      :root[data-theme="dark"] svg, [data-theme="dark"] svg {
+        --bg: #0D1117; --surface: #161B22; --surface-soft: #21262D;
+        --title: #F0F6FC; --text: #C9D1D9; --muted: #8B949E;
+        --border: #30363D; --line: #6E7681;
+        --blue: #60A5FA; --blue-soft: #172554; --blue-border: #1E40AF;
+        --green: #34D399; --green-soft: #064E3B; --green-border: #047857;
+        --amber: #FBBF24; --amber-soft: #451A03; --amber-border: #78350F;
+      }
+      :root[data-theme="light"] svg, [data-theme="light"] svg {
+        --bg: #F8FAFC; --surface: #FFFFFF; --surface-soft: #F1F5F9;
+        --title: #0F172A; --text: #1E293B; --muted: #64748B;
+        --border: #CBD5E1; --line: #94A3B8;
+        --blue: #2563EB; --blue-soft: #EFF6FF; --blue-border: #93C5FD;
+        --green: #059669; --green-soft: #ECFDF5; --green-border: #6EE7B7;
+        --amber: #D97706; --amber-soft: #FFFBEB; --amber-border: #FDE68A;
+      }
+      .sans { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .muted-branch { opacity: .55; }
+    </style>
+  </defs>
+
+  <rect width="960" height="420" rx="10" fill="var(--bg)" stroke="var(--border)"/>
+  <g class="sans">
+    <text x="24" y="35" font-size="18" font-weight="800" fill="var(--title)">Binary search tree lookup</text>
+    <text x="936" y="34" text-anchor="end" font-size="10" fill="var(--muted)">One comparison selects one branch and prunes the other</text>
+
+    <rect x="24" y="58" width="570" height="286" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+    <rect x="612" y="58" width="324" height="286" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+
+    <text x="42" y="83" font-size="10" font-weight="750" letter-spacing=".6" fill="var(--muted)">ORDERED KEYS</text>
+    <text x="632" y="83" font-size="10" font-weight="750" letter-spacing=".6" fill="var(--muted)">LOOKUP TARGET 6</text>
+
+    <!-- Non-selected branches are subdued; the highlighted route is 8 → 4 → 6. -->
+    <g fill="none" stroke="var(--line)" stroke-width="2.2" stroke-linecap="round">
+      <path class="muted-branch" d="M298 137 L184 196"/>
+      <path class="muted-branch" d="M322 137 L438 196"/>
+      <path class="muted-branch" d="M174 229 L116 274"/>
+      <path class="muted-branch" d="M426 229 L368 274"/>
+      <path class="muted-branch" d="M450 229 L508 274"/>
+    </g>
+    <g fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round">
+      <path d="M298 137 L184 196"/>
+      <path d="M184 229 L242 274"/>
+    </g>
+
+    <!-- Comparison labels sit beside their corresponding chosen edges. -->
+    <rect x="211" y="157" width="48" height="22" rx="11" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+    <text x="235" y="172" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="var(--blue)">&lt; 8</text>
+    <rect x="197" y="239" width="48" height="22" rx="11" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+    <text x="221" y="254" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="var(--blue)">&gt; 4</text>
+
+    <!-- Root and active comparison node. -->
+    <g>
+      <circle cx="310" cy="119" r="22" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+      <text x="310" y="124" text-anchor="middle" class="mono" font-size="16" font-weight="800" fill="var(--blue)">8</text>
+      <circle cx="180" cy="211" r="22" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2.5"/>
+      <text x="180" y="216" text-anchor="middle" class="mono" font-size="16" font-weight="800" fill="var(--blue)">4</text>
+    </g>
+
+    <!-- Ruled-out nodes -->
+    <g class="muted-branch">
+      <circle cx="440" cy="211" r="22" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="440" y="216" text-anchor="middle" class="mono" font-size="16" fill="var(--muted)">12</text>
+      <circle cx="110" cy="289" r="22" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="110" y="294" text-anchor="middle" class="mono" font-size="16" fill="var(--muted)">2</text>
+      <circle cx="370" cy="289" r="22" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="370" y="294" text-anchor="middle" class="mono" font-size="16" fill="var(--muted)">10</text>
+      <circle cx="510" cy="289" r="22" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.5"/>
+      <text x="510" y="294" text-anchor="middle" class="mono" font-size="16" fill="var(--muted)">14</text>
+    </g>
+
+    <!-- The target is highlighted at the end of the selected path. -->
+    <circle cx="250" cy="289" r="23" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2.5"/>
+    <text x="250" y="294" text-anchor="middle" class="mono" font-size="16" font-weight="800" fill="var(--green)">6</text>
+
+    <g class="sans">
+      <rect x="628" y="98" width="292" height="66" rx="6" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+      <circle cx="649" cy="119" r="10" fill="var(--blue)"/>
+      <text x="649" y="123" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="var(--surface)">1</text>
+      <text x="668" y="121" font-size="13" font-weight="750" fill="var(--title)">6 &lt; 8</text>
+      <text x="668" y="143" font-size="10.5" fill="var(--text)">Go left; discard the right subtree.</text>
+
+      <rect x="628" y="174" width="292" height="66" rx="6" fill="var(--blue-soft)" stroke="var(--blue-border)"/>
+      <circle cx="649" cy="195" r="10" fill="var(--blue)"/>
+      <text x="649" y="199" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="var(--surface)">2</text>
+      <text x="668" y="197" font-size="13" font-weight="750" fill="var(--title)">6 &gt; 4</text>
+      <text x="668" y="219" font-size="10.5" fill="var(--text)">Go right; discard the left subtree.</text>
+
+      <rect x="628" y="250" width="292" height="66" rx="6" fill="var(--green-soft)" stroke="var(--green-border)"/>
+      <circle cx="649" cy="271" r="10" fill="var(--green)"/>
+      <text x="649" y="275" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="var(--surface)">3</text>
+      <text x="668" y="273" font-size="13" font-weight="750" fill="var(--title)">6 = 6</text>
+      <text x="668" y="295" font-size="10.5" fill="var(--text)">Match found at this node.</text>
+    </g>
+
+    <rect x="24" y="360" width="912" height="42" rx="7" fill="var(--surface-soft)" stroke="var(--border)"/>
+    <text x="44" y="386" font-size="10" font-weight="750" letter-spacing=".5" fill="var(--muted)">OPERATION COST</text>
+    <line x1="190" y1="370" x2="190" y2="392" stroke="var(--border)"/>
+    <text x="218" y="386" font-size="11" fill="var(--text)">Any BST: <tspan class="mono" font-weight="750" fill="var(--title)">O(h)</tspan></text>
+    <line x1="430" y1="370" x2="430" y2="392" stroke="var(--border)"/>
+    <text x="456" y="386" font-size="11" fill="var(--text)">Balanced: <tspan class="mono" font-weight="750" fill="var(--green)">h = O(log n)</tspan></text>
+    <line x1="704" y1="370" x2="704" y2="392" stroke="var(--border)"/>
+    <text x="730" y="386" font-size="11" fill="var(--text)">Skewed: <tspan class="mono" font-weight="750" fill="var(--amber)">h = O(n)</tspan></text>
+  </g>
+</svg>
