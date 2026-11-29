@@ -141,33 +141,6 @@
   <text x="32" y="36" font-size="20" class="bold">Insecure Deserialization: Polymorphic RCE vs. Typed Schema DTOs</text>
   <text x="32" y="56" font-size="13" class="muted">Untrusted data must never control object instantiation: eliminate native deserializers and enforce static schemas</text>
 
-  <!-- Connectors (DOM Order 1: behind nodes) -->
-  <!-- Left Side: Insecure Flow Connectors -->
-  <path d="M 148 258 H 188" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#deser-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
-    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 148 258 H 188"/>
-  </circle>
-
-  <path d="M 298 258 H 338" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#deser-arr-danger)" class="flow-path stream-danger"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s"/>
-    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 298 258 H 338"/>
-  </circle>
-
-  <!-- Right Side: Secure Flow Connectors -->
-  <path d="M 608 258 H 648" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#deser-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
-    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 608 258 H 648"/>
-  </circle>
-
-  <path d="M 758 258 H 798" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#deser-arr-success)" class="flow-path stream-secure"/>
-  <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
-    <set attributeName="opacity" to="1" begin="0.8s"/>
-    <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 758 258 H 798"/>
-  </circle>
-
-  <!-- NODES & CARDS (DOM Order 2) -->
-
   <!-- LEFT PANEL: Vulnerable Polymorphic Deserialization -->
   <g id="deser-panel-vulnerable">
     <rect x="32" y="74" width="436" height="258" rx="10" fill="var(--diagram-surface)"/>
@@ -185,6 +158,18 @@
 
     <text x="44" y="186" font-size="9.5" class="muted">Native deserialization (Java readObject, Python pickle, PHP unserialize) or polymorphic</text>
     <text x="44" y="200" font-size="9.5" class="muted">JSON typing lets attackers specify malicious classes instantiated with code execution.</text>
+
+    <!-- Left Side: Insecure Flow Connectors -->
+    <path d="M 148 258 H 188" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#deser-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0.9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 148 258 H 188"/>
+    </circle>
+
+    <path d="M 298 258 H 338" stroke="var(--diagram-danger)" stroke-width="2" marker-end="url(#deser-arr-danger)" class="flow-path stream-danger"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-danger)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s"/>
+      <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 298 258 H 338"/>
+    </circle>
 
     <!-- Step 1: Untrusted Payload -->
     <rect x="44" y="222" width="104" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>
@@ -228,6 +213,18 @@
 
     <text x="504" y="186" font-size="9.5" class="muted">Payloads are parsed strictly into predefined static DTO classes. Untrusted polymorphic</text>
     <text x="504" y="200" font-size="9.5" class="muted">type metadata is rejected, and all primitive fields undergo schema validation.</text>
+
+    <!-- Right Side: Secure Flow Connectors -->
+    <path d="M 608 258 H 648" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#deser-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0.9">
+      <animateMotion dur="2.4s" repeatCount="indefinite" path="M 608 258 H 648"/>
+    </circle>
+
+    <path d="M 758 258 H 798" stroke="var(--diagram-success)" stroke-width="2" marker-end="url(#deser-arr-success)" class="flow-path stream-secure"/>
+    <circle class="flow-packet" r="4" fill="var(--diagram-success)" opacity="0">
+      <set attributeName="opacity" to="1" begin="0.8s"/>
+      <animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M 758 258 H 798"/>
+    </circle>
 
     <!-- Step 1: Trusted JSON Schema -->
     <rect x="504" y="222" width="104" height="68" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1"/>

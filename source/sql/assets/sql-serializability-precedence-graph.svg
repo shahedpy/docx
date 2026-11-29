@@ -108,6 +108,9 @@
     <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="108%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="var(--shadow-color)"/>
     </filter>
+    <marker id="precedence-arrow" viewBox="-1 -1 12 10" refX="10" refY="4" markerWidth="11" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M 0 0 L 10 4 L 0 8 Z" fill="var(--diagram-danger)"/>
+    </marker>
   </defs>
 
   <!-- Background -->
@@ -167,26 +170,24 @@
     <!-- Graph Drawing -->
     <g transform="translate(80, 50)">
       <!-- Node T1 -->
-      <circle cx="50" cy="50" r="32" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)" stroke-width="2.5"/>
-      <text class="font-mono" x="38" y="56" font-size="16" font-weight="800" fill="var(--diagram-primary)">T1</text>
+      <circle cx="36" cy="50" r="32" fill="var(--diagram-primary-bg)" stroke="var(--diagram-primary)" stroke-width="2.5"/>
+      <text class="font-mono" x="24" y="56" font-size="16" font-weight="800" fill="var(--diagram-primary)">T1</text>
 
       <!-- Node T2 -->
-      <circle cx="230" cy="50" r="32" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="2.5"/>
-      <text class="font-mono" x="218" y="56" font-size="16" font-weight="800" fill="var(--diagram-purple)">T2</text>
+      <circle cx="244" cy="50" r="32" fill="var(--diagram-purple-bg)" stroke="var(--diagram-purple)" stroke-width="2.5"/>
+      <text class="font-mono" x="232" y="56" font-size="16" font-weight="800" fill="var(--diagram-purple)">T2</text>
 
       <!-- Curved Edge T1 -> T2 (top) -->
-      <path d="M 75 32 Q 140 5 205 32" fill="none" stroke="var(--diagram-danger)" stroke-width="2.5"/>
-      <polygon points="205,32 195,26 198,35" fill="var(--diagram-danger)"/>
-      <text class="font-mono" x="110" y="18" font-size="11" font-weight="700" fill="var(--diagram-danger)">T1 → T2 (X)</text>
+      <path d="M 62.46 32 Q 140 5 217.54 32" fill="none" stroke="var(--diagram-danger)" stroke-width="2.5" marker-end="url(#precedence-arrow)"/>
+      <text class="font-mono" x="110" y="10" font-size="11" font-weight="700" fill="var(--diagram-danger)">T1 → T2 (X)</text>
 
       <!-- Curved Edge T2 -> T1 (bottom) -->
-      <path d="M 205 68 Q 140 95 75 68" fill="none" stroke="var(--diagram-danger)" stroke-width="2.5"/>
-      <polygon points="75,68 85,74 82,65" fill="var(--diagram-danger)"/>
+      <path d="M 217.54 68 Q 140 95 62.46 68" fill="none" stroke="var(--diagram-danger)" stroke-width="2.5" marker-end="url(#precedence-arrow)"/>
       <text class="font-mono" x="110" y="100" font-size="11" font-weight="700" fill="var(--diagram-danger)">T2 → T1 (Y)</text>
 
       <!-- Center Cycle Badge -->
-      <rect x="95" y="40" width="90" height="22" rx="4" fill="var(--diagram-danger)"/>
-      <text class="font-sans" x="105" y="55" font-size="10" font-weight="800" fill="#FFFFFF">CYCLE DETECTED</text>
+      <rect x="75" y="40" width="130" height="22" rx="4" fill="var(--diagram-danger)"/>
+      <text class="font-sans" x="140" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#FFFFFF">CYCLE DETECTED</text>
     </g>
 
     <!-- Rules Box below graph -->

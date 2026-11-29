@@ -2,10 +2,10 @@
   <title id="loop-title">Agent Loop Engineering: Feedback, Recovery, and Stop Conditions</title>
   <desc id="loop-desc">A bounded agent run defines a goal and success check, selects and executes an approved action, inspects the result, and evaluates whether the goal is met. Success returns a verified result; recoverable failures may revise a step within budget; missing input or approval triggers a handoff; exhausted limits stop the run with a reported blocker.</desc>
   <defs>
-    <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
     </marker>
-    <marker id="loop-purple-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <marker id="loop-purple-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#6d4aff"/>
     </marker>
     <style>
@@ -53,7 +53,7 @@
     <text class="muted" x="47" y="150" font-size="9.2">Define a verifiable</text>
     <text class="muted" x="47" y="164" font-size="9.2">success condition.</text>
   </g>
-  <path class="line" d="M 191 141 H 221" marker-end="url(#loop-arrow)"/>
+  <path class="line" d="M 190 141 H 229" marker-end="url(#loop-arrow)"/>
 
   <g aria-label="Choose an action">
     <rect class="purple-surface" x="229" y="98" width="158" height="86" rx="12"/>
@@ -63,7 +63,7 @@
     <text class="muted" x="244" y="150" font-size="9.2">Request a tool action</text>
     <text class="muted" x="244" y="164" font-size="9.2">or produce an answer.</text>
   </g>
-  <path class="line" d="M 388 141 H 418" marker-end="url(#loop-arrow)"/>
+  <path class="line" d="M 387 141 H 426" marker-end="url(#loop-arrow)"/>
 
   <g aria-label="Validate and execute an approved action">
     <rect class="surface" x="426" y="98" width="158" height="86" rx="12"/>
@@ -73,7 +73,7 @@
     <text class="muted" x="441" y="150" font-size="9.2">Check permissions and</text>
     <text class="muted" x="441" y="164" font-size="9.2">action arguments first.</text>
   </g>
-  <path class="line" d="M 585 141 H 615" marker-end="url(#loop-arrow)"/>
+  <path class="line" d="M 584 141 H 623" marker-end="url(#loop-arrow)"/>
 
   <g aria-label="Inspect tool output">
     <rect class="surface" x="623" y="98" width="158" height="86" rx="12"/>
@@ -83,7 +83,7 @@
     <text class="muted" x="638" y="150" font-size="9.2">Compare observed state</text>
     <text class="muted" x="638" y="164" font-size="9.2">with the success check.</text>
   </g>
-  <path class="line" d="M 782 141 H 806" marker-end="url(#loop-arrow)"/>
+  <path class="line" d="M 781 141 H 808" marker-end="url(#loop-arrow)"/>
 
   <g aria-label="Goal met decision">
     <path class="decision" d="M 863 99 L 918 141 L 863 183 L 808 141 Z" stroke-width="1.5"/>
@@ -91,28 +91,28 @@
     <text class="amber" x="863" y="152" text-anchor="middle" font-size="10.5" font-weight="800">MET?</text>
   </g>
 
-  <path class="line" d="M 863 184 V 211" marker-end="url(#loop-arrow)"/>
+  <path class="line" d="M 863 183 V 218" marker-end="url(#loop-arrow)"/>
   <text class="green" x="874" y="203" font-size="8.5" font-weight="750">YES</text>
   <rect class="green-surface" x="772" y="218" width="181" height="57" rx="12"/>
   <text class="green" x="862" y="242" text-anchor="middle" font-size="10.5" font-weight="800">RETURN VERIFIED</text>
   <text class="muted" x="862" y="258" text-anchor="middle" font-size="9">Result and evidence</text>
 
-  <path class="line" d="M 808 141 H 797 V 297 H 766" marker-end="url(#loop-arrow)"/>
-  <text class="amber" x="803" y="204" text-anchor="end" font-size="8.5" font-weight="750">NO</text>
+  <path class="line" d="M 835.5 162 H 797 V 198 H 745 V 278" marker-end="url(#loop-arrow)"/>
+  <text class="amber" x="733" y="230" text-anchor="end" font-size="8.5" font-weight="750">NO</text>
   <rect class="amber-surface" x="524" y="278" width="242" height="54" rx="12"/>
   <text class="amber" x="645" y="301" text-anchor="middle" font-size="10.5" font-weight="800">RECOVERABLE + BUDGET LEFT?</text>
   <text class="muted" x="645" y="317" text-anchor="middle" font-size="9">Classify the result; do not repeat blindly.</text>
 
-  <path class="line" d="M 523 305 H 484" marker-end="url(#loop-arrow)"/>
+  <path class="line" d="M 524 305 H 476" marker-end="url(#loop-arrow)"/>
   <text class="purple" x="502" y="295" text-anchor="middle" font-size="8.5" font-weight="750">YES</text>
   <rect class="purple-surface" x="268" y="278" width="208" height="54" rx="12"/>
   <text class="purple" x="372" y="301" text-anchor="middle" font-size="10.5" font-weight="800">REVISE THE STEP</text>
   <text class="muted" x="372" y="317" text-anchor="middle" font-size="9">Change an input or action.</text>
-  <path class="loopline" d="M 268 305 H 208 V 215 H 307 V 187" marker-end="url(#loop-purple-arrow)"/>
-  <text class="purple" x="208" y="255" text-anchor="middle" font-size="8.2" font-weight="700" transform="rotate(-90 208 255)">NEW FEEDBACK</text>
+  <path class="loopline" d="M 268 305 H 208 V 215 H 308 V 184" marker-end="url(#loop-purple-arrow)"/>
+  <text class="purple" x="195" y="255" text-anchor="middle" font-size="8.2" font-weight="700" transform="rotate(-90 195 255)">NEW FEEDBACK</text>
 
-  <path class="line" d="M 645 333 V 351 H 773" marker-end="url(#loop-arrow)"/>
-  <text class="amber" x="693" y="346" font-size="8.5" font-weight="750">NO / NEED INPUT</text>
+  <path class="line" d="M 645 332 V 361 H 780" marker-end="url(#loop-arrow)"/>
+  <text class="amber" x="681" y="349" font-size="8.5" font-weight="750">NO / NEED INPUT</text>
   <rect class="surface" x="780" y="337" width="173" height="47" rx="11"/>
   <text class="ink" x="866" y="356" text-anchor="middle" font-size="9.5" font-weight="800">ASK OR STOP</text>
   <text class="muted" x="866" y="372" text-anchor="middle" font-size="8.5">Explain the blocker.</text>
