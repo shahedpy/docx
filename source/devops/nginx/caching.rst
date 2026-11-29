@@ -5,6 +5,14 @@ Use proxy caching only when response sharing and freshness are explicit.
 Review the cache key, bypass conditions, and stale policy before enabling it.
 For base setup, see :doc:`Nginx configuration fundamentals <index>`.
 
+.. figure:: assets/nginx-cache-hit-miss.svg
+   :alt: Nginx looks up a request key, serves a cache hit from disk, or fetches a miss from the application and stores an eligible response. Requests with authorization or a session cookie bypass a shared cache.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Cache lookup, origin fetch, and bypass policy form one response-sharing decision.
+
 Cache public responses without sharing private data
 ---------------------------------------------------
 
