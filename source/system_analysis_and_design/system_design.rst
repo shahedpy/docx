@@ -59,6 +59,34 @@ considerations.
        :doc:`rate limiting <rate_limiting>`, and
        :ref:`Resilience Patterns <architecture-resilience-patterns>`.
 
+.. _catalog-request-architecture:
+
+A catalog request through common components
+-------------------------------------------
+
+A product listing connects the components above. The browser may fetch
+images from a CDN while the API request goes through a gateway and load
+balancer. The API can read a cached public product card or fetch it from
+its database partition on a miss. A rate limiter can reject excess
+requests at the API boundary. A queue can let workers refresh the search
+index after product edits.
+
+.. code-block:: text
+
+   Browser --> CDN --> cached image or image origin
+
+   Browser --> gateway / rate limit --> load balancer --> catalog API
+                                           catalog API --> cache
+                                           catalog API --> database on a miss
+
+   Product edit --> durable change event --> queue --> search index worker
+
+These paths fail differently. A cold cache can increase database reads, a hot
+partition can slow a small part of the catalog, and a slow index worker can
+leave search stale while product pages still load. Measure database time,
+per-partition traffic, and queue age separately. Choose each component based
+on the bottleneck or requirement it addresses.
+
 .. _foundations-and-architecture:
 
 .. _what-is-system-design:
