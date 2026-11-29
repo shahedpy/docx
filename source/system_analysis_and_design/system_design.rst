@@ -410,6 +410,37 @@ capacity changes:
   keeping idle baseline costs low. For target tracking and multi-AZ setups, see
   :doc:`../devops/aws/elastic_load_balancing_and_auto_scaling`.
 
+.. _scale-a-viral-burst:
+
+Scaling through a viral traffic burst
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Consider a recipe site that expects a link to be shared during a live event.
+Most readers request the same public article, with a smaller share signing in
+or posting comments. Measure each path separately so an inexpensive cache hit
+does not hide a slow write.
+
+1. Compare request rate, tail latency, error rate, and saturation against the
+   normal baseline. Separate CDN hits, application work, and database work.
+2. Cache public assets and eligible article responses. Keep personalized
+   responses outside a shared cache unless its cache key and response policy
+   cover all relevant user differences.
+3. Scale application instances behind a load balancer when compute is the
+   constraint. Move session state out of individual instances before relying
+   on interchangeable servers. Apply a total database connection budget so
+   each additional application instance does not create extra pressure at
+   the database.
+4. Add capacity ahead of a known event when instances take time to become
+   healthy. Use a demand signal such as concurrency per instance to handle
+   remaining uncertainty, then remove spare capacity after the load subsides.
+
+Rehearse both a sudden spike and a sustained event with a representative
+traffic mix. Include cold caches and a lost application instance. Verify that
+healthy capacity comes online before the latency budget is exhausted, and that
+the database remains within its connection and write limits. See the
+`AWS Well-Architected guidance on scaling with demand
+<https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html>`__.
+
 .. _system-design-data-scaling-and-partitioning:
 
 Data Scaling and Partitioning
