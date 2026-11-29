@@ -32,7 +32,7 @@ a task. A skill can package:
 - Task instructions and decision rules
 - Examples of expected input and output
 - Reference material or templates
-- Scripts and tool definitions
+- Optional scripts, reference files, and templates
 - Validation and completion checks
 
 Skills make repeated work more consistent and keep specialized guidance out of
@@ -41,10 +41,20 @@ or guarantee that the procedure will work on every input. Platforms differ in
 how they discover, load, and execute skills. The `Agent Skills specification
 <https://agentskills.io/specification>`__ defines a portable format for
 supporting tools; it is separate from a tool-connection protocol such as MCP.
+The skill format does not grant access to tools, files, or services. The host
+decides which capabilities are available and enforces their permissions.
 
 MCP and skills solve different problems. MCP standardizes access to external
 tools and data, while a skill describes how an agent should perform a type of
 work. A skill may use one or more MCP tools.
+
+.. figure:: assets/agent-skills-package-runtime.svg
+   :alt: A reusable skill directory centers on SKILL.md and may include references, scripts, and assets; the host loads relevant instructions into an agent runtime while retaining control of tools and permissions.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A skill packages a procedure; the host runtime supplies its execution boundary.
 
 Build a skill from a checked procedure
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -106,7 +116,8 @@ to complete tasks with varying degrees of autonomy.
 The term *agent* is used differently across products and frameworks. A useful
 distinction is between a fixed workflow, where application code controls the
 steps, and an agent, where the model chooses what to do next. Many applications
-combine both patterns.
+combine both patterns. Reliable systems also engineer the action loop, feedback,
+and stopping rules rather than treating repeated model calls as sufficient.
 
 Chat interface and agentic system
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -224,6 +235,41 @@ a permission boundary is reached, or a step, time, or cost limit is hit.
 Escalate to a person when a decision requires authorization or judgment outside
 the agent's scope.
 
+.. _ai-agent-loop-engineering:
+
+Loop Engineering
+~~~~~~~~~~~~~~~~
+
+In this guide, **loop engineering** means designing the control logic around
+repeated agent actions: how task state is updated, how feedback is checked,
+when a step may be retried, and when the run must stop or ask for help. A loop
+that repeats the same failed action without learning from its result is not
+self-correcting.
+
+.. figure:: assets/agent-loop-engineering.svg
+   :alt: Bounded agent run: define a goal and success check, perform an approved action, inspect its result, then return a verified answer, revise a recoverable step within limits, ask for input or approval, or stop with the failure explained.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Feedback is useful only when it changes the next decision or confirms completion.
+
+Design each step with an observable postcondition, then apply explicit control
+rules:
+
+* Set step, time, and cost budgets before execution; record enough state and
+  tool output to explain a retry or handoff.
+* Retry only when the failure is understood and the next attempt changes a
+  relevant input or action. Use idempotent operations where available.
+* Re-check permissions before each consequential action. Tool output or page
+  content cannot authorize the next step.
+* Return a verified result on success; ask for missing information or approval
+  when required; otherwise stop and report the specific blocker.
+
+For a coding agent, this means checking the changed file and test output after
+each edit, correcting a diagnosed failure, and stopping when the requested
+checks pass or a bounded recovery path is exhausted.
+
 .. _ai-agent-planning:
 
 Planning and adaptation
@@ -262,12 +308,14 @@ structure how steps are chosen and revised.
 The ReAct Reasoning Loop
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the **ReAct (Reasoning + Acting)** pattern, the model explicitly articulates its
-internal reasoning before selecting a tool action:
+In the **ReAct (Reasoning + Acting)** pattern, a model alternates between
+reasoning and actions, using tool observations to decide what to do next. The
+application may keep reasoning private and expose only a concise decision or
+action summary:
 
-1. **Thought:** The agent reasons about its current state, intermediate findings, and what data is missing.
+1. **Thought:** The system evaluates its current state and missing information; implementations need not expose private reasoning to the user.
 2. **Action:** The agent selects a registered tool and generates structured input arguments matching its JSON schema.
-3. **Observation:** The host executes the tool in a secure sandbox and returns the output to the agent's context.
+3. **Observation:** The host executes the tool within its configured boundary and returns the output to the agent's context.
 
 .. code-block:: python
 
@@ -278,12 +326,12 @@ internal reasoning before selecting a tool action:
        system_prompt = f"""You are an autonomous agent solving: {goal}
    Available Tools: {list(tool_registry.keys())}
    Respond in JSON with format:
-   {{"thought": "reasoning step", "action": "tool_name", "action_input": {{...}}}}
-   or {{"thought": "final deduction", "final_answer": "completed solution"}}
+   {{"decision_summary": "brief action rationale", "action": "tool_name", "action_input": {{...}}}}
+   or {{"decision_summary": "brief completion note", "final_answer": "completed solution"}}
    """
        # In practice: Call LLM API with system_prompt and current scratchpad history
        action_payload = {
-           "thought": "I need to query the database to find revenue figures for Q3.",
+           "decision_summary": "Query the database for Q3 revenue.",
            "action": "run_sql",
            "action_input": {"query": "SELECT SUM(amount) FROM sales WHERE quarter = 'Q3';"}
        }
@@ -596,6 +644,14 @@ applications directly by observing rendered screenshots (or accessibility trees)
 and emitting low-level UI actions such as pointer clicks, text entry, keyboard
 shortcuts, and scrolling.
 
+.. figure:: assets/computer-use-visual-grounding.svg
+   :alt: A model inspects a current application screenshot, proposes a scoped UI action, and a driver applies the allowed action before returning a fresh screenshot for verification; isolated execution and human approval constrain the loop.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Each action needs fresh visual feedback and a verified application state.
+
 Because GUI environments lack the typed contracts of APIs or MCP servers,
 computer-use agents require stricter runtime controls:
 
@@ -609,6 +665,11 @@ computer-use agents require stricter runtime controls:
   agent's cursor. Run computer-use sessions in isolated environments and require
   :ref:`human-in-the-loop <ai-human-in-the-loop>` approval for purchases, logins,
   and destructive actions.
+
+An implementation supplies the UI driver, keeps or closes the session, executes
+only supported actions, and verifies the resulting state. See the `OpenAI
+computer-use guide <https://developers.openai.com/api/docs/guides/tools-computer-use>`__
+for one API-specific example of this runtime boundary.
 
 .. _ai-agent-sandboxing:
 

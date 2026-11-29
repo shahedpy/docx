@@ -67,6 +67,8 @@ Follow this structured sequence to build hands-on mastery:
 7. **Practical AI Workflows:**
    Carry tasks from prompt to product in :doc:`Practical AI Workflows <practical_ai_workflows>`
    and see :ref:`ai-api-integration` for model requests and output validation.
+   For the separate publisher use case of discoverability in generated answers,
+   see :doc:`AI Search Visibility: GEO and AEO <ai_search_visibility>`.
 
 8. **Vector Databases and Similarity Search:**
    Learn external data indexing in :doc:`Vector Databases <vector_database/index>`:
@@ -206,6 +208,7 @@ de-identified tickets with a short description and a reviewed queue label.
    llm_foundations
    prompt_engineering
    practical_ai_workflows
+   ai_search_visibility
    vector_database/index
    production_rag/index
    cache_augmented_generation

@@ -586,9 +586,9 @@ For evaluation and validation procedures, see :ref:`ai-model-distillation`.
 Concept and Mental Model
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-A standalone foundation model is merely a statistical next-token predictor: it cannot
-interact with the external world, maintain persistent memory across sessions, execute code,
-or verify that its output adheres to safety boundaries.
+A foundation model on its own does not necessarily retain application state across
+sessions, call external services, execute code, or enforce authorization. Host
+software supplies and governs those application capabilities.
 
 An **Agent Harness** is the outer software architecture that encloses the language model,
 transforming it from a passive text completion engine into an active, goal-driven
@@ -607,7 +607,7 @@ autonomous agent.
    :width: 100%
    :class: topic-infographic
 
-   The agent harness provides the perception-reasoning-action loop, memory stores, and sandboxed tool interfaces.
+   The harness coordinates model state, tool requests, execution controls, permissions, and verification; the host defines each boundary.
 
 Core Subsystems of an Agent Harness
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -628,8 +628,8 @@ Core Subsystems of an Agent Harness
      recording previous conversations, learned preferences, and task outcomes.
 
 4. **Permissions & Security Guardrails:**
-   Enforces human-in-the-loop approvals for high-stakes actions (such as database migrations
-   or external email dispatches), prevents prompt injection attacks, and limits blast radius.
+   Applies human review to high-stakes actions (such as database migrations
+   or external email dispatches), reduces prompt-injection exposure, and limits blast radius.
 
 The Closed-Loop Execution Cycle
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -644,9 +644,9 @@ The Closed-Loop Execution Cycle
 
 .. note::
 
-   *"Same model + better harness = dramatically better agent."* The majority of real-world
-   agent performance gains come not from swapping the underlying model, but from refining
-   error-recovery loops, sandboxed tool definitions, and structured context budgeting.
+   Improving context, tool contracts, feedback, and execution limits can make
+   an agent more reliable without changing its model. These controls cannot
+   remove model or environment limitations; evaluate them on representative tasks.
 
 For complete agent architectures, ReAct patterns, and MCP client/server standards,
 see :doc:`AI Agents <agents>` and :doc:`Agent Protocols <agent_protocols/index>`.

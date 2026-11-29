@@ -41,6 +41,10 @@ Quick-Reference Glossary
      - Agents & Protocols
      - Open protocol enabling independent agents to discover capabilities, delegate tasks, and exchange results across services.
      - :ref:`ai-protocol-agent2agent`
+   * - **AEO** (*Answer Engine Optimization*)
+     - AI Search Visibility
+     - Working term for improving whether content can support a direct answer in search and assistant experiences.
+     - :ref:`ai-search-visibility`
    * - **Agent**
      - Agents & Protocols
      - Application combining a model, instructions, memory, and tools in a bounded loop to pursue a goal.
@@ -101,6 +105,10 @@ Quick-Reference Glossary
      - Model & Inference
      - Updating model weights on curated domain examples to adapt behavior, style, or specialized task accuracy.
      - :ref:`ai-fine-tuning-prompt-engineering`
+   * - **GEO** (*Generative Engine Optimization*)
+     - AI Search Visibility
+     - Working term for improving how generative systems discover and represent source content; selection is platform-dependent.
+     - :ref:`ai-search-visibility`
    * - **Guardrails**
      - Reliability & Safety
      - Input and output validation checks that block unsafe prompts, redact PII, enforce schemas, and halt risky actions.
@@ -129,6 +137,10 @@ Quick-Reference Glossary
      - Reliability & Safety
      - Using an evaluator language model with explicit rubrics to grade another system's outputs at scale.
      - :ref:`genai-pillar-evals`
+   * - **Loop Engineering**
+     - Agents & Protocols
+     - Practical term for designing feedback, retries, state updates, budgets, and stopping rules around repeated agent actions.
+     - :ref:`ai-agent-loop-engineering`
    * - **LoRA** (*Low-Rank Adaptation*)
      - Model & Inference
      - Parameter-efficient fine-tuning that freezes base weights and trains small low-rank adapter matrices.
@@ -258,6 +270,7 @@ Agents, Context, and Protocols
 * **Context & Execution:** :ref:`Context Engineering <ai-context-engineering>`,
   :ref:`Compaction <ai-context-compaction>`,
   :ref:`Agentic Coding <ai-agentic-coding>`,
+  :ref:`Loop Engineering <ai-agent-loop-engineering>`,
   :ref:`Computer Use <ai-computer-use>`,
   :ref:`Sandbox <ai-agent-sandboxing>`, and
   :ref:`Human-in-the-Loop <ai-human-in-the-loop>`.

@@ -114,7 +114,7 @@ Recommended learning path
     :doc:`DevOps learning repositories <devops/learning_resources>`.
 12. **Advanced Topics and Real-World Practice**: Follow the Python-to-AI
     backend path, explore foundational :doc:`AI Paradigms <ai/ai_paradigms>`,
-    master the :doc:`8 Core AI Concepts and Model Mechanisms <ai/core_ai_concepts>`,
+    master :doc:`Core AI Concepts and Model Mechanisms <ai/core_ai_concepts>`,
     follow the sequential :doc:`AI Learning Path <ai/index>`,
     and learn local models, embeddings, and vector databases in :doc:`Artificial Intelligence <ai/index>`. For
     production ingestion, hybrid and advanced retrieval (BM25, HyDE, ColBERT, GraphRAG), RAGAS evaluation, LLM gateway caching, and failure triage, see
@@ -259,6 +259,8 @@ Reference and further reading
   layer-by-layer diagnostic toolkit: ping, traceroute, ss, telnet/nc, nmap, curl, dig, ssh, and 5-step escalation runbook.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols/index>`:
   architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), MCP vs. Function Calling paradigms, and Agent2Agent (A2A) collaboration.
+- :doc:`AI Search Visibility: GEO and AEO <ai/ai_search_visibility>`:
+  practical source-quality and measurement guidance for generated answers, with platform-specific limits.
 - :doc:`Practical AI Workflows <ai/practical_ai_workflows>` and
   :doc:`Practical Prompt Engineering <ai/prompt_engineering>`:
   the full PROMPTS framework, ART, CO-STAR, reusable skills, evidence checks,

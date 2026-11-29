@@ -375,6 +375,12 @@ Capability Scope: ANI, AGI, and ASI
   planning, motivating ongoing research into alignment, interpretability, and
   safety governance.
 
+.. note::
+
+   AGI and ASI are debated concepts, not capability levels with universally
+   accepted tests. Their definitions vary across research and policy sources;
+   current systems should be evaluated by demonstrated capabilities and limits.
+
 Artificial Intelligence vs. Human Intelligence
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
