@@ -10,6 +10,9 @@ verifiable source material. Instead of attempting to memorize domain facts
 statically within model weights, RAG retrieves authoritative passages dynamically
 and supplies them to the model alongside the user's prompt.
 
+For a workload-driven comparison of retrieval and agent tooling, see
+:doc:`Selecting Frameworks for RAG and Agent Workflows <../framework_selection>`.
+
 .. figure:: assets/rag-enterprise-data-grounding.svg
    :alt: Conceptual diagram showing enterprise client applications querying a central RAG orchestrator that retrieves multi-format data across PDFs, SQL logs, runbooks, billing APIs, wikis, and chat threads without retraining.
    :align: center
