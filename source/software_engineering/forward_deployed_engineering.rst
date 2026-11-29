@@ -59,6 +59,28 @@ inform shared product and research work.
    Field work connects customer context to a production system and carries
    operational evidence back into product development.
 
+.. _fde-pilot-to-handover:
+
+A pilot from discovery to handover
+----------------------------------
+
+A customer wants its support team to route incoming tickets faster. During
+discovery, sample recent tickets with the customer, identify where work waits,
+and agree on measurable outcomes. Track median time to the first correct
+queue and the rate of tickets that reviewers send back for correction.
+
+Build a small vertical slice. Ingest approved sample tickets through a scoped
+connector, return a suggested queue and a short explanation, and let users
+confirm or correct the suggestion in their existing workflow. Run in shadow
+mode first, logging what the system would have suggested. Compare outcomes by
+queue and involve operators in reviewing misses.
+
+At handover, record which team owns the connector, who rotates credentials,
+what triggers rollback, how to handle an outage, and how to reproduce the
+evaluation. Move reusable routing components and operating lessons into the
+shared product. Keep customer-specific queue mappings in customer configuration
+so a second deployment can reuse the same software.
+
 Topic inventory
 ---------------
 

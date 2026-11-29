@@ -122,6 +122,39 @@ These practices work with Agile, staged, or mixed delivery models. The useful
 common ground is short feedback, clear ownership, tested changes, and an
 operational path for failures.
 
+.. _devops-change-from-commit-to-incident:
+
+One service change through the DevOps lifecycle
+-----------------------------------------------
+
+For an internal API, follow one configuration change from a pull request to
+production, then walk through a failure with the team. Each part of the
+toolchain has a specific responsibility.
+
+.. list-table::
+   :header-rows: 1
+   :class: wrapped-table
+
+   * - Part of the toolchain
+     - What it does in the example
+   * - :doc:`CI/CD <delivery/cicd>` and :doc:`containers <docker>`
+     - Run checks, package the API once, and record the resulting image digest.
+   * - :doc:`Infrastructure as code <terraform>` and :doc:`secret management <security>`
+     - Define the environment and give the workload permission to read specific
+       secrets at runtime. Store references in configuration and values in the secret store.
+   * - :doc:`Orchestration <kubernetes/index>` and :doc:`GitOps <delivery/gitops>`
+     - Reconcile the approved deployment configuration and roll out the new image
+       to healthy replicas. Revert the desired revision to roll back.
+   * - :doc:`Load balancing <../networking/load_balancing>` and :doc:`auto scaling <aws/elastic_load_balancing_and_auto_scaling>`
+     - Route requests to healthy replicas and change available capacity as demand changes.
+   * - :doc:`Observability <observability>`
+     - Compare latency and errors by release version. Use a trace to find the
+       failing dependency and its logs to explain the specific failure.
+
+If a release breaches its rollout threshold, pause the rollout and restore the
+previous version through the normal deployment path. Record the timeline and
+add an actionable follow-up such as a check for the configuration that failed.
+
 Learning Roadmap
 ----------------
 

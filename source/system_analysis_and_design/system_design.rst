@@ -59,6 +59,34 @@ considerations.
        :doc:`rate limiting <rate_limiting>`, and
        :ref:`Resilience Patterns <architecture-resilience-patterns>`.
 
+.. _catalog-request-architecture:
+
+A catalog request through common components
+-------------------------------------------
+
+A product listing connects the components above. The browser may fetch
+images from a CDN while the API request goes through a gateway and load
+balancer. The API can read a cached public product card or fetch it from
+its database partition on a miss. A rate limiter can reject excess
+requests at the API boundary. A queue can let workers refresh the search
+index after product edits.
+
+.. code-block:: text
+
+   Browser --> CDN --> cached image or image origin
+
+   Browser --> gateway / rate limit --> load balancer --> catalog API
+                                           catalog API --> cache
+                                           catalog API --> database on a miss
+
+   Product edit --> durable change event --> queue --> search index worker
+
+These paths fail differently. A cold cache can increase database reads, a hot
+partition can slow a small part of the catalog, and a slow index worker can
+leave search stale while product pages still load. Measure database time,
+per-partition traffic, and queue age separately. Choose each component based
+on the bottleneck or requirement it addresses.
+
 .. _foundations-and-architecture:
 
 .. _what-is-system-design:
@@ -189,6 +217,31 @@ Define a latency budget across the network, proxy, application, and data calls.
 Track percentiles such as p95 and p99 rather than relying only on the mean.
 State whether the target covers successful requests, all requests, or a specific
 operation.
+
+.. _video-service-design-worked-example:
+
+From requirements to a video service design
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Suppose a small learning platform needs recorded lessons. Start with the two
+core actions, upload a lesson and play it, and give each action a measurable
+target. One possible playback target is a p95 time to first frame under two
+seconds on a defined device and network profile. An upload can complete before
+processing finishes if the author can see a processing status.
+
+At an illustrative load of 500 concurrent viewers and an average delivered
+bitrate of 3 megabits per second, the playback path needs roughly 1.5 gigabits
+per second before protocol overhead. If a CDN serves 95% of media bytes from
+cache, roughly 75 megabits per second must come from the origin under that
+assumption. Cold starts, new releases, and traffic spread across regions can
+reduce the hit rate. Measure the origin independently.
+
+At the system level, store original video in object storage, enqueue
+transcoding, and serve finished renditions through the CDN. At the component
+level, define the transitions from uploaded to processing to ready or failed.
+Give each transcoding job a stable identity so that retries do not publish
+duplicate renditions. A small deployment can start with one worker pool and
+split it when queue wait breaches the processing target.
 
 .. _system-design-capacity-planning:
 
@@ -409,6 +462,37 @@ capacity changes:
   unpredictable burst workloads such as flash sales and product launches while
   keeping idle baseline costs low. For target tracking and multi-AZ setups, see
   :doc:`../devops/aws/elastic_load_balancing_and_auto_scaling`.
+
+.. _scale-a-viral-burst:
+
+Scaling through a viral traffic burst
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Consider a recipe site that expects a link to be shared during a live event.
+Most readers request the same public article, with a smaller share signing in
+or posting comments. Measure each path separately so an inexpensive cache hit
+does not hide a slow write.
+
+1. Compare request rate, tail latency, error rate, and saturation against the
+   normal baseline. Separate CDN hits, application work, and database work.
+2. Cache public assets and eligible article responses. Keep personalized
+   responses outside a shared cache unless its cache key and response policy
+   cover all relevant user differences.
+3. Scale application instances behind a load balancer when compute is the
+   constraint. Move session state out of individual instances before relying
+   on interchangeable servers. Apply a total database connection budget so
+   each additional application instance does not create extra pressure at
+   the database.
+4. Add capacity ahead of a known event when instances take time to become
+   healthy. Use a demand signal such as concurrency per instance to handle
+   remaining uncertainty, then remove spare capacity after the load subsides.
+
+Rehearse both a sudden spike and a sustained event with a representative
+traffic mix. Include cold caches and a lost application instance. Verify that
+healthy capacity comes online before the latency budget is exhausted, and that
+the database remains within its connection and write limits. See the
+`AWS Well-Architected guidance on scaling with demand
+<https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html>`__.
 
 .. _system-design-data-scaling-and-partitioning:
 

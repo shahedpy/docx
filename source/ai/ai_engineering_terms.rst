@@ -289,6 +289,81 @@ Reliability, Evaluation, and Gateway Operations
 * **Gateway Efficiency:** :ref:`Model Router & Semantic Cache <llm-gateway>` and
   :ref:`Prompt Caching <ai-prompt-caching>`.
 
+.. _ai-retrieval-and-model-formulas:
+
+Nine formulas for search and language models
+--------------------------------------------
+
+A document assistant can rank passages using vector or keyword search, then
+give selected passages to a language model. The quantities below answer
+different questions along that path.
+
+Vector search
+~~~~~~~~~~~~~
+
+* **Dot product.** :math:`a \cdot b = \sum_i a_i b_i` adds the products of
+  corresponding coordinates. A larger norm can increase a dot product even
+  when the direction is unchanged.
+* **L2 norm.** :math:`\lVert a\rVert_2 = \sqrt{\sum_i a_i^2}` is a vector's
+  length. Dividing by that length gives a unit vector when the norm is nonzero.
+* **Cosine similarity.** :math:`(a\cdot b) / (\lVert a\rVert_2 \lVert b\rVert_2)`
+  compares direction for two nonzero vectors.
+* **Euclidean distance.** :math:`d(a,b) = \sqrt{\sum_i (a_i-b_i)^2}` measures
+  straight-line distance. Smaller values mean closer vectors. For unit
+  vectors, squared distance equals twice one minus cosine similarity, so both
+  metrics give equivalent rankings.
+* **Top-k retrieval.** :math:`\operatorname{TopK}_{d \in D} s(q,d)` selects
+  the :math:`k` candidates with the highest similarity scores for query
+  :math:`q`. For distance, select the smallest values instead. Apply access
+  filters before passing retrieved passages into the model context.
+
+For :math:`a=(3,4)` and :math:`b=(4,3)`, both norms are 5, the dot product is
+24, cosine similarity is 0.96, and distance is :math:`\sqrt{2}`. To see which
+metrics fit an embedding model, see :doc:`vector_database/similarity_search`.
+
+Keyword search
+~~~~~~~~~~~~~~
+
+**BM25** scores a document :math:`d` against the terms :math:`t` in a query
+:math:`q`. A common form is:
+
+.. math::
+
+   \operatorname{BM25}(q,d) =
+   \sum_{t\in q} \operatorname{IDF}(t)
+   \frac{f(t,d)(k_1+1)}
+        {f(t,d)+k_1(1-b+b\,|d|/\overline L)}
+
+Here :math:`f(t,d)` is term frequency, :math:`|d|` is document length, and
+:math:`\overline L` is average length. IDF gives rarer terms more weight,
+:math:`k_1` controls how quickly repeated occurrences lose impact, and
+:math:`b` controls length normalization. Search engines may use equivalent
+ranking forms or vary boosts and IDF details. Use lexical retrieval for
+identifiers and named terms, and see :doc:`production_rag/retrieval_and_generation`
+for combining lexical and vector rankings.
+
+Model computations and measurement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Softmax.** :math:`p_i = \exp(z_i)/\sum_j\exp(z_j)` maps logits to positive
+  weights that sum to one. Subtract the largest logit before exponentiating
+  for numerical stability. Softmax weights over retrieved scores have no
+  inherent guarantee of calibrated relevance.
+* **Scaled dot-product attention.** :math:`\operatorname{softmax}(QK^\top/\sqrt{d_k})V`
+  compares queries :math:`Q` with keys :math:`K`, normalizes scores across key
+  positions for each query, and uses the result to weight values :math:`V`.
+  The key width is :math:`d_k`. A causal model masks future positions before
+  normalization. See :doc:`llm_foundations` for the model architecture.
+* **Perplexity.** :math:`\exp(-\frac{1}{N}\sum_i \log p_\theta(x_i\mid x_{<i}))`
+  is the exponential of a causal model's mean negative log probability on
+  :math:`N` scored tokens. Lower means the model assigned more probability to
+  the supplied text. Compare runs on equivalent evaluation text, tokenization,
+  and context settings. Use separate checks for retrieval and answer quality.
+
+For implementation details, see the
+`Elasticsearch BM25 reference <https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity>`__
+and the `Transformers perplexity guide <https://huggingface.co/docs/transformers/perplexity>`__.
+
 Related Guides
 --------------
 

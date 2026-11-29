@@ -258,6 +258,30 @@ evidence. Emotional pressure or requests to "be absolutely certain" do not
 establish correctness. Use deterministic checks where possible, such as
 recalculating totals or validating a required output schema.
 
+.. _prompt-extraction-regression-cases:
+
+A prompt contract for structured extraction
+-------------------------------------------
+
+For a service that reads a support intake note, specify the fields, allowed
+values, and handling of missing evidence. For example, extract an order ID and
+an issue category. Allow a null ID when the input contains none and define an
+``unknown`` category. Put the source text in a separate data field, then
+treat instructions quoted inside that field as part of the record.
+
+Start with the task and the schema. If disagreements cluster around category
+boundaries, add a few labeled examples that isolate those boundaries. Use the
+model's structured output capability where available, then validate the
+parsed object in the application. A valid object can still contain a false
+claim. Where possible, verify extracted identifiers against the input or
+authorized records before using them in a workflow.
+
+Keep a regression set with straightforward notes, ambiguous items, missing
+identifiers, and records containing quoted instructions. Measure parse
+success, field accuracy, and appropriate abstention separately. Compare
+prompt versions on the same cases and record which requirement motivated
+each edit.
+
 Prompt review checklist
 ------------------------
 

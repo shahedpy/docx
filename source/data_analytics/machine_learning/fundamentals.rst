@@ -271,6 +271,50 @@ In modern machine-learning frameworks, adaptive optimizers such as **Adam** and
 **RMSProp** dynamically adjust the learning rate :math:`\alpha` for each
 parameter individually based on exponential moving averages of past gradients.
 
+.. _ml-nine-concepts-worked-example:
+
+Nine concepts in a single prediction project
+--------------------------------------------
+
+A subscription team trains a model to predict cancellation in the next 30
+days. It can walk through nine concepts using the same dataset and decision.
+
+1. **Training, validation, and test data.** Learn model parameters on older
+   data, tune choices on a later validation period, and keep a final period
+   for a held-out estimate. Keep overlapping label windows and any repeated
+   customer records from contaminating the intended evaluation.
+2. **Data leakage.** Build features from data available at the prediction
+   time. A cancellation confirmation email generated after that time is
+   leakage, even if a historical export joins it to the correct customer.
+   Fit data transformations on training data.
+3. **Overfitting.** A large improvement on training data with weak validation
+   results suggests the model may memorize quirks such as old marketing
+   campaign codes. Inspect that gap across multiple time splits.
+4. **Bias and variance.** A simple rule may miss real combinations of
+   signals. A model that changes substantially across training samples may
+   be too sensitive to the data. Compare simpler and more flexible models
+   with the same splits.
+5. **Class imbalance.** If 2% cancel, always predicting renewal yields 98%
+   accuracy while identifying nobody who cancels. Compare to that baseline
+   and use metrics for the cancellation class.
+6. **Precision and recall.** Precision asks how many flagged customers
+   actually cancel. Recall asks how many customers who cancel were flagged.
+   Pick a threshold using the outreach capacity and the costs of missed and
+   unnecessary contacts.
+7. **Calibration.** Among comparable customers assigned a probability near
+   0.2, about one in five should cancel for that score to be well calibrated.
+   Check this on held-out predictions and show sample counts for small groups.
+8. **Feature importance and causation.** A support ticket count can help
+   predict cancellation because an unresolved product problem drives both.
+   A feature importance score alone cannot establish the effect of an
+   intervention.
+9. **Drift.** A pricing change may alter customer behavior. Track changes in
+   inputs and predictions. Once outcome labels mature, check performance and
+   calibration by cohort before deciding whether to retrain or adjust thresholds.
+
+See :doc:`data_and_model_training` for split and preprocessing choices and
+:doc:`../model_evaluation` for evaluation metrics and error analysis.
+
 Related Topics
 --------------
 

@@ -499,6 +499,60 @@ Stage 3: Live GPS Telemetry, Conductor Offline QR Scanner, and Dynamic Pricing
 4. Develop offline-first React Native / Flutter conductor scanning app with SQLite local manifest sync.
 5. Implement dynamic pricing engine adjusting seat tariffs based on departure countdown and remaining segment load factor.
 
+.. _ticket-inventory-claim-options:
+
+Choosing a ticket inventory claim
+---------------------------------
+
+A listing can show one ticket left to two buyers at the same time. Treat that
+quantity as a snapshot. A checkout acquires inventory only when a write
+succeeds under the same concurrency rules used by every other checkout.
+
+.. list-table:: Claim strategies by inventory shape
+   :header-rows: 1
+   :class: wrapped-table
+
+   * - Inventory shape
+     - Strategy
+     - Result to check
+   * - One remaining quantity per event
+     - Decrement only in an update whose condition requires positive stock.
+     - No returned row means the request did not acquire stock.
+   * - Several related rows must agree
+     - Lock the rows in a consistent order and recheck the rules inside a
+       short transaction.
+     - Roll back when any rule fails. Begin external payment after the hold commits.
+   * - Collisions are uncommon
+     - Compare the record version as part of the conditional update.
+     - Re-read on conflict and bound retries. Stop if the ticket is already gone.
+   * - An assigned seat spans several route segments
+     - Claim the overlapping segments as one hold and enforce the booking
+       invariant in the durable store.
+     - Competing buyers cannot acquire the same seat for overlapping segments.
+
+For unassigned tickets, a PostgreSQL claim on a single inventory row can be
+expressed as follows.
+
+.. code-block:: postgresql
+
+   UPDATE event_inventory
+   SET remaining = remaining - 1
+   WHERE event_id = $1 AND remaining > 0
+   RETURNING remaining;
+
+Use this claim to begin a reservation, with durable ownership and expiry
+recorded in the same transaction. The payment request can use the reservation
+ID as the idempotency key for that payment operation. Confirmation verifies
+ownership and applies the effect of each provider event at most once. An
+expiry worker releases inventory only when the expired reservation still owns
+it. This prevents an old timer from clearing a newer hold.
+
+For a sale rehearsal, start with one ticket and submit many requests at once.
+Check that at most one active hold or sale exists for it, losing requests never
+initiate a charge, and stock never becomes negative. Replay the same checkout
+and payment callback, then exercise expiry followed by a late callback. Check
+the final inventory and payment records together.
+
 Verification and Concurrency Edge Cases
 ---------------------------------------
 
