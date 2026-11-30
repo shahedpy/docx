@@ -114,6 +114,46 @@ encryption, and deletion behavior before production use. Do not place
 passwords, authorization headers, session tokens, personal data, or large
 request bodies in logs without a documented need and access policy.
 
+Grafana Loki, Alloy, and Grafana
+--------------------------------
+
+**Grafana Loki** stores and queries log streams. **Grafana Alloy** runs near
+the workloads, reads selected systemd journal entries or log files, and sends
+them to Loki. **Grafana** queries Loki with LogQL and presents the results in
+Explore, dashboards, and alerts. This separates collection, storage, and
+visualization while allowing logs to be correlated with metrics and traces.
+
+A small Alloy example that collects one application's text logs is:
+
+.. code-block:: hcl
+
+   loki.source.file "myapp_backup" {
+     targets = [{
+       "__path__" = "/var/log/myapp/backup/*.log",
+       "job"      = "myapp-backup",
+     }]
+     forward_to = [loki.write.central.receiver]
+     file_match {
+       enabled = true
+     }
+   }
+
+   loki.write "central" {
+     endpoint {
+       url = "https://loki.example.invalid/loki/api/v1/push"
+     }
+   }
+
+Replace the example endpoint and configure its authentication and TLS trust
+using the collector's supported secret mechanism. Limit file access to the
+Alloy service account. To collect systemd logs, use Alloy's journal source
+instead of scraping the same events from both the journal and text files.
+Use stable, low-cardinality labels such as service, environment, and host;
+keep request IDs, user IDs, and other per-event values in the log body rather
+than labels. Set Loki retention and storage limits deliberately, and monitor
+the collector's delivery errors and local buffering so a backend outage is
+visible.
+
 OpenTelemetry for Traces, Metrics, and Logs
 -------------------------------------------
 
@@ -197,3 +237,6 @@ References
 * `OpenTelemetry signals <https://opentelemetry.io/docs/concepts/signals/>`__
 * `Elastic Stack overview <https://www.elastic.co/guide/en/elastic-stack/current/overview.html>`__
 * `Fluent Bit documentation <https://docs.fluentbit.io/manual/>`__
+* `Grafana Loki documentation <https://grafana.com/docs/loki/latest/>`__
+* `Grafana Alloy file log source <https://grafana.com/docs/alloy/latest/reference/components/loki/loki.source.file/>`__
+* `Grafana Alloy Linux log collection <https://grafana.com/docs/alloy/latest/monitor/monitor-linux/>`__

@@ -362,18 +362,144 @@ manager. Control services using ``systemctl``:
 System Log Inspection
 ~~~~~~~~~~~~~~~~~~~~~
 
-* **``journalctl`` (systemd Journal)**: Queries the binary systemd logging daemon:
+Linux services commonly send events to the systemd journal, write text files
+under ``/var/log``, or use both. Prefer the journal for system and service
+messages; use a service-owned directory under ``/var/log`` when an application
+needs log files or another tool collects them.
 
-  .. code-block:: bash
+.. list-table:: Common log locations
+   :header-rows: 1
+   :widths: 25 75
 
-     # View latest logs with priority errors and continuous live tail
-     journalctl -xe
-     journalctl -u nginx -f --since "1 hour ago"
+   * - Location
+     - Typical contents
+   * - ``/var/log``
+     - Distribution and system service logs; exact filenames differ by distribution.
+   * - ``/var/log/myapp/``
+     - Logs owned by one application, grouped by purpose such as ``backup/`` or ``application/``.
+   * - systemd journal
+     - Structured service, kernel, and boot events queried with ``journalctl``.
 
-* **``/var/log/`` Directory**: Contains standard text logs:
-  - ``/var/log/syslog`` or ``/var/log/messages``: General system messages.
-  - ``/var/log/auth.log`` or ``/var/log/secure``: Authentication attempts and sudo execution.
-  - ``tail -f /var/log/auth.log``: Live inspection of authentication events.
+**Journal inspection**:
+
+.. code-block:: bash
+
+   # Show recent service events and follow new entries
+   journalctl -u nginx --since "1 hour ago"
+   journalctl -u nginx -f
+
+**Choose one rotation owner.** A script may create one dated file per run or
+append to a stable filename. Dated files make each run easy to identify, but
+the application or a separate retention job must also compress and remove old
+files. For a long-running service, a stable path such as
+``/var/log/myapp/backup/database.log`` plus ``logrotate`` provides one place to
+set rotation and retention policy. Do not have both the script and
+``logrotate`` rename the same files.
+
+A small application might organize its files like this:
+
+.. code-block:: text
+
+   /var/log/myapp/
+   ├── application/app.log
+   ├── backup/database.log
+   ├── backup/media.log
+   └── deployment/deploy.log
+
+Create a service directory with ownership and permissions that let only the
+service account and approved operators read its logs:
+
+.. code-block:: bash
+
+   sudo install -d -o myapp -g myapp -m 0750 /var/log/myapp/backup
+
+An example ``/etc/logrotate.d/myapp`` policy is:
+
+.. code-block:: text
+
+   /var/log/myapp/backup/*.log {
+       daily
+       rotate 90
+       maxage 90
+       missingok
+       notifempty
+       compress
+       delaycompress
+       dateext
+       dateformat -%Y%m%d
+       create 0640 myapp myapp
+       su myapp myapp
+   }
+
+``logrotate`` must run on a schedule for these rules to take effect. Adjust
+the example retention period to the service's recovery, audit, and storage
+requirements. The directives mean:
+
+.. list-table:: Common logrotate directives
+   :header-rows: 1
+   :widths: 22 78
+
+   * - Directive
+     - Effect
+   * - ``daily``
+     - Rotate at most once per day when the scheduled ``logrotate`` run evaluates the file.
+   * - ``rotate 90``
+     - Keep up to 90 rotated files; this count is separate from the age limit.
+   * - ``maxage 90``
+     - Remove rotated files older than 90 days when the log is being rotated.
+   * - ``compress``
+     - Gzip rotated files to reduce storage use.
+   * - ``delaycompress``
+     - Wait until the next rotation before compressing the newest archive.
+   * - ``dateext``
+     - Add a date suffix to rotated filenames instead of using numeric suffixes.
+   * - ``create 0640 myapp myapp``
+     - Create the new active file with mode ``0640`` and the specified owner and group.
+   * - ``su myapp myapp``
+     - Perform rotation using the specified user and group; both must be able to access the log directory and file.
+
+Preview a policy without changing files:
+
+.. code-block:: bash
+
+   sudo logrotate -d /etc/logrotate.d/myapp
+
+For file logs, write a timestamp, severity, event name, and useful duration or
+size fields. Keep credentials, access tokens, and unnecessary personal data
+out of messages:
+
+.. code-block:: text
+
+   2026-11-30T02:00:00Z [INFO] event=backup_started database=appdb
+   2026-11-30T02:00:14Z [INFO] event=backup_uploaded size_bytes=131072000 duration_seconds=14
+   2026-11-30T02:05:00Z [ERROR] event=backup_failed stage=s3_upload exit_code=1
+
+Useful inspection commands include:
+
+.. code-block:: bash
+
+   # Read recent lines or follow the active file
+   tail -n 100 /var/log/myapp/backup/database.log
+   tail -F /var/log/myapp/backup/database.log
+
+   # Find errors in active and compressed logs
+   grep -F '[ERROR]' /var/log/myapp/backup/database.log
+   zgrep -F '[ERROR]' /var/log/myapp/backup/database.log-*.gz
+
+   # Inspect journal entries for a service
+   journalctl -u myapp-backup.service --since today
+
+The journal is a good destination for scheduled backup processes because the
+process can write to standard output and error while ``systemd-journald``
+handles collection and retention. If a program keeps a file open while
+``logrotate`` renames it, the program may continue writing to the archived
+inode. Configure the program to reopen its log after rotation, for example
+with a supported reload signal and a ``postrotate`` action. ``delaycompress``
+only postpones compression by one rotation; it does not coordinate rotation
+with a job that runs for a long time. Use ``copytruncate`` only when a writer
+cannot reopen its file, because a small interval between copying and truncating
+can lose log entries. For central collection and querying across hosts, see
+:doc:`Monitoring, Logging, and Observability <../observability>`.
 
 .. legacy-anchor:: q27-how-do-you-copy-files-securely-between-servers-scp-vs-rsync
 
