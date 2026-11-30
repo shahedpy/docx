@@ -71,14 +71,14 @@ A-to-Z Essential Command Directory
 ----------------------------------
 
 .. figure:: assets/linux-commands-a-to-z-taxonomy.svg
-   :alt: Taxonomy of 54 essential Linux commands from A to Z organized into filesystem and storage, text and shell utilities, process and system state, and security, network, and package management.
+   :alt: Taxonomy of 55 essential Linux commands from A to Z organized into filesystem and storage, text and shell utilities, process and system state, and security, network, and package management.
    :align: center
    :width: 100%
    :class: topic-infographic
 
    The complete A-to-Z Linux command toolkit organized by operating system subsystem.
 
-The following index provides an alphabetical reference for 54 essential Linux
+The following index provides an alphabetical reference for 55 essential Linux
 utilities, their primary operational role, and modern recommended equivalents:
 
 .. list-table:: A-to-Z Linux Command Directory
@@ -261,6 +261,10 @@ utilities, their primary operational role, and modern recommended equivalents:
      - Process Supervision
      - Real-time interactive display of process and CPU/memory activity.
      - Press ``q`` to exit, ``M`` to sort by RAM, ``P`` for CPU.
+   * - ``truncate``
+     - File Operations
+     - Sets a file to a specified size, including zero.
+     - Setting size to zero permanently removes the file's contents.
    * - ``touch``
      - File Operations
      - Updates access/modification times or creates empty files.
@@ -380,6 +384,20 @@ View and filter file content:
 ``less`` allows paginated scrolling through large files; press ``/`` to search,
 ``n`` to find the next match, and ``q`` to exit. ``tail -f`` streams new log
 lines to standard output in real time.
+
+Empty a file while keeping the same file path:
+
+.. warning::
+
+    This permanently removes the file's contents. Verify the path and keep a
+    recoverable copy before running it; it does not securely erase old data.
+
+.. code-block:: bash
+
+    truncate -s 0 pmis_db_backup_script.sh
+
+The command sets the file's size to zero. If used on a backup script, the script
+will contain no commands afterward.
 
 Overwrite and shred sensitive files:
 
