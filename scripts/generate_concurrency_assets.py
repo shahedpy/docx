@@ -142,7 +142,7 @@ __COMMON_DEFS__
     <!-- Item 1.1 -->
     <rect x="16" y="44" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
     <circle cx="34" cy="75" r="10" fill="var(--diagram-accent)" />
-    <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">01</text>
+    <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-surface)">01</text>
     <text x="54" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Concurrency vs. Parallelism</text>
     <text x="54" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
       <tspan x="54" dy="0">Single-core time slicing vs. multi-core</tspan>
@@ -208,7 +208,7 @@ __COMMON_DEFS__
     <!-- Item 3.1 -->
     <rect x="16" y="44" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
     <circle cx="34" cy="75" r="10" fill="var(--diagram-accent)" />
-    <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">07</text>
+    <text x="34" y="79" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-surface)">07</text>
     <text x="54" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Process, Thread &amp; Async Models</text>
     <text x="54" y="79" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
       <tspan x="54" dy="0">Isolation, shared memory, and cooperative</tspan>
@@ -218,7 +218,7 @@ __COMMON_DEFS__
     <!-- Item 3.2 -->
     <rect x="16" y="114" width="403" height="62" rx="6" fill="var(--diagram-surface-subtle)" stroke="var(--diagram-border)" stroke-width="1" />
     <circle cx="34" cy="145" r="10" fill="var(--diagram-accent)" />
-    <text x="34" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">08</text>
+    <text x="34" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="var(--diagram-surface)">08</text>
     <text x="54" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="var(--diagram-text)">Producer-Consumer Queue Pattern</text>
     <text x="54" y="149" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="var(--diagram-muted)">
       <tspan x="54" dy="0">Rate decoupling, bounded queue buffering,</tspan>
@@ -516,7 +516,7 @@ __COMMON_DEFS__
 
         <!-- Active Thread A inside -->
         <circle cx="107.5" cy="76" r="22" fill="var(--diagram-accent)" />
-        <text x="107.5" y="81" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">A</text>
+        <text x="107.5" y="81" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="var(--diagram-surface)">A</text>
       </g>
     </g>
 
