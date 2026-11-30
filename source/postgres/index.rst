@@ -183,6 +183,8 @@ Connect to the restored database and list its tables:
    \conninfo
    \dt
 
+.. _postgresql-automated-backups-s3:
+
 Automated PostgreSQL Backups to Amazon S3
 -----------------------------------------
 

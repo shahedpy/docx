@@ -385,3 +385,14 @@ checks and load balancer probes:
 .. code-block:: bash
 
     curl -f https://example.com/health/
+
+PostgreSQL Database Backups
+---------------------------
+
+After PostgreSQL is installed and the application database is configured, set
+up the scheduled backup using the canonical
+:ref:`Automated PostgreSQL Backups to Amazon S3
+<postgresql-automated-backups-s3>` procedure. It includes the backup script,
+protected credential storage, systemd scheduling, upload verification, and
+restore guidance. Configure its database connection and S3 permissions for
+this server before enabling the timer.
