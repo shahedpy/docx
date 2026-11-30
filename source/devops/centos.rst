@@ -389,10 +389,179 @@ checks and load balancer probes:
 PostgreSQL Database Backups
 ---------------------------
 
-After PostgreSQL is installed and the application database is configured, set
-up the scheduled backup using the canonical
+After PostgreSQL is installed and the application database is configured, this
+script provides a compact plain-SQL backup for the Django server. Replace the
+database settings and S3 bucket with values for the host. Run it as a dedicated
+``pgbackup`` account with access to the database and bucket. Since ``DB_PASS``
+is configured in the script, restrict its ownership and permissions. For
+protected password-file storage, archive validation, systemd scheduling, and
+restore guidance, use the canonical
 :ref:`Automated PostgreSQL Backups to Amazon S3
-<postgresql-automated-backups-s3>` procedure. It includes the backup script,
-protected credential storage, systemd scheduling, upload verification, and
-restore guidance. Configure its database connection and S3 permissions for
-this server before enabling the timer.
+<postgresql-automated-backups-s3>` procedure.
+
+.. code-block:: bash
+
+    #!/bin/bash
+
+    umask 077
+
+    # Database configurations
+    DB_HOST=""
+    DB_USER=""
+    DB_PASS=""
+    DB_PORT=""
+    DB_NAME=""
+
+    # Backup configurations
+    BACKUP_DIRECTORY="/opt/backups"
+    BACKUP_FILE_NAME="${DB_NAME}_$(date +%Y_%m_%d_%H_%M_%S).psql"
+    BACKUP_PATH="$BACKUP_DIRECTORY/$BACKUP_FILE_NAME"
+
+    # Log configurations
+    LOG_DIRECTORY="/var/log/postgresql/backup"
+    LOG_FILE="$LOG_DIRECTORY/database.log"
+
+    # S3 configurations
+    BUCKET="YOUR_S3_BUCKET"
+    S3_PATH="s3://$BUCKET/postgres/databases/$BACKUP_FILE_NAME"
+
+    # Create required directories
+    mkdir -p "$BACKUP_DIRECTORY" "$LOG_DIRECTORY" || exit 1
+
+    # Logging function
+    log() {
+        printf '[%s] [%s] %s\n' \
+            "$(date '+%Y-%m-%d %H:%M:%S %z')" \
+            "$1" "$2" >> "$LOG_FILE"
+    }
+
+    # Prevent concurrent backup execution
+    exec 9>"$LOG_DIRECTORY/database.lock" || exit 1
+
+    if ! flock -n 9; then
+        log WARNING "Another backup process is running"
+        exit 1
+    fi
+
+    # Start execution timer
+    START_TIME=$(date +%s)
+
+    log INFO "----------------------------------------"
+    log INFO "Database backup process started"
+
+    # Database dumping
+    log INFO "Dumping database: $DB_NAME"
+
+    if PGPASSWORD="$DB_PASS" pg_dump \
+        -h "$DB_HOST" \
+        -U "$DB_USER" \
+        -p "$DB_PORT" \
+        -d "$DB_NAME" \
+        > "$BACKUP_PATH" 2>> "$LOG_FILE"; then
+
+        log INFO "Database dumped successfully"
+
+    else
+        log ERROR "Database dump failed"
+        rm -f -- "$BACKUP_PATH"
+        exit 1
+    fi
+
+    # Check backup file
+    if [ ! -s "$BACKUP_PATH" ]; then
+        log ERROR "Backup file is empty"
+        rm -f -- "$BACKUP_PATH"
+        exit 1
+    fi
+
+    log INFO "Backup file: $BACKUP_FILE_NAME"
+    log INFO "Backup size: $(du -h "$BACKUP_PATH" | cut -f1)"
+
+    # Upload backup to AWS S3
+    log INFO "Uploading backup to AWS S3"
+
+    if /usr/local/bin/aws s3 cp \
+        "$BACKUP_PATH" \
+        "$S3_PATH" \
+        --only-show-errors >> "$LOG_FILE" 2>&1; then
+
+        log INFO "Backup uploaded successfully"
+        log INFO "Destination: $S3_PATH"
+
+    else
+        log ERROR "AWS S3 upload failed"
+        log WARNING "Local backup retained: $BACKUP_PATH"
+        exit 1
+    fi
+
+    # Remove local backup only after successful upload
+    if rm -- "$BACKUP_PATH"; then
+        log INFO "Local backup file removed"
+    else
+        log ERROR "Failed to remove local backup file"
+        exit 1
+    fi
+
+    # Calculate execution duration
+    END_TIME=$(date +%s)
+    DURATION=$((END_TIME - START_TIME))
+
+    log INFO "Execution duration: ${DURATION} seconds"
+    log INFO "Database backup completed successfully"
+    log INFO "----------------------------------------"
+
+    exit 0
+
+Prepare the backup account and directories. Save the script as
+``/usr/local/sbin/postgresql-backup-s3.sh``:
+
+.. code-block:: bash
+
+    sudo useradd --system --user-group --create-home \
+        --home-dir /var/lib/pgbackup --shell /sbin/nologin pgbackup
+    sudo mkdir -p /opt/backups /var/log/postgresql/backup
+    sudo chown pgbackup:pgbackup /opt/backups /var/log/postgresql/backup
+    sudo chmod 750 /var/log/postgresql/backup
+    sudo nano /usr/local/sbin/postgresql-backup-s3.sh
+    sudo chown pgbackup:pgbackup /usr/local/sbin/postgresql-backup-s3.sh
+    sudo chmod 700 /usr/local/sbin/postgresql-backup-s3.sh
+
+Configure log rotation in ``/etc/logrotate.d/postgresql-backup``:
+
+.. code-block:: bash
+
+    sudo nano /etc/logrotate.d/postgresql-backup
+
+Add this configuration to the file:
+
+.. code-block:: text
+
+    /var/log/postgresql/backup/*.log {
+        daily
+        rotate 365
+        maxage 365
+        missingok
+        notifempty
+        compress
+        delaycompress
+        dateext
+        dateformat -%Y-%m-%d
+        create 0600 pgbackup pgbackup
+        su pgbackup pgbackup
+    }
+
+Check the script syntax, run it as the backup account, and inspect the log:
+
+.. code-block:: bash
+
+    sudo -u pgbackup bash -n /usr/local/sbin/postgresql-backup-s3.sh
+    sudo logrotate -d /etc/logrotate.d/postgresql-backup
+    sudo -u pgbackup /usr/local/sbin/postgresql-backup-s3.sh
+    sudo tail -n 50 /var/log/postgresql/backup/database.log
+
+The ``logrotate -d`` command prints the actions it would take without rotating
+files. Follow new log entries while a run is in progress with:
+
+.. code-block:: bash
+
+    sudo tail -f /var/log/postgresql/backup/database.log
