@@ -857,3 +857,16 @@ called NAPT or PAT, to let private IPv4 hosts share a public address by
 tracking transport ports. NAT is not itself a firewall or a substitute for
 access-control rules. It is also not required for IPv6 communication in
 general.
+
+Check the Public IPv4 Address
+-----------------------------
+
+To see the IPv4 address an external service observes for outbound requests:
+
+.. code-block:: console
+
+   curl -4 https://checkip.amazonaws.com
+
+The result is the public egress address seen by that service. It may belong to
+a router, VPN, proxy, or carrier-grade NAT gateway rather than directly to the
+local host.
