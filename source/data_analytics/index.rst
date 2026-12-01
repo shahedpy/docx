@@ -77,6 +77,7 @@ evaluation. These practical guides complement the architecture overview below.
    :caption: Data Analysis Topics
 
    data_analysis_fundamentals
+   statistics_fundamentals
    excel_for_data_analysis
    python_for_data_analysis
    data_visualization

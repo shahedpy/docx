@@ -7,6 +7,8 @@ error. For coding-agent architecture and repository controls, see
 :doc:`AI Coding Agent System Design <ai/coding_agent_system_design>` and
 :doc:`Coding Agent Workflows <ai/coding_agent_workflows>`. For stateful agent
 workflows, see :doc:`LangGraph <ai/langgraph/index>`.
+For uncertainty, sampling, and evidence-based decisions, see
+:doc:`Statistics Fundamentals <data_analytics/statistics_fundamentals>`.
 
 .. include:: _includes/table-of-contents.inc
 

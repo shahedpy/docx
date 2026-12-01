@@ -16,6 +16,14 @@ VAPT is a focused assessment of a particular system and point in time; secure
 design, code review, automated checks, monitoring, and patching continue
 between assessments.
 
+.. figure:: assets/vapt-authorized-assessment-lifecycle.svg
+   :alt: Five stages show an authorized security assessment moving from scope and asset mapping through validation, risk prioritization, and retesting.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Scope, evidence, remediation, and retesting form one traceable workflow.
+
 Assessment and Testing
 ----------------------
 
@@ -95,6 +103,41 @@ VAPT Lifecycle
 
    Keep the evidence and finding ID through remediation and retesting so the
    outcome remains traceable.
+
+Reconnaissance, Discovery, and Threat Families
+-----------------------------------------------
+
+The early assessment steps explain how the later findings were reached. Keep
+them separate from exploitation and keep every action inside the approved
+scope:
+
+* **Passive reconnaissance** uses information that is already public or
+  provided by the owner, such as registered domains, published endpoints,
+  documentation, metadata, and approved architecture records. It should not
+  contact a target simply to confirm a guess.
+* **Active discovery** sends bounded requests to approved hosts to inventory
+  reachable services, routes, and versions. Rate-limit the work, identify the
+  test source, and stop when the scope or traffic budget is exhausted.
+* **Enumeration** adds meaning to a discovered service: its identity, access
+  boundary, supported operations, and safe test accounts. A list of open ports
+  is an inventory lead, not proof of a vulnerability.
+* **Vulnerability analysis** connects a suspected weakness to an affected
+  version, reachable path, required privilege, and realistic impact. Use CVE
+  for a public issue identifier, CWE for a weakness family, and CVSS as one
+  severity input rather than an automatic priority.
+* **Human and endpoint threats** include phishing, pretexting, credential
+  reuse, unsafe removable media, and malware. Test awareness and controls only
+  with explicit approval; prefer simulations, synthetic data, and a clear stop
+  condition.
+
+.. figure:: assets/vapt-coverage-and-controls.svg
+   :alt: Three columns compare web and API, network and service, and human and endpoint assessment areas with representative risks and defensive checks.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A scanner creates leads; the assessment connects each lead to a boundary,
+   control, owner, and retest.
 
 .. legacy-anchor:: what-to-test
 

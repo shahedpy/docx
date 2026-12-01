@@ -165,7 +165,9 @@ Browse by goal
    * :doc:`Model relational data and manage databases <sql/index>`
      Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
-     Analysis fundamentals, Excel, Python and pandas, visualization,
+     Analysis fundamentals, :doc:`Statistics Fundamentals
+     <data_analytics/statistics_fundamentals>`, Excel, Python and pandas,
+     visualization,
      :doc:`Machine Learning Fundamentals <data_analytics/machine_learning/fundamentals>`,
      :doc:`model families and ensemble learning <data_analytics/machine_learning/ensemble_learning>`,
      :doc:`collaborative filtering <data_analytics/machine_learning/collaborative_filtering>`,
