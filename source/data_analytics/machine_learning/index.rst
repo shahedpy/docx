@@ -12,9 +12,11 @@ A model learns patterns from examples; its usefulness depends on the analytical
 question, the quality and representativeness of its data, and objective evaluation
 on data it did not fit.
 
-This guide introduces the main learning paradigms, surveys foundational classical
-models with focused visual infographics, and links to specialized guides for
-supervised, unsupervised, ensemble, and recommendation workflows.
+Start with the learning paradigms, then study data preparation, model
+development, and evaluation. For metric selection and interpretation, see
+:doc:`Evaluate Predictive Models <../model_evaluation>`. Later guides cover
+core algorithms, ensembles, recommendation workflows, and computational
+trade-offs with focused visual infographics.
 
 Learning Path
 -------------
@@ -24,12 +26,12 @@ Learning Path
    :caption: Machine Learning Topics
 
    fundamentals
-   data_and_model_training
    supervised_learning
-   ensemble_learning
    unsupervised_learning
-   collaborative_filtering
+   data_and_model_training
    model_development
+   ensemble_learning
+   collaborative_filtering
    time_complexity
 
 .. contents:: Table of Contents
