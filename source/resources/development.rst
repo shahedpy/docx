@@ -149,7 +149,8 @@ General programming
 * `Programming Valley <https://programmingvalley.com/>`__
 * `promiti | automation on demand <https://www.promiti.com/>`__
 * `rajIT Solutions Ltd-Web, Apps & Software Development Company <https://rajit.net/>`__
-* `readme.so <https://readme.so/>`__
+* `readme.so <https://readme.so/>`__ — Browser-based editor for assembling and
+  customizing README sections.
 * `ReadmeBuddy | FREE GitHub README Generator for Developers <https://readmebuddy.com/>`__
 * `regex101: build, test, and debug regex <https://regex101.com/>`__
 * `Remove Unused CSS | UnusedCSS <https://unused-css.com/>`__
