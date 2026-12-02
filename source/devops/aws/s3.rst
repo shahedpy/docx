@@ -22,6 +22,22 @@ List buckets:
     # Files in a bucket/directory
     aws s3 ls s3://my-bucket
 
+List all objects under an S3 prefix and summarize their size.
+
+.. code-block:: bash
+
+    S3_BUCKET="my-bucket"
+    S3_PREFIX="path/to/media"
+
+    aws s3 ls "s3://${S3_BUCKET}/${S3_PREFIX}/" \
+        --recursive \
+        --human-readable \
+        --summarize
+
+``--recursive`` lists objects under nested prefixes. ``--human-readable``
+formats sizes in units such as MiB and GiB. ``--summarize`` prints
+``Total Objects`` and ``Total Size`` at the end of the listing.
+
 Delete an object from a bucket:
 
 .. warning::
@@ -63,6 +79,20 @@ Sync a local directory to a bucket:
     # --exclude "my-directory/exclude/*" to exclude certain directories
     # --include "my-directory/include/*" to include certain directories
     # --exclude "my-directory/exclude/*" --include "my-directory/include/*" to include only certain directories
+
+Preview a sync from an S3 prefix to a local directory. ``--dryrun`` shows
+the planned downloads without transferring files.
+
+.. code-block:: bash
+
+    S3_BUCKET="my-bucket"
+    S3_PREFIX="path/to/media"
+    LOCAL_MEDIA_DIR="/path/to/local/media"
+
+    aws s3 sync \
+        "s3://${S3_BUCKET}/${S3_PREFIX}/" \
+        "${LOCAL_MEDIA_DIR}/" \
+        --dryrun
 
 Delete a bucket:
 
