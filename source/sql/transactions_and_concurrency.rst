@@ -129,12 +129,12 @@ The ACID Properties
 -------------------
 
 .. figure:: assets/sql-acid-properties-architecture.svg
-   :alt: Architectural breakdown of the four ACID guarantees: Atomicity, Consistency, Isolation, and Durability.
+   :alt: Four animated panels show all-or-nothing account updates, valid state transitions enforced by constraints, concurrent MVCC snapshot visibility, and write-ahead log flushing before commit acknowledgment.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   ACID represents the four core guarantees that protect database reliability against application errors, high-concurrency race conditions, and catastrophic hardware crashes.
+   ACID groups transaction changes atomically, preserves declared invariants, controls concurrent visibility according to the selected isolation level, and persists commits through the write-ahead log.
 
 Relational databases deliver transactional reliability through the four **ACID** properties:
 
@@ -173,15 +173,15 @@ rules, and domain invariants.
 3. Isolation ("Concurrent Independence")
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Isolation** guarantees that the execution of concurrent transactions does not
-interfere with one another. Each transaction operates in an environment where it
-appears to be the sole operation executing against the database.
+**Isolation** controls how concurrent transactions observe one another's changes.
+Depending on the selected level and database engine, an execution may allow some
+anomalies or provide serial-equivalent behavior.
 
 * **Underlying Mechanism**: Isolation is enforced through locking mechanisms
   (such as **Two-Phase Locking**) or snapshot isolation algorithms (**Multi-Version
-  Concurrency Control**). The degree to which concurrent transactions are insulated
-  from one another's in-flight modifications depends on the configured **Transaction
-  Isolation Level**.
+  Concurrency Control**). The selected isolation level and database engine determine
+  which anomalies remain possible; the strongest levels aim for serial-equivalent
+  execution. See :ref:`SQL Transaction Isolation Levels <sql-isolation-levels-deep-dive>`.
 
 4. Durability ("Survival After Commit")
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -198,6 +198,12 @@ system crashes, power outages, and operating system restarts.
   persistent disk using an operating-system ``fsync()`` call. If the system crashes
   moments later while dirty table pages are still sitting in volatile RAM buffer pools,
   the recovery engine replays the WAL to reconstruct the committed state.
+
+.. note::
+
+   The durability boundary depends on the database's storage and replication settings.
+   A locally durable commit does not by itself mean an asynchronous replica has already
+   received or replayed the WAL record.
 
 ---
 
