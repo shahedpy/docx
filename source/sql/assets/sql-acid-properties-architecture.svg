@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 435" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">ACID Properties of Relational Database Systems</title>
-  <desc id="desc">Architectural breakdown of the four ACID guarantees: Atomicity (all-or-nothing rollback), Consistency (valid-to-valid state transitions), Isolation (independent concurrent execution without interference), and Durability (persistence via Write-Ahead Logging).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="100%" height="100%" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
+  <title id="title">Animated ACID Properties of Database Transactions</title>
+  <desc id="desc">A four-panel animated diagram shows atomicity committing both account updates or rolling both back, consistency accepting valid balance changes and rejecting an invalid one, isolation giving concurrent transactions different committed and uncommitted versions in an MVCC snapshot example, and durability flushing a write-ahead log record before acknowledging commit.</desc>
 
   <defs>
     <style>
@@ -23,7 +23,7 @@
         --diagram-warning-bg: #FFFBEB;
         --diagram-purple: #7C3AED;
         --diagram-purple-bg: #F5F3FF;
-        --shadow-color: rgba(15, 23, 42, 0.08);
+        --diagram-badge-text: #FFFFFF;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -46,7 +46,7 @@
           --diagram-warning-bg: #451A03;
           --diagram-purple: #A78BFA;
           --diagram-purple-bg: #2E1065;
-          --shadow-color: rgba(0, 0, 0, 0.35);
+          --diagram-badge-text: #0B1120;
         }
       }
 
@@ -71,7 +71,7 @@
         --diagram-warning-bg: #451A03;
         --diagram-purple: #A78BFA;
         --diagram-purple-bg: #2E1065;
-        --shadow-color: rgba(0, 0, 0, 0.35);
+        --diagram-badge-text: #0B1120;
       }
 
       :root[data-theme="light"] svg,
@@ -95,7 +95,7 @@
         --diagram-warning-bg: #FFFBEB;
         --diagram-purple: #7C3AED;
         --diagram-purple-bg: #F5F3FF;
-        --shadow-color: rgba(15, 23, 42, 0.08);
+        --diagram-badge-text: #FFFFFF;
       }
 
       text {
@@ -106,249 +106,218 @@
         font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
       }
 
-      /* Label colors for contrast against the existing surfaces. */
-      :root {
-        --diagram-blue-label: #2563EB;
-        --diagram-slate-label: #FFFFFF;
-        --diagram-emerald-label: #047857;
-        --diagram-red-label: #B91C1C;
-        --diagram-slate-label-on-light: #0F172A;
-        --diagram-slate-label-2: #FFFFFF;
-        --diagram-slate-label-on-light-2: #172033;
-        --diagram-amber-label: #B45309;
-        --diagram-amber-label-2: #A04B0D;
-      }
+      .label-blue { fill: #1D4ED8; }
+      .label-green { fill: #047857; }
+      .label-red { fill: #B91C1C; }
+      .label-amber { fill: #A04B0D; }
+      .label-purple { fill: #6D28D9; }
+
       @media (prefers-color-scheme: dark) {
-        :root {
-          --diagram-blue-label: #60A5FA;
-          --diagram-slate-label: #0F172A;
-          --diagram-emerald-label: #34D399;
-          --diagram-red-label: #F87171;
-          --diagram-slate-label-on-light: #26364D;
-          --diagram-slate-label-2: #172033;
-          --diagram-slate-label-on-light-2: #334155;
-          --diagram-amber-label: #F59E0B;
-          --diagram-amber-label-2: #F59E0B;
+        .label-blue { fill: #93C5FD; }
+        .label-green { fill: #6EE7B7; }
+        .label-red { fill: #FCA5A5; }
+        .label-amber { fill: #FCD34D; }
+        .label-purple { fill: #C4B5FD; }
+      }
+
+      [data-theme="dark"] .label-blue, html[data-theme="dark"] .label-blue { fill: #93C5FD; }
+      [data-theme="dark"] .label-green, html[data-theme="dark"] .label-green { fill: #6EE7B7; }
+      [data-theme="dark"] .label-red, html[data-theme="dark"] .label-red { fill: #FCA5A5; }
+      [data-theme="dark"] .label-amber, html[data-theme="dark"] .label-amber { fill: #FCD34D; }
+      [data-theme="dark"] .label-purple, html[data-theme="dark"] .label-purple { fill: #C4B5FD; }
+
+      @keyframes transaction-stage {
+        0%, 100% { opacity: 0.78; }
+        12%, 30% { opacity: 1; }
+      }
+
+      @keyframes concurrent-lane {
+        0%, 100% { opacity: 0.78; }
+        50% { opacity: 1; }
+      }
+
+      .stage-one { animation: transaction-stage 4.8s ease-in-out infinite; }
+      .stage-two { animation: transaction-stage 4.8s ease-in-out 1.35s infinite; }
+      .stage-three { animation: transaction-stage 4.8s ease-in-out 2.7s infinite; }
+      .isolation-lane { animation: concurrent-lane 2.8s ease-in-out infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stage-one, .stage-two, .stage-three, .isolation-lane {
+          animation: none !important;
+        }
+        .flow-packet, circle[class*="dot"], circle[class*="packet"] {
+          display: none !important;
         }
       }
     </style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-warning, #D97706)" />
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-primary, #2563EB)" />
     </marker>
-    <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-success, #059669)" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-purple, #7C3AED)" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-danger, #DC2626)" />
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="var(--diagram-warning, #D97706)" />
     </marker>
   </defs>
 
-  <!-- Background -->
   <rect width="100%" height="100%" fill="var(--diagram-bg, #F8FAFC)" />
 
-  <!-- Canvas Header -->
-  <g id="header-group" transform="translate(30, 20)">
-    <rect x="0" y="0" width="140" height="24" rx="12" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
-    <text x="70" y="16" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.5" style="fill: var(--diagram-blue-label)">ACID PRINCIPLES</text>
-
-    <text x="0" y="52" fill="var(--diagram-title, #0F172A)" font-size="22" font-weight="800">ACID Properties of Relational Database Systems</text>
-    <text x="0" y="74" fill="var(--diagram-text-muted, #475569)" font-size="13" font-weight="400">Four foundational pillars guaranteeing data correctness, integrity, and fault tolerance across concurrent workloads.</text>
+  <g id="header" transform="translate(30, 12)">
+    <rect x="0" y="0" width="190" height="22" rx="11" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" />
+    <text x="95" y="15" class="label-blue" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.5">TRANSACTION GUARANTEES</text>
+    <text x="0" y="50" fill="var(--diagram-title, #0F172A)" font-size="26" font-weight="800">ACID Properties</text>
+    <text x="0" y="73" fill="var(--diagram-text-muted, #475569)" font-size="12">Four guarantees for valid state changes, concurrent work, and crash recovery.</text>
   </g>
 
-  <!-- Top-Right Badge -->
-  <g transform="translate(730, 25)">
-    <rect x="0" y="0" width="200" height="28" rx="14" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1" />
-    <circle cx="16" cy="14" r="5" fill="var(--diagram-primary, #2563EB)" />
-    <text x="30" y="18" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="600">RDBMS Reliability Core</text>
-  </g>
+  <!-- ATOMICITY: one transfer commits both writes or restores both. -->
+  <g id="atomicity" transform="translate(30, 100)">
+    <rect x="0" y="0" width="440" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.3" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 430 0 A 10 10 0 0 1 440 10 L 440 38 L 0 38 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
+    <rect x="14" y="8" width="24" height="22" rx="5" fill="var(--diagram-primary, #2563EB)" />
+    <text x="26" y="24" fill="var(--diagram-badge-text, #FFFFFF)" font-size="14" font-weight="800" text-anchor="middle">A</text>
+    <text x="48" y="24" fill="var(--diagram-title, #0F172A)" font-size="15" font-weight="800">Atomicity</text>
+    <text x="420" y="24" class="label-blue" font-size="9.5" font-weight="800" text-anchor="end" letter-spacing="0.4">ALL OR NOTHING</text>
 
-  <!-- ==================== CARD 1: ATOMICITY (x=30) ==================== -->
-  <g id="card-atomicity" transform="translate(30, 105)">
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
+    <path d="M 138 76 H 296" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="2" marker-end="url(#arrow-blue)" />
+    <circle class="flow-packet" r="4" fill="var(--diagram-success, #059669)" opacity="0">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 138 76 H 296" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
 
-    <!-- Header Band -->
-    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-primary-bg, #EFF6FF)" />
-    <!-- Big Letter Badge -->
-    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-primary, #2563EB)" />
-    <text x="27" y="29" font-size="18" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label)">A</text>
-    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Atomicity</text>
-    <text x="50" y="38" font-size="10.5" font-weight="600" style="fill: var(--diagram-blue-label)">All or Nothing</text>
-
-    <!-- Mini Visual Diagram -->
-    <g transform="translate(15, 56)">
-      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
-      <!-- Step 1 OK -->
-      <rect x="10" y="8" width="160" height="15" rx="3" fill="var(--diagram-success-bg, #ECFDF5)" />
-      <text x="18" y="19" font-size="9" font-weight="700" style="fill: var(--diagram-emerald-label)">✓ Op 1: Debit Account</text>
-      <!-- Step 2 FAIL -->
-      <rect x="10" y="27" width="160" height="15" rx="3" fill="var(--diagram-danger-bg, #FEF2F2)" />
-      <text x="18" y="38" font-size="9" font-weight="700" style="fill: var(--diagram-red-label)">✗ Op 2: System Crash</text>
-      <!-- Rollback result -->
-      <path d="M 15 48 L 165 48" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.5" stroke-dasharray="3 3" />
-      <text x="90" y="60" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-red-label)">↩ Total Undo via Rollback</text>
+    <g class="stage-one">
+      <rect x="20" y="57" width="118" height="39" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.4" />
+      <text x="79" y="73" fill="var(--diagram-text, #1E293B)" font-size="10" font-weight="700" text-anchor="middle">DEBIT A</text>
+      <text x="79" y="88" fill="var(--diagram-text-muted, #475569)" font-size="11" text-anchor="middle">−$100</text>
+    </g>
+    <g class="stage-two">
+      <rect x="161" y="57" width="118" height="39" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.4" />
+      <text x="220" y="73" fill="var(--diagram-text, #1E293B)" font-size="10" font-weight="700" text-anchor="middle">CREDIT B</text>
+      <text x="220" y="88" fill="var(--diagram-text-muted, #475569)" font-size="11" text-anchor="middle">+$100</text>
+    </g>
+    <g class="stage-three">
+      <rect x="302" y="57" width="118" height="39" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1.4" />
+      <text x="361" y="73" class="label-green" font-size="10" font-weight="800" text-anchor="middle">COMMIT</text>
+      <text x="361" y="88" fill="var(--diagram-text-muted, #475569)" font-size="9.5" text-anchor="middle">both writes</text>
     </g>
 
-    <!-- Description -->
-    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
-      <tspan x="15" dy="0">All operations succeed as</tspan>
-      <tspan x="15" dy="16">one atomic block, or none</tspan>
-      <tspan x="15" dy="16">are kept. Crash recovery</tspan>
-      <tspan x="15" dy="16">discards partial work.</tspan>
+    <rect x="20" y="113" width="139" height="37" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" />
+    <text x="89.5" y="136" class="label-red" font-size="9.5" font-weight="700" text-anchor="middle">If either write fails</text>
+    <path d="M 159 131 H 178" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.8" marker-end="url(#arrow-red)" />
+    <rect x="184" y="113" width="236" height="37" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" />
+    <text x="302" y="128" class="label-red" font-size="10" font-weight="800" text-anchor="middle">ROLL BACK BOTH</text>
+    <text x="302" y="142" fill="var(--diagram-text-muted, #475569)" font-size="9.5" text-anchor="middle">restore the pre-transaction state</text>
+  </g>
+
+  <!-- CONSISTENCY: constraints accept valid state transitions and reject violations. -->
+  <g id="consistency" transform="translate(490, 100)">
+    <rect x="0" y="0" width="440" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.3" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 430 0 A 10 10 0 0 1 440 10 L 440 38 L 0 38 Z" fill="var(--diagram-success-bg, #ECFDF5)" />
+    <rect x="14" y="8" width="24" height="22" rx="5" fill="var(--diagram-success, #059669)" />
+    <text x="26" y="24" fill="var(--diagram-badge-text, #FFFFFF)" font-size="14" font-weight="800" text-anchor="middle">C</text>
+    <text x="48" y="24" fill="var(--diagram-title, #0F172A)" font-size="15" font-weight="800">Consistency</text>
+    <text x="420" y="24" class="label-green" font-size="9.5" font-weight="800" text-anchor="end" letter-spacing="0.4">PRESERVE INVARIANTS</text>
+
+    <path d="M 120 76 H 278" fill="none" stroke="var(--diagram-success, #059669)" stroke-width="2" marker-end="url(#arrow-green)" />
+    <circle class="flow-packet" r="4" fill="var(--diagram-success, #059669)" opacity="0">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 120 76 H 278" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <rect x="20" y="56" width="100" height="40" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" />
+    <text x="70" y="73" class="label-green" font-size="10" font-weight="700" text-anchor="middle">Balance $100</text>
+    <text x="70" y="87" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">valid state</text>
+    <rect x="148" y="56" width="100" height="40" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" />
+    <text x="198" y="73" fill="var(--diagram-text, #1E293B)" font-size="10" font-weight="700" text-anchor="middle">DEBIT $30</text>
+    <text x="198" y="87" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">CHECK balance ≥ 0</text>
+    <rect x="284" y="56" width="136" height="40" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" />
+    <text x="352" y="73" class="label-green" font-size="10" font-weight="700" text-anchor="middle">Balance $70</text>
+    <text x="352" y="87" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">valid state</text>
+
+    <rect x="20" y="113" width="142" height="37" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" />
+    <text x="91" y="136" class="label-red" font-size="9.5" font-weight="700" text-anchor="middle">TRY: debit $120</text>
+    <path d="M 162 131 H 184" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.8" marker-end="url(#arrow-red)" />
+    <rect x="190" y="113" width="125" height="37" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" />
+    <text x="252.5" y="136" class="label-red" font-size="9.5" font-weight="700" text-anchor="middle">CHECK ≥ 0</text>
+    <path d="M 315 131 H 333" fill="none" stroke="var(--diagram-danger, #DC2626)" stroke-width="1.8" marker-end="url(#arrow-red)" />
+    <rect x="339" y="113" width="81" height="37" rx="6" fill="var(--diagram-danger-bg, #FEF2F2)" stroke="var(--diagram-danger, #DC2626)" />
+    <text x="379.5" y="136" class="label-red" font-size="9.5" font-weight="800" text-anchor="middle">REJECT</text>
+  </g>
+
+  <!-- ISOLATION: concurrent MVCC example separates uncommitted and committed versions. -->
+  <g id="isolation" transform="translate(30, 276)">
+    <rect x="0" y="0" width="440" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.3" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 430 0 A 10 10 0 0 1 440 10 L 440 38 L 0 38 Z" fill="var(--diagram-purple-bg, #F5F3FF)" />
+    <rect x="14" y="8" width="24" height="22" rx="5" fill="var(--diagram-purple, #7C3AED)" />
+    <text x="26" y="24" fill="var(--diagram-badge-text, #FFFFFF)" font-size="14" font-weight="800" text-anchor="middle">I</text>
+    <text x="48" y="24" fill="var(--diagram-title, #0F172A)" font-size="15" font-weight="800">Isolation</text>
+    <text x="420" y="24" class="label-purple" font-size="9.5" font-weight="800" text-anchor="end" letter-spacing="0.4">MVCC SNAPSHOT EXAMPLE</text>
+
+    <rect x="18" y="51" width="404" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" />
+    <rect x="18" y="101" width="404" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" />
+    <path d="M 180 72 H 286" fill="none" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1.8" marker-end="url(#arrow-purple)" />
+    <path d="M 180 122 H 286" fill="none" stroke="var(--diagram-primary, #2563EB)" stroke-width="1.8" marker-end="url(#arrow-blue)" />
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-purple, #7C3AED)" opacity="0">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 180 72 H 286" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <circle class="flow-packet" r="3.5" fill="var(--diagram-primary, #2563EB)" opacity="0">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 180 122 H 286" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <g class="isolation-lane">
+      <rect x="26" y="60" width="34" height="24" rx="5" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" />
+      <text x="43" y="76" class="label-purple" font-size="9.5" font-weight="800" text-anchor="middle">T1</text>
+      <text x="72" y="69" fill="var(--diagram-text, #1E293B)" font-size="10" font-weight="700">writes v2 = $120</text>
+      <text x="72" y="83" fill="var(--diagram-text-muted, #475569)" font-size="9">uncommitted</text>
+      <rect x="292" y="55" width="118" height="34" rx="6" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" />
+      <text x="351" y="69" class="label-amber" font-size="9.5" font-weight="700" text-anchor="middle">v2 = $120</text>
+      <text x="351" y="82" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">not committed</text>
+    </g>
+    <g class="isolation-lane">
+      <rect x="26" y="110" width="34" height="24" rx="5" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" />
+      <text x="43" y="126" class="label-blue" font-size="9.5" font-weight="800" text-anchor="middle">T2</text>
+      <text x="72" y="119" fill="var(--diagram-text, #1E293B)" font-size="10" font-weight="700">reads snapshot</text>
+      <text x="72" y="133" fill="var(--diagram-text-muted, #475569)" font-size="9">committed version</text>
+      <rect x="292" y="105" width="118" height="34" rx="6" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" />
+      <text x="351" y="119" class="label-blue" font-size="9.5" font-weight="700" text-anchor="middle">v1 = $100</text>
+      <text x="351" y="132" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">visible to T2</text>
+    </g>
+    <text x="20" y="157" fill="var(--diagram-text-muted, #475569)" font-size="9">Concurrent work overlaps; configured isolation rules determine version visibility.</text>
+  </g>
+
+  <!-- DURABILITY: make the log record persistent before acknowledging commit. -->
+  <g id="durability" transform="translate(490, 276)">
+    <rect x="0" y="0" width="440" height="164" rx="10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.3" />
+    <path d="M 0 10 A 10 10 0 0 1 10 0 L 430 0 A 10 10 0 0 1 440 10 L 440 38 L 0 38 Z" fill="var(--diagram-warning-bg, #FFFBEB)" />
+    <rect x="14" y="8" width="24" height="22" rx="5" fill="var(--diagram-warning, #D97706)" />
+    <text x="26" y="24" fill="#172033" font-size="14" font-weight="800" text-anchor="middle">D</text>
+    <text x="48" y="24" fill="var(--diagram-title, #0F172A)" font-size="15" font-weight="800">Durability</text>
+    <text x="420" y="24" class="label-amber" font-size="9.5" font-weight="800" text-anchor="end" letter-spacing="0.4">WAL → FLUSH → ACK</text>
+
+    <path d="M 134 78 H 300" fill="none" stroke="var(--diagram-warning, #D97706)" stroke-width="2" marker-end="url(#arrow-amber)" />
+    <circle class="flow-packet" r="4" fill="var(--diagram-warning, #D97706)" opacity="0">
+      <animateMotion dur="2.8s" repeatCount="indefinite" path="M 134 78 H 300" />
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.82;1" dur="2.8s" repeatCount="indefinite" />
+    </circle>
+    <rect x="22" y="57" width="112" height="42" rx="6" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" />
+    <text x="78" y="74" class="label-amber" font-size="10" font-weight="800" text-anchor="middle">APPEND WAL</text>
+    <text x="78" y="89" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">change record</text>
+    <rect x="164" y="57" width="112" height="42" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border, #CBD5E1)" />
+    <text x="220" y="74" fill="var(--diagram-text, #1E293B)" font-size="10" font-weight="800" text-anchor="middle">FSYNC</text>
+    <text x="220" y="89" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">to persistent disk</text>
+    <rect x="306" y="57" width="112" height="42" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" />
+    <text x="362" y="74" class="label-green" font-size="10" font-weight="800" text-anchor="middle">COMMIT ACK</text>
+    <text x="362" y="89" fill="var(--diagram-text-muted, #475569)" font-size="9" text-anchor="middle">after WAL flush</text>
+
+    <text x="20" y="125" fill="var(--diagram-text, #1E293B)" font-size="9.5">
+      <tspan x="20" dy="0">After a crash, recovery replays the committed WAL record;</tspan>
+      <tspan x="20" dy="14">modified table pages can reach disk later.</tspan>
     </text>
-
-    <!-- Mechanism Pill -->
-    <g transform="translate(15, 218)">
-      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-primary-bg, #EFF6FF)" stroke="var(--diagram-primary, #2563EB)" stroke-width="1" />
-      <text x="90" y="18" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-blue-label)">Engine: Undo Logs / Rollback</text>
-    </g>
-
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
-  </g>
-
-  <!-- ==================== CARD 2: CONSISTENCY (x=260) ==================== -->
-  <g id="card-consistency" transform="translate(260, 105)">
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
-
-    <!-- Header Band -->
-    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-success-bg, #ECFDF5)" />
-    <!-- Big Letter Badge -->
-    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-success, #059669)" />
-    <text x="27" y="29" font-size="18" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light)">C</text>
-    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Consistency</text>
-    <text x="50" y="38" font-size="10.5" font-weight="600" style="fill: var(--diagram-emerald-label)">Preserve Invariants</text>
-
-    <!-- Mini Visual Diagram -->
-    <g transform="translate(15, 56)">
-      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
-      <!-- State Transition -->
-      <rect x="10" y="10" width="45" height="22" rx="4" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-      <text x="32.5" y="25" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Valid S₀</text>
-
-      <path d="M 55 21 L 122 21" stroke="var(--diagram-success, #059669)" stroke-width="1.8" marker-end="url(#arrow-success)" />
-      <text x="88" y="15" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Tx Commit</text>
-
-      <rect x="122" y="10" width="48" height="22" rx="4" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-      <text x="146" y="25" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Valid S₁</text>
-
-      <!-- Subtitle rule -->
-      <text x="90" y="52" fill="var(--diagram-text, #1E293B)" font-size="9" font-weight="600" text-anchor="middle">Enforces Foreign Keys &amp; CHECK</text>
-    </g>
-
-    <!-- Description -->
-    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
-      <tspan x="15" dy="0">Data transitions strictly</tspan>
-      <tspan x="15" dy="16">between valid states. All</tspan>
-      <tspan x="15" dy="16">entity, schema, and domain</tspan>
-      <tspan x="15" dy="16">rules must remain intact.</tspan>
-    </text>
-
-    <!-- Mechanism Pill -->
-    <g transform="translate(15, 218)">
-      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-success-bg, #ECFDF5)" stroke="var(--diagram-success, #059669)" stroke-width="1" />
-      <text x="90" y="18" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-emerald-label)">Engine: Schema Constraints</text>
-    </g>
-
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
-  </g>
-
-  <!-- ==================== CARD 3: ISOLATION (x=490) ==================== -->
-  <g id="card-isolation" transform="translate(490, 105)">
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
-
-    <!-- Header Band -->
-    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-purple-bg, #F5F3FF)" />
-    <!-- Big Letter Badge -->
-    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-purple, #7C3AED)" />
-    <text x="27" y="29" font-size="18" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">I</text>
-    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Isolation</text>
-    <text x="50" y="38" fill="var(--diagram-purple, #7C3AED)" font-size="10.5" font-weight="600">No Interference</text>
-
-    <!-- Mini Visual Diagram -->
-    <g transform="translate(15, 56)">
-      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
-      <!-- Parallel Tx with Wall -->
-      <rect x="10" y="10" width="65" height="46" rx="4" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
-      <text x="42.5" y="28" fill="var(--diagram-purple, #7C3AED)" font-size="9.5" font-weight="700" text-anchor="middle">Tx 1</text>
-      <text x="42.5" y="44" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">In-Flight</text>
-
-      <!-- Isolation Wall -->
-      <line x1="90" y1="8" x2="90" y2="58" stroke="var(--diagram-danger, #DC2626)" stroke-width="2.5" stroke-dasharray="3 3" />
-
-      <rect x="105" y="10" width="65" height="46" rx="4" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
-      <text x="137.5" y="28" fill="var(--diagram-purple, #7C3AED)" font-size="9.5" font-weight="700" text-anchor="middle">Tx 2</text>
-      <text x="137.5" y="44" fill="var(--diagram-text-muted, #475569)" font-size="8.5" text-anchor="middle">Isolated</text>
-    </g>
-
-    <!-- Description -->
-    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
-      <tspan x="15" dy="0">Concurrent transactions</tspan>
-      <tspan x="15" dy="16">cannot see uncommitted</tspan>
-      <tspan x="15" dy="16">intermediate data. Each</tspan>
-      <tspan x="15" dy="16">appears to run alone.</tspan>
-    </text>
-
-    <!-- Mechanism Pill -->
-    <g transform="translate(15, 218)">
-      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-purple-bg, #F5F3FF)" stroke="var(--diagram-purple, #7C3AED)" stroke-width="1" />
-      <text x="90" y="18" fill="var(--diagram-purple, #7C3AED)" font-size="10" font-weight="700" text-anchor="middle">Engine: Locks (2PL) / MVCC</text>
-    </g>
-
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
-  </g>
-
-  <!-- ==================== CARD 4: DURABILITY (x=720) ==================== -->
-  <g id="card-durability" transform="translate(720, 105)">
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="var(--diagram-surface, #FFFFFF)" filter="drop-shadow(0 2px 4px var(--shadow-color, rgba(15, 23, 42, 0.08)))" />
-
-    <!-- Header Band -->
-    <path d="M 0 10 A 10 10 0 0 1 10 0 L 200 0 A 10 10 0 0 1 210 10 L 210 46 L 0 46 Z" fill="var(--diagram-warning-bg, #FFFBEB)" />
-    <!-- Big Letter Badge -->
-    <rect x="12" y="8" width="30" height="30" rx="6" fill="var(--diagram-warning, #D97706)" />
-    <text x="27" y="29" font-size="18" font-weight="800" text-anchor="middle" style="fill: var(--diagram-slate-label-on-light-2)">D</text>
-    <text x="50" y="23" fill="var(--diagram-title, #0F172A)" font-size="13" font-weight="800">Durability</text>
-    <text x="50" y="38" font-size="10.5" font-weight="600" style="fill: var(--diagram-amber-label)">Crash Survival</text>
-
-    <!-- Mini Visual Diagram -->
-    <g transform="translate(15, 56)">
-      <rect x="0" y="0" width="180" height="66" rx="6" fill="var(--diagram-surface-subtle, #F1F5F9)" stroke="var(--diagram-border-subtle, #E2E8F0)" stroke-width="1" />
-      <!-- RAM buffer -> WAL Disk -->
-      <rect x="10" y="12" width="52" height="42" rx="4" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
-      <text x="36" y="28" font-size="9" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">RAM</text>
-      <text x="36" y="42" fill="var(--diagram-text-muted, #475569)" font-size="8" text-anchor="middle">Buffer Pool</text>
-
-      <!-- Sync Arrow -->
-      <path d="M 68 33 L 105 33" stroke="var(--diagram-warning, #D97706)" stroke-width="2" marker-end="url(#arrow)" />
-      <text x="86" y="26" font-size="7.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label-2)">fsync</text>
-
-      <!-- Disk Cylinder -->
-      <g transform="translate(112, 10)">
-        <ellipse cx="28" cy="10" rx="26" ry="7" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.2" />
-        <path d="M 2 10 L 2 36 A 26 7 0 0 0 54 36 L 54 10" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-title, #0F172A)" stroke-width="1.2" />
-        <text x="28" y="28" fill="var(--diagram-title, #0F172A)" font-size="9" font-weight="700" text-anchor="middle">WAL Disk</text>
-      </g>
-    </g>
-
-    <!-- Description -->
-    <text x="15" y="142" fill="var(--diagram-text, #1E293B)" font-size="11" font-weight="500">
-      <tspan x="15" dy="0">Once committed, changes</tspan>
-      <tspan x="15" dy="16">persist permanently on non-</tspan>
-      <tspan x="15" dy="16">volatile storage, even if</tspan>
-      <tspan x="15" dy="16">the database server crashes.</tspan>
-    </text>
-
-    <!-- Mechanism Pill -->
-    <g transform="translate(15, 218)">
-      <rect x="0" y="0" width="180" height="28" rx="6" fill="var(--diagram-warning-bg, #FFFBEB)" stroke="var(--diagram-warning, #D97706)" stroke-width="1" />
-      <text x="90" y="18" font-size="10" font-weight="700" text-anchor="middle" style="fill: var(--diagram-amber-label)">Engine: Write-Ahead Log (WAL)</text>
-    </g>
-
-    <rect x="0" y="0" width="210" height="260" rx="10" fill="none" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.5" />
-  </g>
-
-  <!-- ==================== BOTTOM SUMMARY BANNER ==================== -->
-  <g transform="translate(30, 380)">
-    <rect x="0" y="0" width="900" height="42" rx="8" fill="var(--diagram-surface, #FFFFFF)" stroke="var(--diagram-border, #CBD5E1)" stroke-width="1.2" />
-    <circle cx="24" cy="21" r="9" fill="var(--diagram-primary-bg, #EFF6FF)" />
-    <text x="24" y="25" font-size="11" font-weight="800" text-anchor="middle" style="fill: var(--diagram-blue-label)">★</text>
-    <text x="44" y="18" fill="var(--diagram-title, #0F172A)" font-size="11.5" font-weight="700">Production Summary:</text>
-    <text x="180" y="18" fill="var(--diagram-text, #1E293B)" font-size="11">Atomicity and Durability protect against system crashes; Consistency and Isolation preserve multi-user correctness.</text>
-    <text x="44" y="33" fill="var(--diagram-text-muted, #475569)" font-size="10.5">ACID guarantees are implemented through the collaborative interplay of Undo Logs, Redo Logs (WAL), and Lock/Snapshot engines.</text>
   </g>
 </svg>
