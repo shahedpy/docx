@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 352" role="img" aria-labelledby="title desc">
+  <title id="title">Deadlock Detection and Recovery</title>
+  <desc id="desc">Transaction A waits for B and B waits for A. The detector selects B, undoes its uncommitted changes, and releases B's lock. A acquires the freed lock and resumes. B can retry in a new transaction after a delay.</desc>
+  <defs>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #cbd5e1;
+        --blue: #1d4ed8;
+        --blue-soft: #eff6ff;
+        --red: #be123c;
+        --red-soft: #fff1f2;
+        --amber: #92400e;
+        --amber-soft: #fffbeb;
+        --green: #047857;
+        --green-soft: #ecfdf5;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1120;
+          --surface: #182337;
+          --text: #f8fafc;
+          --muted: #cbd5e1;
+          --border: #475569;
+          --blue: #93c5fd;
+          --blue-soft: #172554;
+          --red: #fda4af;
+          --red-soft: #4c0519;
+          --amber: #fcd34d;
+          --amber-soft: #422006;
+          --green: #6ee7b7;
+          --green-soft: #064e3b;
+        }
+      }
+      text { font-family: system-ui, sans-serif; fill: var(--text, #0f172a); }
+      .title { font-size: 24px; font-weight: 750; }
+      .heading { font-size: 15px; font-weight: 700; }
+      .body { font-size: 13px; fill: var(--muted, #475569); }
+      .label { font-size: 12px; font-weight: 650; }
+      .panel { fill: var(--surface, #ffffff); stroke: var(--border, #cbd5e1); }
+      .blue { fill: var(--blue, #1d4ed8); }
+      .red { fill: var(--red, #be123c); }
+      .amber { fill: var(--amber, #92400e); }
+      .green { fill: var(--green, #047857); }
+      .rail { stroke: var(--border, #cbd5e1); stroke-width: 2; fill: none; }
+      .packet {
+        opacity: 0;
+        stroke: var(--surface, #ffffff);
+        stroke-width: 1.5;
+      }
+      .pending-change { stroke-dashoffset: 30; }
+
+      /* All four panels start together. Keep the CSS and motion paths on the same 5-second loop. */
+      @media (prefers-reduced-motion: no-preference) {
+        svg {
+          --loop: 5s linear infinite;
+        }
+        .wait-first { animation: wait-first var(--loop); }
+        .wait-second { animation: wait-second var(--loop); }
+        .selected { animation: selected var(--loop); }
+        .pending-first { animation: undo-first var(--loop); }
+        .pending-second { animation: undo-second var(--loop); }
+        .pending-third { animation: undo-third var(--loop); }
+        .shackle { animation: unlock var(--loop); }
+        .lock-transfer { animation: lock-transfer var(--loop); }
+        .resumed { animation: resumed var(--loop); }
+        .retry { animation: retry var(--loop); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .packet { display: none; }
+      }
+      @keyframes wait-first {
+        0%, 24%, 100% { opacity: 0; }
+        3%, 21% { opacity: 1; }
+      }
+      @keyframes wait-second {
+        0%, 24%, 49%, 100% { opacity: 0; }
+        27%, 46% { opacity: 1; }
+      }
+      @keyframes selected {
+        0% { opacity: 0; transform: translateY(-11px); animation-timing-function: ease-out; }
+        18%, 100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes undo-first {
+        0% { stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+        14%, 100% { stroke-dashoffset: 30; }
+      }
+      @keyframes undo-second {
+        0%, 14% { stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+        28%, 100% { stroke-dashoffset: 30; }
+      }
+      @keyframes undo-third {
+        0%, 28% { stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
+        42%, 100% { stroke-dashoffset: 30; }
+      }
+      @keyframes unlock {
+        0%, 43% {
+          stroke: var(--red, #be123c);
+          transform: translateY(0);
+          animation-timing-function: ease-out;
+        }
+        57%, 100% { stroke: var(--green, #047857); transform: translateY(-10px); }
+      }
+      @keyframes lock-transfer {
+        0%, 25%, 100% { opacity: 0; }
+        3%, 22% { opacity: 1; }
+      }
+      @keyframes resumed {
+        0%, 23% { stroke-dashoffset: 1; }
+        42%, 100% { stroke-dashoffset: 0; }
+      }
+      @keyframes retry {
+        0%, 45% { transform: scaleX(0); }
+        67%, 100% { transform: scaleX(1); }
+      }
+    </style>
+    <marker id="wait-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="red" d="M 0 0 L 10 5 L 0 10 Z" fill="#be123c"/>
+    </marker>
+    <marker id="run-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="green" d="M 0 0 L 10 5 L 0 10 Z" fill="#047857"/>
+    </marker>
+    <marker id="retry-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="blue" d="M 0 0 L 10 5 L 0 10 Z" fill="#1d4ed8"/>
+    </marker>
+    <clipPath id="retry-reveal">
+      <rect class="retry" x="68" y="128" width="121" height="22" style="transform-origin: 68px 139px"/>
+    </clipPath>
+  </defs>
+
+  <rect width="960" height="352" rx="14" fill="var(--bg, #f8fafc)"/>
+  <rect x="1" y="1" width="958" height="350" rx="13" fill="none" stroke="var(--border, #cbd5e1)"/>
+  <text class="title" x="28" y="41">Deadlock detection and recovery</text>
+
+  <g transform="translate(26 81)">
+    <rect class="panel" width="212" height="243" rx="12"/>
+    <text class="heading" x="16" y="31">1. Detect the cycle</text>
+
+    <path id="wait-a-to-b" d="M 70 98 C 91 79 121 79 142 98" fill="none" stroke="var(--red, #be123c)" stroke-width="2.5" marker-end="url(#wait-arrow)"/>
+    <path id="wait-b-to-a" d="M 142 120 C 121 139 91 139 70 120" fill="none" stroke="var(--red, #be123c)" stroke-width="2.5" marker-end="url(#wait-arrow)"/>
+    <circle class="packet wait-first red" r="4.5" opacity="0" fill="#be123c">
+      <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.24;1">
+        <mpath xlink:href="#wait-a-to-b"/>
+      </animateMotion>
+    </circle>
+    <circle class="packet wait-second red" r="4.5" opacity="0" fill="#be123c">
+      <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.24;0.49;1">
+        <mpath xlink:href="#wait-b-to-a"/>
+      </animateMotion>
+    </circle>
+    <circle cx="43" cy="109" r="23" fill="var(--blue-soft, #eff6ff)" stroke="var(--blue, #1d4ed8)" stroke-width="2"/>
+    <circle cx="169" cy="109" r="23" fill="var(--red-soft, #fff1f2)" stroke="var(--red, #be123c)" stroke-width="2"/>
+    <text class="heading" x="43" y="114" text-anchor="middle">A</text>
+    <text class="heading" x="169" y="114" text-anchor="middle">B</text>
+    <text class="label red" x="106" y="71" text-anchor="middle">waits for</text>
+    <text class="label red" x="106" y="156" text-anchor="middle">waits for</text>
+    <text class="body" x="16" y="195">
+      <tspan x="16">Each transaction waits</tspan>
+      <tspan x="16" dy="19">for the other’s lock.</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(258 81)">
+    <rect class="panel" width="212" height="243" rx="12"/>
+    <text class="heading" x="16" y="31">2. Choose a victim</text>
+
+    <circle cx="50" cy="107" r="23" fill="var(--blue-soft, #eff6ff)" stroke="var(--blue, #1d4ed8)" stroke-width="2"/>
+    <circle cx="162" cy="107" r="23" fill="var(--amber-soft, #fffbeb)" stroke="var(--amber, #92400e)" stroke-width="2"/>
+    <path class="selected amber" d="M 154 63 H 170 L 162 75 Z" fill="#92400e"/>
+    <text class="heading" x="50" y="112" text-anchor="middle">A</text>
+    <text class="heading" x="162" y="112" text-anchor="middle">B</text>
+    <text class="label" x="50" y="156" text-anchor="middle">Keep</text>
+    <text class="label amber" x="162" y="156" text-anchor="middle">Abort</text>
+    <text class="body" x="16" y="195">
+      <tspan x="16">The detector selects B</tspan>
+      <tspan x="16" dy="19">to break the cycle.</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(490 81)">
+    <rect class="panel" width="212" height="243" rx="12"/>
+    <text class="heading" x="16" y="31">3. Roll back B</text>
+
+    <rect x="25" y="76" width="50" height="55" rx="6" fill="var(--surface, #ffffff)" stroke="var(--blue, #1d4ed8)" stroke-width="2"/>
+    <path class="rail" d="M 35 90 H 65 M 35 103 H 65 M 35 116 H 65" stroke-linecap="round"/>
+    <g fill="none" stroke="var(--red, #be123c)" stroke-width="3" stroke-dasharray="30">
+      <path class="pending-change pending-third" d="M 35 90 H 65"/>
+      <path class="pending-change pending-second" d="M 35 103 H 65"/>
+      <path class="pending-change pending-first" d="M 35 116 H 65"/>
+    </g>
+    <path class="rail" d="M 88 110 H 124" marker-end="url(#run-arrow)"/>
+    <path class="shackle" d="M 151 112 V 86 A 11 11 0 0 1 173 86 V 102" transform="translate(0 -10)" fill="none" stroke="var(--green, #047857)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="141" y="99" width="42" height="32" rx="6" fill="var(--green-soft, #ecfdf5)" stroke="var(--green, #047857)" stroke-width="2"/>
+    <path d="M 162 111 V 119" stroke="var(--green, #047857)" stroke-width="3" stroke-linecap="round"/>
+    <text class="label" x="50" y="156" text-anchor="middle">Undo writes</text>
+    <text class="label green" x="162" y="156" text-anchor="middle">Free lock</text>
+    <text class="body" x="16" y="195">
+      <tspan x="16">Undo B’s changes, then</tspan>
+      <tspan x="16" dy="19">release the lock A needs.</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(722 81)">
+    <rect class="panel" width="212" height="243" rx="12"/>
+    <text class="heading" x="16" y="31">4. Resume and retry</text>
+
+    <circle cx="41" cy="85" r="19" fill="var(--green-soft, #ecfdf5)" stroke="var(--green, #047857)" stroke-width="2"/>
+    <text class="heading" x="41" y="90" text-anchor="middle">A</text>
+    <path id="a-resumes" d="M 70 85 H 142" fill="none" stroke="var(--green, #047857)" stroke-width="2.5" marker-end="url(#run-arrow)"/>
+    <circle class="packet lock-transfer green" r="4.5" opacity="0" fill="#047857">
+      <animateMotion dur="5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.25;1">
+        <mpath xlink:href="#a-resumes"/>
+      </animateMotion>
+    </circle>
+    <path class="resumed" d="M 155 86 L 163 94 L 180 76" pathLength="1" fill="none" stroke="var(--green, #047857)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/>
+
+    <circle cx="41" cy="139" r="19" fill="var(--blue-soft, #eff6ff)" stroke="var(--blue, #1d4ed8)" stroke-width="2"/>
+    <text class="heading" x="41" y="144" text-anchor="middle">B</text>
+    <path d="M 70 139 H 177" clip-path="url(#retry-reveal)" fill="none" stroke="var(--blue, #1d4ed8)" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#retry-arrow)"/>
+    <text class="body" x="16" y="195">
+      <tspan x="16">A acquires the lock.</tspan>
+      <tspan x="16" dy="19">B can retry after a delay.</tspan>
+    </text>
+  </g>
+</svg>

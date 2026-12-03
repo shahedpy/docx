@@ -108,7 +108,8 @@ strategies:
 3. **Deadlock Detection and Recovery**
    Permits the system to enter a deadlocked state, periodically runs detection
    algorithms (e.g., searching for cycles in wait-for graphs), and recovers by
-   terminating processes or preempting resources.
+   terminating processes or preempting resources. See
+   :ref:`deadlock-detection-recovery` for the detection and recovery workflow.
 4. **Deadlock Ignorance (The Ostrich Algorithm)**
    Ignores the problem entirely, assuming that deadlocks are sufficiently rare
    that the cost of prevention, avoidance, and detection outweighs the occasional
@@ -381,6 +382,71 @@ Tracing the safety check:
 
 Because the sequence :math:`\langle P_3 \to P_1 \to P_2 \rangle` completes all
 processes, the system is in a **safe state**.
+
+.. _deadlock-detection-recovery:
+
+Deadlock Detection and Recovery
+-------------------------------
+
+Detection identifies a deadlock that has already formed; recovery then releases
+the resources trapped by the cycle so other processes can continue. The system
+must balance detection frequency against its cost: checking often reduces the
+time work stays blocked, while checking less often uses fewer resources but can
+allow a deadlock to persist longer.
+
+Wait-for Graph Detection
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+For systems where each lock has a single owner, a **wait-for graph** simplifies
+the resource-allocation graph:
+
+- Each node represents a process or transaction.
+- An edge :math:`P_i \to P_j` means :math:`P_i` is waiting for a lock held by
+  :math:`P_j`.
+- A directed cycle means the processes in that cycle are deadlocked.
+
+For example, if transaction :math:`T_A` holds lock ``account_1`` and waits for
+``account_2``, while :math:`T_B` holds ``account_2`` and waits for
+``account_1``, the graph contains :math:`T_A \to T_B \to T_A`. With multiple
+instances of a resource, a cycle alone is not enough to prove deadlock; the
+detection algorithm must also account for available instances and outstanding
+requests.
+
+A timeout can flag a request that has waited unusually long, but it is only a
+heuristic: a slow operation may still be making progress. A detector should use
+resource ownership, outstanding requests, and wait state to confirm an actual
+deadlock.
+
+Recovery Choices
+~~~~~~~~~~~~~~~~
+
+Once a deadlock is confirmed, the system can break the cycle by selecting one or
+more **victims** and reclaiming their resources:
+
+- **Abort a process or transaction**: Terminate the victim and release its
+  resources. A database transaction normally rolls back its uncommitted changes
+  before its locks are released.
+- **Roll back to a safe point**: Restore a checkpoint or savepoint, release the
+  resources needed to break the cycle, and restart the victim later. Partial
+  rollback is safe only when the system can restore a consistent state.
+- **Preempt a restorable resource**: Reclaim a resource and restore the victim
+  when that resource type supports safe preemption. This does not apply to every
+  device or external side effect.
+
+Victim selection can consider rollback cost, work already completed, resources
+held, process priority, and how often a process has already been selected. Those
+criteria limit wasted work and reduce starvation from repeatedly aborting the
+same process. After resources are released, the remaining processes can resume;
+an application may retry an aborted operation with bounded backoff and jitter.
+
+.. figure:: assets/deadlock-detection-and-recovery.svg
+   :alt: Transactions A and B wait for each other. The detector selects B, undoes its changes, and releases its lock. A acquires the lock and resumes, and B can retry after a delay.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Detection confirms the cycle; recovery breaks it by releasing a victim's
+   resources, allowing the remaining work to proceed.
 
 Deadlock Prevention vs. Deadlock Avoidance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
