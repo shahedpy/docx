@@ -214,7 +214,7 @@ Reference and further reading
 -----------------------------
 
 - :doc:`Artificial Intelligence Curriculum <ai/index>`:
-  a progressive path from AI paradigms and classical machine learning foundations
+  a progressive path from :ref:`ai-capability-scope` and machine learning
   through deep learning, LLM systems, grounded RAG, evaluation, and deployment.
 - :doc:`AI Coding Agent System Design <ai/coding_agent_system_design>`:
   design repository context, tool execution boundaries, review flows, and workload-specific quality measures.

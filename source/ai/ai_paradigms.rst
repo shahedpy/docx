@@ -18,6 +18,9 @@ hybrid pipelines: using deterministic rules for compliance guardrails, classical
 machine learning for high-throughput filtering, deep learning for embedding
 generation, and generative models within autonomous agent loops.
 
+For the terminology used to describe how broadly and how well a system can
+perform, see :ref:`ai-capability-scope`.
+
 .. figure:: assets/ai-paradigm-spectrum-layers.svg
    :alt: Concentric hierarchy diagram illustrating five nested artificial intelligence tiers: Artificial Intelligence as the outer umbrella, enclosing Machine Learning, Deep Learning, Generative AI, and Autonomous AI Agents at the core.
    :align: center
@@ -204,44 +207,43 @@ Key Characteristics and Trade-offs
 Layer 4: Generative AI (Foundation Models)
 ------------------------------------------
 
-While classical machine learning and deep learning traditionally focused on
-discriminative tasks (classifying inputs or predicting numeric scalars),
-Generative AI (GenAI) introduces foundation models capable of creating novel,
-coherent, and high-entropy artifacts across text, source code, imagery, and
-synthetic audio.
+**Generative AI (GenAI)** produces content from patterns learned during
+training. Depending on the model, the output may be text, source code, images,
+audio, or video. In a support workflow, a classifier can assign a ticket to the
+Billing queue and a generative model can draft the reply. Each component has a
+different job and needs its own evaluation criteria.
 
 .. figure:: assets/ai-layer4-generative-ai-foundations.svg
-   :alt: Generative AI architecture diagram showing a user prompt passing into a foundation model that predicts token probability distributions, synthesizing text, image, and code outputs.
+   :alt: The same duplicate-charge ticket produces a Billing label in a classifier and a draft customer reply in a generative model.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Generative foundation models sample learned token and pixel distributions to synthesize novel multimodal outputs.
+   A predefined routing label and a generated reply serve different purposes in the same workflow.
+
+GenAI describes output behavior. :ref:`AGI <ai-capability-scope>` describes
+the breadth and reliability of performance across tasks. A model can draft a
+useful reply while still requiring evaluation on unfamiliar tasks and separate
+checks for factual claims. See the `NIST Generative AI Profile
+<https://doi.org/10.6028/NIST.AI.600-1>`__ for evaluation risks and safeguards.
 
 Operational Mechanism
 ~~~~~~~~~~~~~~~~~~~~~
 
-Generative models—predominantly Transformer decoders and latent diffusion
-engines—are trained on internet-scale corpora via self-supervised objectives
-(such as masked language modeling, next-token prediction, or noise estimation).
-
-Given an input prompt context :math:`x = (t_1, t_2, \dots, t_k)`, an
-autoregressive language model computes a probability distribution over the
-vocabulary for the subsequent token :math:`t_{k+1}`:
-
-.. math::
-
-   P(t_{k+1} \mid t_1, t_2, \dots, t_k) = \text{Softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right) V
-
-The model samples from this distribution, appends the generated token to the
-context window, and repeats the forward pass iteratively until emitting an
-end-of-sequence token (``<EOS>``).
+An autoregressive language model converts its vocabulary logits into a
+distribution for the next token. It selects a token, appends it to the context,
+and repeats until a stopping condition is met, such as an end-of-sequence token
+or an output limit. An image diffusion model instead learns to remove noise
+and generates an image through iterative denoising. See
+:doc:`Generative AI and LLM Foundations <llm_foundations>` for language model
+training, tokenization, and inference.
 
 Key Characteristics and Trade-offs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Multimodal synthesis:** A single model can generate Python code, draft
-  technical specifications, summarize medical documentation, or generate UI mockups.
+* **Output modalities:** A language model can draft prose, summarize documents,
+  or generate code. Image and audio generation require models that support
+  those outputs.
 * **Few-shot versatility:** Through in-context prompting, models adapt to novel
   domain tasks without gradient updates or architectural retraining.
 * **Non-determinism and hallucination:** Because outputs are sampled
@@ -347,39 +349,56 @@ complexity rather than defaulting to the most complex technology.
 Historical Evolution and Capability Tiers
 -----------------------------------------
 
-Modern AI architectures emerged over seven decades of alternating symbolic,
-statistical, and connectionist breakthroughs. Distinguishing the **historical
-eras** from **capability tiers** clarifies what today's production systems can
-reliably solve versus theoretical research frontiers.
+Modern AI architectures draw on decades of work in symbolic reasoning,
+statistics, neural networks, and generative models. The timeline shows when
+these approaches gained prominence.
 
 .. figure:: assets/ai-evolution-and-capability-tiers.svg
-   :alt: Two-band infographic showing the five historical eras of artificial intelligence from 1950s symbolic logic and expert systems to 1990s statistical ML, 2010s deep learning, and 2020s+ generative agents, alongside capability tiers ANI, AGI, and ASI.
+   :alt: Timeline of symbolic reasoning, expert systems, statistical machine learning, deep learning, and generative models and agents.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Historical evolution of artificial intelligence (1950s–2020s+) and capability scope from deployed Narrow AI (ANI) to theoretical AGI and hypothetical ASI.
+   Selected approaches in AI history from the 1950s onward.
 
-Capability Scope: ANI, AGI, and ASI
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. _ai-capability-scope:
+.. _capability-scope-ani-agi-and-asi:
 
-* **Artificial Narrow AI (ANI):** Systems engineered and trained to excel within
-  bounded task domains—such as fraud detection, recommendation engines, medical
-  imaging, speech recognition, and large language models. Every production AI
-  system deployed today belongs to ANI.
-* **Artificial General AI (AGI):** A theoretical milestone describing systems
-  capable of transferring reasoning, planning, and learning autonomously across
-  unfamiliar domains at human-level versatility without task-specific retraining.
-* **Artificial Superintelligence (ASI):** A hypothetical horizon beyond human
-  cognitive capacity across scientific discovery, synthesis, and strategic
-  planning, motivating ongoing research into alignment, interpretability, and
-  safety governance.
+Capability Scope of AI Systems
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. note::
+**Breadth** is the range of tasks a system handles. **Performance** is how
+well it does those tasks under stated conditions. A chess engine can exceed
+expert human performance in chess while having a tightly bounded task scope.
 
-   AGI and ASI are debated concepts, not capability levels with universally
-   accepted tests. Their definitions vary across research and policy sources;
-   current systems should be evaluated by demonstrated capabilities and limits.
+.. figure:: assets/ai-capability-scope.svg
+   :alt: Narrow AI covers a bounded task range and can excel within it. The AGI concept pairs broad coverage with human-level performance, and the hypothetical ASI concept pairs broad coverage with performance well above human experts.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The filled segments illustrate task breadth. The right column describes performance within that scope.
+
+* **Artificial narrow intelligence (ANI)** handles a task or bounded family of
+  tasks. Spam filtering, face unlock, and speech recognition are examples. A
+  learned spam filter can classify messages it has never seen before within
+  its intended domain.
+* **Artificial general intelligence (AGI)** commonly refers to human-level
+  competence across a broad range of cognitive tasks, including the ability to
+  adapt to unfamiliar problems. Proposed definitions differ on how much
+  breadth, performance, and adaptation qualify.
+* **Artificial superintelligence (ASI)** is the hypothetical case of a system
+  substantially exceeding the best human performance across a broad range of
+  cognitive tasks, such as mathematical reasoning, scientific discovery, and
+  long-horizon planning.
+
+The `Levels of AGI framework
+<https://research.google/pubs/levels-of-agi-operationalizing-progress-on-the-path-to-agi/>`__
+compares breadth and performance separately. For an engineering evaluation,
+define the tasks and success criteria, test unfamiliar inputs, and record the
+tools or human assistance available during the evaluation. See
+:doc:`Evaluation and Observability <evaluation_and_observability>` for practical
+evaluation methods.
 
 Artificial Intelligence vs. Human Intelligence
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

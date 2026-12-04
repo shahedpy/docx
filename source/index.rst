@@ -29,7 +29,8 @@ Table of Contents
 
 Use the recommended learning path for a guided progression, browse by goal or
 the sidebar to enter a subject, and search for a known tool, command, API, or
-error. For neural networks and model training, start with
+error. For ANI, AGI, ASI, and their relationship to generative AI, start with
+:ref:`ai-capability-scope`. For neural networks and model training, start with
 :doc:`AI Engineering Concepts <ai/ai_engineering_concepts/index>`.
 For coding-agent architecture and repository controls, see
 :doc:`AI Coding Agent System Design <ai/coding_agent_system_design>` and
