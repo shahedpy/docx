@@ -22,7 +22,7 @@ Follow this structured sequence to build hands-on mastery:
    Start with :doc:`AI Paradigms and Architecture Layers <ai_paradigms>` to
    understand the continuum from deterministic rule engines to classical machine
    learning, deep learning, foundation models, and autonomous agents. The page
-   also covers AI history, capability scope, and representative applications.
+   also covers AI history, :ref:`ai-capability-scope`, and representative applications.
 
 2. **Classical Machine Learning Foundations:**
    Before studying model internals, work through the canonical guides in
