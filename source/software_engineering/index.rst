@@ -37,6 +37,8 @@ For broader lifecycle practices, see :doc:`SDLC models <sdlc_models>` and
 For a customer-facing engineering path that connects discovery, system
 integration, AI, production delivery, and product feedback, see the
 :doc:`Forward Deployed Engineering Roadmap <forward_deployed_engineering>`.
+It includes a :ref:`customer delivery workflow <fde-delivery-workflow>` and a
+:ref:`support ticket-routing pilot <fde-pilot-to-handover>`.
 
 Testing Basics
 --------------

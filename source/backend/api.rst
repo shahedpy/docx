@@ -1354,6 +1354,8 @@ of Django's Object-Relational Mapper (ORM):
        serializer_class = CustomerSerializer
        # Automatically provides .list(), .create(), .retrieve(), .update(), .destroy()
 
+.. _api-flask:
+
 Flask (Python)
 ~~~~~~~~~~~~~~
 

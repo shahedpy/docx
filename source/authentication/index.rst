@@ -1078,6 +1078,43 @@ Apply these rules at the server boundary:
 - Log policy failures with enough context to investigate them, without logging
   credentials or sensitive object content.
 
+.. _enterprise-tenant-authorization:
+
+Enterprise identity and tenant authorization
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use the customer's identity provider for human sign-in, for example with
+OpenID Connect (OIDC), and give background integrations separate workload
+identities. An OIDC ID token describes the sign-in to its client. The API
+validates the access token intended for it. For JWT access tokens, check the
+signature, issuer, audience, and expiry according to the issuer's token profile.
+See `RFC 9068 <https://www.rfc-editor.org/rfc/rfc9068.html#section-4>`__ for the
+standard JWT access token profile.
+
+.. figure:: assets/enterprise-tenant-authorization.svg
+   :alt: A valid principal and an allowed action pass identity and role checks.
+         The caller can read a resource in their own tenant. The same role is
+         denied access to a resource in a different tenant.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A support role grants an action within the caller's verified tenant scope.
+
+Map trusted identity to tenant membership on the server, then verify the
+action and the specific resource. A gateway can handle shared checks such as
+token validation and TLS termination. Enforce tenant and object permissions
+where the application can identify the resource, including queries, exports,
+background jobs, and retrieval for AI features. Give connectors least-privilege
+scopes, store credentials in a secret manager, and use TLS on network paths
+that carry tokens or customer data. See `AWS guidance on tenant isolation
+<https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/tenant-isolation.html>`__.
+
+Verify the same action against an object in the caller's tenant and in a
+different tenant. Exercise expired credentials and missing permissions.
+Audit sensitive actions and access denials with principal, tenant, action,
+resource ID, and outcome. Keep tokens and customer payloads out of audit logs.
+
 .. _authentication-service-to-service:
 
 Service-to-Service (Machine-to-Machine) Authentication

@@ -23,9 +23,9 @@ vary; use the roadmap as a learning map rather than a universal job
 specification.
 
 The aim is to deliver a bounded, secure, measurable solution that people can
-operate and improve. The topic inventory below retains the 22 groups and 174
-concepts in the supplied roadmap while pointing to this documentation's
-canonical guides where they already cover the subject.
+operate and improve. Start with the customer delivery workflow, use the pilot
+to see how the pieces fit, and follow the topic inventory to study each
+discipline in depth.
 
 How to use this roadmap
 -----------------------
@@ -59,27 +59,80 @@ inform shared product and research work.
    Field work connects customer context to a production system and carries
    operational evidence back into product development.
 
+.. _fde-delivery-workflow:
+
+Customer delivery workflow
+--------------------------
+
+.. figure:: assets/fde-delivery-workflow.svg
+   :alt: Discover produces a scoped brief and baseline, Build a tested vertical
+         slice, Integrate a verified connection and migration plan, and Operate
+         an owned production service. Production evidence feeds the next discovery cycle.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Each phase leaves evidence that the customer and engineering team can review
+   together.
+
+1. **Discover.** Observe operators completing a real task, then map its
+   stakeholders, steps, data owners, and system dependencies. Agree on a
+   baseline, pilot scope, success measures, and explicit acceptance criteria.
+2. **Build.** Prototype the riskiest assumption, then implement one vertical
+   slice through the API, business rules, and data path. Start with a
+   deterministic baseline and add a model where evaluation shows a gain. Test
+   expected behavior and the failures that would interrupt the workflow.
+3. **Integrate.** Connect the customer identity provider, enterprise APIs, and
+   data pipelines in a test environment. Agree on field mappings, access
+   scopes, cutover steps, and reconciliation. Bring the migration owner into
+   the rehearsal.
+4. **Operate.** Roll out to a limited cohort, observe service and workflow
+   metrics, and review failures with users. Hand over a runbook, access
+   ownership, and escalation contacts. Use adoption and incident evidence to
+   scope the next change.
+
 .. _fde-pilot-to-handover:
 
 A pilot from discovery to handover
 ----------------------------------
 
-A customer wants its support team to route incoming tickets faster. During
-discovery, sample recent tickets with the customer, identify where work waits,
-and agree on measurable outcomes. Track median time to the first correct
-queue and the rate of tickets that reviewers send back for correction.
+A customer wants its support team to route incoming tickets faster. The pilot
+covers one team and a small set of queues. Sample recent tickets with the
+support lead, identify where work waits, and record the median time from
+ticket creation to arrival in the first correct queue. Track the proportion
+of reviewed suggestions that operators correct, and agree on the improvement
+and review criteria before rollout.
 
-Build a small vertical slice. Ingest approved sample tickets through a scoped
-connector, return a suggested queue and a short explanation, and let users
-confirm or correct the suggestion in their existing workflow. Run in shadow
-mode first, logging what the system would have suggested. Compare outcomes by
-queue and involve operators in reviewing misses.
+.. figure:: assets/fde-ticket-routing-pilot.svg
+   :alt: A scoped connector reads tickets into the Python API. The API reads
+         approved policies from a retrieval index and sends a cited suggestion
+         to a reviewer, who confirms or corrects it in the ticketing system.
+         Without sufficient policy evidence, the API defers to manual routing.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-At handover, record which team owns the connector, who rotates credentials,
-what triggers rollback, how to handle an outage, and how to reproduce the
-evaluation. Move reusable routing components and operating lessons into the
-shared product. Keep customer-specific queue mappings in customer configuration
-so a second deployment can reuse the same software.
+   The ticketing system owns queue assignments. The pilot gathers evidence and
+   proposes a queue for an operator to review.
+
+* **Build and integrate.** Use approved sample tickets, a read-only connector,
+  and a Python API. Add :doc:`retrieval-augmented generation (RAG)
+  <../ai/production_rag/index>` for policy-backed suggestions. Apply the
+  operator's tenant and queue permissions before retrieving approved routing
+  policies. Return a suggested queue, explanation, and source citation. When
+  the evidence is missing or ambiguous, leave the ticket for manual routing.
+* **Verify and ship.** Test invalid tickets, stale policies, connector
+  timeouts, and requests outside the caller's scope. Deploy a versioned
+  container and run in shadow mode first. Compare its suggestions with actual
+  routing decisions by queue. Measure workflow time once a limited cohort can
+  see and review suggestions. Check the correction rate and cases where the
+  service deferred before expanding the rollout.
+* **Operate and hand over.** Track latency, connector errors, policy index
+  freshness, and user feedback. If the pilot breaches its agreed limits,
+  disable suggestions and fall back to manual routing. Record the connector
+  owner, credential rotation, incident contacts, and how to rerun the
+  evaluation. Keep queue mappings in customer configuration and share
+  reusable components and operating lessons with the product team.
 
 Topic inventory
 ---------------
@@ -94,16 +147,19 @@ Software Engineering
 * Data structures and algorithms (DSA)
 * REST and gRPC APIs
 * Spec-driven development
-* Pydantic and type systems
+* Pydantic, type systems, and runtime input validation
+* Production Python modules, configuration, and logging
 * SQL query optimization
 * Testing and mocking
 * AI coding agents
 
-Read :doc:`Programming Fundamentals <../programming/index>`,
+Read :ref:`Production Python <production-python>`,
+:doc:`Programming Fundamentals <../programming/index>`,
 :doc:`Data Structures and Algorithms <../dsa/index>`,
 :doc:`REST API Design Patterns <../backend/rest_api_design_patterns>`,
 :doc:`Microservices and gRPC <../system_analysis_and_design/microservices>`,
-:doc:`FastAPI <../backend/fastapi/index>`,
+:ref:`FastAPI service boundaries <fastapi-service-boundaries>`,
+:ref:`Flask <api-flask>`,
 :doc:`SQL <../sql/index>`, :doc:`Software Testing
 <../software_testing/index>`, and :doc:`Practical AI Workflows
 <../ai/practical_ai_workflows>`.
@@ -201,7 +257,8 @@ Read :doc:`Cloud Fundamentals <../devops/cloud/index>`,
 :doc:`AWS <../devops/aws/index>`, :doc:`Azure
 <../devops/cloud/azure>`, :doc:`Terraform <../devops/terraform>`,
 :doc:`CI/CD <../devops/delivery/cicd>`, :doc:`Docker <../devops/docker>`,
-:doc:`Kubernetes <../devops/kubernetes/index>`, and
+:doc:`Kubernetes <../devops/kubernetes/index>`,
+:ref:`Deploying across customer environments <customer-environment-releases>`, and
 :doc:`Linux Administration <../devops/linux/index>`.
 
 Data Engineering
@@ -216,7 +273,8 @@ Data Engineering
 * Kafka and streaming
 * Ontology and semantic layer
 
-Read :doc:`Data Analytics <../data_analytics/index>`,
+Read :ref:`Enterprise data synchronization <enterprise-data-synchronization>`,
+:doc:`Data Analytics <../data_analytics/index>`,
 :doc:`Data Analysis Fundamentals <../data_analytics/data_analysis_fundamentals>`,
 :doc:`SQL <../sql/index>`, and :doc:`PostgreSQL Operations
 <../postgres/index>`.
@@ -224,7 +282,7 @@ Read :doc:`Data Analytics <../data_analytics/index>`,
 Enterprise Integration
 ^^^^^^^^^^^^^^^^^^^^^^
 
-* OAuth 2.0, SAML, and single sign-on (SSO)
+* OAuth 2.0, OpenID Connect (OIDC), SAML, and single sign-on (SSO)
 * CRM and ticketing APIs
 * Systems without APIs
 * Rate limits and pagination
@@ -233,7 +291,8 @@ Enterprise Integration
 * Computer-use and browser agents
 * Customer-hosted infrastructure
 
-Read :doc:`Authentication <../authentication/index>`,
+Read :ref:`Enterprise identity and tenant authorization <enterprise-tenant-authorization>`,
+:doc:`Authentication <../authentication/index>`,
 :doc:`Third-Party API Integrations <../backend/third_party_api_examples>`,
 :doc:`REST API Design Patterns <../backend/rest_api_design_patterns>`,
 :doc:`Agent Protocols <../ai/agent_protocols/index>`, and
@@ -370,7 +429,8 @@ Evaluations
 * Regression suites in CI
 * Drift detection
 
-Read :doc:`Production RAG Operations <../ai/production_rag/operations>`,
+Read :ref:`Evaluating an LLM application release <llm-application-release-evaluation>`,
+:doc:`Production RAG Operations <../ai/production_rag/operations>`,
 :doc:`AI Engineer Roadmap <../ai/roadmap>`,
 :doc:`Practical AI Workflows <../ai/practical_ai_workflows>`, and
 :doc:`Model Evaluation <../data_analytics/model_evaluation>`.

@@ -214,6 +214,43 @@ business rules, and dependency injection for database sessions,
 authentication, and shared configuration. Avoid putting every route, model,
 and database operation in ``main.py``.
 
+.. _fastapi-service-boundaries:
+
+Request, service, and integration boundaries
+--------------------------------------------
+
+.. figure:: assets/fastapi-request-boundaries.svg
+   :alt: A FastAPI route uses Pydantic and injected dependencies, calls a
+         service that owns business rules, and returns a response model.
+         The service uses separate adapters for storage and partner APIs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The route translates HTTP, the service owns business rules, and adapters
+   isolate the database and partner APIs.
+
+For a production endpoint, define the REST resource, response shape, error
+statuses, and any pagination or versioning rules before connecting consumers.
+Use Pydantic request models at the route boundary and response models to
+declare the public schema in OpenAPI. Use FastAPI's `dependencies
+<https://fastapi.tiangolo.com/tutorial/dependencies/>`__ to supply request-scoped
+resources such as an authenticated principal or a database session.
+
+Keep business rules and transaction ownership in the service. Repositories can
+use SQL or an ORM, and a partner adapter can translate its provider's payloads
+and failures. Give upstream calls a timeout within the request budget. For
+retriable writes, define an idempotency contract and test the repeated request
+and the timeout case. When work must survive a process restart, persist a
+job before returning ``202 Accepted`` and let a worker process it. Use
+FastAPI's `BackgroundTasks
+<https://fastapi.tiangolo.com/tutorial/background-tasks/>`__ for suitable
+in-process work.
+
+See :doc:`REST API Design Patterns <../rest_api_design_patterns>`,
+:ref:`long-running API operations <api-long-running-async-operations>`, and
+:doc:`API Testing <../../software_testing/api_testing/index>`.
+
 Logging and Request Timing
 --------------------------
 

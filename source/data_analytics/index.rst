@@ -255,6 +255,42 @@ failure, then inspect the flow's run history. See Microsoft's
 `cloud flows overview <https://learn.microsoft.com/en-us/power-automate/overview-cloud>`__
 and :doc:`../system_analysis_and_design/event_driven_systems`.
 
+.. _enterprise-data-synchronization:
+
+Enterprise data synchronization
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Choose the source of truth for each entity. A SQL database may expose a change
+position, a SaaS API a pagination cursor, a CSV or JSON upload a file version,
+and an event stream an offset. Document the source owner, schema and field
+mapping, stable record key, deletion behavior, and freshness target.
+
+.. figure:: assets/enterprise-sync-checkpoint.svg
+   :alt: A source batch is normalized and validated. Invalid rows go to
+         quarantine. One transaction applies version-checked writes and saves
+         the new checkpoint. The next run reads the committed checkpoint.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Store the checkpoint with committed destination writes so a failed batch can
+   be replayed safely.
+
+Use a tenant and source record ID as a destination key when IDs can overlap.
+Where the source provides a reliable version, apply updates and deletions only
+when they advance the stored version. When the destination and checkpoint share
+a database, commit both in one transaction. If they use separate systems, make
+destination writes safe to repeat, then advance the checkpoint after the write
+succeeds. For pipelines that continue past invalid records, durably quarantine
+them before advancing the checkpoint and assign an owner to correct or replay
+them.
+
+Test a duplicate batch, an out-of-order update, a deletion, and a failure
+before checkpoint commit. Reconcile IDs and totals against the source, since
+matching counts alone can hide a missing record and a duplicate. Log batch
+IDs, revision ranges, outcomes, and record counts, and alert on lag and
+quarantine growth. Keep source credentials scoped and stored separately.
+
 Ingestion Paradigms
 ^^^^^^^^^^^^^^^^^^^^
 

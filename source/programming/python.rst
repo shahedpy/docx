@@ -48,7 +48,8 @@ Progress sequentially through these five developmental stages:
    protocols, custom generator pipelines, closures, decorators, context
    managers (``with`` statement), virtual environment management, ecosystem
    libraries (NumPy and Pandas), HTTP REST APIs, and relational database
-   persistence with SQLite.
+   persistence with SQLite. Apply these concepts through
+   :ref:`production Python practices <production-python>`.
 5. :ref:`Stage 5: Python for Practical Projects <python-stage-5-projects>`:
    Production project blueprints, including an interactive Command-Line Interface
    (CLI) Task Manager and an automated Web Scraping & Data Analysis ETL
@@ -1114,6 +1115,48 @@ injection vulnerabilities:
                print(rec)
 
 ---
+
+.. _production-python:
+
+Production Python
+-----------------
+
+Start with a function that implements one business rule, such as mapping a
+validated support ticket to a queue. Keep parsing, HTTP calls, and database
+writes in adapters around that function. Use functions and collections for
+stateless transformations, and use classes where they give a dependency, state,
+or lifecycle an explicit home.
+
+.. figure:: assets/python-application-boundaries.svg
+   :alt: A Python application's input adapter validates JSON or CSV. A typed
+         core applies business rules and an output adapter handles HTTP and storage.
+         Unit tests target the core and integration tests exercise the adapters.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The core can be tested with ordinary Python values. Adapter tests verify
+   behavior at external boundaries.
+
+* **Core and code quality.** Keep modules focused and names consistent. Use a
+  shared formatter and lint configuration, add type hints to public functions,
+  and run a static type checker where useful. Validate external inputs at
+  runtime because Python's `type annotations
+  <https://docs.python.org/3/library/typing.html>`__ are advisory. Catch
+  specific exceptions and translate them where the caller can handle them.
+* **Environment and configuration.** Use a virtual environment to isolate
+  dependencies and a lock file or pinned requirements to reproduce installs.
+  Load and validate environment-specific configuration at startup, with
+  credentials supplied through the deployment environment. Review source and
+  dependency changes together in :doc:`Git <../git/index>`.
+* **Integration and verification.** Parse JSON or CSV into a known schema and
+  set HTTP timeouts. Use an async HTTP client for concurrent I/O in an async
+  service, and keep blocking calls off the event loop. Retry temporary failures
+  only when the operation is safe to repeat. Write unit tests for the rules,
+  integration tests for adapter failures, and structured logs with a request
+  or job ID. Keep credentials and sensitive payloads out of logs. See
+  :doc:`Integration Testing <../software_testing/integration_testing>` and
+  :doc:`Backend Concurrency <../backend/concurrency>`.
 
 .. _python-stage-5-projects:
 

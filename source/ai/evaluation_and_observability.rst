@@ -128,6 +128,48 @@ retrieved context documents.
 4. **Input/Output Guardrails:** Enforce regex and classification guards to block prompt
    injections, redact Personally Identifiable Information (PII), and filter toxic outputs.
 
+.. _llm-application-release-evaluation:
+
+Evaluating an LLM application release
+-------------------------------------
+
+Start with :doc:`language model foundations <llm_foundations>`,
+:doc:`Prompt Engineering <prompt_engineering>`, and
+:doc:`Production RAG <production_rag/index>` for the model, prompt, and
+retrieval mechanics. For a release, compare the candidate with the current
+version using the same reviewed tasks. Record the model, prompt, and index
+versions with the results so reviewers can reproduce a regression.
+
+.. figure:: assets/llm-release-diagnosis.svg
+   :alt: Evaluation checks authorized retrieval, evidence-backed claims, and
+         permitted outputs or actions. A failure at each layer points to a
+         different component to investigate before promoting the release.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Evaluate retrieval, answer quality, and permission checks independently to
+   locate the source of a failure.
+
+* **Retrieval.** Check that approved documents enter the index with version
+  and access metadata. Measure whether vector or hybrid search returns the
+  right passages for the caller and excludes documents outside their access.
+* **Generation.** Validate structured output against its schema, then check
+  whether the cited passages support the answer. Include cases with stale,
+  conflicting, or missing evidence and verify that the application defers
+  where appropriate.
+* **Application controls.** Validate inputs, minimize personally identifiable
+  information (PII) sent to the model, and check tool arguments and caller
+  permissions in application code before executing a tool. Require human
+  review for consequential actions. See :doc:`Output Reliability
+  <ai_engineering_concepts/output_reliability>` and
+  :doc:`Function Calling <agent_protocols/function_calling>`.
+
+For a limited rollout, track task completion, unsupported answers,
+deferrals, tail latency, and cost per completed task. Route sensitive or
+ambiguous cases to a reviewer. Use recurring production failures to expand
+the evaluation set, after removing sensitive content.
+
 AI Observability & APM
 ----------------------
 

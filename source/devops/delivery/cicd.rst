@@ -92,6 +92,41 @@ verified digest when exact identity matters. Retagging ``latest`` neither
 rebuilds nor validates an image. Keep deployment configuration outside the
 package so the same tested bytes can move between environments.
 
+.. _customer-environment-releases:
+
+Deploying across customer environments
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/customer-environment-releases.svg
+   :alt: A tested container digest is shared by staging and customer production.
+         Each environment supplies its own configuration and identity. Health
+         checks and telemetry inform production rollout decisions.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The release identifies the same image across environments. Each environment
+   owns its runtime configuration and access.
+
+Build the :doc:`Docker image <../docker>` in CI with pinned dependencies and
+record its digest. In delivery, promote that digest to staging and customer
+production. Provision the runtime and private networking through
+:doc:`infrastructure as code <../terraform>`. Keep endpoints, secret
+references, and workload identity in environment-specific deployment
+configuration. Choose a runtime that fits the customer's support and isolation
+requirements, such as a managed container service on :doc:`AWS <../aws/index>`
+or :doc:`Kubernetes <../kubernetes/index>`.
+
+Before sending production traffic, verify readiness and exercise a real
+workflow with a scoped test identity. Use :doc:`logs, metrics, traces, and
+alerts <../observability>` to compare the rollout with its service objectives.
+Keep the previous deployment configuration and image digest available for
+recovery. Rehearse data migration recovery separately, because a
+`Kubernetes Deployment rollback
+<https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment>`__
+restores a previous Pod template revision. Document the rollback trigger and
+who owns the release, alert response, and handover.
+
 Tests and Release Gates
 ~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -30,7 +30,9 @@ Recommended learning path
    and customer-facing delivery in :doc:`Software Engineering
    <software_engineering/index>` and the
    :doc:`Forward Deployed Engineering Roadmap
-   <software_engineering/forward_deployed_engineering>`, then verify
+   <software_engineering/forward_deployed_engineering>`, including a
+   :ref:`customer delivery workflow <fde-delivery-workflow>` and
+   :ref:`support ticket-routing pilot <fde-pilot-to-handover>`, then verify
    system behavior across all test levels—from unit and component testing to
    release testing, user acceptance and automation—in :doc:`Software Testing and Quality
    Assurance <software_testing/index>`.
@@ -156,6 +158,9 @@ Browse by goal
      Quality, test design, unit/integration and API testing, release evidence,
      :doc:`user acceptance testing <software_testing/user_acceptance_testing>`,
      and automation.
+   * :ref:`Deliver a customer integration <fde-delivery-workflow>`
+     Scope a workflow, connect customer systems, and take a
+     :ref:`support ticket-routing pilot <fde-pilot-to-handover>` through evaluation and rollout.
    * :doc:`Lead projects and uphold ethics <project_management_and_professional_ethics/index>`
      Governance lifecycles, EVM control, estimation, risk analysis, and professional conduct.
    * :doc:`Understand internet protocols and networking <networking/index>`
@@ -287,8 +292,8 @@ Reference and further reading
 - :doc:`Software Development Life Cycle Models <software_engineering/sdlc_models>`:
   Waterfall, V-model development-to-test pairings, incremental releases, and Agile methodologies.
 - :doc:`Forward Deployed Engineering Roadmap <software_engineering/forward_deployed_engineering>`:
-  a 22-group learning map for customer discovery, integrations, AI systems,
-  evaluation, production delivery, and field feedback.
+  a learning map for production Python, backend APIs, identity, data integration,
+  evaluated LLM applications, and operating customer deployments.
 - :doc:`IP Addressing and Subnetting <networking/ip>`:
   IPv4 32-bit structure, octets, address classes (A–E), RFC 1918 private ranges, subnet masks, CIDR, and default gateway routing logic.
 - :doc:`Network Ports and Sockets <networking/ports>`:

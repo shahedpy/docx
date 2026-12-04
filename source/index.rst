@@ -36,6 +36,8 @@ For coding-agent architecture and repository controls, see
 :doc:`AI Coding Agent System Design <ai/coding_agent_system_design>` and
 :doc:`Coding Agent Workflows <ai/coding_agent_workflows>`. For stateful agent
 workflows, see :doc:`LangGraph <ai/langgraph/index>`.
+For customer discovery, technical integration, and production handover, see
+:ref:`the Forward Deployed Engineering workflow <fde-delivery-workflow>`.
 For uncertainty, sampling, and evidence-based decisions, see
 :doc:`Statistics Fundamentals <data_analytics/statistics_fundamentals>`.
 
