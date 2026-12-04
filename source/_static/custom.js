@@ -1,13 +1,6 @@
 (function () {
   "use strict";
 
-  function setMainLandmark() {
-    var main = document.querySelector('[role="main"]');
-    if (main && !main.id) {
-      main.id = "main-content";
-    }
-  }
-
   function enhanceNavigation() {
     document.querySelectorAll(".wy-menu-vertical a").forEach(function (link) {
       if (link.querySelector(".toctree-text")) {
@@ -68,14 +61,34 @@
 
     var mobileToggle = document.querySelector(".mobile-nav-toggle");
     var side = document.querySelector(".wy-nav-side");
-    if (mobileToggle && side) {
+    var mobileClose = document.querySelector(".mobile-nav-close");
+    var content = document.querySelector(".wy-nav-content-wrap");
+    if (mobileToggle && mobileClose && side && content) {
       side.id = side.id || "site-navigation";
       mobileToggle.setAttribute("aria-controls", side.id);
       function syncMobileNavigation() {
         var open = side.classList.contains("shift");
+        var wasOpen = mobileToggle.getAttribute("aria-expanded") === "true";
+        content.inert = open;
         mobileToggle.setAttribute("aria-expanded", open ? "true" : "false");
         mobileToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+        if (open && !wasOpen) {
+          mobileClose.focus();
+        } else if (!open && wasOpen) {
+          mobileToggle.focus();
+        }
       }
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && side.classList.contains("shift")) {
+          event.preventDefault();
+          mobileClose.click();
+        }
+      });
+      window.matchMedia("(max-width: 768px)").addEventListener("change", function (event) {
+        if (!event.matches && side.classList.contains("shift")) {
+          mobileClose.click();
+        }
+      });
       new MutationObserver(syncMobileNavigation).observe(side, { attributes: true, attributeFilter: ["class"] });
       syncMobileNavigation();
     }
@@ -114,27 +127,15 @@
   }
 
   function normalizeSearchQueries() {
-    var form = document.getElementById("rtd-search-form");
-    var input = form && form.querySelector('input[name="q"]');
-    if (!form || !input || form.dataset.normalized) {
-      return;
-    }
-
-    input.placeholder = "Search guides, tools, commands, and errors";
-    input.setAttribute("aria-label", input.placeholder);
-    form.addEventListener("submit", function (event) {
-      var query = input.value.trim();
-      var normalized = query
-        .replace(/\bfast\s+api\b/gi, "FastAPI")
-        .replace(/\bpostgres\b/gi, "PostgreSQL")
-        .replace(/\bjs\b/gi, "JavaScript");
-      if (normalized !== query) {
-        event.preventDefault();
-        input.value = normalized;
-        HTMLFormElement.prototype.submit.call(form);
-      }
+    document.querySelectorAll("[data-doc-search]").forEach(function (form) {
+      var input = form.elements.q;
+      form.addEventListener("submit", function () {
+        input.value = input.value.trim()
+          .replace(/\bfast\s+api\b/gi, "FastAPI")
+          .replace(/\bpostgres\b/gi, "PostgreSQL")
+          .replace(/\bjs\b/gi, "JavaScript");
+      });
     });
-    form.dataset.normalized = "true";
   }
 
   function humanizePath(href) {
@@ -157,7 +158,7 @@
     var list = results.querySelector("ul");
     var items = list && list.querySelectorAll(":scope > li");
     if (!list || !items.length) {
-      var main = document.querySelector('[role="main"]');
+      var main = document.getElementById("main-content");
       var empty = main && Array.from(main.querySelectorAll("p")).find(function (paragraph) {
         return /search did not match/i.test(paragraph.textContent);
       });
@@ -483,7 +484,6 @@
       });
     });
     window.docxTheme.apply();
-    setMainLandmark();
     enhanceNavigation();
     inlineInfographics();
     addCopyButtons();

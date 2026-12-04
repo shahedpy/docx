@@ -22,7 +22,29 @@
 
 {% block extrabody %}
   <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button class="mobile-nav-backdrop" type="button" data-toggle="wy-nav-top" aria-label="Close navigation" tabindex="-1"></button>
   {{ super() }}
+{% endblock %}
+
+{% block sidebartitle %}
+  <div class="sidebar-brand-row">
+    <a class="site-brand" href="{{ pathto(root_doc|default(master_doc)) }}" aria-label="{{ project }} home">
+      <img src="{{ logo_url }}" alt="" width="36" height="36" />
+      <span>{{ project }}</span>
+    </a>
+    <button class="mobile-nav-close" type="button" data-toggle="wy-nav-top" aria-label="Close navigation">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="m6 6 12 12M6 18 18 6"></path>
+      </svg>
+    </button>
+  </div>
+  {% if (READTHEDOCS or DEBUG) and (theme_version_selector or theme_language_selector) %}
+    <div class="switch-menus">
+      <div class="version-switch"></div>
+      <div class="language-switch"></div>
+    </div>
+  {% endif %}
+  {% include "searchbox.html" %}
 {% endblock %}
 
 {% block menu %}
@@ -54,7 +76,10 @@
     <span class="fa fa-bars" aria-hidden="true"></span>
   </button>
   {%- set root_document = root_doc|default(master_doc) %}
-  <a href="{{ pathto(root_document) }}" class="mobile-project-title">{{ project }}</a>
+  <a class="site-brand mobile-project-title" href="{{ pathto(root_document) }}" aria-label="{{ project }} home">
+    <img src="{{ logo_url }}" alt="" width="32" height="32" />
+    <span>{{ project }}</span>
+  </a>
   <button
     type="button"
     class="theme-toggle-btn mobile-theme-btn"
@@ -87,9 +112,13 @@
   {%- endif %}
     {% include "breadcrumbs.html" %}
     <div class="page-content-grid">
-      <div role="main" id="main-content" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+      {# Sphinx search uses the explicit role to extract result excerpts. #}
+      <main id="main-content" class="document" role="main" itemscope="itemscope" itemtype="http://schema.org/Article" tabindex="-1">
         {%- block document %}
         <div itemprop="articleBody">
+          {% if pagename == root_doc|default(master_doc) and builder == 'html' %}
+            {% include "home-hero.html" %}
+          {% endif %}
           {% block body %}{% endblock %}
         </div>
         {%- if self.comments()|trim %}
@@ -98,11 +127,13 @@
           </div>
         {%- endif %}
         {%- endblock %}
-      </div>
+      </main>
+      {% if pagename != root_doc|default(master_doc) %}
       <nav class="page-outline" aria-label="On this page" hidden>
         <p class="page-outline-title">On this page</p>
         <ol></ol>
       </nav>
+      {% endif %}
     </div>
     {% include "footer.html" %}
   </div>

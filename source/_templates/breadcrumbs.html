@@ -1,15 +1,17 @@
-{#- Translators: This is an ARIA section label for page links, including previous/next page link and links to GitHub/GitLab/etc. -#}
-<div role="navigation" aria-label="{{ _('Page navigation') }}">
-  <ul class="wy-breadcrumbs">
+<div class="page-header">
+  <nav aria-label="{{ _('Breadcrumbs') }}">
+    <ul class="wy-breadcrumbs">
     {%- block breadcrumbs %}
-      <li><a href="{{ pathto(master_doc) }}" class="icon icon-home" aria-label="Home"></a></li>
+      <li><a href="{{ pathto(root_doc|default(master_doc)) }}">Docs</a></li>
         {%- for doc in parents %}
           <li class="breadcrumb-item"><a href="{{ doc.link|e }}">{{ doc.title }}</a></li>
         {%- endfor %}
-      <li class="breadcrumb-item active">{{ title }}</li>
+      <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
     {%- endblock %}
+    </ul>
+  </nav>
     {%- block breadcrumbs_aside %}
-      <li class="wy-breadcrumbs-aside">
+      <div class="page-header-actions">
         <button
           type="button"
           class="theme-toggle-btn"
@@ -32,20 +34,6 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
-      </li>
+      </div>
     {%- endblock %}
-  </ul>
-
-  {%- if (theme_prev_next_buttons_location == 'top' or theme_prev_next_buttons_location == 'both') and (next or prev) %}
-  {#- Translators: This is an ARIA section label for sequential page links, such as previous and next page links. -#}
-  <div class="rst-breadcrumbs-buttons" role="navigation" aria-label="{{ _('Sequential page navigation') }}">
-      {%- if prev %}
-        <a href="{{ prev.link|e }}" class="btn btn-neutral float-left" title="{{ prev.title|striptags|e }}" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> {{ _('Previous') }}</a>
-      {%- endif %}
-      {%- if next %}
-        <a href="{{ next.link|e }}" class="btn btn-neutral float-right" title="{{ next.title|striptags|e }}" accesskey="n">{{ _('Next') }} <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
-      {%- endif %}
-  </div>
-  {%- endif %}
-  <hr/>
 </div>
