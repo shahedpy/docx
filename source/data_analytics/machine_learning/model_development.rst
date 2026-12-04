@@ -157,8 +157,9 @@ appropriate metrics and data splits.
 Regularization
 --------------
 
-Regularization adds a complexity penalty to the training objective to
-discourage large or unnecessary weights and curb overfitting:
+Regularization constrains what a model can learn to improve generalization.
+Penalty-based methods add a term to the training objective to discourage
+large or unnecessary weights:
 
 .. math::
 
@@ -182,15 +183,60 @@ estimator and data.
      - Penalizes :math:`\sum w_j^2`; shrinks coefficients smoothly toward zero
      - Reduce coefficient variance, especially with correlated features
    * - **Elastic Net**
-     - Combines L1 and L2 penalties
+     - Combines :math:`\lambda_1\sum_j |w_j|` and :math:`\lambda_2\sum_j w_j^2`
      - Balance sparsity and shrinkage in wide tabular models
    * - **Dropout (Deep Learning)**
      - Randomly zeroes hidden activations during training passes
      - Prevent co-adaptation of neurons in deep neural networks (see :doc:`../../ai/ai_engineering_concepts/deep_learning_pipeline`)
 
 Tune the regularization strength using validation data or cross-validation.
-Regularization can reduce overfitting, but a penalty that is too strong can
-cause underfitting.
+Excessive regularization can cause underfitting.
+
+.. _ml-neural-regularization:
+
+Regularization and Normalization in Neural Networks
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Dropout** samples an independent binary mask :math:`m` with keep
+probability :math:`1-p`. Inverted dropout uses
+:math:`h_{\text{train}}=h\odot m/(1-p)` for :math:`0\le p<1`, preserving
+each activation's expected value. In evaluation the layer is the identity.
+Average several training runs when comparing dropout rates and keep reporting
+conditions consistent.
+
+**Early stopping** selects a checkpoint using a held-out validation metric.
+Save the best checkpoint, stop after a chosen number of evaluations without
+improvement, and restore those best weights. **Data augmentation** generates
+plausible training variations that preserve the target, such as crop and
+lighting changes for defect classification where the defect remains visible.
+Fit or apply augmentation to training data and keep validation representative
+of the intended workload.
+
+.. figure:: ../assets/early-stopping-loss-curves.svg
+   :alt: Training loss continues to fall after validation loss reaches its minimum. A dashed line marks the checkpoint to restore before the validation loss rises.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   When validation loss governs model selection, restore the checkpoint at its minimum.
+
+**Batch normalization** changes layer activations using statistics computed
+over a mini-batch. For one feature, let :math:`\mu_B` and :math:`\sigma_B^2`
+be its batch mean and variance. The layer normalizes and applies a learned
+scale :math:`\gamma` and offset :math:`\beta`:
+
+.. math::
+
+   \hat{x}_i = \frac{x_i-\mu_B}{\sqrt{\sigma_B^2+\epsilon}}, \qquad
+   y_i = \gamma\hat{x}_i + \beta.
+
+It can improve optimization and its batch noise can have a regularizing
+effect. In standard PyTorch batch normalization, evaluation uses running
+statistics collected during training. Small or unrepresentative training
+batches can make those statistics unreliable. Call ``model.eval()`` at
+validation and serving time to apply evaluation behavior for both batch
+normalization and dropout. See the `PyTorch batch normalization reference
+<https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm2d.html>`__.
 
 Hyperparameter Tuning and Model Selection
 -----------------------------------------

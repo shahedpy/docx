@@ -40,12 +40,13 @@ Follow this structured sequence to build hands-on mastery:
    algorithm, and evaluation infographics.
 
 3. **Deep Learning and Model Foundations:**
-   Master model mechanics in :doc:`AI Engineering Concepts <ai_engineering_concepts/index>`:
-   tokens, embeddings, self-attention, :doc:`deep learning pipelines <ai_engineering_concepts/deep_learning_pipeline>`,
-   :doc:`convolutional neural networks (CNNs) <ai_engineering_concepts/convolutional_neural_networks>`,
-   :doc:`recurrent sequence models (RNN, LSTM, GRU) <ai_engineering_concepts/recurrent_and_sequence_models>`,
-   :doc:`network resilience and Pydantic data contracts <ai_engineering_concepts/resilience_and_contracts>`,
-   context window budgeting, and output reliability.
+   Follow :doc:`AI Engineering Concepts <ai_engineering_concepts/index>` from
+   :ref:`neural networks <neural-networks>` and
+   :doc:`deep learning training <ai_engineering_concepts/deep_learning_pipeline>`
+   through :doc:`convolutional networks <ai_engineering_concepts/convolutional_neural_networks>`,
+   :doc:`recurrent networks <ai_engineering_concepts/recurrent_and_sequence_models>`,
+   and :ref:`Transformers <ai-transformer-architecture>`. Then explore
+   :ref:`autoencoders <ml-autoencoders>` and :ref:`transfer learning <ai-transfer-learning>`.
 
 4. **Core AI Concepts and Model Mechanisms:**
    Study how models compute, remember, and act in

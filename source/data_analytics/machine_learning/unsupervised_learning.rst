@@ -436,6 +436,54 @@ Real-World Applications
 * **Bioinformatics and Genomics**: Visualizing gene expression microarrays across patient cohorts to identify disease subtypes.
 * **Computer Vision and Eigenfaces**: Compressing image pixel matrices into low-dimensional face subspace representations for facial recognition.
 
+.. _ml-autoencoders:
+
+Autoencoders and Reconstruction
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Start with :ref:`neural-networks` for the layer mechanics. An autoencoder
+learns an encoder :math:`f_\theta` that maps an input :math:`x` to a latent
+code :math:`z` and a decoder :math:`g_\phi` that reconstructs the input from
+that code:
+
+.. math::
+
+   z = f_\theta(x), \qquad \hat{x}=g_\phi(z), \qquad
+   L(x,\hat{x})=\frac{1}{d}\sum_{j=1}^{d}(x_j-\hat{x}_j)^2.
+
+For numeric features this is one possible reconstruction loss. Scale features
+when their units differ so one high-variance measurement does not dominate.
+Training targets come from the inputs, which makes reconstruction a
+self-supervised learning task.
+
+.. figure:: ../assets/autoencoder-bottleneck.svg
+   :alt: An encoder compresses five input features into two latent coordinates. A decoder expands them into five reconstructed features, which are compared with the input during training.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A bottleneck limits the information that reaches the decoder.
+
+* **Undercomplete autoencoder** limits the latent dimension. Compare its
+  reconstruction error and downstream usefulness with PCA at the same width.
+* **Denoising autoencoder** takes a corrupted input and reconstructs the clean
+  input. Choose corruption that reflects the expected noise at deployment.
+* **Sparse autoencoder** penalizes active latent features or limits how many
+  can be active at once. The latent space can be wider than the input. See
+  :ref:`ai-interpretability` for an application to model activations.
+* **Variational autoencoder (VAE)** learns a distribution over latent codes.
+  Its objective balances reconstruction with a penalty that brings the
+  approximate posterior toward a chosen prior. Sampling the prior and decoding
+  can generate new examples.
+
+For anomaly scoring, train on representative normal data, measure
+reconstruction error on held-out examples, and choose a threshold using an
+acceptable false-positive rate and known anomalies where available. Some
+anomalies reconstruct well, and normal changes in operating conditions can
+raise error. Validate both cases before alerting on reconstruction error.
+For the design variants, see the `Deep Learning book's autoencoder chapter
+<https://www.deeplearningbook.org/contents/autoencoders.html>`__.
+
 Evaluation Without Labels
 -------------------------
 

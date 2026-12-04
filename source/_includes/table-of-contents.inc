@@ -196,7 +196,8 @@ Browse by goal
      :doc:`DevOps Learning Repositories <devops/learning_resources>`.
    * :doc:`Build AI and retrieval workflows <ai/index>`
      The :doc:`AI Learning Path <ai/index>`,
-     :doc:`deep learning and model foundations <ai/ai_engineering_concepts/index>`,
+     :doc:`deep learning and model foundations <ai/ai_engineering_concepts/index>`
+     for neural network training and architectures,
      language models, agent communication protocols,
      :doc:`practical prompting <ai/prompt_engineering>`,
      :doc:`tool selection and prompt-to-product workflows <ai/practical_ai_workflows>`,

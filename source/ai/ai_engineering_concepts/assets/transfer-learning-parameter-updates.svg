@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Parameter updates in transfer learning</title>
+  <desc id="desc">In both routes input flows through a three-block pretrained backbone and a new head. A fixed backbone leaves all three blocks frozen. Partial fine-tuning updates the last block and the head.</desc>
+  <defs>
+    <style>
+      svg {
+        --background: #f8fafc; --surface: #ffffff; --line: #64748b;
+        --border: #cbd5e1; --ink: #0f172a; --muted: #475569;
+        --blue: #1d4ed8; --blue-soft: #dbeafe; --amber: #92400e; --amber-soft: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        svg {
+          --background: #0b1120; --surface: #172235; --line: #94a3b8;
+          --border: #334155; --ink: #f1f5f9; --muted: #b0c0d5;
+          --blue: #93c5fd; --blue-soft: #172554; --amber: #fcd34d; --amber-soft: #422006;
+        }
+      }
+      text { font-family: system-ui, sans-serif; fill: var(--ink); }
+      .title { font-size: 29px; font-weight: 750; }
+      .label { font-size: 22px; font-weight: 700; }
+      .note { font-size: 21px; fill: var(--muted); }
+      .value { font-size: 30px; font-weight: 750; }
+      .center { text-anchor: middle; }
+      .blue { fill: var(--blue); }
+      .amber { fill: var(--amber); }
+      .surface { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+      .signal { fill: none; stroke: var(--line); stroke-width: 2.5; }
+      .forward { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+      .backward { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+
+    </style>
+    <marker id="forward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="backward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="358" rx="20" fill="var(--background)" stroke="var(--border)" stroke-width="2"/>
+  <text x="36" y="54" class="title">Parameter updates in transfer learning</text>
+  <text x="510" y="105" class="label center">Pretrained backbone</text>
+  <path d="M302 120H718" stroke="var(--border)" stroke-width="2"/>
+  <text x="829" y="105" class="label center">New head</text>
+
+  <text x="36" y="162" class="label">Feature extraction</text>
+  <text x="36" y="194" class="note">Train the head</text>
+  <text x="36" y="252" class="label">Partial fine-tuning</text>
+  <text x="36" y="284" class="note">Unfreeze a block</text>
+
+  <path d="M430 170H446" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M574 170H590" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M718 170H760" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M430 260H446" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M574 260H590" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M718 260H760" class="forward" marker-end="url(#forward-arrow)"/>
+  <rect x="302" y="140" width="128" height="60" rx="10" class="surface"/>
+  <rect x="446" y="140" width="128" height="60" rx="10" class="surface"/>
+  <rect x="590" y="140" width="128" height="60" rx="10" class="surface"/>
+  <rect x="760" y="140" width="138" height="60" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+  <rect x="302" y="230" width="128" height="60" rx="10" class="surface"/>
+  <rect x="446" y="230" width="128" height="60" rx="10" class="surface"/>
+  <rect x="590" y="230" width="128" height="60" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+  <rect x="760" y="230" width="138" height="60" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+
+  <g class="label center">
+    <text x="366" y="178">Frozen</text>
+    <text x="510" y="178">Frozen</text>
+    <text x="654" y="178">Frozen</text>
+    <text x="829" y="178" class="blue">Trainable</text>
+    <text x="366" y="268">Frozen</text>
+    <text x="510" y="268">Frozen</text>
+    <text x="654" y="268" class="blue">Trainable</text>
+    <text x="829" y="268" class="blue">Trainable</text>
+  </g>
+  <text x="600" y="333" class="note center">Only trainable blocks receive parameter updates</text>
+</svg>

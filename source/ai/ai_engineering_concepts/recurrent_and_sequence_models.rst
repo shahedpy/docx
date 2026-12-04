@@ -41,20 +41,21 @@ the current input :math:`x_t` together with the previous hidden state
 **The Vanishing Gradient Bottleneck**:
 
 During training via Backpropagation Through Time (BPTT), gradients flow
-backward from step :math:`T` to step :math:`1` by repeatedly multiplying by the
-recurrent weight matrix :math:`W_h` and the derivative of :math:`\tanh`. When
-the largest eigenvalue of :math:`W_h` is less than 1, gradients shrink
-exponentially over long sequences—preventing the network from learning
-dependencies separated by more than a few dozen steps. Conversely, eigenvalues
-greater than 1 cause exploding gradients, requiring gradient clipping.
+backward through products of time-step Jacobians. For this RNN the local
+Jacobian is :math:`\operatorname{diag}(1-h_t^2)W_h`, so gradient behavior
+depends on both the recurrent weights and the activations along the sequence.
+Repeated contractions can erase signals from distant steps; repeated
+amplification can destabilize updates. Gradient clipping limits exploding
+gradients. Gated cells give gradients another path through time.
 
 Long Short-Term Memory (LSTM)
 -----------------------------
 
-**Long Short-Term Memory (LSTM)** networks solve vanishing gradients by splitting
-recurrent memory into two coupled tracks: a **hidden state (:math:`h_t`)** for
-short-term working representations and an additive **cell state (:math:`C_t`)**
-that acts as an uninterrupted gradient highway across time steps.
+**Long Short-Term Memory (LSTM)** networks mitigate vanishing gradients with
+two coupled states: the **hidden state (:math:`h_t`)** exposes information to
+the next step and the **cell state (:math:`C_t`)** carries an additive memory
+update across time steps. The direct cell-state path scales its gradient by
+the forget gate on each step. Values near one can preserve that signal longer.
 
 Three learned sigmoid (:math:`\sigma \in (0, 1)`) gates regulate what enters,
 remains in, and leaves the cell state:
@@ -90,7 +91,7 @@ remains in, and leaves the cell state:
 
 **Operational Strengths & Trade-offs**:
 
-* Preserves dependencies across hundreds of steps without severe gradient decay.
+* Can preserve longer dependencies than a vanilla RNN, depending on the learned gates and task.
 * Higher parameter count (four internal weight matrices per layer) increases
   memory usage and training latency compared to simpler gated units.
 
