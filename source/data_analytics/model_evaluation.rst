@@ -366,6 +366,8 @@ x-axis is the standard diagnostic technique for verifying linear model assumptio
 4. **Outlier Leverage Points**: Isolated points located far from the zero line that
    exert disproportionate pull on model coefficients.
 
+.. _ml-mae:
+
 Mean Absolute Error (MAE)
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -411,6 +413,8 @@ Given three test observations:
 .. math::
 
    \text{MAE} = \frac{|10 - 12| + |15 - 14| + |8 - 11|}{3} = \frac{2 + 1 + 3}{3} = \frac{6}{3} = 2.0
+
+.. _ml-mse:
 
 Mean Squared Error (MSE) and Root Mean Squared Error (RMSE)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

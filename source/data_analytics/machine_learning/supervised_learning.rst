@@ -1662,7 +1662,9 @@ and bias are updated by adding or subtracting the scaled input vector:
 
    \mathbf{w} \leftarrow \mathbf{w} + \eta (y_i - \hat{y}_i) \mathbf{x}_i \qquad w_0 \leftarrow w_0 + \eta (y_i - \hat{y}_i)
 
-where :math:`\eta \in (0, 1]` is the learning rate hyperparameter.
+where :math:`\eta > 0` is the learning rate hyperparameter. Start with zero
+weights and bias, visit each example in turn, and repeat until a full pass
+makes no mistakes or a preset epoch limit is reached.
 
 Novikoff's Convergence Theorem
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1697,6 +1699,14 @@ half-spaces:
 
 When to Use and The XOR Limitation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For binary inputs, the AND rule uses :math:`\mathbf{w}=(1,1)` and
+:math:`w_0=-1.5`. The point :math:`(1,1)` scores :math:`0.5` and receives
+label :math:`+1`. The points :math:`(1,0)` and :math:`(0,1)` score
+:math:`-0.5`, and :math:`(0,0)` scores :math:`-1.5`. All three receive label
+:math:`-1`. The line :math:`x_1+x_2=1.5` separates the classes. For XOR, the
+positive points lie on opposite corners, so no single line separates them
+from the other two corners.
 
 * **Linearly Separable Problems**: Efficient baseline for high-dimensional, linearly
   separable sparse classification.
@@ -1809,6 +1819,14 @@ structured as interconnected layers of artificial neurons. By combining linear
 combinations with non-linear activation functions across hidden layers, neural
 networks can learn complex, hierarchical feature representations.
 
+The input holds the features, each hidden layer computes an intermediate
+representation, and the output layer produces task-specific values such as
+logits or a numeric prediction. A shallow MLP has few hidden layers. A deep
+neural network composes many successive transformations. There is no universal
+layer-count cutoff for depth. Additional depth can represent more structured
+relationships, with costs in training, serving, and tuning. Compare the model
+with a shallow baseline on the same validation split.
+
 .. figure:: ../assets/neural-network-architecture.svg
    :alt: Three-card infographic for Neural Networks showing artificial neuron weighted sum, activation functions, forward and backward pass pipeline, and network topology with non-linear decision boundary.
    :align: center
@@ -1816,6 +1834,8 @@ networks can learn complex, hierarchical feature representations.
    :class: topic-infographic
 
    Neural networks combine linear transformations with non-linear activations to learn arbitrary decision surfaces.
+
+.. _neural-activation-functions:
 
 Neuron Forward Pass and Activation Functions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1861,15 +1881,23 @@ single linear projection:
    * - **Tanh**
      - :math:`\tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}`
      - :math:`(-1, +1)`
-     - Zero-centered; standard inside LSTM/GRU gates and shallow recurrent cells, though still saturates at extremes.
+     - Zero-centered; common for candidate states in LSTM and GRU cells. It saturates at large :math:`|z|`.
    * - **ReLU**
      - :math:`f(z) = \max(0, z)`
      - :math:`[0, +\infty)`
-     - Default hidden-layer activation; sparse, fast, and avoids vanishing gradients for :math:`z > 0` (GELU smooths the hinge in Transformers).
+     - Common hidden-layer activation with slope 1 for :math:`z > 0`. Units that stay in the negative region can stop learning because the slope there is zero.
+   * - **Leaky ReLU**
+     - :math:`f(z) = \max(z, \alpha z)` for :math:`0 < \alpha < 1`
+     - :math:`(-\infty, +\infty)`
+     - Keeps a small positive slope :math:`\alpha` on negative inputs. Inspect activation and gradient distributions if many ReLU units become inactive.
    * - **Softmax**
      - :math:`\sigma(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}`
      - :math:`(0, 1),\; \sum = 1`
      - Multi-class classification heads and LLM vocabulary output distributions.
+
+Softmax acts on a vector of logits. Each output depends on every logit.
+For layer-wise tensor shapes and a worked prediction, see
+:ref:`ai-neural-forward-pass`.
 
 Backpropagation and Optimization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1892,6 +1920,9 @@ Modern networks employ optimizers such as **AdamW** with adaptive learning
 rates, momentum, and decoupled weight decay regularization. For grid-structured
 data such as images where spatial locality and weight sharing are required, see
 :ref:`ai-convolutional-neural-networks`.
+
+Follow a gradient through a single neuron in :ref:`ai-neural-backpropagation`,
+then compare update rules in :ref:`ml-gradient-optimizers`.
 
 Implementation Example
 ~~~~~~~~~~~~~~~~~~~~~~

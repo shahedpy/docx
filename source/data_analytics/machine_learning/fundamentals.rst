@@ -267,9 +267,58 @@ for a single-parameter linear regression model minimizing Mean Squared Error
 
    print(f"Optimal parameters (intercept, slope):\n{theta.ravel()}")
 
-In modern machine-learning frameworks, adaptive optimizers such as **Adam** and
-**RMSProp** dynamically adjust the learning rate :math:`\alpha` for each
-parameter individually based on exponential moving averages of past gradients.
+.. _ml-gradient-optimizers:
+
+Momentum and Adaptive Optimizers
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The batch size determines which examples contribute to the current gradient
+:math:`g_t`. The optimizer determines how that gradient and any stored state
+produce an update. For instance, frameworks commonly call the optimizer
+``SGD`` even when it receives gradients from mini-batches.
+
+**Momentum** smooths the update direction using previous gradients. In the
+exponential-average convention, with :math:`v_0=0` and :math:`0\le\beta<1`:
+
+.. math::
+
+   v_t = \beta v_{t-1} + (1-\beta)g_t, \qquad
+   \theta_t = \theta_{t-1} - \eta v_t
+
+**RMSProp** scales each coordinate by its recent gradient magnitude. The
+uncentered variant tracks an average of squared gradients :math:`s_t`:
+
+.. math::
+
+   s_t = \beta s_{t-1} + (1-\beta)g_t^2, \qquad
+   \theta_t = \theta_{t-1} - \eta\frac{g_t}{\sqrt{s_t}+\epsilon}
+
+**Adam** uses a moving average of signed gradients :math:`m_t` and another
+of squared gradients :math:`v_t`. The hats correct the initialization bias
+from starting both averages at zero:
+
+.. math::
+
+   \begin{aligned}
+   m_t &= \beta_1 m_{t-1} + (1-\beta_1)g_t, &
+   v_t &= \beta_2 v_{t-1} + (1-\beta_2)g_t^2 \\
+   \hat{m}_t &= m_t/(1-\beta_1^t), &
+   \hat{v}_t &= v_t/(1-\beta_2^t) \\
+   \theta_t &= \theta_{t-1} - \eta\hat{m}_t/(\sqrt{\hat{v}_t}+\epsilon).
+   \end{aligned}
+
+The square, square root, and division operate elementwise. The small positive
+:math:`\epsilon` keeps the denominator away from zero. **AdamW** applies
+weight decay separately from the adaptive gradient step. For the original
+update and bias correction, see `Kingma and Ba's Adam paper
+<https://arxiv.org/abs/1412.6980>`__.
+
+Compare optimizers on the same split, using a tuned learning rate for each and
+tracking validation performance, time, and memory. Momentum adds one state
+value per parameter, while Adam adds two. If loss oscillates or becomes
+non-finite, inspect the learning rate, input scale, and gradient norms before
+changing algorithms. If loss falls very slowly, check gradient flow and test
+a larger learning rate or a schedule.
 
 .. _ml-nine-concepts-worked-example:
 

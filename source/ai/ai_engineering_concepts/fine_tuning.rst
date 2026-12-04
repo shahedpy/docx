@@ -16,6 +16,38 @@ meet a stable behavior requirement.
 
    Fine-tuning may reduce repeated instructions, but does not remove the need for evaluation or validation.
 
+.. _ai-transfer-learning:
+
+Transfer Learning from Pretrained Models
+----------------------------------------
+
+Transfer learning reuses representations learned on a source task for a target
+task. For example, an image encoder pretrained on general photographs can
+provide edges and texture features for a small industrial defect dataset.
+Replace the original classifier with a head for the target labels.
+
+.. figure:: assets/transfer-learning-parameter-updates.svg
+   :alt: Both transfer learning routes use a pretrained backbone and a new head. Feature extraction updates the head alone, while fine-tuning updates selected backbone blocks and the head.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Choose which pretrained parameters the target task can update.
+
+1. Train the new head with the backbone frozen to establish a validation
+   baseline. In PyTorch, disable gradients for frozen parameters and keep
+   the frozen backbone in evaluation mode if batch-normalization statistics
+   should stay fixed.
+2. If the frozen features miss target-specific cues, unfreeze selected layers
+   and compare on the same split. Update the optimizer's parameter groups to
+   include the newly trainable weights. A smaller learning rate for pretrained
+   layers can help preserve useful features.
+3. Retain the checkpoint that generalizes best to the target and compare with
+   a model trained from scratch when the domains differ substantially.
+
+For a runnable vision example, see the `PyTorch transfer learning tutorial
+<https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html>`__.
+
 .. legacy-anchor:: when-fine-tuning-may-help
 
 Fine-Tuning Use Cases

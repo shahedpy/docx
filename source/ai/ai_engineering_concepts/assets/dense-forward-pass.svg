@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Forward pass through a dense network</title>
+  <desc id="desc">Two input features become hidden scores minus one and two. ReLU gives zero and two. The output layer gives logit three, which sigmoid maps to probability 0.953.</desc>
+  <defs>
+    <style>
+      svg {
+        --background: #f8fafc; --surface: #ffffff; --line: #64748b;
+        --border: #cbd5e1; --ink: #0f172a; --muted: #475569;
+        --blue: #1d4ed8; --blue-soft: #dbeafe; --amber: #92400e; --amber-soft: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        svg {
+          --background: #0b1120; --surface: #172235; --line: #94a3b8;
+          --border: #334155; --ink: #f1f5f9; --muted: #b0c0d5;
+          --blue: #93c5fd; --blue-soft: #172554; --amber: #fcd34d; --amber-soft: #422006;
+        }
+      }
+      text { font-family: system-ui, sans-serif; fill: var(--ink); }
+      .title { font-size: 29px; font-weight: 750; }
+      .label { font-size: 22px; font-weight: 700; }
+      .note { font-size: 21px; fill: var(--muted); }
+      .value { font-size: 30px; font-weight: 750; }
+      .center { text-anchor: middle; }
+      .blue { fill: var(--blue); }
+      .amber { fill: var(--amber); }
+      .surface { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+      .signal { fill: none; stroke: var(--line); stroke-width: 2.5; }
+      .forward { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+      .backward { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+
+      .flow-packet { fill: var(--blue); }
+      .return-packet { fill: var(--amber); }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <marker id="forward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="backward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="358" rx="20" fill="var(--background)" stroke="var(--border)" stroke-width="2"/>
+  <text x="36" y="54" class="title">Forward pass through a dense network</text>
+  <path d="M36 78H924" stroke="var(--border)"/>
+  <text x="116" y="125" class="label center">Input</text>
+  <text x="345" y="125" class="label center">Hidden scores</text>
+  <text x="575" y="125" class="label center">ReLU output</text>
+  <text x="827" y="125" class="label center">Prediction</text>
+
+  <path d="M72 146H58V258H72 M160 146H174V258H160
+           M301 146H287V258H301 M389 146H403V258H389
+           M531 146H517V258H531 M619 146H633V258H619" class="signal"/>
+  <rect x="78" y="154" width="76" height="42" rx="8" fill="var(--blue-soft)"/>
+  <rect x="78" y="208" width="76" height="42" rx="8" fill="var(--blue-soft)"/>
+  <rect x="307" y="154" width="76" height="42" rx="8" fill="var(--amber-soft)"/>
+  <rect x="307" y="208" width="76" height="42" rx="8" fill="var(--blue-soft)"/>
+  <rect x="537" y="154" width="76" height="42" rx="8" fill="var(--surface)"/>
+  <rect x="537" y="208" width="76" height="42" rx="8" fill="var(--blue-soft)"/>
+  <g class="value center">
+    <text x="116" y="186">1</text>
+    <text x="116" y="240">2</text>
+    <text x="345" y="186" class="amber">−1</text>
+    <text x="345" y="240">2</text>
+    <text x="575" y="186">0</text>
+    <text x="575" y="240">2</text>
+  </g>
+
+  <path id="input-to-hidden" d="M174 202H287" class="forward" marker-end="url(#forward-arrow)"/>
+  <path id="hidden-to-activation" d="M403 202H517" class="forward" marker-end="url(#forward-arrow)"/>
+  <path id="activation-to-output" d="M633 202H735" class="forward" marker-end="url(#forward-arrow)"/>
+  <rect x="735" y="146" width="184" height="112" rx="16" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+  <text x="827" y="188" class="label center">Logit 3</text>
+  <text x="827" y="229" class="value center blue">0.953</text>
+  <text x="116" y="305" class="note center">Two features</text>
+  <text x="345" y="305" class="note center">Weighted sums</text>
+  <text x="575" y="305" class="note center">Clamp at zero</text>
+  <text x="827" y="305" class="note center">Sigmoid probability</text>
+
+  <circle class="flow-packet" r="4" cx="174" cy="202" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;0.04;0.08;0.3;0.33;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;0.04;0.33;1" values="174;174;287;287" repeatCount="indefinite"/>
+  </circle>
+
+  <circle class="flow-packet" r="4" cx="403" cy="202" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;0.34;0.37;0.6;0.63;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;0.34;0.63;1" values="403;403;517;517" repeatCount="indefinite"/>
+  </circle>
+
+  <circle class="flow-packet" r="4" cx="633" cy="202" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;0.64;0.67;0.9;0.93;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;0.64;0.93;1" values="633;633;735;735" repeatCount="indefinite"/>
+  </circle>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Validation loss and early stopping</title>
+  <desc id="desc">Illustrative loss curves by epoch. Training loss continues to fall, while validation loss reaches a minimum at the best checkpoint and then rises.</desc>
+  <defs>
+    <style>
+      svg {
+        --background: #f8fafc; --surface: #ffffff; --line: #64748b;
+        --border: #cbd5e1; --ink: #0f172a; --muted: #475569;
+        --blue: #1d4ed8; --blue-soft: #dbeafe; --amber: #92400e; --amber-soft: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        svg {
+          --background: #0b1120; --surface: #172235; --line: #94a3b8;
+          --border: #334155; --ink: #f1f5f9; --muted: #b0c0d5;
+          --blue: #93c5fd; --blue-soft: #172554; --amber: #fcd34d; --amber-soft: #422006;
+        }
+      }
+      text { font-family: system-ui, sans-serif; fill: var(--ink); }
+      .title { font-size: 29px; font-weight: 750; }
+      .label { font-size: 22px; font-weight: 700; }
+      .note { font-size: 21px; fill: var(--muted); }
+      .value { font-size: 30px; font-weight: 750; }
+      .center { text-anchor: middle; }
+      .blue { fill: var(--blue); }
+      .amber { fill: var(--amber); }
+      .surface { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+      .signal { fill: none; stroke: var(--line); stroke-width: 2.5; }
+      .forward { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+      .backward { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+
+    </style>
+    <marker id="forward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="backward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="358" rx="20" fill="var(--background)" stroke="var(--border)" stroke-width="2"/>
+  <text x="36" y="54" class="title">Validation loss and early stopping</text>
+  <path d="M112 92V286H889" class="signal"/>
+  <path d="M112 140H889 M112 188H889 M112 236H889" stroke="var(--border)" stroke-dasharray="3 7"/>
+  <text x="50" y="101" class="note">Loss</text>
+  <text x="889" y="327" text-anchor="end" class="note">Epoch</text>
+
+  <path d="M128 113C185 141 229 183 310 207S508 251 608 261S778 270 874 273"
+        class="forward" style="stroke-width:4"/>
+  <path d="M128 109C204 130 250 169 345 188S465 208 525 208S678 191 874 139"
+        class="backward" stroke-dasharray="10 7" style="stroke-width:4"/>
+  <path d="M525 208V286" stroke="var(--amber)" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle cx="525" cy="208" r="7" fill="var(--amber)" stroke="var(--background)" stroke-width="2"/>
+  <text x="525" y="327" class="label center amber">Restore this checkpoint</text>
+
+  <path d="M600 99H638" class="forward" style="stroke-width:4"/>
+  <text x="651" y="106" class="note">Training</text>
+  <path d="M753 99H791" class="backward" stroke-dasharray="10 7" style="stroke-width:4"/>
+  <text x="804" y="106" class="note">Validation</text>
+</svg>

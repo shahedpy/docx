@@ -265,7 +265,9 @@ Practical PyTorch Implementation
 Modern CNN blocks pair ``Conv2d`` with **Batch Normalization** (``BatchNorm2d``) to
 stabilize activation distributions across mini-batches, followed by ``ReLU`` and
 downsampling. Using ``AdaptiveAvgPool2d((1, 1))`` keeps the classifier independent of
-the exact input image size.
+the exact input image size. See :ref:`ml-neural-regularization` for batch
+normalization during training and serving, and :ref:`ai-neural-loss-functions`
+for matching a classification head to its loss.
 
 .. code-block:: python
 

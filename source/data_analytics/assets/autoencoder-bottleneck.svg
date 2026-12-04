@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Autoencoder bottleneck</title>
+  <desc id="desc">The encoder maps a five-feature input to two latent coordinates and the decoder reconstructs five features. Reconstruction loss compares the decoded output to the original input.</desc>
+  <defs>
+    <style>
+      svg {
+        --background: #f8fafc; --surface: #ffffff; --line: #64748b;
+        --border: #cbd5e1; --ink: #0f172a; --muted: #475569;
+        --blue: #1d4ed8; --blue-soft: #dbeafe; --amber: #92400e; --amber-soft: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        svg {
+          --background: #0b1120; --surface: #172235; --line: #94a3b8;
+          --border: #334155; --ink: #f1f5f9; --muted: #b0c0d5;
+          --blue: #93c5fd; --blue-soft: #172554; --amber: #fcd34d; --amber-soft: #422006;
+        }
+      }
+      text { font-family: system-ui, sans-serif; fill: var(--ink); }
+      .title { font-size: 29px; font-weight: 750; }
+      .label { font-size: 22px; font-weight: 700; }
+      .note { font-size: 21px; fill: var(--muted); }
+      .value { font-size: 30px; font-weight: 750; }
+      .center { text-anchor: middle; }
+      .blue { fill: var(--blue); }
+      .amber { fill: var(--amber); }
+      .surface { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+      .signal { fill: none; stroke: var(--line); stroke-width: 2.5; }
+      .forward { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+      .backward { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+
+    </style>
+    <marker id="forward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="backward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="358" rx="20" fill="var(--background)" stroke="var(--border)" stroke-width="2"/>
+  <text x="36" y="54" class="title">Autoencoder bottleneck</text>
+  <text x="128" y="108" class="label center">Input</text>
+  <text x="480" y="108" class="label center">Latent code</text>
+  <text x="832" y="108" class="label center">Reconstruction</text>
+
+  <path d="M167 128L438 164V228L167 264Z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+  <path d="M522 164L793 128V264L522 228Z" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+  <rect x="89" y="128" width="78" height="136" rx="12" class="surface"/>
+  <rect x="438" y="164" width="84" height="64" rx="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+  <rect x="793" y="128" width="78" height="136" rx="12" class="surface"/>
+
+  <path d="M278 223H359" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M621 223H702" class="forward" marker-end="url(#forward-arrow)"/>
+  <text x="318" y="197" class="label center blue">Encode</text>
+  <text x="662" y="197" class="label center blue">Decode</text>
+
+  <g fill="var(--blue)">
+    <circle cx="128" cy="148" r="5"/><circle cx="128" cy="172" r="5"/>
+    <circle cx="128" cy="196" r="5"/><circle cx="128" cy="220" r="5"/>
+    <circle cx="128" cy="244" r="5"/>
+    <circle cx="832" cy="148" r="5"/><circle cx="832" cy="172" r="5"/>
+    <circle cx="832" cy="196" r="5"/><circle cx="832" cy="220" r="5"/>
+    <circle cx="832" cy="244" r="5"/>
+  </g>
+  <circle cx="467" cy="196" r="5" fill="var(--amber)"/>
+  <circle cx="493" cy="196" r="5" fill="var(--amber)"/>
+
+  <path d="M128 264V292H832V264" class="backward"/>
+  <text x="480" y="329" class="note center">Training loss compares both feature vectors</text>
+</svg>

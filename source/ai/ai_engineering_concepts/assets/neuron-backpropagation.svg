@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">Backpropagation through one neuron</title>
+  <desc id="desc">Forward evaluation goes from a weight through the weighted sum, sigmoid and loss. The reverse pass starts at the loss and combines the three local derivatives to obtain the weight gradient.</desc>
+  <defs>
+    <style>
+      svg {
+        --background: #f8fafc; --surface: #ffffff; --line: #64748b;
+        --border: #cbd5e1; --ink: #0f172a; --muted: #475569;
+        --blue: #1d4ed8; --blue-soft: #dbeafe; --amber: #92400e; --amber-soft: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        svg {
+          --background: #0b1120; --surface: #172235; --line: #94a3b8;
+          --border: #334155; --ink: #f1f5f9; --muted: #b0c0d5;
+          --blue: #93c5fd; --blue-soft: #172554; --amber: #fcd34d; --amber-soft: #422006;
+        }
+      }
+      text { font-family: system-ui, sans-serif; fill: var(--ink); }
+      .title { font-size: 29px; font-weight: 750; }
+      .label { font-size: 22px; font-weight: 700; }
+      .note { font-size: 21px; fill: var(--muted); }
+      .value { font-size: 30px; font-weight: 750; }
+      .center { text-anchor: middle; }
+      .blue { fill: var(--blue); }
+      .amber { fill: var(--amber); }
+      .surface { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+      .signal { fill: none; stroke: var(--line); stroke-width: 2.5; }
+      .forward { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+      .backward { fill: none; stroke: var(--amber); stroke-width: 2.5; }
+
+      .flow-packet { fill: var(--blue); }
+      .return-packet { fill: var(--amber); }
+      @media (prefers-reduced-motion: reduce) {
+        .flow-packet { display: none; }
+      }
+    </style>
+    <marker id="forward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="backward-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--amber)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="358" rx="20" fill="var(--background)" stroke="var(--border)" stroke-width="2"/>
+  <text x="36" y="54" class="title">Backpropagation through one neuron</text>
+  <text x="40" y="104" class="label blue">Forward pass · compute values</text>
+  <path d="M195 155H285" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M435 155H525" class="forward" marker-end="url(#forward-arrow)"/>
+  <path d="M675 155H765" class="forward" marker-end="url(#forward-arrow)"/>
+
+  <path d="M120 184V234 M360 184V234 M600 184V234 M840 184V234" class="signal"/>
+  <path d="M840 234H600" class="backward" marker-end="url(#backward-arrow)"/>
+  <path d="M600 234H360" class="backward" marker-end="url(#backward-arrow)"/>
+  <path d="M360 234H120" class="backward" marker-end="url(#backward-arrow)"/>
+  <g fill="var(--background)" stroke="var(--amber)" stroke-width="2">
+    <circle cx="840" cy="234" r="4"/>
+    <circle cx="120" cy="234" r="4"/>
+  </g>
+
+  <rect x="45" y="126" width="150" height="58" rx="12" class="surface"/>
+  <rect x="285" y="126" width="150" height="58" rx="12" class="surface"/>
+  <rect x="525" y="126" width="150" height="58" rx="12" class="surface"/>
+  <rect x="765" y="126" width="150" height="58" rx="12" class="surface"/>
+  <g class="label center">
+    <text x="120" y="163">Weight wᵢ</text>
+    <text x="360" y="163">Sum z</text>
+    <text x="600" y="163">Sigmoid a</text>
+    <text x="840" y="163">Loss L</text>
+  </g>
+  <g class="label center amber">
+    <text x="240" y="276" class="amber">∂z / ∂wᵢ</text>
+    <text x="480" y="276" class="amber">∂a / ∂z</text>
+    <text x="720" y="276" class="amber">∂L / ∂a</text>
+  </g>
+  <text x="40" y="328" class="label amber">Backward pass · multiply local derivatives</text>
+  <circle class="flow-packet return-packet" r="4" cx="840" cy="234" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;.50;.54;.94;.98;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;.50;.98;1" values="840;840;120;120" repeatCount="indefinite"/>
+  </circle>
+
+  <circle class="flow-packet" r="4" cx="195" cy="155" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;0.02;0.04;0.13;0.15;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;0.02;0.15;1" values="195;195;285;285" repeatCount="indefinite"/>
+  </circle>
+
+  <circle class="flow-packet" r="4" cx="435" cy="155" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;0.17;0.19;0.28;0.3;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;0.17;0.3;1" values="435;435;525;525" repeatCount="indefinite"/>
+  </circle>
+
+  <circle class="flow-packet" r="4" cx="675" cy="155" opacity="0">
+    <animate attributeName="opacity" dur="3s" keyTimes="0;0.32;0.34;0.43;0.45;1" values="0;0;1;1;0;0" repeatCount="indefinite"/>
+    <animate attributeName="cx" dur="3s" keyTimes="0;0.32;0.45;1" values="675;675;765;765" repeatCount="indefinite"/>
+  </circle>
+</svg>
