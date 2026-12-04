@@ -261,9 +261,47 @@ client sends a **conditional request** to verify whether its copy is still valid
    * **Strong vs. Weak ETags:** A strong ETag (``"9f8a2c"``) guarantees byte-for-byte
      identity. A weak ETag (``W/"9f8a2c"``) indicates semantic equivalence (ignoring
      minor metadata or gzip differences).
-   * **Vary Header:** Always specify ``Vary`` (such as ``Vary: Accept-Encoding, Authorization``)
-     when response bodies depend on request headers, preventing caches from serving
-     compressed or user-scoped payloads to mismatched clients.
+   * **Vary Header:** Use ``Vary`` to identify request headers that select a
+     representation, such as ``Accept-Encoding``. Use ``private`` or
+     ``no-store`` to control storage of user-specific responses.
+
+.. _http-browser-cache:
+
+Browser Cache
+~~~~~~~~~~~~~
+
+Browsers store eligible HTTP responses in memory or on disk. On a normal
+repeat load, an eligible fresh copy of a stylesheet, script, image, font, or
+HTML response can satisfy the request locally. If a stored response needs
+validation and has an ``ETag``, the browser can send ``If-None-Match``. A
+``304 Not Modified`` saves the response body transfer but still takes a
+network round trip. A cache miss fetches the resource.
+
+.. figure:: assets/browser-cache-freshness.svg
+   :alt: A fresh browser cache hit uses the local body. Revalidation can reuse
+         the local body after an HTTP 304, or replace it after an HTTP 200.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A fresh hit avoids the network. A successful revalidation avoids downloading the body again.
+
+Give public, content-hashed assets such as ``app.9f8a2c.js`` a long freshness
+lifetime with ``Cache-Control: public, max-age=31536000, immutable``. Publish
+changed bytes under a new filename, and keep the HTML that points to it on a
+short freshness lifetime or set ``Cache-Control: no-cache`` to require
+revalidation. Use ``private`` to restrict cache storage to a private cache or
+``no-store`` when the response should not be stored at all.
+
+To verify the behavior, leave **Disable cache** unchecked in the browser's
+Network panel and navigate to the page twice. Inspect transfer size and
+response headers. A memory or disk cache entry indicates local reuse. A
+``304`` indicates a conditional network request. Compare the asset URL and
+headers again after a deployment.
+
+See `RFC 9111 <https://www.rfc-editor.org/rfc/rfc9111.html>`__ and
+`RFC 8246 <https://www.rfc-editor.org/rfc/rfc8246.html>`__ for HTTP cache
+semantics.
 
 .. _http-versions-comparison:
 

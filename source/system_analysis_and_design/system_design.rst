@@ -739,6 +739,41 @@ retried independently. It helps with large files and unreliable connections;
 incomplete uploads need a cleanup policy because stored parts may remain until
 they are explicitly aborted or expired by a provider lifecycle rule.
 
+.. _object-storage-caching:
+
+Object Storage Caching
+~~~~~~~~~~~~~~~~~~~~~~
+
+A :doc:`CDN <../networking/cdn>` or delivery proxy can cache copies of
+objects in front of a bucket such as Amazon S3. For frequently downloaded
+images, videos, releases, or other public files, a usable edge hit avoids
+another origin read and transfer. The bucket remains the authoritative store.
+
+.. figure:: assets/object-cache-versioning.svg
+   :alt: The old asset URL still maps to the old cached bytes. A new asset URL
+         uses a separate cache entry for the new bytes.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Publishing new bytes at a new URL gives the CDN a separate cache key.
+
+Publish a changed object at a new content-hashed or versioned path, then
+update the links that point to it. Keep old objects available while clients
+can still reference those paths. When a URL must stay fixed, choose a TTL
+based on acceptable staleness or invalidate that URL at the edge. Edge
+invalidation leaves existing browser copies subject to their own policy.
+See `CloudFront file versioning <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/UpdatingExistingObjects.html>`__.
+
+For large files, verify range requests and cacheable size limits with your
+delivery provider. For private downloads, use a delivery policy that checks
+authorization even on a cache hit, such as CloudFront signed URLs. Verify
+that a repeated public download is served from the edge and that an
+unsigned request for a warmed private object is denied. See the CloudFront
+documentation for
+`range requests <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RangeGETs.html>`__
+and `signed URLs <https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html>`__.
+
 Access, lifecycle, and recovery
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -5,6 +5,12 @@ Use proxy caching only when response sharing and freshness are explicit.
 Review the cache key, bypass conditions, and stale policy before enabling it.
 For base setup, see :doc:`Nginx configuration fundamentals <index>`.
 
+A reverse proxy cache stores eligible HTTP responses in front of backend
+servers. It can serve public assets or API responses from the proxy itself,
+reducing upstream work even when the client has no local copy. A
+:ref:`CDN edge cache <cdn-delivery-lifecycle>` applies the same shared-cache
+idea at geographically distributed locations.
+
 .. figure:: assets/nginx-cache-hit-miss.svg
    :alt: Nginx looks up a request key, serves a cache hit from disk, or fetches a miss from the application and stores an eligible response. Requests with authorization or a session cookie bypass a shared cache.
    :align: center

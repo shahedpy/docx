@@ -155,6 +155,8 @@ Delegation is the administrative handoff of authority from a parent zone to a ch
 2. **TLD Delegation**: The ``.com`` registry nameservers delegate individual second-level domains (e.g., ``example.com``) to third-party authoritative nameservers (such as Route 53 or Cloudflare) by publishing ``NS`` records pointing to those nameservers.
 3. **Sub-Zone Delegation**: If an enterprise wants its engineering team to manage ``dev.example.com`` independently, the primary zone file for ``example.com`` adds ``NS`` records for ``dev`` pointing to the engineering department's dedicated nameservers.
 
+.. _dns-caching-layers:
+
 Caching Layers
 --------------
 
@@ -169,20 +171,26 @@ Caching Layers
 To minimize external network queries and reduce latency, DNS responses are
 cached at multiple layers:
 
-* **Browser Cache**: Web browsers maintain their own internal DNS cache (for
-  example, viewable via ``chrome://net-internals/#dns``).
-* **Operating System Cache**: The local OS resolver daemon (such as
-  ``systemd-resolved`` on Linux, ``mDNSResponder`` on macOS, or the DNS Client
-  service on Windows) checks local cache and the local ``hosts`` file
-  (``/etc/hosts``).
-* **Recursive Resolver Cache**: The resolver (ISP or public DNS) caches records
-  for the duration specified in the record's **TTL (Time to Live)**.
+* **Browser or application:** A client may cache DNS answers locally.
+* **Operating system:** A local resolver such as ``systemd-resolved`` or
+  ``mDNSResponder`` may serve cached answers to applications on the device.
+* **Recursive resolver:** A router that runs a caching resolver, an ISP
+  resolver, or a public resolver can reuse answers across clients according
+  to each record's **TTL (Time to Live)**.
 
 A shorter TTL lets caches reuse an answer for less time, so they can observe a
 changed authoritative answer sooner after the old cached answer expires. It also
 increases query volume. A longer TTL reduces repeated queries but can keep an old
 answer in caches longer. TTL does not force a record change to propagate; caches
 may apply their own policies.
+
+Resolvers also cache negative answers such as ``NXDOMAIN``. A name created
+shortly after a failed lookup may still return the earlier negative answer
+until it expires. Clearing the device cache leaves the recursive resolver's
+copy in place. DNS caching occurs during name resolution. The
+:ref:`browser HTTP cache <http-browser-cache>` stores the responses retrieved
+after resolution. See `RFC 2308 <https://www.rfc-editor.org/rfc/rfc2308.html>`__
+for negative caching.
 
 Common DNS Records
 ------------------

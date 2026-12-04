@@ -11,9 +11,10 @@ spikes, and shielding persistent databases from excessive load.
 Cache Basics
 ------------
 
-A cache is a fast storage layer positioned between clients and authoritative data
-stores. Caches trade memory capacity and potential data staleness for order-of-magnitude
-reductions in data retrieval latency.
+A cache holds a reusable copy of data or a computed result. The authoritative
+source still owns the original data. Reusing a copy can cut response time,
+bandwidth, or upstream work. The benefit depends on how often the same data is
+requested and how long a copy remains safe to serve.
 
 Storage Hierarchy and Latency
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -33,20 +34,38 @@ for data that has already been computed or fetched.
 Caching Layers Across the Stack
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Caching operates at multiple physical and architectural tiers:
+Choose a cache by the work a hit can skip. A DNS lookup may happen before an
+HTTP request, and an object download may go from a CDN directly to a bucket
+without reaching the application.
 
-1. **Client / Browser Cache:** HTTP headers (``Cache-Control``, ``ETag``) store
-   static assets, scripts, and API payloads directly on user devices.
-2. **Content Delivery Network (CDN):** Geographically distributed edge nodes
-   cache static media and public API responses close to end users.
-3. **API Gateway / Reverse Proxy:** Proxies such as Nginx or Envoy cache full
-   HTTP responses or rate-limiting counters before traffic reaches backend services.
-4. **Application In-Memory Cache:** Local process memory (e.g., Python dictionaries,
-   Go ``sync.Map``, Java Caffeine) provides sub-microsecond access without network hops.
-5. **Distributed Cache:** Shared in-memory data clusters (Redis, Memcached) provide
-   centralized caching across horizontally scaled application instances.
-6. **Database Buffer Pool:** Internal database memory engines (e.g., PostgreSQL shared
-   buffers, MySQL InnoDB buffer pool) cache index pages and table blocks in RAM.
+.. list-table::
+   :header-rows: 1
+   :widths: 32 36 32
+
+   * - Cache
+     - Stored copy
+     - Work a hit skips
+   * - :ref:`DNS <dns-caching-layers>`
+     - DNS records and negative answers at the client or resolver
+     - Repeat DNS lookups upstream
+   * - :ref:`Browser <http-browser-cache>`
+     - HTTP responses, such as HTML, scripts, styles, fonts, and images
+     - The HTTP round trip when a fresh copy can be reused
+   * - :ref:`CDN <cdn-delivery-lifecycle>`
+     - Eligible HTTP responses at geographically distributed edges
+     - A request to the origin
+   * - :doc:`Reverse proxy </devops/nginx/caching>`
+     - Eligible HTTP responses at the gateway or origin-facing proxy
+     - Work by upstream application servers
+   * - :ref:`Application <caching-application-cache>`
+     - Records, API data, rendered fragments, or computed values
+     - The database query, dependency call, or computation that produced the value
+   * - :ref:`Database <database-buffer-pool>`
+     - Table and index pages in engine-managed memory
+     - Reading those pages into the database buffer pool
+   * - :ref:`Object delivery <object-storage-caching>`
+     - File bytes at a CDN or delivery proxy in front of a bucket
+     - The origin object read or transfer to the edge
 
 .. legacy-anchor:: when-to-cache
 
@@ -89,8 +108,9 @@ Definitions
 
 - **Cache Hit:** The requested key exists in the cache and has not expired. The cached
   value is returned immediately with low latency.
-- **Cache Miss:** The requested key does not exist or has expired. The application must
-  query the authoritative database, populate the cache, and return the result.
+- **Cache Miss:** The cache has no usable matching entry. The lookup can go to
+  the next layer or the authoritative source. It can then populate the cache
+  when the response is eligible.
 
 Hit Ratio
 ~~~~~~~~~
@@ -101,9 +121,9 @@ The **Cache Hit Ratio** measures the percentage of total requests satisfied by t
 
    \text{Hit Ratio} = \frac{\text{Hits}}{\text{Hits} + \text{Misses}}
 
-A healthy hit ratio for read-heavy production services typically exceeds **90% to 99%**.
-A declining hit ratio indicates memory pressure, premature eviction, improper TTL settings,
-or changing access distributions.
+Set a target from the workload's reuse patterns and the upstream work a hit
+saves. A declining hit ratio can indicate memory pressure, early expiration,
+or a change in which keys receive traffic.
 
 Core Operational Metrics
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -558,8 +578,17 @@ Distributed Caching and Sharding
 When cache data exceeds the RAM of a single physical server, caching must scale horizontally
 across a distributed cluster.
 
+.. _caching-application-cache:
+
 Local vs. Distributed Caching
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+An application cache stores values the application knows how to load or
+recompute, such as a product summary, reference data, feature flags, or an
+expensive report. With :ref:`caching-cache-aside`, application code owns both the
+lookup key and the fallback to the source. A process-local cache avoids a
+network hop. A shared cache such as Redis or Memcached lets several instances
+reuse the same entry.
 
 .. list-table:: Local vs. Distributed Caching
    :header-rows: 1
@@ -575,11 +604,21 @@ Local vs. Distributed Caching
      - Bounded by single process / VM RAM.
      - Horizontally scalable to terabytes across nodes.
    * - **Consistency**
-     - Data diverges across application instances.
-     - Single shared source of truth across all instances.
+     - Each instance can hold a different cached version.
+     - Instances can reuse one entry, which can still lag behind the source.
    * - **Node Restarts**
      - Cache is destroyed on process reboot.
      - Survives application deployments and restarts.
+
+For example, cache a tenant's product summary as
+``tenant:42:product:17:summary:v2``. Check authorization before using the
+value, include any locale or other input that changes the summary in the
+key, and invalidate the entry after the authoritative write commits. Measure
+hit rate alongside source latency and request volume. A local miss followed
+by a shared-cache hit can still avoid the database entirely.
+
+See also :ref:`database-query-result-caching` for query-specific keys and
+`Azure's cache-aside guidance <https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside>`__.
 
 .. _caching-consistent-hashing:
 
