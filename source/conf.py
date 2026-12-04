@@ -27,8 +27,9 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store', '**/.DS_Store']
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-# html_theme = 'alabaster'
 html_theme = "sphinx_rtd_theme"
+html_logo = '_static/docx_mark.svg'
+html_favicon = html_logo
 html_static_path = ['_static']
 html_css_files = ['custom.css']
 html_js_files = ['custom.js']
@@ -48,7 +49,7 @@ html_theme_options = {
     'sticky_navigation': True,
     'includehidden': True,
     'titles_only': True,
-    'prev_next_buttons_location': 'both',
+    'prev_next_buttons_location': 'bottom',
     'style_external_links': True,
 }
 

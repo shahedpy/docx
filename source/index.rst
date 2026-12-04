@@ -1,6 +1,32 @@
 Table of Contents
 =================
 
+.. container:: topic-directory
+
+   - :doc:`Programming Fundamentals <programming/index>`
+
+     Start with languages, control flow, and programming concepts.
+
+   - :doc:`Networking <networking/index>`
+
+     Trace how protocols, addresses, and packets connect systems.
+
+   - :doc:`Data Analytics <data_analytics/index>`
+
+     Prepare data, explore statistics, and build analysis pipelines.
+
+   - :doc:`System Analysis and Design <system_analysis_and_design/index>`
+
+     Model requirements, service boundaries, and system scale.
+
+   - :doc:`Backend Development <backend/index>`
+
+     Build APIs and structure server-side applications.
+
+   - :doc:`DevOps and Infrastructure <devops/index>`
+
+     Deploy, monitor, and maintain applications and servers.
+
 Use the recommended learning path for a guided progression, browse by goal or
 the sidebar to enter a subject, and search for a known tool, command, API, or
 error. For coding-agent architecture and repository controls, see
