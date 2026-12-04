@@ -9,6 +9,13 @@ user and the serving location, which lowers latency and reduces work for the
 origin server. Dynamic requests may also be routed through a CDN, but caching
 them requires careful cache-control and privacy rules.
 
+.. legacy-anchor:: how-cdn-delivery-works
+
+.. _cdn-delivery-lifecycle:
+
+CDN Delivery Lifecycle
+----------------------
+
 .. figure:: assets/cdn-cache-decision-flow.svg
    :alt: A browser requests content from a CDN edge. If a usable fresh entry is present, the edge
          returns it directly. On a miss, the edge fetches from the origin and may store the response
@@ -20,17 +27,19 @@ them requires careful cache-control and privacy rules.
 
    A fresh reusable cache entry avoids the origin round trip.
 
-.. legacy-anchor:: how-cdn-delivery-works
-
-CDN Delivery Lifecycle
-----------------------
-
 1. User requests an asset.
 2. Request is routed to a nearby edge location.
 3. A fresh entry permitted by the cache policy is returned directly.
-4. On a miss or stale entry, the edge fetches or revalidates with the origin,
-   then stores the response only when policy permits. Private responses need
-   explicit controls to avoid sharing user data.
+4. On a miss, the edge fetches from an upstream cache or the origin. When a
+   stored copy needs validation, the edge can revalidate it. The edge stores
+   eligible responses according to its cache policy.
+
+Enable shared caching for assets or API representations that are safe to
+reuse across users. Include each input that changes the representation in
+the cache key. Keep personalized responses out of shared caches. See the
+:ref:`browser cache policy <http-browser-cache>` for client-side freshness
+and :doc:`Nginx proxy caching </devops/nginx/caching>` for an origin-side
+configuration example.
 
 Benefits
 --------
@@ -103,5 +112,6 @@ Related Topics
 --------------
 
 - :doc:`Domain Name System (DNS) <dns>`
+- :ref:`object-storage-caching`
 - :doc:`Caching Strategies and Architecture <../system_analysis_and_design/caching>`
 - :doc:`System Design Core Concepts <../system_analysis_and_design/system_design_concepts>`

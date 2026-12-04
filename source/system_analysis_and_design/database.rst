@@ -302,17 +302,33 @@ Vertical scaling upgrades the physical or virtual hardware resources of the exis
 adding vCPU cores, expanding RAM, upgrading to high-throughput NVMe SSD storage, and increasing
 network bandwidth.
 
+.. _database-buffer-pool:
+
 Buffer Pool Sizing Mechanics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The primary performance driver in database vertical scaling is **RAM expansion for the Buffer Pool**
-(PostgreSQL ``shared_buffers``, MySQL ``innodb_buffer_pool_size``):
+PostgreSQL's ``shared_buffers`` and the MySQL ``innodb_buffer_pool_size``
+setting govern memory for frequently accessed table and index pages. A
+buffer hit lets the executor read a page already in memory while the query
+continues to execute. Keeping more of the active working set in memory can
+reduce storage reads. The benefit depends on the workload and the memory
+available to the rest of the system.
 
-* In databases, memory reads take :math:`\approx 100\text{ ns}`, while random NVMe SSD reads take
-  :math:`\approx 50\text{–}100\text{ }\mu\text{s}` (500x to 1,000x slower).
-* By sizing server RAM so that the entire **active working set** (hot tables and frequently queried
-  indexes) fits resident in the buffer pool, the database achieves a **99%+ cache hit ratio**,
-  transforming physical disk I/O bottlenecks into sub-millisecond in-memory lookups.
+.. figure:: assets/database-cache-boundaries.svg
+   :alt: An application-side result hit returns rows before SQL runs. A database
+         buffer hit supplies table or index pages while the SQL query runs.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A query result hit skips SQL execution. A buffer hit skips reading the page into database memory.
+
+In PostgreSQL, compare executions with ``EXPLAIN (ANALYZE, BUFFERS)`` on a
+representative ``SELECT``. A shared ``hit`` means a block was already in
+PostgreSQL's buffer cache. A shared ``read`` can still be served from the
+operating system's page cache. See the
+`PostgreSQL EXPLAIN reference <https://www.postgresql.org/docs/current/sql-explain.html>`__
+and `InnoDB buffer pool documentation <https://dev.mysql.com/doc/refman/8.0/en/innodb-buffer-pool.html>`__.
 
 Engineering Trade-offs & Limits
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -328,37 +344,37 @@ Engineering Trade-offs & Limits
 Technique 3: Application Caching Tier
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-An in-memory key-value caching tier (e.g., **Redis**, **Memcached**) sits between the application
-compute servers and the database engine. Because cache lookups occur entirely in RAM with
-sub-millisecond latency, a well-architected caching layer offloads **80% to 95% of read queries**
-away from the primary database.
+An :ref:`application cache <caching-application-cache>` can offload repeated
+reads from the database.
 
-Caching Patterns in Production
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. legacy-anchor:: caching-patterns-in-production
 
-* **Cache-Aside (Lazy Loading)**: The application checks the cache first. On a cache hit, it returns
-  the data immediately. On a cache miss, the application queries the database, writes the result to
-  the cache with a Time-To-Live (TTL), and returns. Resilient to cache crashes, but initial reads
-  incur higher latency.
-* **Read-Through / Write-Through**: The application treats the cache as the main data store. On writes,
-  the cache synchronously updates the backing database before acknowledging completion.
-* **Write-Back (Write-Behind)**: The application writes directly to the cache, which acknowledges
-  immediately and batches writes asynchronously to the database. Delivers astronomical write throughput
-  but risks data loss if the cache node crashes before flushing dirty pages.
+.. legacy-anchor:: production-failure-scenarios-mitigations
 
-Production Failure Scenarios & Mitigations
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+See :ref:`caching-read-write-policies` for population and write strategies
+and :ref:`caching-failure-modes` for stampedes and repeated lookups for
+absent data.
 
-* **Cache Stampede (Thundering Herd)**: When a high-traffic cache key (e.g., a flash-sale item or
-  breaking news article) expires, thousands of concurrent client requests experience a cache miss
-  simultaneously and flood the database, causing connection exhaustion.
+.. _database-query-result-caching:
 
-  - *Mitigation*: Implement **Distributed Mutex Locking** (only one worker queries the database on
-    a miss while others wait) or **Probabilistic Early Expiration (XFetch algorithm)**.
-* **Cache Penetration**: Malicious queries for non-existent IDs bypass the cache and repeatedly hit
-  the database.
+Query Result Caching
+^^^^^^^^^^^^^^^^^^^^
 
-  - *Mitigation*: Cache ``null`` values with short TTLs or deploy a **Bloom Filter** at the cache layer.
+A query result cache stores returned rows or aggregates in the application
+tier, for example in Redis or Memcached. An eligible hit can skip the entire
+SQL execution. Good candidates include country lists, frequently requested
+catalog records, and reports that can tolerate a freshness window.
+
+For a report, build the key from a stable query identifier, the bound
+parameters, and any tenant or permission scope that changes the result.
+Invalidate the entry after committed changes to its source data or use a TTL
+that matches the acceptable staleness. Reads that require transactional
+freshness should use the database directly. Verify an eligible repeat read
+by checking both the result-cache hit and the absence of a corresponding SQL
+call in the trace.
+
+For reports that need to be queried directly in SQL, see the section on
+:ref:`materialized views <database-materialized-views>`.
 
 
 .. _database-replication-read-scaling:
@@ -716,6 +732,8 @@ Managing Denormalization Trade-offs
 * **Synchronization Mechanisms**: To prevent data drift, update denormalized models using asynchronous
   **Change Data Capture (CDC)** (e.g., Debezium streaming WAL changes to Kafka) or the **Transactional Outbox Pattern**.
 
+
+.. _database-materialized-views:
 
 Technique 10: Materialized Views & Analytical Rollups
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
