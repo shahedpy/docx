@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" role="img" aria-labelledby="title desc">
+  <title id="title">Where FastAPI Reads Request Inputs</title>
+  <desc id="desc">Three request excerpts show how FastAPI binds an item ID from a URL path, a limit from a query string, and a Pydantic model from a JSON body.</desc>
+  <style>
+    :root {
+      --surface: #F8FAFC;
+      --panel: #FFFFFF;
+      --rail: #E4F5F1;
+      --border: #C4D5DD;
+      --ink: #0F172A;
+      --muted: #405166;
+      --accent: #09685B;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #101C2C;
+        --panel: #18283A;
+        --rail: #143A3C;
+        --border: #526782;
+        --ink: #F8FAFC;
+        --muted: #BACBDE;
+        --accent: #8CE1D2;
+      }
+    }
+    text { font-family: Inter, Arial, sans-serif; fill: var(--ink); }
+    .title { font-size: 31px; font-weight: 700; }
+    .label { font-size: 23px; font-weight: 700; }
+    .binding { font-size: 18px; fill: var(--muted); }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 22px; }
+    .emphasis { fill: var(--accent); font-weight: 700; }
+  </style>
+
+  <rect x="1" y="1" width="778" height="378" rx="16" fill="var(--surface)" stroke="var(--border)"/>
+  <text class="title" x="28" y="53">Where FastAPI Reads Request Inputs</text>
+
+  <rect x="28" y="79" width="724" height="274" rx="12" fill="var(--panel)"/>
+  <path d="M40 79H226V353H40Q28 353 28 341V91Q28 79 40 79Z" fill="var(--rail)"/>
+  <path d="M226 79V353M28 163H752M28 247H752" fill="none" stroke="var(--border)"/>
+  <rect x="28" y="79" width="724" height="274" rx="12" fill="none" stroke="var(--border)"/>
+
+  <g>
+    <text class="label" x="50" y="129">Path segment</text>
+    <text class="code" x="252" y="115">GET /items/<tspan class="emphasis">1</tspan></text>
+    <text class="binding" x="252" y="143">Bound to <tspan class="emphasis">item_id: int</tspan></text>
+  </g>
+  <g>
+    <text class="label" x="50" y="213">Query string</text>
+    <text class="code" x="252" y="199">GET /items?<tspan class="emphasis">limit=5</tspan></text>
+    <text class="binding" x="252" y="227">Bound to <tspan class="emphasis">limit: int</tspan></text>
+  </g>
+  <g>
+    <text class="label" x="50" y="307">JSON body</text>
+    <text class="code" x="252" y="276">POST /items</text>
+    <text class="code emphasis" x="252" y="306">{"name":"Pen","price":2.5}</text>
+    <text class="binding" x="252" y="334">Bound to <tspan class="emphasis">payload: ItemCreate</tspan></text>
+  </g>
+</svg>

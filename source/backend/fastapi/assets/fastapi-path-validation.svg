@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 348" role="img" aria-labelledby="title desc">
+  <title id="title">Two Failure Points in an Item Lookup</title>
+  <desc id="desc">FastAPI parses the item ID first. An invalid integer produces a 422 validation error. A valid integer reaches the handler, which returns 404 when the item is absent.</desc>
+  <style>
+    :root {
+      --surface: #F8FAFC;
+      --panel: #FFFFFF;
+      --border: #C4D5DD;
+      --ink: #0F172A;
+      --muted: #405166;
+      --accent: #09685B;
+      --warning-bg: #FFF4E2;
+      --warning: #85480C;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --surface: #101C2C;
+        --panel: #18283A;
+        --border: #526782;
+        --ink: #F8FAFC;
+        --muted: #BACBDE;
+        --accent: #8CE1D2;
+        --warning-bg: #3A2B1D;
+        --warning: #FFCC8C;
+      }
+    }
+    text { font-family: Inter, Arial, sans-serif; fill: var(--ink); }
+    .title { font-size: 31px; font-weight: 700; }
+    .stage { font-size: 24px; font-weight: 700; }
+    .detail { font-size: 19px; fill: var(--muted); }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 19px; }
+    .valid { font-size: 18px; font-weight: 700; fill: var(--accent); }
+    .status { font-size: 24px; font-weight: 700; fill: var(--warning); }
+  </style>
+  <defs>
+    <marker id="continue-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5L0 10Z" fill="var(--accent)"/>
+    </marker>
+    <marker id="error-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5L0 10Z" fill="var(--warning)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="778" height="346" rx="16" fill="var(--surface)" stroke="var(--border)"/>
+  <text class="title" x="28" y="53">Two Failure Points in an Item Lookup</text>
+  <text class="code" x="28" y="84">GET /items/{item_id}</text>
+
+  <g text-anchor="middle">
+    <rect x="28" y="108" width="304" height="88" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+    <text class="stage" x="180" y="145">Parse the item ID</text>
+    <text class="detail" x="180" y="173">FastAPI expects an integer</text>
+
+    <rect x="448" y="108" width="304" height="88" rx="12" fill="var(--panel)" stroke="var(--border)"/>
+    <text class="stage" x="600" y="145">Look up the item</text>
+    <text class="detail" x="600" y="173">The handler checks inventory</text>
+
+    <path d="M332 152H448" fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#continue-arrow)"/>
+    <text class="valid" x="390" y="139">Valid ID</text>
+
+    <path d="M180 196V238" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#error-arrow)"/>
+    <path d="M600 196V238" fill="none" stroke="var(--warning)" stroke-width="2" marker-end="url(#error-arrow)"/>
+
+    <rect x="28" y="238" width="304" height="84" rx="12" fill="var(--warning-bg)" stroke="var(--border)"/>
+    <text class="status" x="180" y="273">422 Validation Error</text>
+    <text class="detail" x="180" y="301"><tspan font-weight="700">abc</tspan> cannot be parsed</text>
+
+    <rect x="448" y="238" width="304" height="84" rx="12" fill="var(--warning-bg)" stroke="var(--border)"/>
+    <text class="status" x="600" y="273">404 Not Found</text>
+    <text class="detail" x="600" y="301"><tspan font-weight="700">999</tspan> is absent from inventory</text>
+  </g>
+</svg>

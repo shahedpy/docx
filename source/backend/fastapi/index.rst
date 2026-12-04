@@ -15,30 +15,23 @@ FastAPI Inventory API
 
    An isolated environment runs the ASGI application and its typed endpoints.
 
-Reload is a development convenience; production should use an appropriate managed server
-configuration.
-
-Goal: Build a working API, run it locally, and verify its generated
-documentation.
-
-Audience: Python developers who understand basic HTTP.
-
-Time: 15-20 minutes.
-
 Overview
 --------
 
-FastAPI is a Python framework for building APIs with standard type hints.
-Those annotations drive request validation, response serialization, and the
-generated OpenAPI documentation. This page covers a small application from
-local setup through basic operational checks.
+FastAPI is a Python framework for building HTTP APIs. It uses Python type
+annotations to parse and validate input, and declared response models to
+serialize output and describe response fields in OpenAPI. FastAPI supports
+both synchronous ``def`` and asynchronous ``async def`` route handlers.
+
+Start with a single JSON endpoint, then build an inventory API with typed
+inputs, generated documentation, and local verification.
 
 Prerequisites
 -------------
 
-- Python 3.10 or newer
-- A virtual environment
-- Basic HTTP and Python knowledge
+- Python 3.11 or newer
+- Familiarity with :ref:`Python functions <python-stage-2-control-flow-functions>`
+  and :doc:`HTTP methods and status codes <../api_architecture>`
 
 Create and activate a virtual environment:
 
@@ -58,83 +51,25 @@ Uvicorn:
 
 .. code-block:: bash
 
-   python -m pip install "fastapi[standard]"
+   python -m pip install "fastapi[standard]==0.165.1" "opentelemetry-api==1.45.2"
+
+These versions keep FastAPI's logging call compatible with OpenTelemetry.
+OpenTelemetry API 1.46.0 changed the optional arguments to ``get_logger`` to
+keyword-only. See the `OpenTelemetry 1.46.0 release notes
+<https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.0>`__.
 
 Create the Application
 ----------------------
 
-Create ``main.py``:
+Create ``main.py`` in your project directory. These imports also cover the
+inventory routes you will add below.
 
-.. code-block:: python
+.. literalinclude:: examples/main.py
+   :language: python
+   :end-before: class ItemCreate
 
-   from itertools import count
-   from threading import Lock
-   from typing import Annotated
-
-   from fastapi import FastAPI, HTTPException, Query, status
-   from pydantic import BaseModel, Field
-
-   app = FastAPI(title="Inventory API")
-
-
-   class ItemCreate(BaseModel):
-       name: str = Field(min_length=1, max_length=100)
-       price: float = Field(gt=0)
-
-
-   class Item(ItemCreate):
-       id: int
-
-
-   items: dict[int, Item] = {}
-   item_ids = count(1)
-   items_lock = Lock()
-
-
-   @app.get("/")
-   def root() -> dict[str, str]:
-       return {"message": "Inventory API"}
-
-
-   @app.post("/items", response_model=Item, status_code=status.HTTP_201_CREATED)
-   def create_item(payload: ItemCreate) -> Item:
-       with items_lock:
-           item = Item(id=next(item_ids), **payload.model_dump())
-           items[item.id] = item
-       return item
-
-
-   @app.get("/items", response_model=list[Item])
-   def list_items(
-       search: Annotated[str | None, Query(max_length=50)] = None,
-       limit: Annotated[int, Query(ge=1, le=100)] = 20,
-   ) -> list[Item]:
-       with items_lock:
-           result = list(items.values())
-       if search:
-           result = [item for item in result if search.lower() in item.name.lower()]
-       return result[:limit]
-
-
-   @app.get("/items/{item_id}", response_model=Item)
-   def get_item(item_id: int) -> Item:
-       with items_lock:
-           item = items.get(item_id)
-       if item is None:
-           raise HTTPException(status_code=404, detail="Item not found")
-       return item
-
-This example shows the three main sources of request data:
-
-- ``item_id`` is a path parameter.
-- ``search`` and ``limit`` are query parameters.
-- ``payload`` is a JSON request body validated by Pydantic.
-
-The in-memory dictionary is for demonstration only. Use a database for data
-that must survive process restarts or be shared between workers. The lock
-protects this process's shared state across FastAPI's synchronous handler
-threads. Production handlers need database-generated IDs and transactions;
-a Python lock does not coordinate multiple processes.
+``@app.get("/")`` registers ``root`` for the ``GET`` method at the ``/``
+path. When the route runs, FastAPI serializes the returned dictionary as JSON.
 
 Run the Development Server
 --------------------------
@@ -145,48 +80,137 @@ From the directory containing ``main.py``, run:
 
    fastapi dev main.py
 
-The development command enables automatic reload. Uvicorn can also run the
-application directly:
+Open ``http://127.0.0.1:8000/`` in a browser or use ``curl`` from a second terminal.
+
+.. code-block:: bash
+
+   curl -i http://127.0.0.1:8000/
+
+Expect ``200 OK`` and this JSON body.
+
+.. code-block:: json
+
+   {"message": "Inventory API"}
+
+The development command reloads the app when you save changes. You can also
+start Uvicorn directly.
 
 .. code-block:: bash
 
    uvicorn main:app --reload
 
-Do not use ``--reload`` in production.
+For deployment settings, see :ref:`fastapi-production-checklist`.
+
+.. _fastapi-typed-request-inputs:
+
+Add Typed Inventory Routes
+--------------------------
+
+Append the code below to ``main.py`` or download the
+:download:`complete example <examples/main.py>`.
+
+.. literalinclude:: examples/main.py
+   :language: python
+   :start-at: class ItemCreate
+
+.. figure:: assets/fastapi-request-inputs.svg
+   :alt: GET /items/1 binds the path segment 1 to item_id as an integer.
+         GET /items?limit=5 binds the query value 5 to limit as an integer.
+         POST /items binds the JSON body to a Pydantic ItemCreate model.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A route declaration tells FastAPI where to read each input and how to validate it.
+
+Path Parameters
+~~~~~~~~~~~~~~~
+
+``GET /items/{item_id}`` binds the matching URL segment to ``item_id``.
+The ``int`` annotation converts ``/items/1`` to the integer ``1``. FastAPI
+rejects ``/items/abc`` with ``422`` before ``get_item`` runs. When a valid ID
+is absent from the inventory, the app returns ``404``.
+
+Query Parameters
+~~~~~~~~~~~~~~~~
+
+``GET /items?search=key&limit=5`` reads the optional filter and result limit
+from the query string. FastAPI treats these scalar parameters as query inputs
+because their names do not appear in the route path. The defaults let callers
+omit either parameter. Omitting ``limit`` uses ``20``. A query parameter
+without a default is required. ``Query`` limits ``search`` to 50 characters
+and ``limit`` to 1 through 100.
+
+JSON Request Bodies
+~~~~~~~~~~~~~~~~~~~
+
+``POST /items`` takes a JSON body because ``payload`` is declared as a
+Pydantic model. ``ItemCreate`` requires a non-empty name and a positive
+numeric price. An unparseable price such as ``"abc"`` or a price of ``0``
+returns ``422``. For a valid body, the handler assigns an ID, stores the item,
+and returns ``201 Created`` with the declared ``Item`` response model.
+
+The dictionary stores items for the lifetime of one process. The lock
+protects shared state across FastAPI's synchronous handler threads. Use a
+database with database-generated IDs and transactions to retain items across
+restarts and share them across workers.
 
 Verify Routes and Documentation
 -------------------------------
 
-Open these URLs after the server starts:
+With the development server running, open the generated API contract and its
+two documentation views.
 
-- ``http://127.0.0.1:8000/docs`` for Swagger UI
-- ``http://127.0.0.1:8000/redoc`` for ReDoc
-- ``http://127.0.0.1:8000/openapi.json`` for the OpenAPI schema
+- ``http://127.0.0.1:8000/docs`` serves Swagger UI. Expand ``POST /items``,
+  select **Try it out**, and send ``{"name":"Keyboard","price":49.99}`` to see
+  the response status and body.
+- ``http://127.0.0.1:8000/redoc`` serves the ReDoc reference view.
+- ``http://127.0.0.1:8000/openapi.json`` serves the machine-readable schema used
+  by both views. Check ``paths`` for the operations and ``components.schemas``
+  for ``ItemCreate`` and ``Item``.
 
-Exercise the API from another terminal:
+From another terminal, create an item and use the returned ID for the lookup.
+The commands use ID ``1`` on a fresh process with no previous writes.
 
 .. code-block:: bash
 
-   curl http://127.0.0.1:8000/
-
-   curl -X POST http://127.0.0.1:8000/items \
+   curl -i -X POST http://127.0.0.1:8000/items \
      -H 'Content-Type: application/json' \
      -d '{"name":"Keyboard","price":49.99}'
 
-   curl 'http://127.0.0.1:8000/items?search=key&limit=10'
-   curl http://127.0.0.1:8000/items/1
+   curl -i 'http://127.0.0.1:8000/items?search=key&limit=5'
+   curl -i http://127.0.0.1:8000/items/1
 
-Expected behavior:
+Expect ``201 Created`` with the new item and its ID. Both GET requests return
+``200 OK``. The list returns an array of matching items, and the lookup returns
+a single item object.
 
-- Valid requests return JSON matching the declared response model.
-- Invalid data, such as a non-positive price, returns ``422``.
-- An unknown item ID returns ``404``.
+Check validation and lookup failures using the same server. Use an unused
+integer ID for the last command.
 
-Expected response for the first request:
+.. code-block:: bash
 
-.. code-block:: json
+   curl -i http://127.0.0.1:8000/items/abc
+   curl -i 'http://127.0.0.1:8000/items?limit=0'
+   curl -i -X POST http://127.0.0.1:8000/items \
+     -H 'Content-Type: application/json' \
+     -d '{"name":"Keyboard","price":"abc"}'
+   curl -i http://127.0.0.1:8000/items/999
 
-   {"message": "Inventory API"}
+The first three requests return ``422``. Each validation error includes a
+location in ``detail``, such as ``["path", "item_id"]``, ``["query", "limit"]``,
+or ``["body", "price"]``. The last request returns ``404`` with
+``{"detail":"Item not found"}``.
+
+.. figure:: assets/fastapi-path-validation.svg
+   :alt: For GET /items/{item_id}, an invalid integer such as abc returns
+         422 during validation. A valid but unknown ID such as 999 reaches
+         the inventory lookup and returns 404.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The same route can fail during input validation or after the handler looks up the item.
 
 Organize a Larger Application
 -----------------------------
@@ -313,6 +337,8 @@ check required dependencies, such as a database, but those checks must have
 short timeouts so a failing dependency does not exhaust the server. Return a
 non-success status when the application should be removed from traffic.
 
+.. _fastapi-production-checklist:
+
 Production Checklist
 --------------------
 
@@ -347,10 +373,28 @@ Changes are not reloaded
    Confirm the development command uses reload and that the edited file is
    inside the watched project directory.
 
+Practice Projects and Related Topics
+------------------------------------
+
+- **Task API.** Add update and delete routes. Persist records in SQLite or
+  :doc:`PostgreSQL <../../postgres/index>` and restrict access with
+  :doc:`authentication and authorization <../../authentication/index>`.
+- **Model inference API.** Add a typed ``POST /predict`` endpoint. See
+  :doc:`production AI architecture and deployment <../../ai/production_deployment>`
+  for health checks and hosting.
+- **URL shortener.** Apply the :ref:`backend and system design guide <backend-and-system-design-topics>`
+  to save a URL and redirect from a short code.
+- **Weather API wrapper.** Call a public provider with a bounded timeout and
+  return a stable response model. Use the :doc:`third-party API examples <../third_party_api_examples>`
+  for integration patterns.
+
 References
 ----------
 
 - `FastAPI tutorial <https://fastapi.tiangolo.com/tutorial/>`__
+- `First steps and automatic documentation <https://fastapi.tiangolo.com/tutorial/first-steps/>`__
+- `Path parameters <https://fastapi.tiangolo.com/tutorial/path-params/>`__
+- `Query parameters <https://fastapi.tiangolo.com/tutorial/query-params/>`__
 - `Request body <https://fastapi.tiangolo.com/tutorial/body/>`__
 - `Response models <https://fastapi.tiangolo.com/tutorial/response-model/>`__
 - `Error handling <https://fastapi.tiangolo.com/tutorial/handling-errors/>`__
