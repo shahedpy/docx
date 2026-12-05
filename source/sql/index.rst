@@ -6,6 +6,10 @@ Check dialect and version support before adapting them to PostgreSQL or SQLite.
 For a practical design sequence with PostgreSQL examples, see
 :ref:`sql-schema-design-workflow`.
 
+For a quick reference, start with :ref:`sql-table-commands` and
+:ref:`sql-select-clauses`. Then follow the examples for :ref:`sql-join-types`,
+:ref:`sql-aggregation`, and :ref:`sql-result-pagination`.
+
 Relational model
 ----------------
 
@@ -653,6 +657,8 @@ model and needs uniform validation. If a webhook signature or replay workflow
 requires the exact incoming bytes, retain those bytes separately. ``jsonb``
 normalizes details such as whitespace and object key order.
 
+.. _sql-table-commands:
+
 Common Commands
 ---------------
 
@@ -666,7 +672,22 @@ use different commands for listing databases and tables.
    SHOW DATABASES;
    SHOW TABLES;
 
-Create a table:
+Table Definitions and Cleanup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Data Definition Language (DDL) includes statements that create, change, or
+remove database objects. MySQL also classifies ``TRUNCATE TABLE`` as DDL.
+
+.. figure:: assets/sql-table-command-effects.svg
+   :alt: CREATE TABLE adds an empty table, ALTER TABLE changes its definition, TRUNCATE TABLE empties it, and DROP TABLE removes it. DELETE with WHERE removes matching rows and keeps the table.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Choose a table command by the effect you want on the definition and the rows.
+
+In a scratch database, create a table and add a nullable column. Continue
+with the CRUD examples below to populate it.
 
 .. code:: sql
 
@@ -679,13 +700,36 @@ Create a table:
      PRIMARY KEY (id)
    );
 
+   ALTER TABLE products ADD COLUMN sku varchar(40);
+
+After practicing with the sample rows, choose a cleanup command to run against
+the scratch table.
+
+.. code-block:: sql
+
+   -- Empty the table so it can be used again.
+   TRUNCATE TABLE products;
+
+   -- Remove the table and its data.
+   DROP TABLE products;
+
+MySQL issues an implicit commit for the table DDL shown above.
+``TRUNCATE TABLE`` resets the ``AUTO_INCREMENT`` counter, skips
+``ON DELETE`` triggers, and can fail if another table has a foreign key
+referencing it. In PostgreSQL, ``TRUNCATE`` can be rolled back within
+a transaction and preserves owned sequence values by default.
+
 CRUD Operations
 ---------------
 
+Data Manipulation Language (DML) includes ``INSERT``, ``UPDATE``, and
+``DELETE``. A plain ``SELECT`` reads a result set without changing the
+stored rows. Some references call the read category Data Query Language (DQL).
+
 .. code:: sql
 
-   INSERT INTO products (name, price, created_at)
-   VALUES ('Keyboard', 49.99, '2026-08-09 10:00:00');
+   INSERT INTO products (id, name, price, created_at)
+   VALUES (1, 'Keyboard', 49.99, '2026-08-09 10:00:00');
 
    SELECT id, name, price
    FROM products
@@ -698,21 +742,67 @@ CRUD Operations
    DELETE FROM products
    WHERE id = 1;
 
-Use a ``WHERE`` clause for ``UPDATE`` and ``DELETE`` unless the intended
-operation affects every row.
+``UPDATE`` and ``DELETE`` affect every row when the ``WHERE`` clause is
+omitted. Preview the target rows with a ``SELECT`` using the same predicate,
+then check the affected row count inside a :ref:`transaction <sql-transaction>`.
+
+.. _sql-select-clauses:
+
+SELECT Clauses and Predicates
+-----------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Syntax
+     - Purpose
+   * - ``SELECT``, ``FROM``, ``AS``
+     - Choose output expressions and sources. ``AS`` gives a column or
+       table an alias within the statement.
+   * - ``WHERE``, ``AND``, ``OR``
+     - Keep rows whose condition is true. Use parentheses to make
+       combinations with ``AND`` and ``OR`` explicit.
+   * - ``IN``, ``LIKE``, ``IS NULL``
+     - Match a list of values, match a text pattern, or check for a
+       missing value. In ``LIKE``, ``%`` matches any sequence of characters
+       and ``_`` matches one character.
+   * - ``GROUP BY``, ``HAVING``
+     - :ref:`Summarize rows by group and filter the summaries <sql-aggregation>`.
+   * - ``DISTINCT``
+     - Return one copy of each unique combination of selected values.
+   * - ``ORDER BY``, ``LIMIT``, ``OFFSET``
+     - :ref:`Sort results and return a slice <sql-result-pagination>`.
+       ``ASC`` is the default direction, and ``DESC`` reverses it.
+
+See :ref:`sql-practical-queries` for examples of numeric filters, pattern
+matching, and deduplication.
+
+After inserting the sample product, use this query to find in-stock
+products whose SKU is still missing.
+
+.. code-block:: sql
+
+   SELECT p.name AS product_name
+   FROM products AS p
+   WHERE p.in_stock = true AND p.sku IS NULL;
+
+.. _sql-join-types:
 
 Joins and Aggregation
 ---------------------
 
-SQL joins combine rows across related tables using matching keys or join
-conditions:
+SQL joins combine rows across related tables. A join with an ``ON`` condition
+produces one output row per matching pair. For example, if two students have
+the same department ID, the department appears in both output rows.
 
 .. figure:: assets/sql-joins-set-operations.svg
-   :alt: Venn diagrams and concrete row outputs for INNER JOIN, LEFT JOIN, RIGHT JOIN, FULL OUTER JOIN, and CROSS JOIN across sample Students and Departments tables.
+   :alt: Ada and Ben both match CSE and appear in all four joins. LEFT JOIN also returns unmatched students Bob and Cy. RIGHT JOIN also returns the unmatched department Bio. FULL OUTER JOIN includes all five rows, and CROSS JOIN makes eight pairs.
    :align: center
+   :width: 100%
    :class: topic-infographic
 
-   Comparison of relational SQL join operations and resulting row sets.
+   Matching pairs can share a department. Outer joins add rows with NULL on the missing side.
 
 .. list-table:: Relational Join Types and Use Cases
    :header-rows: 1
@@ -722,7 +812,7 @@ conditions:
      - Matching Semantics
      - Example Use Case
    * - ``INNER JOIN``
-     - Keeps only rows where the join predicate matches in both tables.
+     - Returns one row for each pair whose join condition is true.
      - Active customers who have at least one saved phone number.
    * - ``LEFT JOIN`` (``LEFT OUTER JOIN``)
      - Keeps all rows from the left table, filling ``NULL`` for missing right-table columns.
@@ -731,7 +821,7 @@ conditions:
      - Keeps all rows from the right table, filling ``NULL`` for missing left-table columns.
      - Every department paired with students, including empty departments.
    * - ``FULL OUTER JOIN``
-     - Union of ``LEFT JOIN`` and ``RIGHT JOIN``; includes unmatched rows from both sides.
+     - Returns all matching pairs and adds each unmatched row from either side, filling missing columns with ``NULL``.
      - Reconciling invoices against payments to spot mismatches on either side.
    * - ``CROSS JOIN``
      - Cartesian product combining every left row with every right row.
@@ -745,6 +835,13 @@ Join related tables through their keys:
    FROM Customers AS c
    INNER JOIN PhoneNumbers AS p
      ON p.customer_id = c.id;
+
+For a ``LEFT JOIN``, put right-table criteria in ``ON`` when the left side must
+retain rows without a qualifying match. Moving a condition
+such as ``p.type = 'mobile'`` to ``WHERE`` removes customers without a matching
+mobile phone because the condition evaluates to unknown for a null-extended row.
+PostgreSQL supports ``FULL OUTER JOIN`` directly. MySQL 8.4 has no native
+``FULL OUTER JOIN`` syntax.
 
 Subqueries
 ~~~~~~~~~~
@@ -781,39 +878,40 @@ Aggregate rows by group:
 SQL Query Execution Order
 -------------------------
 
-SQL is written in one order, but the logical query processing order is easier
-to reason about like this:
+Read a basic ``SELECT`` statement in logical processing order to see
+which rows, groups, and aliases are available at each stage.
 
-1. ``FROM`` and ``JOIN`` choose source tables and combine rows.
-2. ``ON`` applies join conditions.
-3. ``WHERE`` filters individual rows.
-4. ``GROUP BY`` groups remaining rows.
-5. ``HAVING`` filters grouped results.
-6. ``SELECT`` computes the output columns.
-7. ``DISTINCT`` removes duplicate result rows.
-8. ``ORDER BY`` sorts the final result.
-9. ``LIMIT`` or ``OFFSET`` returns the requested slice.
+1. ``FROM`` chooses the sources. Each qualified ``JOIN`` can evaluate an
+   ``ON`` condition while pairing rows. Outer joins add unmatched rows.
+2. ``WHERE`` filters the resulting individual rows.
+3. ``GROUP BY`` groups the remaining rows and aggregates are calculated.
+4. ``HAVING`` filters the groups.
+5. ``SELECT`` computes the output columns.
+6. ``DISTINCT`` removes duplicate output rows when requested.
+7. ``ORDER BY`` sorts the result.
+8. ``OFFSET`` skips rows, and ``LIMIT`` caps the number returned after the skip.
 
 .. figure:: assets/sql-logical-query-order.svg
-   :alt: A simple SELECT is reasoned about as FROM/JOIN with ON, then WHERE row filtering, GROUP BY
-         aggregation and HAVING group filtering, SELECT projection and DISTINCT, then ORDER BY and
-         LIMIT/OFFSET. This is logical processing, not a promise about the optimizer physical
-         execution plan.
+   :alt: Follow the logical order from FROM and JOIN with ON to WHERE, GROUP BY and HAVING, SELECT and DISTINCT, then ORDER BY, OFFSET, and LIMIT.
    :align: center
    :width: 100%
    :class: topic-infographic
 
-   Written clause order differs from the logical order used to reason about a query.
+   Logical processing explains the result. The optimizer chooses the physical execution plan.
 
 .. code:: sql
 
-   SELECT department_id, COUNT(*) AS employee_count
+   SELECT department, COUNT(*) AS employee_count
    FROM employees
-   WHERE active = true
-   GROUP BY department_id
+   WHERE salary > 50000
+   GROUP BY department
    HAVING COUNT(*) > 5
-   ORDER BY employee_count DESC
+   ORDER BY employee_count DESC, department ASC
    LIMIT 10;
+
+``ORDER BY`` can use the output alias ``employee_count``. In ``WHERE``,
+use source columns such as ``salary``. The count is available when
+``HAVING`` runs, so use ``HAVING COUNT(*) > 5`` to filter groups.
 
 The Physical Query Execution Pipeline and Optimizer Architecture
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -2117,11 +2215,17 @@ Eliminate duplicate entries from the projection:
   result. Use ``DISTINCT`` when your intent is solely deduplicating output columns.
   Reserve ``GROUP BY`` for queries that calculate aggregate metrics per group.
 
+.. _sql-aggregation:
+
 3. Aggregation and Group Metrics
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Aggregation partitions rows into summary groups. Group filters apply after
-aggregation, while row filters apply before it.
+Grouping produces one summary row per distinct grouping key. ``COUNT(*)``
+counts all input rows in each group, and ``COUNT(column)`` counts only
+those with a non-NULL value in that column. ``SUM``, ``AVG``, ``MIN``, and
+``MAX`` ignore NULL inputs and return NULL when there are no non-NULL
+values. Without ``GROUP BY``, an aggregate query summarizes all input
+rows as one group.
 
 .. legacy-anchor:: question-10-find-the-average-salary-of-each-department
 
@@ -2134,9 +2238,6 @@ Average Salary by Department
    FROM employees
    GROUP BY department;
 
-* **NULL Handling in Aggregates**: Standard aggregate functions (``AVG``, ``SUM``,
-  ``MIN``, ``MAX``) automatically ignore ``NULL`` values. Only ``COUNT(*)`` counts
-  all rows including those with ``NULL`` values.
 * **Rounding Output**: In financial reports, wrap the aggregate in ``ROUND(AVG(salary), 2)``.
 
 .. legacy-anchor:: question-18-19-and-20-highest-lowest-and-total-salary-by-department
@@ -2179,19 +2280,60 @@ Filter aggregated groups using the ``HAVING`` clause:
 
 .. _sql-where-vs-having:
 
-**WHERE vs. HAVING Processing Order**:
+Row Filters and Group Filters
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-- ``WHERE`` filters rows **before** aggregation takes place.
-- ``HAVING`` filters summary groups **after** ``GROUP BY`` has assembled buckets.
-- Writing ``WHERE COUNT(*) > 5`` causes a SQL compilation error because row-level
-  filtering occurs before aggregate functions are calculated.
-- For a sales-reporting example that uses both clauses, see
-  :ref:`Filter Rows Before Grouping <sales-reporting-where-having>`.
+``WHERE`` filters rows before aggregation. ``HAVING`` filters the groups
+after aggregation. In the illustrative input below, salaries are shown in
+thousands and some values are missing. The figure first keeps active staff,
+then keeps departments with at least two active staff.
+
+.. figure:: assets/sql-aggregation-row-and-group-filters.svg
+   :alt: WHERE keeps two active Engineering rows with salaries of 60k and NULL, and one active Sales row with 50k. GROUP BY reports headcounts of two and one. HAVING keeps Engineering, whose average uses the one known salary.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   COUNT(*) includes the row with the missing salary, and AVG(salary) skips it.
+
+For a ``staff`` table with the columns shown in the figure, the query is
+
+.. code-block:: sql
+
+   SELECT department, COUNT(*) AS headcount, AVG(salary) AS average_salary
+   FROM staff
+   WHERE active = true
+   GROUP BY department
+   HAVING COUNT(*) >= 2;
+
+See :ref:`sales-reporting-where-having` for a runnable example of combining
+both filters in a report.
 
 4. Ranking, Pagination, and Nth-Highest Values
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Use ordering, limits, and ranking functions to select rows by relative position.
+
+.. _sql-result-pagination:
+
+Stable Ordering and Pagination
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To retrieve the second page of a salary report in MySQL or PostgreSQL,
+order salaries from highest to lowest and use the unique employee ID as a
+tie-breaker. ``OFFSET 10`` skips the first ten rows and ``LIMIT 10``
+returns up to ten more.
+
+.. code-block:: sql
+
+   SELECT id, name, salary
+   FROM employees
+   ORDER BY salary DESC, id ASC
+   LIMIT 10 OFFSET 10;
+
+This order is repeatable for the same data. Inserts, deletes, or changes
+to the sort key between page requests can shift rows across page boundaries.
+For large offsets, the database may also need to scan many rows it skips.
 
 .. legacy-anchor:: question-22-find-the-top-3-highest-paid-employees
 
@@ -2202,13 +2344,11 @@ Top Three Highest-Paid Employees
 
    SELECT *
    FROM employees
-   ORDER BY salary DESC
+   ORDER BY salary DESC, id ASC
    LIMIT 3;
 
-* **The Tie-Breaking Problem**: A plain ``ORDER BY salary DESC LIMIT 3``
-  arbitrarily truncates results if multiple employees share the 3rd-highest
-  salary. To include all employees in the top three distinct salary ranks,
-  use a window function:
+The query returns at most three employees. To include all employees in the
+top three distinct salary ranks, use a window function.
 
 .. code-block:: sql
 
@@ -2309,10 +2449,16 @@ References
   <https://www.postgresql.org/docs/current/functions-window.html>`__
 - `PostgreSQL aggregate functions
   <https://www.postgresql.org/docs/current/functions-aggregate.html>`__
+- `PostgreSQL 18 SELECT <https://www.postgresql.org/docs/18/sql-select.html>`__
+  and `TRUNCATE <https://www.postgresql.org/docs/18/sql-truncate.html>`__
 - `PostgreSQL set-returning functions
   <https://www.postgresql.org/docs/current/functions-srf.html>`__
 - `MySQL 8.4 optimization and indexes
   <https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html>`__
+- `MySQL 8.4 JOIN <https://dev.mysql.com/doc/refman/8.4/en/join.html>`__,
+  `TRUNCATE TABLE <https://dev.mysql.com/doc/refman/8.4/en/truncate-table.html>`__,
+  and `statements that cause an implicit commit
+  <https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html>`__
 - `MySQL window function concepts
   <https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html>`__
 - `MySQL common table expressions

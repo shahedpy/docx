@@ -1,227 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 490" role="img" aria-labelledby="title desc">
-  <title id="title">SQL Join Types Explained with Venn Sets and Concrete Row Results</title>
-  <desc id="desc">Visual reference comparing five relational join operations using sample Students (Ada in dept 10, Bob in dept 20, Cy with NULL dept) and Departments (10 CSE, 30 Bio) tables. INNER JOIN keeps only matching dept 10 (Ada-CSE). LEFT JOIN retains all three students with NULL for Bob and Cy. RIGHT JOIN retains both departments with NULL student for Bio. FULL OUTER JOIN combines all unmatched rows from both sides. CROSS JOIN produces the 3-by-2 Cartesian product of all six pairs.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 442" role="img" aria-labelledby="title desc">
+  <title id="title">SQL join results from students and departments</title>
+  <desc id="desc">Ada and Ben both match CSE and appear under INNER, LEFT, RIGHT, and FULL OUTER JOIN. Bob and Cy have no matching department and appear with a NULL department under LEFT and FULL OUTER JOIN. Bio has no matching student and appears with a NULL student under RIGHT and FULL OUTER JOIN. CROSS JOIN pairs all four students with both departments, yielding eight rows.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc; --surface: #ffffff; --border: #cbd5e1; --ink: #0f172a;
+      --muted: #475569; --blue: #1d4ed8; --band: #e8f0fe;
+      --green: #047857; --match: #e5f5ed;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0b1120; --surface: #162136; --border: #40516b; --ink: #f1f5f9;
+        --muted: #bac8dc; --blue: #a8c7ff; --band: #1c3153;
+        --green: #86e6be; --match: #173932;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--ink); }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .muted { fill: var(--muted); }
+    .blue { fill: var(--blue); }
+    .included { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
   <defs>
-    <style>
-      :root {
-        --diagram-bg: #f8fafc;
-        --diagram-surface: #ffffff;
-        --diagram-surface-subtle: #f1f5f9;
-        --diagram-text: #0f172a;
-        --diagram-muted: #475569;
-        --diagram-border: #cbd5e1;
-        --diagram-accent: #0f6cbd;
-        --diagram-accent-bg: #eff6ff;
-        --diagram-accent-border: #93c5fd;
-        --diagram-success: #059669;
-        --diagram-success-bg: #ecfdf5;
-        --diagram-success-border: #6ee7b7;
-        --diagram-purple: #6d28d9;
-        --diagram-purple-bg: #f5f3ff;
-        --diagram-purple-border: #c4b5fd;
-        --diagram-teal: #0f766e;
-        --diagram-teal-bg: #f0fdfa;
-        --diagram-teal-border: #5eead4;
-        --diagram-amber: #b45309;
-        --diagram-amber-bg: #fffbeb;
-        --diagram-amber-border: #fcd34d;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --diagram-bg: #0f172a;
-          --diagram-surface: #1e293b;
-          --diagram-surface-subtle: #162235;
-          --diagram-text: #f1f5f9;
-          --diagram-muted: #94a3b8;
-          --diagram-border: #334155;
-          --diagram-accent: #60a5fa;
-          --diagram-accent-bg: #172d4d;
-          --diagram-accent-border: #1d4ed8;
-          --diagram-success: #34d399;
-          --diagram-success-bg: #12382b;
-          --diagram-success-border: #059669;
-          --diagram-purple: #a78bfa;
-          --diagram-purple-bg: #26174a;
-          --diagram-purple-border: #6d28d9;
-          --diagram-teal: #2dd4bf;
-          --diagram-teal-bg: #113634;
-          --diagram-teal-border: #0f766e;
-          --diagram-amber: #fbbf24;
-          --diagram-amber-bg: #3b2208;
-          --diagram-amber-border: #b45309;
-        }
-      }
-      :root[data-theme="dark"], [data-theme="dark"] {
-        --diagram-bg: #0f172a;
-        --diagram-surface: #1e293b;
-        --diagram-surface-subtle: #162235;
-        --diagram-text: #f1f5f9;
-        --diagram-muted: #94a3b8;
-        --diagram-border: #334155;
-        --diagram-accent: #60a5fa;
-        --diagram-accent-bg: #172d4d;
-        --diagram-accent-border: #1d4ed8;
-        --diagram-success: #34d399;
-        --diagram-success-bg: #12382b;
-        --diagram-success-border: #059669;
-        --diagram-purple: #a78bfa;
-        --diagram-purple-bg: #26174a;
-        --diagram-purple-border: #6d28d9;
-        --diagram-teal: #2dd4bf;
-        --diagram-teal-bg: #113634;
-        --diagram-teal-border: #0f766e;
-        --diagram-amber: #fbbf24;
-        --diagram-amber-bg: #3b2208;
-        --diagram-amber-border: #b45309;
-      }
-      :root[data-theme="light"], [data-theme="light"] {
-        --diagram-bg: #f8fafc;
-        --diagram-surface: #ffffff;
-        --diagram-surface-subtle: #f1f5f9;
-        --diagram-text: #0f172a;
-        --diagram-muted: #475569;
-        --diagram-border: #cbd5e1;
-        --diagram-accent: #0f6cbd;
-        --diagram-accent-bg: #eff6ff;
-        --diagram-accent-border: #93c5fd;
-        --diagram-success: #059669;
-        --diagram-success-bg: #ecfdf5;
-        --diagram-success-border: #6ee7b7;
-        --diagram-purple: #6d28d9;
-        --diagram-purple-bg: #f5f3ff;
-        --diagram-purple-border: #c4b5fd;
-        --diagram-teal: #0f766e;
-        --diagram-teal-bg: #f0fdfa;
-        --diagram-teal-border: #5eead4;
-        --diagram-amber: #b45309;
-        --diagram-amber-bg: #fffbeb;
-        --diagram-amber-border: #fcd34d;
-      }
-      text { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
-      text:not(:where([fill])) { fill: var(--diagram-text, #0f172a); }
-      .muted { fill: var(--diagram-muted, #475569); }
-      .bold { font-weight: 700; }
-      .semi { font-weight: 600; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    </style>
-    <clipPath id="venn-inner-clip">
-      <circle cx="268" cy="176" r="14"/>
-    </clipPath>
+    <path id="check" d="M-7 0l5 5 10 -10"/>
   </defs>
 
-  <!-- Canvas -->
-  <rect x="1" y="1" width="978" height="488" rx="16" fill="var(--diagram-bg, #f8fafc)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="878" height="440" rx="20" fill="var(--bg)" stroke="var(--border)"/>
+  <text x="32" y="50" font-size="32" font-weight="750">SQL join results by row pair</text>
+  <g font-size="19">
+    <text x="32" y="82"><tspan font-weight="700">Students</tspan><tspan class="muted">  ·  Ada (10), Ben (10), Bob (20), Cy (NULL)</tspan></text>
+    <text x="32" y="110"><tspan font-weight="700">Departments</tspan><tspan class="muted">  ·  CSE (10), Bio (30)</tspan></text>
+    <text x="32" y="141" class="code blue">ON students.dept_id = departments.id</text>
+  </g>
 
-  <!-- Header -->
-  <text x="32" y="38" font-size="20" class="bold">SQL Join Operations &amp; Resulting Row Sets</text>
-  <text x="32" y="58" font-size="13" class="muted">How INNER, LEFT, RIGHT, FULL OUTER, and CROSS joins combine Left (Students) and Right (Departments) rows</text>
+  <rect x="32" y="160" width="816" height="212" rx="12" fill="var(--surface)"/>
+  <path d="M32 172a12 12 0 0 1 12 -12h792a12 12 0 0 1 12 12v40H32Z" fill="var(--band)"/>
+  <path d="M32 212H848V276H32Z" fill="var(--match)"/>
+  <path d="M166 160V372M324 160V372M454 160V372M584 160V372M714 160V372M32 212H848M32 244H848M32 276H848M32 308H848M32 340H848" fill="none" stroke="var(--border)"/>
+  <rect x="32" y="160" width="816" height="212" rx="12" fill="none" stroke="var(--border)"/>
 
-  <!-- Sample Input Tables Strip -->
-  <rect x="32" y="74" width="448" height="58" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
-  <text x="48" y="95" font-size="11.5" class="bold">Left Table: Students (L)</text>
-  <text x="48" y="117" font-size="11" class="mono muted">(Ada, dept=10)   (Bob, dept=20)   (Cy, dept=NULL)</text>
+  <g font-size="18" font-weight="700">
+    <text x="50" y="192">Student</text>
+    <text x="184" y="192">Department</text>
+    <g text-anchor="middle" class="code">
+      <text x="389" y="192">INNER</text>
+      <text x="519" y="192">LEFT</text>
+      <text x="649" y="192">RIGHT</text>
+      <text x="778" y="181"><tspan x="778">FULL</tspan><tspan x="778" dy="23">OUTER</tspan></text>
+    </g>
+  </g>
+  <g font-size="21">
+    <text x="50" y="235">Ada</text>
+    <text x="50" y="267">Ben</text>
+    <text x="50" y="299">Bob</text>
+    <text x="50" y="331">Cy</text>
+    <text x="50" y="363" class="code muted">NULL</text>
+    <text x="184" y="235">CSE</text>
+    <text x="184" y="267">CSE</text>
+    <text x="184" y="299" class="code muted">NULL</text>
+    <text x="184" y="331" class="code muted">NULL</text>
+    <text x="184" y="363">Bio</text>
+  </g>
+  <g class="included" aria-hidden="true">
+    <use href="#check" x="389" y="228"/>
+    <use href="#check" x="519" y="228"/>
+    <use href="#check" x="649" y="228"/>
+    <use href="#check" x="778" y="228"/>
+    <use href="#check" x="389" y="260"/>
+    <use href="#check" x="519" y="260"/>
+    <use href="#check" x="649" y="260"/>
+    <use href="#check" x="778" y="260"/>
+    <use href="#check" x="519" y="292"/>
+    <use href="#check" x="778" y="292"/>
+    <use href="#check" x="519" y="324"/>
+    <use href="#check" x="778" y="324"/>
+    <use href="#check" x="649" y="356"/>
+    <use href="#check" x="778" y="356"/>
+    <use href="#check" x="40" y="406"/>
+  </g>
 
-  <rect x="500" y="74" width="448" height="58" rx="10" fill="var(--diagram-surface, #ffffff)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1.2"/>
-  <text x="516" y="95" font-size="11.5" class="bold">Right Table: Departments (R)</text>
-  <text x="516" y="117" font-size="11" class="mono muted">(id=10, "CSE")    (id=30, "Bio")</text>
-
-  <!-- ROW 1: INNER, LEFT, RIGHT (w=294, gap=17 -> x=32, 343, 654) -->
-  <!-- Card 1: INNER JOIN -->
-  <rect x="32" y="148" width="294" height="162" rx="12" fill="var(--diagram-surface, #ffffff)"/>
-  <path d="M 32 160 A 12 12 0 0 1 44 148 H 314 A 12 12 0 0 1 326 160 V 202 H 32 Z" fill="var(--diagram-success-bg, #ecfdf5)"/>
-  <rect x="32" y="148" width="294" height="162" rx="12" fill="none" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.5"/>
-  <text x="48" y="172" font-size="13.5" class="bold mono">INNER JOIN</text>
-  <text x="48" y="191" font-size="10.5" class="muted">Matching rows in both tables only</text>
-  <!-- Venn: Intersection -->
-  <circle cx="284" cy="175" r="14" fill="var(--diagram-surface, #ffffff)" fill-opacity="0.5" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
-  <circle cx="268" cy="175" r="14" fill="var(--diagram-surface, #ffffff)" fill-opacity="0.5" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1.2"/>
-  <circle cx="284" cy="175" r="14" fill="var(--diagram-success, #059669)" clip-path="url(#venn-inner-clip)" opacity="0.85"/>
-  <!-- Result Rows -->
-  <rect x="46" y="214" width="266" height="22" rx="5" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="58" y="229" font-size="10.5" class="bold mono">Student</text>
-  <text x="190" y="229" font-size="10.5" class="bold mono">Department</text>
-  <rect x="46" y="242" width="266" height="24" rx="5" fill="var(--diagram-success-bg, #ecfdf5)" stroke="var(--diagram-success-border, #6ee7b7)" stroke-width="1"/>
-  <text x="58" y="258" font-size="11" class="mono">Ada  (10)</text>
-  <text x="190" y="258" font-size="11" class="mono bold">CSE  (10)</text>
-  <text x="179" y="294" font-size="10.5" text-anchor="middle" class="muted">Unmatched Bob, Cy, Bio excluded</text>
-
-  <!-- Card 2: LEFT JOIN -->
-  <rect x="343" y="148" width="294" height="162" rx="12" fill="var(--diagram-surface, #ffffff)"/>
-  <path d="M 343 160 A 12 12 0 0 1 355 148 H 625 A 12 12 0 0 1 637 160 V 202 H 343 Z" fill="var(--diagram-accent-bg, #eff6ff)"/>
-  <rect x="343" y="148" width="294" height="162" rx="12" fill="none" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.5"/>
-  <text x="359" y="172" font-size="13.5" class="bold mono">LEFT JOIN</text>
-  <text x="359" y="191" font-size="10.5" class="muted">All Left rows + NULL if no Right match</text>
-  <!-- Venn: Left circle filled -->
-  <circle cx="595" cy="175" r="14" fill="var(--diagram-surface, #ffffff)" fill-opacity="0.5" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
-  <circle cx="579" cy="175" r="14" fill="var(--diagram-accent, #0f6cbd)" fill-opacity="0.75" stroke="var(--diagram-accent-border, #93c5fd)" stroke-width="1.2"/>
-  <!-- Result Rows -->
-  <rect x="357" y="214" width="266" height="24" rx="5" fill="var(--diagram-accent-bg, #eff6ff)"/>
-  <text x="369" y="230" font-size="10.5" class="mono">Ada (10)</text>
-  <text x="500" y="230" font-size="10.5" class="mono bold">CSE (10)</text>
-  <rect x="357" y="242" width="266" height="24" rx="5" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="369" y="258" font-size="10.5" class="mono">Bob (20)</text>
-  <text x="500" y="258" font-size="10.5" class="mono muted">NULL</text>
-  <rect x="357" y="270" width="266" height="24" rx="5" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="369" y="286" font-size="10.5" class="mono">Cy  (NULL)</text>
-  <text x="500" y="286" font-size="10.5" class="mono muted">NULL</text>
-
-  <!-- Card 3: RIGHT JOIN -->
-  <rect x="654" y="148" width="294" height="162" rx="12" fill="var(--diagram-surface, #ffffff)"/>
-  <path d="M 654 160 A 12 12 0 0 1 666 148 H 936 A 12 12 0 0 1 948 160 V 202 H 654 Z" fill="var(--diagram-purple-bg, #f5f3ff)"/>
-  <rect x="654" y="148" width="294" height="162" rx="12" fill="none" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.5"/>
-  <text x="670" y="172" font-size="13.5" class="bold mono">RIGHT JOIN</text>
-  <text x="670" y="191" font-size="10.5" class="muted">All Right rows + NULL if no Left match</text>
-  <!-- Venn: Right circle filled -->
-  <circle cx="890" cy="175" r="14" fill="var(--diagram-surface, #ffffff)" fill-opacity="0.5" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
-  <circle cx="906" cy="175" r="14" fill="var(--diagram-purple, #6d28d9)" fill-opacity="0.75" stroke="var(--diagram-purple-border, #c4b5fd)" stroke-width="1.2"/>
-  <!-- Result Rows -->
-  <rect x="668" y="214" width="266" height="24" rx="5" fill="var(--diagram-purple-bg, #f5f3ff)"/>
-  <text x="680" y="230" font-size="10.5" class="mono">Ada (10)</text>
-  <text x="812" y="230" font-size="10.5" class="mono bold">CSE (10)</text>
-  <rect x="668" y="242" width="266" height="24" rx="5" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="680" y="258" font-size="10.5" class="mono muted">NULL</text>
-  <text x="812" y="258" font-size="10.5" class="mono bold">Bio (30)</text>
-  <text x="801" y="294" font-size="10.5" text-anchor="middle" class="muted">Unmatched Bob, Cy excluded</text>
-
-  <!-- ROW 2: FULL OUTER JOIN & CROSS JOIN (w=449, gap=18 -> x=32, 499) -->
-  <!-- Card 4: FULL OUTER JOIN -->
-  <rect x="32" y="324" width="449" height="148" rx="12" fill="var(--diagram-surface, #ffffff)"/>
-  <path d="M 32 336 A 12 12 0 0 1 44 324 H 469 A 12 12 0 0 1 481 336 V 376 H 32 Z" fill="var(--diagram-teal-bg, #f0fdfa)"/>
-  <rect x="32" y="324" width="449" height="148" rx="12" fill="none" stroke="var(--diagram-teal-border, #5eead4)" stroke-width="1.5"/>
-  <text x="48" y="347" font-size="13.5" class="bold mono">FULL OUTER JOIN</text>
-  <text x="48" y="365" font-size="10.5" class="muted">Union of LEFT + RIGHT joins (NULL where unmatched)</text>
-  <!-- Venn: Both circles filled -->
-  <circle cx="422" cy="350" r="14" fill="var(--diagram-teal, #0f766e)" fill-opacity="0.7" stroke="var(--diagram-teal-border, #5eead4)" stroke-width="1.2"/>
-  <circle cx="438" cy="350" r="14" fill="var(--diagram-teal, #0f766e)" fill-opacity="0.7" stroke="var(--diagram-teal-border, #5eead4)" stroke-width="1.2"/>
-  <!-- 2x2 grid of 4 resulting rows -->
-  <rect x="46" y="388" width="204" height="32" rx="6" fill="var(--diagram-teal-bg, #f0fdfa)"/>
-  <text x="56" y="408" font-size="10.5" class="mono">Ada (10) → CSE (10)</text>
-  <rect x="262" y="388" width="204" height="32" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="272" y="408" font-size="10.5" class="mono">Bob (20) → NULL</text>
-  <rect x="46" y="426" width="204" height="32" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="56" y="446" font-size="10.5" class="mono">Cy (NULL) → NULL</text>
-  <rect x="262" y="426" width="204" height="32" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)"/>
-  <text x="272" y="446" font-size="10.5" class="mono">NULL → Bio (30)</text>
-
-  <!-- Card 5: CROSS JOIN -->
-  <rect x="499" y="324" width="449" height="148" rx="12" fill="var(--diagram-surface, #ffffff)"/>
-  <path d="M 499 336 A 12 12 0 0 1 511 324 H 936 A 12 12 0 0 1 948 336 V 376 H 499 Z" fill="var(--diagram-amber-bg, #fffbeb)"/>
-  <rect x="499" y="324" width="449" height="148" rx="12" fill="none" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1.5"/>
-  <text x="515" y="347" font-size="13.5" class="bold mono">CROSS JOIN</text>
-  <text x="515" y="365" font-size="10.5" class="muted">Cartesian product: every Left row paired with every Right row (3 × 2 = 6)</text>
-  <!-- Grid 3x2 Pairing Matrix -->
-  <rect x="515" y="388" width="134" height="32" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
-  <text x="582" y="408" font-size="10.5" text-anchor="middle" class="mono">Ada × CSE</text>
-  <rect x="657" y="388" width="134" height="32" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
-  <text x="724" y="408" font-size="10.5" text-anchor="middle" class="mono">Bob × CSE</text>
-  <rect x="799" y="388" width="134" height="32" rx="6" fill="var(--diagram-amber-bg, #fffbeb)" stroke="var(--diagram-amber-border, #fcd34d)" stroke-width="1"/>
-  <text x="866" y="408" font-size="10.5" text-anchor="middle" class="mono">Cy × CSE</text>
-
-  <rect x="515" y="426" width="134" height="32" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
-  <text x="582" y="446" font-size="10.5" text-anchor="middle" class="mono">Ada × Bio</text>
-  <rect x="657" y="426" width="134" height="32" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
-  <text x="724" y="446" font-size="10.5" text-anchor="middle" class="mono">Bob × Bio</text>
-  <rect x="799" y="426" width="134" height="32" rx="6" fill="var(--diagram-surface-subtle, #f1f5f9)" stroke="var(--diagram-border, #cbd5e1)" stroke-width="1"/>
-  <text x="866" y="446" font-size="10.5" text-anchor="middle" class="mono">Cy × Bio</text>
+  <text x="56" y="413" font-size="19" class="muted">Row returned</text>
+  <text x="324" y="413" font-size="19"><tspan class="code blue" font-weight="700">CROSS JOIN</tspan><tspan class="muted">  ·  4 students × 2 departments = 8 rows</tspan></text>
 </svg>
-
