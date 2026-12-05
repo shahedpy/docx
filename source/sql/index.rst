@@ -3,6 +3,8 @@ SQL
 
 Examples use MySQL-style SQL, including ``AUTO_INCREMENT`` and ``DATE_FORMAT``.
 Check dialect and version support before adapting them to PostgreSQL or SQLite.
+For a practical design sequence with PostgreSQL examples, see
+:ref:`sql-schema-design-workflow`.
 
 Relational model
 ----------------
@@ -155,6 +157,8 @@ mechanics:
      - Primary-replica sync/async, horizontal sharding, consistent hashing, replication lag
      - :ref:`Database Scalability: Replication and Horizontal Sharding <sql-vs-nosql>`
 
+.. _sql-common-data-types:
+
 Common Data Types
 -----------------
 
@@ -166,6 +170,22 @@ Common Data Types
 - ``DATETIME`` stores date and time.
 - ``BOOLEAN`` stores true/false values, often represented internally as
   database-specific numeric or boolean types.
+
+Choose a type according to the meaning of the value and the operations it needs:
+
+- Store phone numbers, postal codes, and other digit-shaped identifiers as
+  text so leading zeros and meaningful prefixes such as ``+`` survive.
+  Apply format rules separately and use a length limit when the domain
+  specifies one.
+- Use ``date`` for a birthday or another calendar date. In PostgreSQL, use
+  ``timestamptz`` for an instant such as a payment. PostgreSQL displays that
+  instant in the session time zone. Store an IANA time zone name separately
+  if the original zone matters to scheduling or display.
+- Use ``boolean`` for a true/false field. Decide whether an unknown state
+  belongs in the model before making the column nullable or setting a default.
+- Use ``numeric(p, s)`` for exact decimal amounts when the precision and
+  scale are known. An integer count of minor units is another option when
+  the currency and scale are defined.
 
 .. _sql-keys-and-constraints:
 
@@ -200,7 +220,7 @@ theory and production schema design:
   to serve as the official unique row identifier. It strictly prohibits ``NULL``
   values and enforces uniqueness.
 * **Alternate Key**: Any candidate key that was *not* chosen as the primary key.
-  Alternate keys are enforced in SQL schemas using ``UNIQUE`` constraints.
+  Use ``UNIQUE`` and ``NOT NULL`` to enforce an alternate key in SQL.
 * **Foreign Key (FK)**: A column or group of columns that references a primary or
   unique candidate key in another table, establishing **referential integrity**.
 * **Composite Key**: A key composed of two or more columns (common in many-to-many
@@ -248,6 +268,45 @@ though it may consist of multiple columns (a **composite primary key**).
      PRIMARY KEY (id)
    );
 
+.. _sql-row-identity:
+
+Natural and Surrogate Keys
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Choose a primary key that stays stable across the row's lifecycle. A **natural
+key** comes from the business domain and can work when it is compact, always
+present, unique, and effectively immutable. An email address can change, so
+use a **surrogate key** for references and enforce email uniqueness separately
+when the business rule requires it. Changing the email then leaves foreign
+keys untouched. Reserve identifiers for the entities they were issued to.
+
+.. figure:: assets/sql-stable-row-identity.svg
+   :alt: A user's email changes from old@example.org to new@example.org while two orders keep referring to the same user ID, 42.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Two orders keep the same foreign key after an email change because the user ID stays fixed.
+
+In PostgreSQL, a ``bigint`` identity is a compact choice when a database
+assigns IDs. A ``uuid`` can be generated independently across writers and
+takes wider storage in keys and indexes. PostgreSQL 18 added ``uuidv7()``,
+which generates time-ordered UUIDs. Use ``DEFAULT uuidv7()`` for database-side
+assignment or supply IDs from the application when writers need to assign
+them before connecting to the database. For generator trade-offs across
+services, see :ref:`system-design-distributed-id-generation`.
+
+.. code-block:: sql
+
+   CREATE TABLE users (
+     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+     email text NOT NULL UNIQUE
+   );
+
+Decide whether the business treats email case variants as the same address
+and enforce uniqueness on the corresponding canonical value. An identity
+sequence generates IDs, while the primary key enforces uniqueness.
+
 Foreign Key
 ~~~~~~~~~~~
 
@@ -266,6 +325,8 @@ matches an existing primary or unique key in another table (or is ``NULL``):
        ON DELETE CASCADE
        ON UPDATE CASCADE
    );
+
+.. _sql-er-mapping:
 
 Mapping Conceptual ER Models to Relational Schemas
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -307,7 +368,7 @@ Cardinality Implementations
      - The same one-to-many relationship viewed from the child side.
    * - **Many-to-many (N:M)**
      - Rows on either side can be linked to many rows on the other side.
-     - Use a separate **junction / associative table** with composite foreign keys.
+     - Use a **junction table** with a foreign key to each parent and a key that identifies the relationship.
    * - **Weak Entity**
      - An entity that cannot exist without its parent entity.
      - Primary key includes the parent identifying entity's primary key as a composite key.
@@ -331,8 +392,10 @@ many-to-one from ``students`` to ``courses``:
    );
 
 If students can enroll in several courses and each course can contain several
-students, represent the many-to-many relationship with an enrollment table.
-The composite primary key prevents a student/course pair from being repeated:
+students, move course membership from ``students.course_id`` into an enrollment
+table. A comma-separated list of course IDs cannot enforce a foreign key per
+membership and makes exact matching and joins harder. The composite primary key
+below allows one row per student/course pair:
 
 .. code-block:: sql
 
@@ -343,6 +406,16 @@ The composite primary key prevents a student/course pair from being repeated:
      FOREIGN KEY (student_id) REFERENCES students(student_id),
      FOREIGN KEY (course_id) REFERENCES courses(course_id)
    );
+
+Keep relationship attributes such as ``enrolled_at`` or ``grade`` in
+``enrollments``. If the same student can take the same course again, identify
+the specific offering or attempt in the key. When course rosters are a frequent
+lookup, a reverse index puts ``course_id`` first:
+
+.. code-block:: sql
+
+   CREATE INDEX enrollments_course_student_idx
+     ON enrollments (course_id, student_id);
 
 Production Modeling Deep Dive: Bidirectional Social Follower Graphs
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -432,6 +505,153 @@ satisfy a custom boolean logical condition:
      CONSTRAINT chk_positive_balance CHECK (balance >= 0.00),
      CONSTRAINT chk_valid_status CHECK (status IN ('active', 'suspended', 'closed'))
    );
+
+Use database constraints for invariants shared by every writer, including
+the API, imports, and background jobs. Application validation can explain
+input errors early. The database still enforces the rule during the write.
+For a required positive quantity, combine ``NOT NULL`` and
+``CHECK (quantity > 0)``. In PostgreSQL, a ``CHECK`` passes when its
+expression is true or unknown, so ``NOT NULL`` rejects a missing quantity.
+Mark a column nullable only when its absence has a defined meaning.
+
+.. _sql-schema-design-workflow:
+
+Relational Schema Design Workflow
+---------------------------------
+
+Start by writing down what one row represents in each table and which
+business rules must hold during every write. The examples in this workflow
+use PostgreSQL. Review the resulting design in this order:
+
+1. Map entities and :ref:`relationship cardinalities <sql-er-mapping>`.
+   Use a junction table when both sides can have many related rows.
+2. Choose :ref:`stable row identifiers <sql-row-identity>` and enforce
+   any business keys independently.
+3. :ref:`Normalize the schema <sql-normalization>` so each current fact has
+   one authoritative location. Identify which historical values must be
+   captured when a transaction occurs.
+4. Choose :ref:`data types <sql-common-data-types>` and encode shared
+   invariants with :ref:`database constraints <sql-keys-and-constraints>`.
+5. Apply :ref:`consistent names <sql-schema-naming>`, record relevant
+   :ref:`lifecycle timestamps <sql-row-timestamps>`, and distinguish typed
+   columns from :ref:`flexible attributes <sql-jsonb-attributes>`.
+6. Run representative inserts, updates, joins, and deletes. Verify that an
+   invalid quantity, a duplicate business key, and a missing foreign-key
+   target each fail as expected. Check common query plans on representative
+   data before adding indexes.
+
+.. _sql-schema-naming:
+
+Consistent Schema Naming
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Choose one convention and apply it across DDL, migrations, and queries.
+In PostgreSQL, unquoted lowercase ``snake_case`` identifiers avoid the need
+to quote mixed-case names. A practical convention is plural table names
+(``users``, ``orders``), ``id`` for entity primary keys, and a singular
+reference name plus ``_id`` for foreign keys (``orders.user_id``). When two
+columns reference the same table, name them for their roles, as in
+``sender_id`` and ``recipient_id``. Use ``_at`` for instants such as
+``paid_at`` and descriptive names for calendar dates such as ``billing_date``.
+
+.. _sql-row-timestamps:
+
+Row Lifecycle Timestamps
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Add ``created_at`` when the time a row first entered the database is useful.
+Add ``updated_at`` for mutable rows when readers need the latest write time.
+Use domain timestamps such as ``refunded_at`` when the business event can
+occur before the row is recorded. Add ``deleted_at`` only for a deliberate
+soft-delete workflow and account for it in normal reads and uniqueness rules.
+
+.. figure:: assets/sql-row-lifecycle-timestamps.svg
+   :alt: At insert, defaults set created_at and updated_at to t0. Two later updates keep created_at at t0 and set updated_at to t1, then t2, losing the intermediate value from the row.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Creation time stays fixed while each update replaces the previous timestamp. Store separate events to retain intermediate changes.
+
+PostgreSQL evaluates ``DEFAULT now()`` when the column is omitted on insert.
+``now()`` returns the start of the current transaction. To maintain
+``updated_at`` across direct SQL and application writes, use a row trigger.
+This example records the start time of each update statement, including
+statements that write the same values again. It records statement time
+before commit:
+
+.. code-block:: postgresql
+
+   CREATE TABLE support_tickets (
+     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+     subject text NOT NULL,
+     created_at timestamptz NOT NULL DEFAULT now(),
+     updated_at timestamptz NOT NULL DEFAULT now()
+   );
+
+   CREATE FUNCTION stamp_ticket_update() RETURNS trigger
+   LANGUAGE plpgsql AS $$
+   BEGIN
+     NEW.updated_at := statement_timestamp();
+     RETURN NEW;
+   END;
+   $$;
+
+   CREATE TRIGGER support_tickets_stamp_update
+   BEFORE UPDATE ON support_tickets
+   FOR EACH ROW EXECUTE FUNCTION stamp_ticket_update();
+
+Insert a ticket, update its subject in a later statement, and compare both
+columns with ``RETURNING created_at, updated_at``. For an audit trail, write
+append-only events with the actor, time, and change details.
+
+.. _sql-jsonb-attributes:
+
+Typed Columns and PostgreSQL JSONB
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Keep stable fields that drive joins, required business rules, or reporting in
+typed columns. Use ``jsonb`` for attributes that vary by record, optional
+settings, or parsed event details. PostgreSQL validates JSON syntax. Add
+checks or application validation for the shape your domain expects. A
+foreign-key constraint operates on columns, so store a reference such as
+``category_id`` in a column where PostgreSQL can enforce it.
+
+.. figure:: assets/sql-jsonb-query-paths.svg
+   :alt: A products row has typed id and name columns plus JSONB attributes. A GIN index supports containment, and a B-tree expression index supports color equality.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   The JSONB query operator determines which index can support the lookup.
+
+.. code-block:: sql
+
+   CREATE TABLE products (
+     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+     name text NOT NULL,
+     attributes jsonb NOT NULL DEFAULT '{}'::jsonb,
+     CONSTRAINT products_attributes_object
+       CHECK (jsonb_typeof(attributes) = 'object')
+   );
+
+   -- For containment queries across variable attributes.
+   CREATE INDEX products_attributes_gin_idx
+     ON products USING gin (attributes);
+
+   SELECT id FROM products WHERE attributes @> '{"color":"blue"}';
+
+   -- For equality on one frequently queried text attribute.
+   CREATE INDEX products_color_idx
+     ON products ((attributes ->> 'color'));
+
+   SELECT id FROM products WHERE attributes ->> 'color' = 'blue';
+
+Add the index that fits the workload and use ``EXPLAIN`` to check the plan.
+Promote an attribute to a typed column when it becomes a stable part of the
+model and needs uniform validation. If a webhook signature or replay workflow
+requires the exact incoming bytes, retain those bytes separately. ``jsonb``
+normalizes details such as whitespace and object key order.
 
 Common Commands
 ---------------
@@ -1572,6 +1792,15 @@ Why do database architects distinguish between 3NF and BCNF?
   3NF may fail BCNF. BCNF guarantees complete redundancy elimination at the expense of
   occasionally requiring cross-table constraints to preserve all functional dependencies.
 
+Current Facts and Historical Snapshots
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Keep a customer's current phone number in ``customers`` and have ``orders``
+reference the customer. A join returns the current number for each order.
+An order's receipt address or price at purchase describes a separate historical
+fact. Capture those values on the order or its line items so later edits to the
+customer or product leave past transactions accurate.
+
 .. legacy-anchor:: when-to-denormalize
 
 Denormalization Use Cases
@@ -1582,6 +1811,8 @@ fast, atomic writes are essential, **denormalization** is deliberately applied i
 analytical (OLAP) databases, data warehouses, and reporting marts. Pre-joining
 tables into star or snowflake schemas eliminates costly multi-table ``JOIN``
 computations for read-heavy business intelligence dashboards.
+If a measured read bottleneck warrants a duplicate of a current fact, document
+its authoritative source, refresh mechanism, and acceptable staleness.
 
 .. _sql-architecture-core-concepts:
 
@@ -2066,6 +2297,14 @@ References
   <https://www.postgresql.org/docs/current/tutorial-sql.html>`__
 - `PostgreSQL tutorial: foreign keys
   <https://www.postgresql.org/docs/current/tutorial-fk.html>`__
+- `PostgreSQL 18 identity columns <https://www.postgresql.org/docs/18/ddl-identity-columns.html>`__,
+  `UUID functions <https://www.postgresql.org/docs/18/functions-uuid.html>`__,
+  and `constraints <https://www.postgresql.org/docs/18/ddl-constraints.html>`__
+- `PostgreSQL 18 identifiers <https://www.postgresql.org/docs/18/sql-syntax-lexical.html>`__,
+  `date/time types <https://www.postgresql.org/docs/18/datatype-datetime.html>`__,
+  and `date/time functions <https://www.postgresql.org/docs/18/functions-datetime.html>`__
+- `PostgreSQL 18 triggers <https://www.postgresql.org/docs/18/sql-createtrigger.html>`__
+  and `JSON types and indexing <https://www.postgresql.org/docs/18/datatype-json.html>`__
 - `PostgreSQL window functions
   <https://www.postgresql.org/docs/current/functions-window.html>`__
 - `PostgreSQL aggregate functions

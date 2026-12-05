@@ -57,8 +57,9 @@ Recommended learning path
    :doc:`Server-Driven UI (SDUI) <frontend/server_driven_ui>`, alongside a structured
    26-week curriculum in :doc:`Frontend Development <frontend/index>` and
    :doc:`Frontend Development Roadmap <frontend/roadmap>`.
-8. **Databases and Data Analysis**: Design normalized schemas, manage constraints,
-   indexes, CTEs, views, stored procedures, and practical query patterns in
+8. **Databases and Data Analysis**: Model normalized tables and enforce business
+   rules with the :ref:`sql-schema-design-workflow`. Explore indexes, CTEs,
+   views, stored procedures, and practical query patterns in
    :ref:`Real-World SQL Query Patterns <sql-real-world-query-patterns>`, run transactional queries, and enforce
    ACID guarantees with :doc:`SQL <sql/index>`, administer databases and spatial extensions in
    :doc:`PostgreSQL Operations <postgres/index>`. Learn data analysis
@@ -168,7 +169,7 @@ Browse by goal
    * :doc:`Build modern browser interfaces <frontend/index>`
      HTML, modern CSS, JavaScript, Web APIs, UX principles, React, Angular, :doc:`Flutter <frontend/flutter>`, :doc:`Server-Driven UI <frontend/server_driven_ui>`, and the :doc:`step-by-step roadmap <frontend/roadmap>`.
    * :doc:`Model relational data and manage databases <sql/index>`
-     Relational design, normalization, constraints, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
+     :ref:`sql-schema-design-workflow`, indexes, CTEs, views, stored procedures, :doc:`transactions and concurrency <sql/transactions_and_concurrency>`, :doc:`window functions <sql/window_functions>`, :ref:`practical SQL query patterns <sql-real-world-query-patterns>`, PostgreSQL operations, and PostGIS.
    * :doc:`Analyze data and build analytics pipelines <data_analytics/index>`
      Analysis fundamentals, :doc:`Statistics Fundamentals
      <data_analytics/statistics_fundamentals>`, Excel, Python and pandas,
