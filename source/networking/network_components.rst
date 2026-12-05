@@ -211,14 +211,9 @@ untrusted public network:
 11. DHCP Server: Automated Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The **Dynamic Host Configuration Protocol (DHCP)** daemon automates network host
-onboarding. Rather than requiring administrators to manually configure every device:
-
-* **DORA Lifecycle**: Hosts join the network by broadcasting a **Discover** packet,
-  receiving an **Offer** from the DHCP server, sending a **Request** for the lease,
-  and receiving an **Acknowledgment (ACK)**.
-* **Provisioned Parameters**: Automatically assigns a unique IP address, subnet mask,
-  default gateway router, and primary/secondary DNS resolvers.
+A DHCP server manages address leases and sends configuration to hosts joining
+the network. See :ref:`dhcpv4` for the initial lease exchange and an example
+of the settings a client receives.
 
 Verification and Diagnostic Commands
 ------------------------------------

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="title desc">
+  <title id="title">Local delivery and the default gateway</title>
+  <desc id="desc">A laptop at 192.168.1.10/24 can send a frame to a printer at 192.168.1.50 over the connected /24 route. For the remote destination 203.0.113.20, the laptop uses the default route and sends its first frame to the gateway at 192.168.1.1. The gateway forwards the IP packet toward the remote network.</desc>
+  <style>
+    svg {
+      --diagram-bg: #f8fafc; --diagram-surface: #fff; --diagram-title: #0f172a;
+      --diagram-text: #1e293b; --diagram-border: #cbd5e1;
+      --local: #0369a1; --local-bg: #e0f2fe; --remote: #6d28d9; --remote-bg: #ede9fe;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0b1120; --diagram-surface: #1e293b; --diagram-title: #f8fafc;
+        --diagram-text: #e2e8f0; --diagram-border: #475569;
+        --local: #7dd3fc; --local-bg: #142f46; --remote: #c4b5fd; --remote-bg: #2e214d;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 29px; font-weight: 750; fill: var(--diagram-title); }
+    .node-title { font-size: 22px; font-weight: 700; }
+    .address { font: 600 18px ui-monospace, Menlo, Consolas, monospace; }
+    .label { font-size: 19px; font-weight: 650; }
+    .route { fill: none; stroke-width: 3; stroke-linejoin: round; }
+    .local-ink { fill: var(--local); }
+    .remote-ink { fill: var(--remote); }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-packet { display: none; }
+    }
+  </style>
+  <defs>
+    <marker id="local-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--local)"/>
+    </marker>
+    <marker id="remote-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--remote)"/>
+    </marker>
+    <path id="to-printer" d="M220 192H256Q268 192 268 180V128Q268 116 280 116H528"/>
+    <path id="to-gateway" d="M220 192H256Q268 192 268 204V264Q268 276 280 276H332"/>
+    <path id="to-remote" d="M514 276H562"/>
+  </defs>
+  <rect x="1" y="1" width="758" height="368" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="45">Local delivery and the default gateway</text>
+
+  <use href="#to-printer" class="route" stroke="var(--local)" marker-end="url(#local-arrow)"/>
+  <use href="#to-gateway" class="route" stroke="var(--remote)" marker-end="url(#remote-arrow)"/>
+  <use href="#to-remote" class="route" stroke="var(--remote)" marker-end="url(#remote-arrow)"/>
+  <path d="M220 192H256" stroke="var(--diagram-border)" stroke-width="3"/>
+  <circle class="flow-packet local-ink" r="5" opacity="0" aria-hidden="true">
+    <animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.30;1" keyPoints="0;1;1">
+      <mpath href="#to-printer"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" keyTimes="0;.03;.27;.30;1" values="0;1;1;0;0"/>
+  </circle>
+  <circle class="flow-packet remote-ink" r="5" opacity="0" aria-hidden="true">
+    <animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.39;.65;1" keyPoints="0;0;1;1">
+      <mpath href="#to-gateway"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" keyTimes="0;.39;.42;.62;.65;1" values="0;0;1;1;0;0"/>
+  </circle>
+  <circle class="flow-packet remote-ink" r="5" opacity="0" aria-hidden="true">
+    <animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.68;.85;1" keyPoints="0;0;1;1">
+      <mpath href="#to-remote"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" keyTimes="0;.68;.71;.82;.85;1" values="0;0;1;1;0;0"/>
+  </circle>
+
+  <text class="label local-ink" x="398" y="98" text-anchor="middle">Connected route /24</text>
+  <text class="label remote-ink" x="296" y="220">Default route /0</text>
+  <text class="label remote-ink" x="538" y="220" text-anchor="middle">Forward packet</text>
+
+  <g transform="translate(28 150)">
+    <rect width="192" height="84" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text class="node-title" x="16" y="33">Laptop</text>
+    <text class="address" x="16" y="62">192.168.1.10/24</text>
+  </g>
+  <g transform="translate(528 74)">
+    <rect width="204" height="84" rx="10" fill="var(--local-bg)" stroke="var(--local)"/>
+    <text class="node-title" x="16" y="33">Local printer</text>
+    <text class="address" x="16" y="62">192.168.1.50</text>
+  </g>
+  <g transform="translate(332 234)">
+    <rect width="182" height="84" rx="10" fill="var(--remote-bg)" stroke="var(--remote)"/>
+    <text class="node-title" x="16" y="33">Gateway</text>
+    <text class="address" x="16" y="62">192.168.1.1</text>
+  </g>
+  <g transform="translate(562 234)">
+    <rect width="170" height="84" rx="10" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text class="node-title" x="16" y="33">Remote host</text>
+    <text class="address" x="16" y="62">203.0.113.20</text>
+  </g>
+
+  <text class="label local-ink" x="28" y="346">On-link frame → printer MAC</text>
+  <text class="label remote-ink" x="732" y="346" text-anchor="end">Off-link frame → gateway MAC</text>
+</svg>

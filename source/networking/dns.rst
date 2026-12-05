@@ -6,20 +6,19 @@ Domain Name System (DNS)
 Overview
 --------
 
-The **Domain Name System (DNS)** is the global naming system that translates
-human-friendly domain names (such as ``example.com`` or ``drhsolution.com``)
-into numerical machine-readable IP addresses (such as IPv4 ``192.0.2.1`` or IPv6
-``2001:db8::1``).
+The **Domain Name System (DNS)** is a distributed database of names and
+records. Address records let a client look up an IPv4 or IPv6 address for a
+hostname. Other records describe aliases, mail routing, delegation, and policy.
+Unless a command shows a live lookup, this page uses documentation addresses
+such as ``192.0.2.1`` and ``2001:db8::1`` in examples.
 
 Key Point: The Internet's Phonebook
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 DNS acts like the **internet's phonebook**. Just as people use phonebooks or
 contact lists to look up a person's name to find their phone number, computers
-use DNS to find the correct IP address associated with a website or service.
-Humans communicate using memorable names, while routers, switches, and network
-interfaces route traffic using numeric addresses. Without DNS, users would have
-to memorize and type raw IP addresses for every service on the internet.
+use DNS to look up addresses for a website or service. A name can have
+multiple addresses, and operators can update its records when a service moves.
 
 .. figure:: assets/dns-name-to-address.svg
    :alt: A browser knows a domain name and must resolve it to an IP address before reaching the server.
@@ -63,8 +62,9 @@ an IP address:
 
 4. **IP Address Returned and Website Loads**:
    The resolver caches the IP address according to the record's **Time to Live
-   (TTL)** and returns it to the client device. The browser uses the IP address
-   to initiate a TCP/TLS connection with the web server, and the webpage loads.
+   (TTL)** and returns it to the client. The browser uses a returned address
+   to contact the web server via TCP for HTTP/1.1 or HTTP/2, or via QUIC for
+   HTTP/3. See :ref:`tcp-vs-udp` for the delivery behavior of the transports.
 
 .. figure:: assets/dns-resolution-chain.svg
    :alt: A recursive resolver queries root, TLD, and authoritative nameservers in order after a cache miss.

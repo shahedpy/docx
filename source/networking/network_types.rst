@@ -118,6 +118,11 @@ example, a **Virtual Local Area Network (VLAN)** partitions one physical switch 
 isolated broadcast domains; it is a logical Layer 2 segmentation technique, not a
 distinct geographic network type.
 
+On a home router, the LAN-facing interfaces serve local devices and the
+WAN-facing interface leads toward the provider. A laptop can still reach
+a printer on the same LAN when the provider link is down. See
+:ref:`ipv4-default-gateway` for the difference between local and routed delivery.
+
 Related Topics
 --------------
 

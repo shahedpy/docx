@@ -1,7 +1,9 @@
 TCP/IP Protocol Suite and Data Transmission
 ===========================================
 
-After DNS resolution, communication happens over TCP/IP.
+The TCP/IP suite groups the protocols that carry data between applications
+across interconnected networks. Use the layers to distinguish a local link
+problem from an IP routing problem or a transport failure.
 
 .. figure:: assets/tcp-ip-packet-flow.svg
    :alt: A sender divides an application stream into numbered TCP segments inside IP packets.
@@ -19,6 +21,8 @@ Roles
 
 - **IP (Internet Protocol)** handles addressing and routing packets across networks.
 - **TCP (Transmission Control Protocol)** provides reliable, ordered byte delivery between endpoints.
+
+.. _tcp-ip-model-layers:
 
 TCP/IP model
 ------------
@@ -44,6 +48,8 @@ The TCP/IP model is commonly described in four layers:
      - Local link delivery over physical or wireless media
      - Ethernet, Wi-Fi
 
+See :ref:`osi-vs-tcp-ip` for the approximate mapping to the seven OSI layers.
+
 Encapsulation and decapsulation
 -------------------------------
 
@@ -58,11 +64,20 @@ When data is sent, each layer adds the information it needs:
 The receiver processes those wrappers in reverse order until the original
 application data reaches the receiving program.
 
+.. _mac-addresses:
+
 MAC and IP addresses
 --------------------
 
-An Ethernet frame and the IP packet inside it use different addresses for
-different parts of delivery:
+A **Media Access Control (MAC) address** identifies an interface or a group
+of interfaces at the data link layer. Ethernet usually writes its 48-bit MAC
+addresses as six hexadecimal octets, such as ``02:1A:2B:3C:4D:5E``. Each
+pair of hexadecimal digits is one 8-bit octet. An operating system can set or
+randomize a locally administered address, as illustrated by the leading
+``02`` in this example.
+
+An Ethernet frame and the IP packet it carries use addresses with different
+scopes.
 
 .. list-table:: MAC and IP address roles
    :header-rows: 1
@@ -73,16 +88,32 @@ different parts of delivery:
      - Role
    * - MAC address
      - Data link (Layer 2)
-     - Delivers a frame across the current local link. Ethernet commonly uses a 48-bit address (EUI-48), written as six hexadecimal octets such as ``00:1A:2B:3C:4D:5E``.
+     - Selects the recipients of a frame on the current link.
    * - IP address
      - Network (Layer 3)
-     - A logical address for an interface that lets routers forward packets between networks. IPv4 addresses are 32 bits; IPv6 addresses are 128 bits.
+     - Identifies an interface at the network layer and lets routers forward packets across networks.
 
-A MAC address is often called a hardware address, but an operating system or
-network can override or randomize it. It should not be treated as a permanent
-identity for a person or device. For switching behavior, see
-:doc:`network_switches`; for IP assignment and subnet prefixes, see
-:doc:`ip`.
+The frame's destination MAC address determines the intended recipients:
+
+* **Unicast** identifies one interface.
+* **Multicast** identifies a group of receiving interfaces.
+* **Broadcast** uses ``FF:FF:FF:FF:FF:FF`` to reach the local Ethernet broadcast
+  domain, such as a single VLAN.
+
+.. figure:: assets/ethernet-mac-delivery.svg
+   :alt: The example MAC address has six 8-bit hexadecimal octets. On one
+         Ethernet link, unicast selects one receiver, multicast selects a
+         group, and broadcast selects all receivers in the broadcast domain.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A destination MAC address can select one interface, a group, or the whole
+   broadcast domain.
+
+See :doc:`network_switches` for how switches learn MAC addresses and forward
+frames. On Linux, use ``ip link show`` to view the active MAC address for each
+Ethernet interface.
 
 When a packet crosses a router, the router forwards the IP packet inside a
 new link-layer frame for the next link. The frame's MAC addresses therefore
@@ -90,15 +121,58 @@ identify the local sender and next hop and can change at each routed hop; the
 source and destination IP addresses normally remain the same unless a feature
 such as NAT changes them. For an off-subnet destination, a host sends the local
 frame to its default gateway's MAC address while retaining the remote
-destination IP in the packet.
+destination IP in the packet. See :ref:`ipv4-default-gateway` for a worked
+routing example.
 
-TCP behavior
-------------
+.. legacy-anchor:: tcp-behavior
+.. legacy-anchor:: example-sequence
 
-- Splits data into segments.
-- Numbers segments for ordering.
-- Uses acknowledgments and retransmission for loss recovery.
-- Applies flow and congestion control.
+.. _tcp-vs-udp:
+
+TCP and UDP Delivery Behavior
+-----------------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 40 40
+
+   * - Property
+     - TCP
+     - UDP
+   * - Setup
+     - Connection-oriented with a handshake.
+     - Connectionless at the transport layer.
+   * - Data presented to the application
+     - Ordered byte stream. The application defines message boundaries.
+     - Separate datagrams. Each received datagram retains its boundary.
+   * - Packet loss and ordering
+     - TCP acknowledges received bytes, retransmits missing data, and buffers
+       later bytes until gaps are filled.
+     - UDP has no acknowledgments, retransmissions, or ordering guarantees.
+       The application or a higher-level protocol can implement recovery.
+   * - Flow and congestion control
+     - Built into TCP.
+     - Implemented above UDP when needed.
+   * - Typical uses
+     - HTTP/1.1, HTTP/2, SMTP, and SSH.
+     - Many DNS queries, real-time media, and QUIC.
+
+.. figure:: assets/tcp-udp-packet-loss.svg
+   :alt: When the transmission carrying B is lost, TCP holds C until the
+         retransmitted bytes arrive. UDP can deliver C as a separate datagram
+         while B remains missing.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A missing TCP byte range delays later bytes in the same stream. A later
+   UDP datagram can reach the application while the missing datagram remains lost.
+
+A file transfer needs every byte, so an ordered transport simplifies delivery.
+In a live voice call, an audio frame may be useless once its playback deadline
+passes. A protocol above UDP can decide which losses to recover. For example,
+HTTP/3 uses QUIC over UDP and receives reliable, ordered delivery within each
+QUIC stream.
 
 Ports and sockets
 -----------------
@@ -149,15 +223,6 @@ rate, see :doc:`latency_throughput_bandwidth`.
 Practical note
 --------------
 
-A single page load can involve many packets following different physical paths,
-then being reassembled correctly at the destination.
-
-Example sequence
-----------------
-
-.. code-block:: text
-
-   Packet 1: delivered
-   Packet 2: delivered
-   Packet 3: lost -> retransmit
-   Reassembled stream: complete
+A single page load can involve many packets following different physical paths.
+The transport protocol determines how their contents are delivered to the
+application.

@@ -130,25 +130,26 @@ services, easily remembered using the mnemonic **"H D D F S"**:
   exceed UDP datagram limits (such as large DNSSEC signatures) or during complete zone
   transfers (AXFR) between authoritative servers, DNS automatically falls back to TCP.
 
+.. _dhcpv4:
+
 3. DHCP (Dynamic Host Configuration Protocol)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **Default Ports**: Port ``67`` (DHCP Server) and Port ``68`` (DHCP Client).
-* **Transport Layer Binding**: **UDP**.
-* **Architecture**: Automatically configures network parameters for newly joined
-  devices, eliminating manual static IP assignment. It leases:
-  * An IPv4/IPv6 address.
-  * Subnet mask.
-  * Default gateway router IP.
-  * Authoritative DNS server addresses.
-* **The DORA Process**:
-  1. **Discover**: Client broadcasts a ``DHCPDISCOVER`` packet on UDP port 67.
-  2. **Offer**: DHCP server reserves an available IP and unicasts/broadcasts a ``DHCPOFFER``.
-  3. **Request**: Client broadcasts a ``DHCPREQUEST`` accepting the offered IP.
-  4. **Acknowledge**: Server confirms the lease duration with a ``DHCPACK``.
-* **UDP Transport Rationale**: A newly connected device has no assigned IP address and cannot
-  establish a TCP connection. UDP broadcast (destination ``255.255.255.255``) allows
-  communication before IP configuration is established.
+**DHCPv4** lets administrators manage IPv4 address pools and common settings
+centrally. A client can receive an address lease, subnet mask, default gateway,
+and recursive DNS resolver addresses without manual setup. The server listens
+on UDP port ``67`` and the client on UDP port ``68``.
+
+An initial lease typically follows the **Discover, Offer, Request, Acknowledge
+(DORA)** exchange.
+
+1. **Discover.** The client broadcasts ``DHCPDISCOVER`` to find available servers
+   before it has an IPv4 address.
+2. **Offer.** A server sends ``DHCPOFFER`` with a proposed address and settings.
+3. **Request.** The client broadcasts ``DHCPREQUEST`` to select one offer and
+   let other servers know which one it selected.
+4. **Acknowledge.** The selected server sends ``DHCPACK`` confirming the lease
+   and configuration.
 
 .. figure:: assets/dhcp-dora-exchange.svg
    :alt: A DHCP client broadcasts Discover, receives an Offer, broadcasts
@@ -158,9 +159,21 @@ services, easily remembered using the mnemonic **"H D D F S"**:
    :width: 100%
    :class: topic-infographic
 
-   The DORA exchange lets a client request and receive configuration before
-   it has a usable address. Discover and Request are broadcast on the local
-   network during initial address assignment.
+   The client requests configuration before it has a usable IPv4 address.
+   A DHCP relay can forward these messages to a server on another subnet.
+
+For example, a lease can assign ``192.168.1.105`` with the mask
+``255.255.255.0``, gateway ``192.168.1.1``, and recursive DNS resolvers
+``1.1.1.1`` and ``8.8.8.8``. The default gateway and DHCP server
+can run on separate devices. See :ref:`ipv4-subnet-mask` for how the mask
+defines the local prefix and :ref:`ipv4-default-gateway` for how the host
+reaches other networks.
+
+The client normally tries to renew an active lease by sending a
+``DHCPREQUEST`` to the server that granted it. Reservations can keep
+addresses stable for selected clients. IPv6 provisioning uses separate
+mechanisms such as Router Advertisements, SLAAC, and DHCPv6. IPv6 hosts
+learn their default routers from Router Advertisements.
 
 4. FTP (File Transfer Protocol)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

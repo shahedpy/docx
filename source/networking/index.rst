@@ -19,6 +19,11 @@ bandwidth), then learn DNS, HTTP, and the server request lifecycle. Load
 balancing, CDNs, secure remote shell access, network switches, diagnostic tools
 (ping and curl), and router administration build on that path.
 
+For a first pass through the fundamentals, start with :doc:`network_types` and
+the :ref:`osi-model`. Then follow an address from :ref:`mac-addresses` through
+:ref:`ipv4-fundamentals`, :ref:`ipv4-default-gateway`, and :ref:`dhcpv4`.
+See :doc:`dns` for name resolution and :ref:`tcp-vs-udp` for transport delivery.
+
 .. toctree::
    :maxdepth: 2
    :caption: Networking Topics

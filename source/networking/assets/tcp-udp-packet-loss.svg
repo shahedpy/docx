@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 303" role="img" aria-labelledby="title desc">
+  <title id="title">Application delivery after loss in TCP and UDP</title>
+  <desc id="desc">A has already arrived in both examples. When B is lost and C arrives, TCP buffers the later bytes. After TCP retransmits B successfully, the application can read B and C in order. UDP delivers datagram C independently and leaves B missing.</desc>
+  <style>
+    svg {
+      --diagram-bg: #f8fafc; --diagram-title: #0f172a; --diagram-text: #1e293b;
+      --diagram-text-muted: #475569; --diagram-border: #cbd5e1; --timeline: #526176;
+      --tcp-bg: #e0f2fe; --tcp-ink: #075985; --udp-bg: #ede9fe; --udp-ink: #6d28d9;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0b1120; --diagram-title: #f8fafc; --diagram-text: #e2e8f0;
+        --diagram-text-muted: #cbd5e1; --diagram-border: #475569; --timeline: #94a3b8;
+        --tcp-bg: #142f46; --tcp-ink: #7dd3fc; --udp-bg: #2e214d; --udp-ink: #c4b5fd;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 29px; font-weight: 750; fill: var(--diagram-title); }
+    .label { font-size: 19px; font-weight: 650; }
+    .heading { font-size: 20px; font-weight: 700; }
+    .state { font-size: 19px; }
+    .muted { fill: var(--diagram-text-muted); }
+    .tcp { fill: var(--tcp-ink); }
+    .udp { fill: var(--udp-ink); }
+    @media (prefers-reduced-motion: reduce) {
+      .time-cursor { display: none; }
+    }
+  </style>
+  <defs>
+    <marker id="time-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--timeline)"/>
+    </marker>
+    <path id="timeline" d="M239 81H732"/>
+  </defs>
+  <rect x="1" y="1" width="758" height="301" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="45">TCP and UDP after a packet is lost</text>
+
+  <text class="label muted" x="28" y="88">Time</text>
+  <use href="#timeline" fill="none" stroke="var(--timeline)" stroke-width="2" marker-end="url(#time-arrow)"/>
+  <path d="M282 77V89 M455 77V89 M640 77V89" stroke="var(--timeline)" stroke-width="2"/>
+  <circle class="time-cursor" r="5" fill="var(--timeline)" opacity="0" aria-hidden="true">
+    <animateMotion dur="5.6s" repeatCount="indefinite" calcMode="linear" keyTimes="0;.88;1" keyPoints="0;1;1">
+      <mpath href="#timeline"/>
+    </animateMotion>
+    <animate attributeName="opacity" dur="5.6s" repeatCount="indefinite" keyTimes="0;.05;.82;.88;1" values="0;1;1;0;0"/>
+  </circle>
+
+  <text class="heading" x="282" y="119" text-anchor="middle">B is lost</text>
+  <text class="heading" x="455" y="119" text-anchor="middle">C arrives</text>
+  <text class="heading" x="640" y="119" text-anchor="middle">TCP retry arrives</text>
+
+  <g transform="translate(28 137)">
+    <rect width="704" height="62" rx="9" fill="var(--tcp-bg)"/>
+    <text class="heading tcp" x="16" y="38">TCP stream</text>
+    <g class="state" text-anchor="middle">
+      <text x="254" y="38">A was readable</text>
+      <text x="427" y="38">C waits for B</text>
+      <text x="612" y="38">Read B, then C</text>
+    </g>
+  </g>
+  <g transform="translate(28 211)">
+    <rect width="704" height="62" rx="9" fill="var(--udp-bg)"/>
+    <text class="heading udp" x="16" y="38">UDP datagrams</text>
+    <g class="state" text-anchor="middle">
+      <text x="254" y="38">A was delivered</text>
+      <text x="427" y="38">Deliver C</text>
+      <text x="612" y="38">B stays missing</text>
+    </g>
+  </g>
+</svg>

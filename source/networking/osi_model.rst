@@ -64,8 +64,8 @@ The Seven OSI Layers: Functions, Protocols, and Ports
        IGMP, IPsec, routing protocols (OSPF, BGP, RIP).
    * - **2**
      - **Data Link**
-     - Transfers frames between directly connected adjacent network nodes on the
-       same link; enforces hardware MAC addressing and detects physical errors.
+     - Transfers frames across a local link. Ethernet frames use
+       :ref:`mac-addresses` and include a checksum for detecting corruption.
      - **Ethernet** (IEEE 802.3), **Wi-Fi** (IEEE 802.11), **ARP** (Resolves IP
        to MAC), PPP, HDLC, VLAN tagging (802.1Q).
    * - **1**
@@ -92,9 +92,10 @@ producing a distinct **Protocol Data Unit (PDU)**:
 OSI Model vs. TCP/IP Model Mapping
 ----------------------------------
 
-While the theoretical OSI model specifies seven strictly segregated tiers, the
-practical **TCP/IP model** (also known as the Internet Protocol Suite) consolidates
-these functions into **four operational layers**:
+The OSI reference model describes seven functions in layers. The
+:ref:`tcp-ip-model-layers` groups similar responsibilities into four layers.
+The mapping is approximate. Encoding, security, and sessions can be handled
+by libraries or protocols at different points in a real stack.
 
 .. figure:: assets/osi-vs-tcp-ip-models.svg
    :alt: Architectural comparison and functional mapping between the 7 layers of the OSI model and the 4 practical layers of the TCP/IP protocol suite, showing protocols, ports, and data units.
@@ -102,7 +103,8 @@ these functions into **four operational layers**:
    :width: 100%
    :class: topic-infographic
 
-   The practical TCP/IP suite consolidates OSI Layers 7, 6, and 5 into a single Application Layer, and combines Layers 2 and 1 into Network Access.
+   The broad mapping groups OSI layers 5–7 under Application and layers 1–2
+   under Network Access.
 
 .. list-table:: Architectural Layer Mapping
    :header-rows: 1
@@ -111,29 +113,20 @@ these functions into **four operational layers**:
    * - OSI 7-Layer Model
      - TCP/IP 4-Layer Model
      - Real-World Functionality & Protocols
-   * - **Application (Layer 7)**
-     - \
-     - In modern software, protocols like HTTP/2, HTTPS, and SSH handle their
-   * - **Presentation (Layer 6)**
+   * - **Application, Presentation, and Session (Layers 7–5)**
      - **Application Layer**
-     - own data serialization (JSON/UTF-8), TLS encryption, and session cookies
-   * - **Session (Layer 5)**
-     - \
-     - directly at the application level.
+     - HTTP and DNS define application exchanges. Libraries and application
+       protocols can handle encoding, encryption, and session management.
    * - **Transport (Layer 4)**
      - **Transport Layer**
-     - Maps 1-to-1: Manages end-to-end socket communication, TCP handshakes,
-       and UDP datagrams.
+     - TCP and UDP carry data between processes using ports.
    * - **Network (Layer 3)**
      - **Internet Layer**
-     - Maps 1-to-1: Governs logical IP addressing (IPv4/IPv6), packet routing,
-       and ICMP diagnostics.
-   * - **Data Link (Layer 2)**
-     - \
-     - Governs local link transmission, MAC addressing, hardware switches,
-   * - **Physical (Layer 1)**
+     - IPv4 and IPv6 handle addressing and routing. ICMP reports errors
+       and supports diagnostics.
+   * - **Data Link and Physical (Layers 2–1)**
      - **Network Access Layer**
-     - Ethernet cables (Cat6a), optical fiber (ONT), and Wi-Fi transceivers.
+     - Ethernet and Wi-Fi carry frames over media such as copper, fibre, or radio.
 
 Troubleshoot from the Lowest Useful Boundary
 --------------------------------------------
