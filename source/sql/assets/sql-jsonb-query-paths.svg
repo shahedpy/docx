@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 382" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">JSONB query operators and their indexes</title>
+  <desc id="desc">In the products table, id and name are typed columns. Variable fields live in attributes, a JSONB column. A GIN index supports containment on the document. A B-tree expression index supports equality on the extracted color text.</desc>
+  <style>
+    :root { color-scheme: light dark; }
+    svg {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #cbd5e1; --blue: #1d4ed8; --blue-surface: #eff6ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0b1120; --surface: #162136; --ink: #f1f5f9; --muted: #b8c6d9;
+        --border: #50637e; --blue: #93c5fd; --blue-surface: #182b49;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--ink); }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .muted { fill: var(--muted); }
+    .accent { fill: var(--blue); }
+  </style>
+  <defs>
+    <marker id="query-tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="380" rx="20" fill="var(--bg)" stroke="var(--border)"/>
+  <text x="40" y="54" font-size="34" font-weight="750">JSONB query operators and their indexes</text>
+  <text x="40" y="84" font-size="19" class="muted">The same document supports different ways to look up a value.</text>
+
+  <g>
+    <rect x="40" y="116" width="332" height="232" rx="14" fill="var(--surface)" stroke="var(--border)"/>
+    <text x="60" y="152" font-size="24" font-weight="750" class="code">products</text>
+    <path d="M40 168H372" stroke="var(--border)"/>
+    <text x="60" y="198" font-size="20" class="code">id</text>
+    <text x="350" y="198" font-size="18" class="code muted" text-anchor="end">bigint</text>
+    <text x="60" y="228" font-size="20" class="code">name</text>
+    <text x="350" y="228" font-size="18" class="code muted" text-anchor="end">text</text>
+
+    <g>
+      <rect x="52" y="246" width="308" height="84" rx="10" fill="var(--blue-surface)" stroke="var(--blue)"/>
+      <text x="70" y="275" font-size="20" font-weight="700" class="code">attributes</text>
+      <text x="342" y="275" font-size="18" class="code accent" text-anchor="end">jsonb</text>
+      <text x="70" y="306" font-size="17" class="code">{ "color": "blue" }</text>
+    </g>
+  </g>
+
+  <g fill="none" stroke="var(--blue)" stroke-width="2.5">
+    <path d="M360 288H440"/>
+    <path d="M440 288V178Q440 170 448 170H518" marker-end="url(#query-tip)"/>
+    <path d="M440 278H518" marker-end="url(#query-tip)"/>
+  </g>
+
+  <g>
+    <rect x="518" y="122" width="402" height="96" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+    <text x="540" y="154" font-size="22" font-weight="750">Document containment</text>
+    <text x="540" y="178" font-size="19" class="code accent">attributes @&gt; …</text>
+    <text x="540" y="204" font-size="17" class="muted">GIN index on attributes</text>
+  </g>
+  <g>
+    <rect x="518" y="230" width="402" height="96" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+    <text x="540" y="262" font-size="22" font-weight="750">Single value equality</text>
+    <text x="540" y="286" font-size="19" class="code accent">attributes -&gt;&gt; 'color' = 'blue'</text>
+    <text x="540" y="312" font-size="17" class="muted">B-tree index on the extraction expression</text>
+  </g>
+</svg>
