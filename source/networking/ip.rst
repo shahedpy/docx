@@ -3,6 +3,10 @@ Internet Protocol (IP)
 
 The Internet Protocol is the core network-layer protocol in the TCP/IP model.
 It is connectionless and best-effort, meaning delivery is attempted without a strict guarantee.
+An **IP address** is a logical identifier assigned to a network interface.
+An interface can have several IP addresses. Routers use the destination address
+to select a route, and private networks can reuse the same address ranges.
+For link-layer addressing, see :ref:`mac-addresses`.
 
 .. figure:: assets/ip-addressing-routing-map.svg
    :alt: A private IPv4 host sends packets through a LAN router performing NAT to a public address.
@@ -17,40 +21,44 @@ It is connectionless and best-effort, meaning delivery is attempted without a st
 Main tasks
 ----------
 
-- **Addressing**: assigning unique addresses to interfaces.
+- **Addressing** associates IP addresses with interfaces.
 - **Routing support**: enabling packet forwarding across interconnected networks.
 - **Fragmentation (IPv4)**: splitting packets to fit path MTU constraints.
 
 IP versions: IPv4 and IPv6
 --------------------------
 
-Every device connecting to an IP network requires a unique IP address to
-communicate. Two versions exist in production today:
+.. list-table::
+   :header-rows: 1
 
-* **IPv4 (Internet Protocol version 4)**:
-  A **32-bit numeric address** expressed in **dotted-decimal notation** as four decimal
-  numbers (octets) separated by dots (e.g., ``123.89.46.72``). Each octet represents
-  exactly 8 bits (1 byte), yielding a total address length of 4 bytes (32 bits).
-  With 32 bits, IPv4 supports a theoretical maximum of :math:`2^{32} \approx 4.29\text{ billion}`
-  unique addresses.
+   * - Feature
+     - IPv4
+     - IPv6
+   * - Address length
+     - 32 bits
+     - 128 bits
+   * - Written format
+     - Four decimal octets separated by dots
+     - Eight hexadecimal groups separated by colons before compression
+   * - Example
+     - ``192.0.2.10``
+     - ``2001:db8::10``
+   * - Theoretical address space
+     - :math:`2^{32} \approx 4.29\text{ billion}`
+     - :math:`2^{128} \approx 3.4 \times 10^{38}`
 
-  .. code-block:: text
-
-     IPv4 Address:       123    .    89    .    46    .    72
-     Binary Breakdown: 01111011 . 01011001 . 00101110 . 01001000
-     Byte Structure:    1 Byte     1 Byte     1 Byte     1 Byte  = 4 Bytes (32 Bits)
-
-* **IPv6 (Internet Protocol version 6)**:
-  A **128-bit hexadecimal address** written as eight groups of four hexadecimal digits
-  separated by colons (e.g., ``2001:0db8:85a3:0000:0000:8a2e:0370:7334``). Developed to
-  replace IPv4 following global address exhaustion, IPv6 supports :math:`2^{128} \approx 3.4 \times 10^{38}`
-  unique addresses—an effectively inexhaustible pool.
+IPv4 octets range from 0 to 255. The :ref:`ipv4-fundamentals` section shows
+their binary representation. In IPv6, leading zeros within a group can be
+omitted and ``::`` can compress one run of all-zero groups. The full form of
+``2001:db8::10`` is ``2001:0db8:0000:0000:0000:0000:0000:0010``.
+Both address spaces include blocks reserved for special uses.
 
 Public and Private Addressing
 -----------------------------
 
-IPv4 address space is categorized into globally routable **Public** addresses
-and reserved **Private** addresses governed by RFC 1918:
+**Public IPv4 addresses** can be routed on the internet. **Private IPv4
+addresses** from RFC 1918 can be reused within private networks. Special-use
+addresses, such as loopback and link-local, have their own rules.
 
 .. figure:: assets/rfc1918-private-vs-public-addressing.svg
    :alt: Architectural comparison of RFC 1918 non-routable private IP address ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), NAT gateway translation, public Internet routing, and loopback/APIPA reservations.
@@ -58,21 +66,22 @@ and reserved **Private** addresses governed by RFC 1918:
    :width: 100%
    :class: topic-infographic
 
-   RFC 1918 private IP ranges isolate internal networks from public routing, requiring Network Address Translation (NAT) to access Internet destinations.
+   A gateway commonly uses NAT when private IPv4 hosts access the public internet.
 
 * **Public IP Addresses**: Globally unique numeric identifiers registered with
   and allocated by the Internet Assigned Numbers Authority (IANA) and regional
-  internet registries (RIRs such as ARIN, RIPE, APNIC). Public addresses are
-  directly routable across internet backbones. Examples include:
+  internet registries (RIRs such as ARIN, RIPE, APNIC). An ISP or cloud provider
+  can assign a public address to a customer. A public address can be reachable
+  when a route exists and firewalls permit the traffic. Examples include:
 
   * ``8.8.8.8`` and ``8.8.4.4`` (Google Public DNS)
   * ``1.1.1.1`` and ``1.0.0.1`` (Cloudflare DNS)
   * ``208.67.222.222`` (OpenDNS)
 
-* **Private IP Addresses (RFC 1918)**: Reserved address blocks allocated for
-  internal local area networks (LANs). Internet core routers drop packets with
-  private source or destination addresses. They cannot be routed across the
-  public internet without Network Address Translation (NAT):
+* **Private IP Addresses (RFC 1918)**: Reusable for internal networks and
+  routable between private subnets, including over private links and VPNs.
+  Administrators can configure them manually or assign them through
+  :ref:`dhcpv4`. These ranges have no global internet routes:
 
   .. list-table::
      :widths: 20 30 25 25
@@ -84,15 +93,15 @@ and reserved **Private** addresses governed by RFC 1918:
        - Typical Use
      * - ``10.0.0.0/8``
        - ``10.0.0.0 – 10.255.255.255``
-       - 1 Class A net (16,777,216 hosts)
+       - 16,777,216 total addresses
        - Large enterprises, clouds, data centers
      * - ``172.16.0.0/12``
        - ``172.16.0.0 – 172.31.255.255``
-       - 16 Class B nets (1,048,576 hosts)
+       - 1,048,576 total addresses
        - Mid-sized corporate LANs, Docker subnets
      * - ``192.168.0.0/16``
        - ``192.168.0.0 – 192.168.255.255``
-       - 256 Class C nets (65,536 hosts)
+       - 65,536 total addresses
        - Home Wi-Fi routers, small branch offices
 
   * **Memory Anchor**: Remember the private ranges as:
@@ -658,195 +667,145 @@ Key Takeaways
 IPv4 Fundamentals: Addressing, Subnetting, and Default Gateways
 ---------------------------------------------------------------
 
-.. figure:: assets/ipv4-fundamentals-and-subnetting.svg
-   :alt: Visual guide to IPv4 structure, 32-bit dotted-decimal octets, network portion vs host portion, subnet mask binary boundary, default gateway routing, and local versus remote subnet packet forwarding logic.
-   :align: center
-   :width: 100%
-   :class: topic-infographic
-
-   IPv4 partitions 32 bits into a network prefix and host identifier, using the subnet mask to determine whether to deliver locally or route via the default gateway.
-
-Understanding IPv4 addressing and packet delivery is a core requirement for IT
-support specialists, systems administrators, and network engineers. Five
-fundamental concepts govern how devices are addressed and how packets travel
-across local networks and the internet:
+The four octets describe how an IPv4 address is written. The subnet prefix
+describes how that address is divided for routing.
 
 1. IPv4 Structure (32 Bits / 4 Octets)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-An IPv4 address is a 32-bit numeric identifier assigned to a network interface.
-For human readability, it is expressed in **dotted-decimal notation**: four 8-bit
-segments (octets or bytes) separated by decimal points:
-
-.. code-block:: text
-
-   Dotted Decimal:    192    .    168    .     1     .    10
-   Binary Octets:   11000000 . 10101000 . 00000001 . 00001010
-   Bit Length:       8 bits     8 bits     8 bits     8 bits   (Total = 32 bits)
-
-Because each octet contains 8 bits, its value ranges from ``0`` (``00000000``)
-to ``255`` (``11111111``). The total theoretical address space comprises
-:math:`2^{32} \approx 4,294,967,296` unique addresses (spanning ``0.0.0.0``
-through ``255.255.255.255``).
+Each decimal number in an address represents one 8-bit octet. In
+``192.168.1.10``, the last octet is ``00001010`` in binary because
+:math:`10 = 8 + 2`. The dots separate octets in the written address.
+A subnet prefix can end in the middle of an octet.
 
 .. legacy-anchor:: network-portion-which-network
 
 2. Network Portion
 ~~~~~~~~~~~~~~~~~~
 
-The **Network Portion** consists of the leading contiguous bits that identify
-the specific logical network or broadcast domain where the device is located.
-
-* **Purpose**: Analogous to a street name in a physical postal mailing address.
-* **Shared Prefix**: All devices connected to the same physical or virtual LAN
-  must share the exact same network portion.
-* **Routing**: Routers inspect only the network portion of an IP address to make
-  forwarding decisions across the internet.
+The leading bits form the **network prefix**. Interfaces in the same IP
+subnet share that prefix. An Ethernet link can carry more than one IP subnet.
+Routers compare the destination IP address with prefixes in the routing table.
 
 .. legacy-anchor:: host-portion-which-device
 
 3. Host Portion
 ~~~~~~~~~~~~~~~
 
-The **Host Portion** consists of the remaining bits that identify a specific
-device or interface on that subnet.
+The remaining bits identify an interface within the subnet. In an ordinary
+broadcast subnet, all-zero host bits identify the network address and all-one
+host bits identify the subnet broadcast address. A subnet with :math:`h` host
+bits therefore has :math:`2^h - 2` usable host addresses under those rules.
+See :ref:`cidr-notation` for the special-purpose ``/31`` and ``/32`` prefixes.
 
-* **Purpose**: Analogous to the specific house or apartment number on that street.
-* **Uniqueness**: Must be strictly unique among all peers on that local network
-  to prevent IP conflicts.
-* **Reserved Addresses**:
-
-  * **Network ID (All Host Bits = 0)**: Represents the entire subnet (e.g.,
-    ``192.168.1.0/24``). Cannot be assigned to any individual host.
-  * **Broadcast Address (All Host Bits = 1)**: Transmits packets to all devices
-    on that subnet simultaneously (e.g., ``192.168.1.255/24``). Cannot be
-    assigned to an individual host.
-  * **Usable Host Capacity**: For a subnet with :math:`h` host bits, the usable
-    capacity is :math:`2^h - 2` (subtracting the Network ID and Broadcast).
+.. _ipv4-subnet-mask:
 
 4. Subnet Mask and CIDR Notation
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The **Subnet Mask** defines the precise boundary separating the network portion
-from the host portion within the 32-bit address.
+An IPv4 **subnet mask** is a 32-bit value. Leading ones mark the network bits
+and trailing zeros mark the host bits. The CIDR prefix length counts the
+leading ones. A bitwise AND between the address and mask gives the network
+address.
 
-* **Binary Representation**: A contiguous sequence of binary 1s (denoting
-  network bits) followed by a contiguous sequence of binary 0s (denoting
-  host bits).
-* **CIDR Suffix**: The number after the slash (e.g., ``/24``) indicates the count
-  of leading 1s in the mask:
+.. figure:: assets/ipv4-fundamentals-and-subnetting.svg
+   :alt: Four octets show 192.168.1.10 and the 255.255.255.0 subnet mask in decimal
+         and binary. The first 24 bits form the network prefix and the final 8
+         bits form the host portion.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-.. code-block:: text
+   The first three mask octets are all ones, so ``/24`` preserves the first
+   three address octets when calculating the network address.
 
-   IP Address:     192.168.1.10
-   Subnet Mask:    255.255.255.0  (CIDR: /24)
-   Mask Binary:    11111111.11111111.11111111 . 00000000
-                   <---- Network: 24 bits ----> <Host: 8b>
+.. legacy-anchor:: default-gateway-exit-to-other-networks
 
-For ``/24``, the host portion has 8 bits, yielding :math:`2^8 - 2 = 254` usable
-host addresses (``192.168.1.1`` through ``192.168.1.254``).
+.. _ipv4-default-gateway:
 
-5. Default Gateway ("Exit to Other Networks")
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Default Gateway
+~~~~~~~~~~~~~~~
 
-The **Default Gateway** is the local router or Layer 3 switch interface on the
-subnet that forwards traffic destined for outside networks.
+A **default gateway** is the next-hop router used by a default route.
+In IPv4, the default route is ``0.0.0.0/0``. The host uses this route when
+no more specific route matches the destination. A VPN or a second router
+can provide a more specific route to an off-link destination. On a typical
+Ethernet LAN, the gateway's interface has a reachable local IP address.
 
-* **Role**: Hosts on a local LAN can only deliver frames directly to neighbors
-  sharing their subnet. To communicate with any remote host (e.g., on another
-  corporate subnet or on the public Internet), the host transmits the packet to
-  its default gateway.
-* **Typical Assignment**: On a ``192.168.1.0/24`` LAN, the router typically uses
-  the first usable address (``192.168.1.1``) or last usable address
-  (``192.168.1.254``) as the default gateway.
+.. legacy-anchor:: quick-memory-matrix
 
-Quick Memory Matrix
-~~~~~~~~~~~~~~~~~~~
+IPv4 Configuration Example
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
-   :widths: 22 78
    :header-rows: 1
 
-   * - Concept
-     - Mental Model / Memory Anchor
-   * - **IPv4**
-     - **32 Bits / 4 Octets** (Dotted decimal, 0–255 per octet).
-   * - **Network Portion**
-     - *"Which Network?"* (Identifies the subnet/broadcast domain).
-   * - **Host Portion**
-     - *"Which Device?"* (Identifies the specific interface on that subnet).
-   * - **Subnet Mask**
-     - **The Boundary Line** (Separates network 1s from host 0s).
-   * - **Default Gateway**
-     - **Exit Door** (The local router interface leading to outside networks).
+   * - Setting
+     - Example
+   * - Host address and prefix
+     - ``192.168.1.10/24``
+   * - Subnet mask
+     - ``255.255.255.0``
+   * - Network address
+     - ``192.168.1.0``
+   * - Subnet broadcast address
+     - ``192.168.1.255``
+   * - Usable host addresses
+     - ``192.168.1.1`` through ``192.168.1.254`` (254 addresses)
+   * - Configured default gateway
+     - ``192.168.1.1``
 
 .. legacy-anchor:: interview-question-how-does-a-host-decide-to-use-the-default-gateway
 
 Local Delivery and Default Gateway Selection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The host does not blindly send every packet to the router. Instead, it evaluates
-a mathematical decision algorithm:
+For the example above, assume the host has a connected ``192.168.1.0/24``
+route and a default route via ``192.168.1.1``.
 
-**Step 1: Bitwise AND Evaluation**
-  The originating host takes the **Destination IP Address** and applies a
-  bitwise logical ``AND`` operation with its own configured **Subnet Mask**:
+.. figure:: assets/default-gateway-route-selection.svg
+   :alt: A laptop at 192.168.1.10/24 sends a frame directly to the printer at
+         192.168.1.50 when the connected route matches. For remote IP
+         203.0.113.20, the first frame goes to gateway 192.168.1.1, which
+         forwards the packet toward the remote network.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
 
-  .. code-block:: text
+   The destination IP identifies the endpoint. The first Ethernet frame
+   uses the MAC address of whichever device receives it on the local link.
 
-     Destination Subnet = (Destination IP) AND (Local Subnet Mask)
-
-**Step 2: Comparison with Local Network ID**
-  The host compares the resulting subnet with its own configured Network ID:
-
-  **Case A: Match (Same Subnet / Local Delivery)**
-    If the resulting subnet matches the host's own local network (e.g., both
-    evaluate to ``192.168.1.0``):
-
-    * The target is on the **local LAN**.
-    * The host inspects its local **ARP Cache** for the target's MAC address.
-    * If unmapped, it broadcasts an **ARP Request** (``Who has 192.168.1.50? Tell 192.168.1.10``).
-    * It encapsulates the packet in an Ethernet frame with the **Target's MAC**
-      as the destination MAC and sends it directly via the local Layer 2 switch.
-
-  **Case B: Mismatch (Remote Subnet / Routed Delivery)**
-    If the resulting subnet differs (e.g., destination ``10.0.0.5`` or ``8.8.8.8``
-    evaluates to a foreign subnet):
-
-    * The target is **off-subnet**. Direct Layer 2 delivery is impossible.
-    * The host encapsulates the packet using a split addressing approach:
-      Layer 3 destination IP remains the remote target IP (``10.0.0.5``), while
-      Layer 2 destination MAC is set to the default gateway's MAC address
-      (resolved via ARP for ``192.168.1.1``).
-    * The frame travels to the default gateway router, which strips the Layer 2
-      frame, inspects the Layer 3 destination IP, consults its routing table,
-      and forwards the packet across the next hop.
+* **On-link destination.** For ``192.168.1.50``, the connected ``/24`` is
+  the longest match. The host uses ARP to find the printer's MAC address
+  if it is absent from the neighbor cache, then sends the frame to the printer.
+* **Default route.** For ``203.0.113.20``, only ``/0`` matches in this
+  example. The host resolves the gateway's MAC address using ARP and sends
+  the frame to the gateway with ``203.0.113.20`` as the destination IP.
+  The gateway makes its own route lookup and wraps the packet in a new
+  frame for the next link. See :ref:`mac-addresses` for the distinction.
 
 DHCP and default routes
 -----------------------
 
-The Dynamic Host Configuration Protocol (DHCP) can provide a host with an IP
-address, subnet prefix, lease duration, default gateway, and DNS resolver
-addresses. A lease is time-limited and renewed by the client. DHCP simplifies
-address management, while reservations can keep selected devices at stable
-addresses without manually configuring every client.
+:ref:`dhcpv4` can supply the address, subnet mask, default gateway, and DNS
+resolvers. Those settings can also be configured manually.
 
-On a typical IPv4 LAN, the DHCP exchange is often summarized as Discover,
-Offer, Request, and Acknowledgment (DORA). The exact exchange may vary when a
-relay or an existing lease is involved. A DHCP server and the default gateway
-may be separate devices.
+On Linux, inspect your interface configuration and ask the kernel which route
+it would use for a destination. These example lookups use the routing table
+without sending packets. Substitute addresses for your own network when
+comparing an on-link destination with a remote destination.
 
-Inspect address and route configuration on Linux with:
+.. code-block:: bash
 
-.. code-block:: console
+   ip -4 address show
+   ip -4 route show
+   ip -4 route get 192.168.1.50
+   ip -4 route get 203.0.113.20
 
-   ip address
-   ip route
-
-The default route is commonly displayed as ``default via <gateway> dev
-<interface>``. A host may have multiple routes or policy rules, so the route
-for a particular destination is more informative than assuming all traffic
-uses one interface.
+In the example, the printer's route names the output interface directly.
+The remote route shows ``via 192.168.1.1`` as well as the output interface.
+On a machine with multiple interfaces or routing policies, inspect the
+lookup for the destination you are troubleshooting.
 
 NAT
 ---

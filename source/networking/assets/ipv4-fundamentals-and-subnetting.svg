@@ -1,457 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="1200" height="920" class="ipv4-subnetting" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
-  <title id="title">IPv4 Fundamentals: Addressing, Subnet Masks, and Default Gateways</title>
-  <desc id="desc">Visual guide to IPv4 structure, 32-bit dotted-decimal octets, network portion vs host portion, subnet mask binary boundary, default gateway routing, and local versus remote subnet packet forwarding logic.</desc>
-  <defs>
-    <style>
-      :root {
-        --diagram-bg: #F8FAFC;
-        --diagram-surface: #FFFFFF;
-        --diagram-surface-card: #F1F5F9;
-        --diagram-surface-chip: #E2E8F0;
-        --diagram-title: #0F172A;
-        --diagram-text: #1E293B;
-        --diagram-text-muted: #64748B;
-        --diagram-border: #CBD5E1;
-        --diagram-border-subtle: #E2E8F0;
-
-        --diagram-accent: #0284C7;
-        --c-net: #0369A1;
-        --c-net-bg: rgba(2, 132, 199, 0.1);
-        --c-net-border: rgba(2, 132, 199, 0.35);
-
-        --c-host: #BE123C;
-        --c-host-bg: rgba(225, 29, 72, 0.1);
-        --c-host-border: rgba(225, 29, 72, 0.35);
-
-        --c-mask: #047857;
-        --c-mask-bg: rgba(5, 150, 105, 0.1);
-        --c-mask-border: rgba(5, 150, 105, 0.35);
-
-        --c-gw: #B45309;
-        --c-gw-bg: rgba(217, 119, 6, 0.1);
-        --c-gw-border: rgba(217, 119, 6, 0.35);
-
-        --c-logic: #6D28D9;
-        --c-logic-bg: rgba(124, 58, 237, 0.1);
-        --c-logic-border: rgba(124, 58, 237, 0.35);
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 328" role="img" aria-labelledby="title desc">
+  <title id="title">A /24 IPv4 address and its subnet mask</title>
+  <desc id="desc">The four octets of 192.168.1.10 are shown in decimal and binary above the four octets of the mask 255.255.255.0. The mask preserves the first 24 bits and clears the final 8 bits to produce the network address 192.168.1.0.</desc>
+  <style>
+    svg {
+      --diagram-bg: #f8fafc; --diagram-title: #0f172a; --diagram-text: #1e293b;
+      --diagram-border: #cbd5e1; --prefix-bg: #e0f2fe; --host-bg: #fef3c7;
+      --prefix-ink: #075985; --host-ink: #854d0e;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0b1120; --diagram-title: #f8fafc; --diagram-text: #e2e8f0;
+        --diagram-border: #475569; --prefix-bg: #142f46; --host-bg: #352817;
+        --prefix-ink: #7dd3fc; --host-ink: #fde68a;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --diagram-bg: #0B1120;
-          --diagram-surface: #1E293B;
-          --diagram-surface-card: #152238;
-          --diagram-surface-chip: #1F2E47;
-          --diagram-title: #F8FAFC;
-          --diagram-text: #E2E8F0;
-          --diagram-text-muted: #94A3B8;
-          --diagram-border: #334155;
-          --diagram-border-subtle: #24344D;
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 29px; font-weight: 750; fill: var(--diagram-title); }
+    .label { font-size: 19px; font-weight: 650; }
+    .value { font: 600 23px ui-monospace, Menlo, Consolas, monospace; }
+    .prefix { fill: var(--prefix-ink); }
+    .host { fill: var(--host-ink); }
+  </style>
+  <rect x="1" y="1" width="758" height="326" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="45">A /24 IPv4 address and its subnet mask</text>
 
-          --diagram-accent: #38BDF8;
-          --c-net: #38BDF8;
-          --c-net-bg: rgba(14, 165, 233, 0.18);
-          --c-net-border: rgba(14, 165, 233, 0.4);
+  <rect x="168" y="94" width="420" height="174" rx="9" fill="var(--prefix-bg)"/>
+  <rect x="596" y="94" width="136" height="174" rx="9" fill="var(--host-bg)"/>
+  <path d="M308 94V268 M448 94V268 M168 178H588 M596 178H732" fill="none" stroke="var(--diagram-border)"/>
+  <text class="label prefix" x="378" y="81" text-anchor="middle">24 network bits</text>
+  <text class="label host" x="664" y="81" text-anchor="middle">8 host bits</text>
 
-          --c-host: #FB7185;
-          --c-host-bg: rgba(244, 63, 94, 0.18);
-          --c-host-border: rgba(244, 63, 94, 0.4);
-
-          --c-mask: #34D399;
-          --c-mask-bg: rgba(16, 185, 129, 0.18);
-          --c-mask-border: rgba(16, 185, 129, 0.4);
-
-          --c-gw: #FBBF24;
-          --c-gw-bg: rgba(245, 158, 11, 0.18);
-          --c-gw-border: rgba(245, 158, 11, 0.4);
-
-          --c-logic: #C084FC;
-          --c-logic-bg: rgba(168, 85, 247, 0.18);
-          --c-logic-border: rgba(168, 85, 247, 0.4);
-        }
-      }
-      :root[data-theme="dark"] svg.ipv4-subnetting,
-      [data-theme="dark"] svg.ipv4-subnetting,
-      :root[data-theme="dark"] .ipv4-subnetting,
-      [data-theme="dark"] .ipv4-subnetting,
-      :root[data-theme="dark"] svg,
-      [data-theme="dark"] svg {
-        --diagram-bg: #0B1120;
-        --diagram-surface: #1E293B;
-        --diagram-surface-card: #152238;
-        --diagram-surface-chip: #1F2E47;
-        --diagram-title: #F8FAFC;
-        --diagram-text: #E2E8F0;
-        --diagram-text-muted: #94A3B8;
-        --diagram-border: #334155;
-        --diagram-border-subtle: #24344D;
-
-        --diagram-accent: #38BDF8;
-        --c-net: #38BDF8;
-        --c-net-bg: rgba(14, 165, 233, 0.18);
-        --c-net-border: rgba(14, 165, 233, 0.4);
-
-        --c-host: #FB7185;
-        --c-host-bg: rgba(244, 63, 94, 0.18);
-        --c-host-border: rgba(244, 63, 94, 0.4);
-
-        --c-mask: #34D399;
-        --c-mask-bg: rgba(16, 185, 129, 0.18);
-        --c-mask-border: rgba(16, 185, 129, 0.4);
-
-        --c-gw: #FBBF24;
-        --c-gw-bg: rgba(245, 158, 11, 0.18);
-        --c-gw-border: rgba(245, 158, 11, 0.4);
-
-        --c-logic: #C084FC;
-        --c-logic-bg: rgba(168, 85, 247, 0.18);
-        --c-logic-border: rgba(168, 85, 247, 0.4);
-      }
-
-      :root[data-theme="light"] svg.ipv4-subnetting,
-      [data-theme="light"] svg.ipv4-subnetting,
-      :root[data-theme="light"] .ipv4-subnetting,
-      [data-theme="light"] .ipv4-subnetting,
-      :root[data-theme="light"] svg,
-      [data-theme="light"] svg {
-        --diagram-bg: #F8FAFC;
-        --diagram-surface: #FFFFFF;
-        --diagram-surface-card: #F1F5F9;
-        --diagram-surface-chip: #E2E8F0;
-        --diagram-title: #0F172A;
-        --diagram-text: #1E293B;
-        --diagram-text-muted: #64748B;
-        --diagram-border: #CBD5E1;
-        --diagram-border-subtle: #E2E8F0;
-
-        --diagram-accent: #0284C7;
-        --c-net: #0369A1;
-        --c-net-bg: rgba(2, 132, 199, 0.1);
-        --c-net-border: rgba(2, 132, 199, 0.35);
-
-        --c-host: #BE123C;
-        --c-host-bg: rgba(225, 29, 72, 0.1);
-        --c-host-border: rgba(225, 29, 72, 0.35);
-
-        --c-mask: #047857;
-        --c-mask-bg: rgba(5, 150, 105, 0.1);
-        --c-mask-border: rgba(5, 150, 105, 0.35);
-
-        --c-gw: #B45309;
-        --c-gw-bg: rgba(217, 119, 6, 0.1);
-        --c-gw-border: rgba(217, 119, 6, 0.35);
-
-        --c-logic: #6D28D9;
-        --c-logic-bg: rgba(124, 58, 237, 0.1);
-        --c-logic-border: rgba(124, 58, 237, 0.35);
-      }
-
-      /* Label colors for contrast against the existing surfaces. */
-      :root {
-        --diagram-slate-label: #526176;
-        --diagram-slate-label-2: #FFFFFF;
-        --diagram-slate-label-3: #FFFFFF;
-        --diagram-emerald-label: #065F46;
-        --diagram-orange-label: #9A3412;
-        --diagram-sky-label: #0369A1;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --diagram-slate-label: #94A3B8;
-          --diagram-slate-label-2: #26364D;
-          --diagram-slate-label-3: #172033;
-          --diagram-emerald-label: #34D399;
-          --diagram-orange-label: #FBBF24;
-          --diagram-sky-label: #38BDF8;
-        }
-      }
-    </style>
-    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.25"/>
-    </filter>
-    <marker id="arrow" viewBox="-2 -2 18 16" refX="13" refY="6" markerWidth="16" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M1 1L13 6L1 11L4 6Z" fill="var(--c-gw)"/>
-    </marker>
-  </defs>
-
-  <!-- Background Canvas -->
-  <rect width="1200" height="920" rx="16" fill="var(--diagram-bg)"/>
-
-  <!-- Top Header Banner -->
-  <g transform="translate(40, 24)">
-    <rect width="1120" height="74" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <text x="24" y="32" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="800" fill="var(--diagram-title)">IPv4 Basics: Structure, Subnetting, and Default Gateways</text>
-    <text x="24" y="55" font-family="Inter,system-ui,sans-serif" font-size="12" font-weight="500" fill="var(--diagram-text-muted)">Essential Network Engineering Reference: 32-bit Architecture, Network vs Host Partitioning, and Routing Decisions</text>
-
-    <!-- Right Header Badges -->
-    <g transform="translate(860, 18)">
-      <rect width="110" height="38" rx="6" fill="var(--c-net-bg)" stroke="var(--c-net-border)" stroke-width="1"/>
-      <text x="55" y="23" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-net)" text-anchor="middle">32 BITS</text>
-    </g>
-    <g transform="translate(980, 18)">
-      <rect width="116" height="38" rx="6" fill="var(--c-mask-bg)" stroke="var(--c-mask-border)" stroke-width="1"/>
-      <text x="58" y="23" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-mask)" text-anchor="middle">4 OCTETS</text>
-    </g>
-    <rect width="1120" height="74" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text class="label" x="28" y="149">IPv4 address</text>
+  <g class="value" text-anchor="middle">
+    <text x="238" y="126">192</text>
+    <text x="378" y="126">168</text>
+    <text x="518" y="126">1</text>
+    <text x="664" y="126">10</text>
+    <text x="238" y="155">11000000</text>
+    <text x="378" y="155">10101000</text>
+    <text x="518" y="155">00000001</text>
+    <text x="664" y="155">00001010</text>
   </g>
 
-  <!-- ======================================================== -->
-  <!-- ROW 1: STRUCTURE, NETWORK PORTION, HOST PORTION          -->
-  <!-- ======================================================== -->
-
-  <!-- Card 1: IPv4 Structure (x=40, y=114, w=350, h=300) -->
-  <g transform="translate(40, 114)">
-    <rect width="350" height="300" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 42 H 0 Z" fill="var(--c-net-bg)"/>
-    <line x1="0" y1="42" x2="350" y2="42" stroke="var(--c-net)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-net)">1. IPv4 STRUCTURE (32 BITS)</text>
-
-    <text x="18" y="66" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• IPv4 is a <tspan font-weight="700">32-bit logical address</tspan>.</text>
-    <text x="18" y="84" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Expressed in <tspan font-weight="700">dotted-decimal notation</tspan>.</text>
-    <text x="18" y="102" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Divided into <tspan font-weight="700">4 equal 8-bit octets</tspan> (1 byte each).</text>
-
-    <!-- Octet breakdown visual -->
-    <g transform="translate(18, 120)">
-      <rect width="314" height="66" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <!-- Octet 1 -->
-      <g transform="translate(14, 12)">
-        <rect width="60" height="26" rx="4" fill="var(--c-net-bg)" stroke="var(--c-net-border)" stroke-width="1"/>
-        <text x="30" y="18" font-family="monospace" font-size="12" font-weight="700" fill="var(--c-net)" text-anchor="middle">192</text>
-        <text x="30" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">8 bits</text>
-      </g>
-      <text x="80" y="30" font-family="monospace" font-size="14" font-weight="700" style="fill: var(--diagram-slate-label)">.</text>
-      <!-- Octet 2 -->
-      <g transform="translate(90, 12)">
-        <rect width="60" height="26" rx="4" fill="var(--c-net-bg)" stroke="var(--c-net-border)" stroke-width="1"/>
-        <text x="30" y="18" font-family="monospace" font-size="12" font-weight="700" fill="var(--c-net)" text-anchor="middle">168</text>
-        <text x="30" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">8 bits</text>
-      </g>
-      <text x="156" y="30" font-family="monospace" font-size="14" font-weight="700" style="fill: var(--diagram-slate-label)">.</text>
-      <!-- Octet 3 -->
-      <g transform="translate(166, 12)">
-        <rect width="60" height="26" rx="4" fill="var(--c-net-bg)" stroke="var(--c-net-border)" stroke-width="1"/>
-        <text x="30" y="18" font-family="monospace" font-size="12" font-weight="700" fill="var(--c-net)" text-anchor="middle">1</text>
-        <text x="30" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">8 bits</text>
-      </g>
-      <text x="232" y="30" font-family="monospace" font-size="14" font-weight="700" style="fill: var(--diagram-slate-label)">.</text>
-      <!-- Octet 4 -->
-      <g transform="translate(242, 12)">
-        <rect width="60" height="26" rx="4" fill="var(--c-host-bg)" stroke="var(--c-host-border)" stroke-width="1"/>
-        <text x="30" y="18" font-family="monospace" font-size="12" font-weight="700" fill="var(--c-host)" text-anchor="middle">10</text>
-        <text x="30" y="38" font-family="Inter,system-ui,sans-serif" font-size="9" text-anchor="middle" style="fill: var(--diagram-slate-label)">8 bits</text>
-      </g>
-    </g>
-
-    <!-- Quick rule chip -->
-    <g transform="translate(18, 204)">
-      <rect width="314" height="74" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-net)">KEY TAKEAWAY:</text>
-      <text x="14" y="44" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text)">Total Address Space = 2^32 ≈ 4.29 Billion IPs.</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Addresses span 0.0.0.0 through 255.255.255.255.</text>
-    </g>
-    <rect width="350" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
+  <text class="label" x="28" y="231">Subnet mask</text>
+  <g class="value" text-anchor="middle">
+    <text x="238" y="210">255</text>
+    <text x="378" y="210">255</text>
+    <text x="518" y="210">255</text>
+    <text x="664" y="210">0</text>
+    <text class="prefix" x="238" y="239">11111111</text>
+    <text class="prefix" x="378" y="239">11111111</text>
+    <text class="prefix" x="518" y="239">11111111</text>
+    <text class="host" x="664" y="239">00000000</text>
   </g>
 
-  <!-- Card 2: Network Portion (x=420, y=114, w=350, h=300) -->
-  <g transform="translate(420, 114)">
-    <rect width="350" height="300" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 12 A 12 12 0 0 1 12 0 H 338 A 12 12 0 0 1 350 12 V 42 H 0 Z" fill="var(--c-net-bg)"/>
-    <line x1="0" y1="42" x2="350" y2="42" stroke="var(--c-net)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-net)">2. NETWORK PORTION</text>
-
-    <text x="18" y="66" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Identifies the <tspan font-weight="700">network or broadcast domain</tspan>.</text>
-    <text x="18" y="84" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• All devices on the same local subnet share this prefix.</text>
-    <text x="18" y="102" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Routers inspect only this portion to forward packets.</text>
-
-    <!-- Example box -->
-    <g transform="translate(18, 120)">
-      <rect width="314" height="66" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="14" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Example: 192.168.1.10 / 24</text>
-      <!-- Split pill -->
-      <g transform="translate(14, 30)">
-        <rect width="190" height="24" rx="4" fill="var(--c-net)" opacity="0.9"/>
-        <text x="95" y="16" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-2)">192.168.1 (Network: 24b)</text>
-        <rect x="196" width="90" height="24" rx="4" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-        <text x="241" y="16" font-family="monospace" font-size="11" text-anchor="middle" style="fill: var(--diagram-slate-label)">.10 (Host)</text>
-      </g>
-    </g>
-
-    <!-- Memory rule chip -->
-    <g transform="translate(18, 204)">
-      <rect width="314" height="74" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-net)">MENTAL MODEL:</text>
-      <text x="14" y="44" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Network Portion = Street</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">Like a street name in a physical postal mailing address.</text>
-    </g>
-    <rect width="350" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-  </g>
-
-  <!-- Card 3: Host Portion (x=800, y=114, w=360, h=300) -->
-  <g transform="translate(800, 114)">
-    <rect width="360" height="300" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 12 A 12 12 0 0 1 12 0 H 348 A 12 12 0 0 1 360 12 V 42 H 0 Z" fill="var(--c-host-bg)"/>
-    <line x1="0" y1="42" x2="360" y2="42" stroke="var(--c-host)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-host)">3. HOST PORTION</text>
-
-    <text x="18" y="66" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Identifies the <tspan font-weight="700">specific interface / device</tspan> on the subnet.</text>
-    <text x="18" y="84" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Must be strictly unique among peers on that local network.</text>
-    <text x="18" y="102" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Cannot be all 0s (Network ID) or all 1s (Broadcast).</text>
-
-    <!-- Example box -->
-    <g transform="translate(18, 120)">
-      <rect width="324" height="66" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="14" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)">Example: 192.168.1.10 / 24</text>
-      <!-- Split pill -->
-      <g transform="translate(14, 30)">
-        <rect width="190" height="24" rx="4" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-        <text x="95" y="16" font-family="monospace" font-size="11" text-anchor="middle" style="fill: var(--diagram-slate-label)">192.168.1 (Network)</text>
-        <rect x="196" width="100" height="24" rx="4" fill="var(--c-host)" opacity="0.9"/>
-        <text x="246" y="16" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" style="fill: var(--diagram-slate-label-3)">.10 (Host: 8b)</text>
-      </g>
-    </g>
-
-    <!-- Memory rule chip -->
-    <g transform="translate(18, 204)">
-      <rect width="324" height="74" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="24" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-host)">MENTAL MODEL:</text>
-      <text x="14" y="44" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Host Portion = House Number</text>
-      <text x="14" y="60" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">The specific house or apartment on that street.</text>
-    </g>
-    <rect width="360" height="300" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-  </g>
-
-  <!-- ======================================================== -->
-  <!-- ROW 2: SUBNET MASK (Left) & DEFAULT GATEWAY (Right)      -->
-  <!-- ======================================================== -->
-
-  <!-- Card 4: Subnet Mask (x=40, y=434, w=545, h=280) -->
-  <g transform="translate(40, 434)">
-    <rect width="545" height="280" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 42 H 0 Z" fill="var(--c-mask-bg)"/>
-    <line x1="0" y1="42" x2="545" y2="42" stroke="var(--c-mask)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-mask)">4. SUBNET MASK &amp; THE BINARY BOUNDARY</text>
-
-    <text x="18" y="64" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Determines where the <tspan font-weight="700">Network Portion ends</tspan> and the <tspan font-weight="700">Host Portion begins</tspan>.</text>
-    <text x="18" y="80" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• A continuous string of binary 1s (Network) followed by binary 0s (Host).</text>
-
-    <!-- Binary breakdown table -->
-    <g transform="translate(18, 96)">
-      <rect width="509" height="96" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="12" y="20" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="600" fill="var(--diagram-title)">Example: 192.168.1.10 / 24 (Mask: 255.255.255.0)</text>
-      
-      <!-- Binary visual -->
-      <g transform="translate(12, 32)">
-        <rect width="360" height="26" rx="4" fill="var(--c-net-bg)" stroke="var(--c-net-border)" stroke-width="1"/>
-        <text x="180" y="17" font-family="monospace" font-size="10.5" font-weight="700" fill="var(--c-net)" text-anchor="middle">11111111 . 11111111 . 11111111</text>
-        <rect x="372" width="112" height="26" rx="4" fill="var(--c-host-bg)" stroke="var(--c-host-border)" stroke-width="1"/>
-        <text x="428" y="17" font-family="monospace" font-size="10.5" font-weight="700" fill="var(--c-host)" text-anchor="middle">00000000</text>
-      </g>
-      <text x="192" y="76" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="var(--c-net)" text-anchor="middle">Network: 24 Bits of 1s (/24)</text>
-      <text x="440" y="76" font-family="Inter,system-ui,sans-serif" font-size="10" font-weight="600" fill="var(--c-host)" text-anchor="middle">Host: 8 Bits (0s)</text>
-      <!-- Subnet boundary divider line centered in the gap between network and host boxes -->
-      <line x1="378" y1="26" x2="378" y2="84" stroke="var(--c-mask)" stroke-width="2" stroke-dasharray="3 3"/>
-    </g>
-
-    <!-- Usable host formula -->
-    <g transform="translate(18, 204)">
-      <rect width="509" height="60" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-emerald-label)">USABLE HOST CAPACITY FORMULA:</text>
-      <text x="495" y="22" font-family="Inter,system-ui,sans-serif" font-size="9.5" text-anchor="end" style="fill: var(--diagram-slate-label)">(-2 for Network ID &amp; Broadcast)</text>
-      <text x="14" y="43" font-family="monospace" font-size="11" fill="var(--diagram-title)">Usable Hosts = 2^(Host Bits) - 2  →  2^8 - 2 = 254 Hosts</text>
-    </g>
-    <rect width="545" height="280" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-  </g>
-
-  <!-- Card 5: Default Gateway (x=615, y=434, w=545, h=280) -->
-  <g transform="translate(615, 434)">
-    <rect width="545" height="280" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 12 A 12 12 0 0 1 12 0 H 533 A 12 12 0 0 1 545 12 V 42 H 0 Z" fill="var(--c-gw-bg)"/>
-    <line x1="0" y1="42" x2="545" y2="42" stroke="var(--c-gw)" stroke-width="1.5"/>
-    <text x="18" y="27" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-gw)">5. DEFAULT GATEWAY ("EXIT TO OTHER NETWORKS")</text>
-
-    <text x="18" y="64" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• The <tspan font-weight="700">Router / Layer 3 interface</tspan> connecting the LAN to other subnets.</text>
-    <text x="18" y="80" font-family="Inter,system-ui,sans-serif" font-size="11" fill="var(--diagram-text)">• Packets destined outside the local subnet are forwarded to the Gateway.</text>
-
-    <!-- Network diagram visual -->
-    <g transform="translate(18, 96)">
-      <rect width="509" height="96" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      
-      <!-- Local PC Node -->
-      <g transform="translate(20, 18)">
-        <rect width="110" height="54" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--c-net)" stroke-width="1.5"/>
-        <text x="55" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Local PC</text>
-        <text x="55" y="40" font-family="monospace" font-size="9" fill="var(--c-net)" text-anchor="middle">192.168.1.10</text>
-      </g>
-
-      <!-- Arrow 1 -->
-      <path d="M 130 45 H 186" fill="none" stroke="var(--c-gw)" stroke-width="2" marker-end="url(#arrow)"/>
-
-      <!-- Default Gateway Router Node -->
-      <g transform="translate(186, 18)">
-        <rect width="136" height="54" rx="6" fill="var(--c-gw-bg)" stroke="var(--c-gw)" stroke-width="1.5"/>
-        <text x="68" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" style="fill: var(--diagram-orange-label)">Default Gateway</text>
-        <text x="68" y="40" font-family="monospace" font-size="9" fill="var(--diagram-title)" text-anchor="middle">192.168.1.1</text>
-      </g>
-
-      <!-- Arrow 2 -->
-      <path d="M 322 45 H 378" fill="none" stroke="var(--c-gw)" stroke-width="2" marker-end="url(#arrow)"/>
-
-      <!-- Remote Network Node -->
-      <g transform="translate(378, 18)">
-        <rect width="115" height="54" rx="6" fill="var(--diagram-surface-chip)" stroke="var(--c-logic)" stroke-width="1.5"/>
-        <text x="57" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" fill="var(--diagram-title)" text-anchor="middle">Remote Net</text>
-        <text x="57" y="40" font-family="monospace" font-size="9" fill="var(--c-logic)" text-anchor="middle">10.0.0.0/8 &amp; Web</text>
-      </g>
-    </g>
-
-    <!-- Gateway insight chip -->
-    <g transform="translate(18, 204)">
-      <rect width="509" height="60" rx="8" fill="var(--diagram-surface-chip)" stroke="var(--diagram-border)" stroke-width="1"/>
-      <text x="14" y="22" font-family="Inter,system-ui,sans-serif" font-size="10.5" font-weight="700" style="fill: var(--diagram-orange-label)">KEY ROUTING PRINCIPLE:</text>
-      <text x="14" y="42" font-family="Inter,system-ui,sans-serif" font-size="10.5" fill="var(--diagram-text)">Destination IP remains the remote target (e.g., 10.0.0.5);</text>
-      <text x="14" y="56" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill: var(--diagram-slate-label)">The Layer 2 destination MAC address is set to the Default Gateway's MAC.</text>
-    </g>
-    <rect width="545" height="280" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-  </g>
-
-  <!-- ======================================================== -->
-  <!-- ROW 3: SUBNETTING SCENARIO & DECISION LOGIC           -->
-  <!-- ======================================================== -->
-  <g transform="translate(40, 728)">
-    <rect width="1120" height="168" rx="12" fill="var(--diagram-surface)" filter="url(#shadow)"/>
-    <path d="M 0 12 A 12 12 0 0 1 12 0 H 1108 A 12 12 0 0 1 1120 12 V 38 H 0 Z" fill="var(--c-logic-bg)"/>
-    <line x1="0" y1="38" x2="1120" y2="38" stroke="var(--c-logic)" stroke-width="1.5"/>
-    <text x="20" y="25" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="700" fill="var(--c-logic)">LOCAL DELIVERY AND DEFAULT GATEWAY SELECTION</text>
-
-    <!-- Step 1 Box -->
-    <g transform="translate(20, 50)">
-      <rect width="345" height="102" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="14" y="20" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-logic)">Step 1: Bitwise AND Evaluation</text>
-      <text x="14" y="38" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">The host performs a bitwise AND operation:</text>
-      <text x="14" y="54" font-family="monospace" font-size="10" style="fill: var(--diagram-sky-label)">Dest Net = Target IP &amp; Subnet Mask</text>
-      <text x="14" y="70" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill: var(--diagram-slate-label)">Example: 192.168.1.50 &amp; 255.255.255.0</text>
-      <text x="14" y="86" font-family="monospace" font-size="9.5" fill="var(--c-mask)">Result: 192.168.1.0 (Network ID)</text>
-    </g>
-
-    <!-- Step 2: Match (Local) -->
-    <g transform="translate(380, 50)">
-      <rect width="345" height="102" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="14" y="20" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-mask)">Case A: Match (Same Subnet)</text>
-      <text x="14" y="38" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">• The destination is on the local LAN.</text>
-      <text x="14" y="54" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">• Host checks local ARP cache for Target IP.</text>
-      <text x="14" y="70" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">• If missing, broadcasts an <tspan font-weight="600">ARP Request</tspan>.</text>
-      <text x="14" y="86" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="var(--c-mask)">Delivers directly via Layer 2 switch.</text>
-    </g>
-
-    <!-- Step 3: Mismatch (Remote) -->
-    <g transform="translate(740, 50)">
-      <rect width="360" height="102" rx="8" fill="var(--diagram-surface-card)" stroke="var(--diagram-border-subtle)" stroke-width="1"/>
-      <text x="14" y="20" font-family="Inter,system-ui,sans-serif" font-size="11" font-weight="700" fill="var(--c-gw)">Case B: Mismatch (Remote Subnet)</text>
-      <text x="14" y="38" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">• Destination is outside the local network.</text>
-      <text x="14" y="54" font-family="Inter,system-ui,sans-serif" font-size="10" fill="var(--diagram-text)">• Host encapsulates packet with:</text>
-      <text x="14" y="70" font-family="monospace" font-size="9.5" fill="var(--c-host)">Dest IP: Remote Host | Dest MAC: Gateway MAC</text>
-      <text x="14" y="86" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="600" fill="var(--c-gw)">Transmits frame to Default Gateway for routing.</text>
-    </g>
-
-    <rect width="1120" height="168" rx="12" fill="none" stroke="var(--diagram-border)" stroke-width="1"/>
-  </g>
+  <text class="label" x="28" y="302">Address AND mask</text>
+  <text class="label" x="237" y="302">= 192.168.1.0</text>
+  <text class="label" x="732" y="302" text-anchor="end">Four octets × 8 bits = 32 bits</text>
 </svg>

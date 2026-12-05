@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 363" role="img" aria-labelledby="title desc">
+  <title id="title">Ethernet MAC address format and delivery types</title>
+  <desc id="desc">A 48-bit Ethernet MAC address is written as six hexadecimal octets. In a group of three sample receivers, unicast selects one, multicast selects two members of a group, and broadcast selects all three.</desc>
+  <style>
+    svg {
+      --diagram-bg: #f8fafc; --diagram-surface: #fff; --diagram-title: #0f172a;
+      --diagram-text: #1e293b; --diagram-border: #cbd5e1;
+      --diagram-text-muted: #475569; --accent: #0369a1; --accent-bg: #e0f2fe;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0b1120; --diagram-surface: #1e293b; --diagram-title: #f8fafc;
+        --diagram-text: #e2e8f0; --diagram-border: #64748b;
+        --diagram-text-muted: #cbd5e1; --accent: #7dd3fc; --accent-bg: #142f46;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 29px; font-weight: 750; fill: var(--diagram-title); }
+    .octet { font: 650 26px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; }
+    .annotation { font-size: 19px; font-weight: 600; fill: var(--diagram-text-muted); }
+    .category { font-size: 22px; font-weight: 700; }
+    .address { font: 600 18px ui-monospace, Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <g id="selected">
+      <circle r="14" fill="var(--accent-bg)" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M-6 0 -2 4 6 -4" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <circle id="unselected" r="14" fill="var(--diagram-surface)" stroke="var(--diagram-border)" stroke-width="2"/>
+  </defs>
+  <rect x="1" y="1" width="758" height="361" rx="16" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="45">Ethernet MAC addresses</text>
+
+  <g transform="translate(28 66)">
+    <rect width="704" height="54" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <path d="M117 0V54 M235 0V54 M352 0V54 M469 0V54 M587 0V54" stroke="var(--diagram-border)"/>
+    <g transform="translate(59 0)"><text class="octet" y="36">02</text></g>
+    <g transform="translate(176 0)"><text class="octet" y="36">1A</text></g>
+    <g transform="translate(294 0)"><text class="octet" y="36">2B</text></g>
+    <g transform="translate(411 0)"><text class="octet" y="36">3C</text></g>
+    <g transform="translate(528 0)"><text class="octet" y="36">4D</text></g>
+    <g transform="translate(646 0)"><text class="octet" y="36">5E</text></g>
+  </g>
+  <text class="annotation" x="28" y="147">6 hexadecimal octets × 8 bits = 48 bits</text>
+
+  <text class="annotation" x="28" y="190">Destination type</text>
+  <text class="annotation" x="628" y="190" text-anchor="middle">Example receivers</text>
+  <path d="M28 201H732 M28 248H732 M28 295H732" fill="none" stroke="var(--diagram-border)"/>
+  <g transform="translate(28 224)">
+    <text class="category" y="7">Unicast</text>
+    <text class="annotation" x="158" y="7">One interface</text>
+    <use href="#selected" x="536"/>
+    <use href="#unselected" x="600"/>
+    <use href="#unselected" x="664"/>
+  </g>
+  <g transform="translate(28 271)">
+    <text class="category" y="7">Multicast</text>
+    <text class="annotation" x="158" y="7">Members of a group</text>
+    <use href="#selected" x="536"/>
+    <use href="#unselected" x="600"/>
+    <use href="#selected" x="664"/>
+  </g>
+  <g transform="translate(28 318)">
+    <text class="category" y="7">Broadcast</text>
+    <text class="annotation" x="158" y="0">Entire broadcast domain</text>
+    <text class="address" x="158" y="23">FF:FF:FF:FF:FF:FF</text>
+    <use href="#selected" x="536"/>
+    <use href="#selected" x="600"/>
+    <use href="#selected" x="664"/>
+  </g>
+</svg>

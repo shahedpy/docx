@@ -151,8 +151,8 @@ suite). The eight foundational protocols every engineer must master include:
    * - **UDP**
      - Transport (L4)
      - IP
-     - **User Datagram Protocol**: Connectionless, lightweight transport
-       prioritizing minimum latency over delivery guarantees.
+     - **User Datagram Protocol** delivers independent datagrams without
+       built-in delivery or ordering guarantees.
    * - **HTTP**
      - Application (L7)
      - TCP 80
@@ -218,15 +218,9 @@ Different applications require different protocol guarantees:
 Protocol Selection: TCP vs. UDP
 -------------------------------
 
-At the Transport layer, choosing between TCP and UDP defines an application's
-performance profile:
-
-* **Choose TCP when accuracy and completeness are mandatory**: Financial
-  transactions, webpage rendering, email delivery, file downloads, and remote
-  shell sessions.
-* **Choose UDP when speed and low latency take precedence over completeness**:
-  Live video calls, multiplayer gaming physics, audio streaming, and lightweight
-  stateless lookups (such as initial DNS queries).
+Match the transport to the application's delivery requirements. See
+:ref:`tcp-vs-udp` for the difference between an ordered byte stream and
+independent datagrams, including how a lost packet affects each.
 
 Related Topics
 --------------
