@@ -37,21 +37,29 @@
     --warning-heading: #fae9bd;
     --danger-bg: #fff0ef;
     --danger-heading: #f8d8d4;
-    --figure-bg: #ffffff;
     --shadow: rgba(15, 23, 42, 0.1);
 
-    /* SVG Infographic Theme Tokens (Light) */
-    --diagram-bg: #f8fafc;
-    --diagram-bg-start: #f8fafc;
-    --diagram-bg-end: #f8fafc;
-    --diagram-surface: #ffffff;
-    --diagram-surface-strong: #f1f5f9;
-    --diagram-surface-subtle: #f1f5f9;
-    --diagram-title: #0f172a;
-    --diagram-text: #172033;
-    --diagram-text-muted: #64748b;
-    --diagram-border: #e2e8f0;
-    --diagram-border-subtle: #e2e8f0;
+    /* Shared infographic neutrals and defaults for SVGs with missing tokens. */
+    --infographic-canvas: var(--surface-secondary);
+    --infographic-panel: var(--surface);
+    --infographic-panel-muted: var(--sidebar-hover);
+    --infographic-heading: var(--heading);
+    --infographic-ink: var(--text);
+    --infographic-muted: var(--text-muted);
+    --infographic-border: #cfc2b8;
+    --infographic-border-subtle: var(--border);
+    --infographic-arrow: #736770;
+    --diagram-bg: var(--infographic-canvas);
+    --diagram-bg-start: var(--infographic-canvas);
+    --diagram-bg-end: var(--infographic-canvas);
+    --diagram-surface: var(--infographic-panel);
+    --diagram-surface-strong: var(--infographic-panel-muted);
+    --diagram-surface-subtle: var(--infographic-panel-muted);
+    --diagram-title: var(--heading);
+    --diagram-text: var(--text);
+    --diagram-text-muted: var(--text-muted);
+    --diagram-border: var(--infographic-border);
+    --diagram-border-subtle: var(--border);
     --diagram-accent: #0f6cbd;
     --diagram-accent-surface: #eff8ff;
     --diagram-code-bg: #0f172a;
@@ -61,7 +69,7 @@
     --diagram-code-text: #d9fbef;
     --diagram-shadow-color: rgba(15, 23, 42, 0.04);
     --diagram-shadow-opacity: 0.04;
-    --diagram-arrow-muted: #64748b;
+    --diagram-arrow-muted: var(--infographic-arrow);
     --diagram-header-bg: #0f6cbd;
     --diagram-header-text: #ffffff;
 }
@@ -99,21 +107,13 @@
     --warning-heading: #66502b;
     --danger-bg: #442f37;
     --danger-heading: #70414a;
-    --figure-bg: #0f172a;
     --shadow: rgba(0, 0, 0, 0.25);
 
-    /* SVG Infographic Theme Tokens (Dark) */
-    --diagram-bg: #0f172a;
-    --diagram-bg-start: #0f172a;
-    --diagram-bg-end: #0f172a;
-    --diagram-surface: #1e293b;
-    --diagram-surface-strong: #253549;
-    --diagram-surface-subtle: #152238;
-    --diagram-title: #f8fafc;
-    --diagram-text: #e2e8f0;
-    --diagram-text-muted: #94a3b8;
-    --diagram-border: #334155;
-    --diagram-border-subtle: #24344d;
+    --infographic-canvas: var(--bg);
+    --infographic-panel: var(--surface-secondary);
+    --infographic-panel-muted: var(--sidebar-hover);
+    --infographic-border: #544a54;
+    --infographic-arrow: #bdb3b7;
     --diagram-accent: #60a5fa;
     --diagram-accent-surface: #172b42;
     --diagram-code-bg: #0b131e;
@@ -123,7 +123,6 @@
     --diagram-code-text: #a7f3d0;
     --diagram-shadow-color: #000000;
     --diagram-shadow-opacity: 0.25;
-    --diagram-arrow-muted: #94a3b8;
     --diagram-header-bg: #143554;
     --diagram-header-text: #f0f6fc;
 }
@@ -734,9 +733,8 @@ footer {
     max-width: 100%;
 }
 
-a.topic-infographic {
+.document a.topic-infographic {
     display: block;
-    position: relative;
     width: 100%;
     min-width: 0;
     max-width: var(--infographic-max-width);
@@ -744,18 +742,22 @@ a.topic-infographic {
     margin-right: auto;
 }
 
-a.topic-infographic::after {
+.document a.topic-infographic::after {
     content: "Open full size";
     display: table;
-    margin: 0.5rem 0 0 auto;
-    padding: 0.3rem 0.55rem;
-    border: 1px solid rgba(15, 23, 42, 0.18);
+    margin: 0.55rem 0 0 auto;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.94);
-    color: #334155;
+    background: var(--surface);
+    color: var(--primary);
     font-size: 0.75rem;
     font-weight: 650;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+}
+
+.document a.topic-infographic:is(:hover, :focus-visible)::after {
+    border-color: currentColor;
+    background: var(--sidebar-active-bg);
 }
 
 .document .figure img {
@@ -763,8 +765,7 @@ a.topic-infographic::after {
     height: auto;
 }
 
-/* Sphinx embeds SVG figures as <img>, not inline <svg>. Scope the rules to
-   article diagrams so navigation icons and other theme SVGs keep their size. */
+/* Support both Sphinx images and the SVGs inlined by custom.js. */
 .document img[src$=".svg"],
 .document figure > svg,
 .document .figure > svg,
@@ -776,6 +777,24 @@ a.topic-infographic > svg {
     min-width: 0;
     max-width: 100%;
     height: auto;
+}
+
+.document a.topic-infographic,
+.document :is(img[src$=".svg"], svg.inlined-svg):not(a.topic-infographic > *) {
+    box-sizing: border-box;
+    padding: clamp(0.3rem, 0.9vw, 0.7rem);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background: var(--surface-secondary);
+}
+
+.document a.topic-infographic:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.document a.topic-infographic > :is(img, svg) {
+    border-radius: 0.5rem;
 }
 
 /* Keep the actual artwork at a comfortable reading size on wide desktop
@@ -809,29 +828,36 @@ a.topic-infographic > svg {
 }
 
 .infographic-text {
-    display: block;
-    margin: 0 0 1.5rem;
-    padding: 0.65rem 0.8rem;
-    border: 1px solid #d9e2ec;
-    border-radius: 0.35rem;
-    background: #f8fafc;
+    max-width: var(--infographic-max-width);
+    margin: 0 auto 1.5rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface-secondary);
+    color: var(--text);
     text-align: left;
     overflow-wrap: anywhere;
 }
 
 .infographic-text summary {
-    color: #334155;
+    color: var(--heading);
     cursor: pointer;
     font-weight: 650;
 }
 
 .infographic-text summary:focus-visible {
-    outline: 2px solid #0b5fff;
+    outline: 2px solid var(--primary);
     outline-offset: 3px;
+}
+
+.infographic-text summary::marker {
+    color: var(--primary);
 }
 
 .infographic-text[open] summary {
     margin-bottom: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .infographic-text p,
@@ -858,10 +884,11 @@ a.topic-infographic > svg {
     min-width: 48rem;
 }
 
+.document figure:has(.topic-infographic) > figcaption,
 .topic-infographic + .caption {
     max-width: 52rem;
-    margin: 0.65rem auto 1.6rem;
-    color: #475569;
+    margin: 0.65rem auto 0;
+    color: var(--text-muted);
     font-size: 0.92rem;
     text-align: center;
 }
@@ -1435,13 +1462,12 @@ html, body, .wy-body-for-nav, .wy-nav-content-wrap {
 .wy-nav-content a, .wy-breadcrumbs a,
 .page-outline a { color: var(--primary); }
 .wy-nav-content a:hover { color: var(--primary-hover); }
-.wy-nav-content a:focus-visible,
-.infographic-text summary:focus-visible { outline-color: var(--primary); }
+.wy-nav-content a:focus-visible { outline-color: var(--primary); }
 .wy-breadcrumbs, .wy-breadcrumbs li,
 .wy-breadcrumbs .breadcrumb-item { color: var(--text-muted); }
 .rst-content hr, .wy-breadcrumbs + hr { border-color: var(--border); }
 footer, .lastupdated, .doc-feedback, .search-path,
-.wy-breadcrumbs-extra, .topic-infographic + .caption { color: var(--text-muted); }
+.wy-breadcrumbs-extra { color: var(--text-muted); }
 .page-outline:not([hidden]) { border-color: var(--border); }
 .page-outline a { color: var(--text-muted); }
 .page-outline a:hover { color: var(--primary); }
@@ -1493,13 +1519,11 @@ html.writer-html5 .rst-content table.docutils th { border-color: var(--border); 
     background: var(--quote-bg);
     color: var(--text);
 }
-.rst-content .sidebar, .rst-content .topic,
-.infographic-text {
+.rst-content .sidebar, .rst-content .topic {
     background: var(--surface-secondary);
     color: var(--text);
     border-color: var(--border);
 }
-.infographic-text summary { color: var(--heading); }
 .search-suggestions { background: var(--info-bg); border-left-color: var(--primary); }
 .rst-content .guilabel, .rst-content .menuselection,
 .rst-content kbd { background: var(--code-bg); color: var(--text); border-color: var(--border); }
@@ -1516,20 +1540,6 @@ html.writer-html5 .rst-content table.docutils th { border-color: var(--border); 
 .rst-content .admonition table, .rst-content .admonition table td,
 .rst-content .admonition table th { border-color: var(--border) !important; }
 
-/* Frame for SVG infographics adapts to active theme */
-.document a.topic-infographic {
-    padding: 0.4rem;
-    border: 1px solid var(--border);
-    border-radius: 0.45rem;
-    background: var(--figure-bg);
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-a.topic-infographic::after {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border);
-    box-shadow: 0 2px 8px var(--shadow);
-}
 .document svg.topic-infographic text {
     user-select: text;
 }

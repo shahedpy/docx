@@ -251,6 +251,55 @@
     outline.hidden = false;
   }
 
+  // SVG families use different names for the same neutral parts of a diagram.
+  var infographicPalette = {
+    canvas: ["--diagram-bg", "--diagram-bg-start", "--bg", "--bg-color", "--background", "--canvas", "--paper", "--cache-bg"],
+    panel: ["--diagram-surface", "--surface", "--panel", "--card-bg", "--cache-surface"],
+    "panel-muted": ["--card-header"],
+    heading: ["--diagram-title", "--text-primary"],
+    ink: ["--diagram-text", "--ink", "--text", "--text-secondary", "--cache-text"],
+    muted: ["--diagram-text-muted", "--diagram-muted", "--muted", "--text-muted", "--cache-muted"],
+    border: ["--diagram-border", "--border", "--border-color", "--cache-border"],
+    "border-subtle": ["--diagram-border-subtle"],
+    arrow: ["--diagram-arrow-muted"]
+  };
+
+  function applyInfographicPalette(rule) {
+    var style = rule.style;
+
+    function useSiteColor(property, role) {
+      var color = style.getPropertyValue(property).trim();
+      // Retain aliases, gradient references and transparent fills.
+      if (/^(?:#[\da-f]{3,8}|rgba?\([^()]+\))$/i.test(color)) {
+        style.setProperty(property, "var(--infographic-" + role + ", " + color + ")", style.getPropertyPriority(property));
+      }
+    }
+
+    Object.entries(infographicPalette).forEach(function (entry) {
+      var role = entry[0];
+      entry[1].forEach(function (property) {
+        // The FastAPI request diagrams use --surface for the outer canvas.
+        var resolvedRole = property === "--surface" && style.getPropertyValue("--panel")
+          ? "canvas" : role;
+        useSiteColor(property, resolvedRole);
+      });
+    });
+
+    // Some SVGs also use these surface tokens for colored status panels.
+    ["--diagram-surface-subtle", "--diagram-surface-strong"].forEach(function (property) {
+      var color = style.getPropertyValue(property).trim();
+      if (/^#(?:f8fafc|f1f5f9|0f172a|152238|152232|162235|172437|21262d|334155)$/i.test(color)) {
+        useSiteColor(property, "panel-muted");
+      }
+    });
+
+    // Older SVGs paint their outer rectangle directly with a CSS class.
+    if (/^\.(?:bg|canvas|page)$/.test(rule.selectorText)) {
+      useSiteColor("fill", "canvas");
+      useSiteColor("stroke", "border");
+    }
+  }
+
   function inlineInfographics() {
     var images = document.querySelectorAll(
       "a.topic-infographic > img, .document figure > a.topic-infographic > img, .document img.topic-infographic, .document figure img[src*='.svg']"
@@ -349,6 +398,9 @@
                 var name = rule.name;
                 rule.name = prefix + name;
                 keyframes.set(name, rule.name);
+              }
+              if (rule.type === CSSRule.STYLE_RULE) {
+                applyInfographicPalette(rule);
               }
             });
 
