@@ -239,7 +239,8 @@ Advanced Topological & Structural Linked Systems (Hard)
 127. **Subtract Linked List Integers**: Borrow propagation across linked numerical digits.
 128. **Flatten BST to Sorted Doubly Linked List**: Inorder traversal relinking left (prev) and right (next) pointers.
 129. **Insertion Sort on Doubly Linked List**: Backward scan on predecessor pointers for misplaced nodes.
-130. **Skip List Architecture**: Probabilistic multi-level forward pointers delivering :math:`O(\log n)` search and insertion.
+130. :ref:`Skip List Architecture <dsa-skip-list>`. Trace a search through
+     ordered levels and analyze its expected cost.
 
 Production Systems Analogue
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~

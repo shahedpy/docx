@@ -202,9 +202,9 @@ The top stories carousel provides lightweight, ephemeral engagement:
      SETEX story:active:{story_id} 86400 "{json_payload}"
 
 - **Probabilistic Unique Viewer Counting (HyperLogLog)**:
-  Calculating unique viewer counts for popular stories requires minimal memory using Redis
-  HyperLogLog (`PFADD story:views:{story_id} {viewer_id}`). It provides 99% accuracy using only
-  12 KB of memory per story, regardless of whether 100 or 1,000,000 users view it.
+  Record viewer IDs with ``PFADD story:views:{story_id} {viewer_id}`` and
+  read the estimated unique viewer count with ``PFCOUNT story:views:{story_id}``.
+  See :ref:`HyperLogLog <dsa-hyperloglog>` for memory and error characteristics.
 - **Detailed Viewer Auditing**: For the story creator's private viewer tray, a secondary Redis
   Set or PostgreSQL table stores chronological viewer records with read timestamps.
 - **Automated Media Cleanup Worker**: A scheduled cleanup cron sweeps expired story rows from

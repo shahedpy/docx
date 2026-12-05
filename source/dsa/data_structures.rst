@@ -576,6 +576,7 @@ Related Topics
 
 - :doc:`Core Algorithmic Topics <core_algorithmic_topics>`
 - :doc:`Hidden Data Structures in Everyday Software <hidden_data_structures_in_everyday_software>`
+- :doc:`Advanced Data Structures <advanced_data_structures>`
 - :doc:`Recursion and the Call Stack <recursion>`
 - :doc:`Searching Algorithms <searching>`
 - :doc:`Sorting Algorithms <sorting>`

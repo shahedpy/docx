@@ -46,6 +46,8 @@ For customer discovery, technical integration, and production handover, see
 :ref:`the Forward Deployed Engineering workflow <fde-delivery-workflow>`.
 For uncertainty, sampling, and evidence-based decisions, see
 :doc:`Statistics Fundamentals <data_analytics/statistics_fundamentals>`.
+For approximate counting, ordered indexes, and integrity proofs, see
+:doc:`Advanced Data Structures <dsa/advanced_data_structures>`.
 
 .. include:: _includes/table-of-contents.inc
 

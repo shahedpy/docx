@@ -359,8 +359,9 @@ continuously sorted in ascending order based on their scores.
 
 Redis implements Sorted Sets using a dual-structure architecture:
 
-1. **Skip List (skiplist):** A probabilistic multi-level linked list that enables logarithmic
-   :math:`O(\log N)` insertions, deletions, score updates, and range scans.
+1. :ref:`Skip List (skiplist) <dsa-skip-list>`. Supports expected
+   :math:`O(\log N)` insertions, deletions, and seeks. A range scan also
+   visits each returned entry.
 2. **Hash Table (dict):** Maps members to scores, enabling instantaneous :math:`O(1)` score lookups.
 
 .. figure:: assets/redis-sorted-sets-leaderboard.svg

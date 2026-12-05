@@ -95,7 +95,7 @@ The Four NoSQL Architectural Archetypes
      - User profiles, e-commerce product catalogs, content management.
    * - **Wide-Column Store**
      - Apache Cassandra, ScyllaDB, HBase
-     - Partitioned rows with sparse dynamic columns; write-path optimized via LSM-trees.
+     - Partitioned rows with sparse dynamic columns and a write path built around :ref:`LSM trees <database-lsm-tree>`.
      - High-volume telemetry, time-series metrics, financial tick data, event logs.
    * - **Graph Database**
      - Neo4j, Amazon Neptune, ArangoDB
@@ -883,8 +883,8 @@ Advanced Database Concepts
     from SQL syntax helps prevent injection. Preparation alone is not sufficient.
 
 16. **Bitmap Indexes** - Efficient for low-cardinality columns (e.g., gender, boolean flags).
-17. **Bloom Filters** - Probabilistic data structures used to check if an item might exist (e.g., in Cassandra).
-18. **LSM Trees** - Log-structured merge trees optimized for write-heavy workloads (e.g., RocksDB, Cassandra).
+17. :ref:`Bloom Filters <dsa-bloom-filter>` can rule out files during point lookups.
+18. :ref:`LSM Trees <database-lsm-tree>` organize writes into sorted runs and merge them in the background.
 19. **Time-Series Databases** - Databases optimized for storing and querying time-stamped data.
 20. **Vectorized Execution** - Processes batches of rows at once for better CPU cache performance.
 21. **Checkpoints** - Recovery positions established by flushing required changes
@@ -894,3 +894,46 @@ Advanced Database Concepts
 23. **Foreign Data Wrappers (FDW)** - Lets you query external data sources like APIs or flat files as if they were tables.
 24. **Lock Granularity** - The scope at which locks are applied (row-level, table-level, page-level).
 25. **Data Skew** - Uneven distribution of data across partitions, leading to performance issues.
+
+.. _database-lsm-tree:
+
+Log-Structured Merge Tree (LSM Tree)
+------------------------------------
+
+An LSM tree buffers changes in memory and writes them out as immutable sorted
+files. This groups many small writes into sequential disk I/O. Storage
+engines such as RocksDB use this design for workloads with sustained writes
+and ordered key access.
+
+.. figure:: assets/lsm-tree-write-and-compaction.svg
+   :alt: A write is recorded in the write-ahead log and added to a memtable. Flushing creates a sorted SSTable. Compaction merges SSTables into new sorted files in the background.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A write enters the WAL and memtable. Flush and compaction build sorted files on disk.
+
+1. **Write.** With a write-ahead log (WAL) enabled, record the change in the
+   WAL and apply it to an ordered in-memory table (memtable). Whether an
+   acknowledged write survives power loss depends on the WAL sync policy.
+2. **Flush.** When the memtable reaches its threshold, freeze it and start a
+   new mutable one. Flush the frozen data to disk as a sorted string table
+   (SSTable). The WAL supports recovery for writes that were still in memory.
+3. **Compact.** Merge selected sorted files into new ones. Compaction can
+   discard superseded versions and deletion markers (tombstones) once they
+   are no longer needed by snapshots or to hide older values.
+
+Point reads consult memory and candidate sorted files, resolving updates
+and deletions by sequence number and snapshot visibility. File indexes and
+:ref:`Bloom filters <dsa-bloom-filter>` can avoid unnecessary reads for point
+lookups. Range scans may need to merge results across multiple sorted runs.
+
+Compare an LSM engine with a :ref:`B-tree index <dsa-case-study-btree>` on
+representative workloads. Measure read amplification (extra reads per query),
+write amplification (storage bytes written per logical byte), and space
+amplification (stored bytes relative to live data). Include sustained writes
+with compaction active. Growing compaction backlog and write stalls can raise
+tail latency even if short write bursts perform well.
+
+See the `RocksDB overview <https://github.com/facebook/rocksdb/wiki/RocksDB-Overview>`_
+and `write stall documentation <https://github.com/facebook/rocksdb/wiki/Write-Stalls>`_.
