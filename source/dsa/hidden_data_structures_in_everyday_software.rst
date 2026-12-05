@@ -165,7 +165,43 @@ Trie Production Benefits
 
 * **Scale Independence**: Lookup latency depends strictly on prefix length :math:`k`, not total dictionary size :math:`N`.
 * **Shared Storage**: Common prefixes (such as ``app`` in ``apple``, ``application``, and ``apply``) share nodes, reducing redundant character allocations.
-* **Production Variants**: Real-world search engines and networking routers use **Radix Trees** (compact tries that merge single-child chains into multi-character edges) or **Finite State Transducers (FSTs)** to minimize memory overhead.
+* **Production Variants**: :ref:`Radix trees <dsa-radix-tree>` and finite state
+  transducers (FSTs) offer more compact prefix indexes.
+
+.. _dsa-radix-tree:
+
+Radix Tree Path Compression
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A radix tree (compressed trie) collapses unbranched paths into edges labeled
+with multiple characters. Keep a terminal marker wherever a complete key
+ends, even if that node has children. For example, an edge labeled ``app`` can
+lead to a terminal node for ``app``, with an outgoing edge labeled ``le`` for
+``apple``.
+
+.. figure:: assets/radix-tree-path-compression.svg
+   :alt: A radix tree stores app and apple by compressing the path from root to app into one edge. App is terminal and has a child on edge le. Searching for prefix ap ends inside the compressed app edge and matches both keys.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Path compression removes intermediate nodes while retaining the terminal node for app.
+
+For exact lookup, compare each edge label with the next part of the key and
+check the terminal marker at the end. For prefix lookup, a match may end inside
+an edge. The prefix ``ap`` ends inside ``app``, so the subtree includes both
+``app`` and ``apple``. Inserting ``ape`` splits the ``app`` edge at the shared
+``ap`` prefix. Deletion can merge unbranched paths again if the intermediate node
+no longer marks a stored key.
+
+With constant-time child selection, reaching a prefix of length :math:`k`
+takes :math:`O(k)` character comparisons. Enumerating the matches costs
+additional traversal and output work. For autocomplete, cap the result count
+and test exact keys that also serve as prefixes, mid-edge matches, and failures
+inside a compressed edge.
+
+See Leis, Kemper, and Neumann's `Adaptive Radix Tree paper <https://db.in.tum.de/~leis/papers/ART.pdf>`_
+for an index that combines path compression with adaptive node layouts.
 
 .. _dsa-case-study-stacks:
 

@@ -26,6 +26,8 @@ Recommended learning path
    :doc:`backtracking <dsa/backtracking>`, sorting, searching, graph traversal, reusable
    patterns, and a structured catalog of 500 computational challenges across nine domains in :doc:`Data Structures and Algorithms <dsa/index>`, :doc:`Core Algorithmic Topics <dsa/core_algorithmic_topics>`, and explore
    :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`.
+   Continue with :doc:`Advanced Data Structures <dsa/advanced_data_structures>`
+   for specialized structures used in search, analytics, and storage.
 4. **Software Engineering and Quality Assurance**: Follow the
    :ref:`Software Development Life Cycle <software-development-life-cycle>` and
    :ref:`Software Testing Life Cycle <software-testing-life-cycle>` to see how

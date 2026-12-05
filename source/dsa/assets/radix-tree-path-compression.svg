@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" role="img" aria-labelledby="title desc">
+  <title id="title">Radix tree path compression</title>
+  <desc id="desc">The ordinary trie has one edge per character for app and apple. The radix tree compresses these into edges app and le. Both app and apple are terminal. Prefix ap matches inside the app edge.</desc>
+  <defs>
+    <style>
+    svg {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-title: #13243b;
+      --diagram-text: #233958;
+      --diagram-text-muted: #465e79;
+      --diagram-border: #a9bdd3;
+      --diagram-arrow-muted: #627b98;
+      --diagram-accent: #075a9c;
+      --diagram-accent-surface: #e3f2ff;
+      --diagram-proof: #825311;
+      --diagram-proof-surface: #fff0cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0f1928;
+        --diagram-surface: #16243a;
+        --diagram-title: #f0f6ff;
+        --diagram-text: #e3edf9;
+        --diagram-text-muted: #b1c2d8;
+        --diagram-border: #536a87;
+        --diagram-arrow-muted: #899fb9;
+        --diagram-accent: #8ac9ff;
+        --diagram-accent-surface: #173853;
+        --diagram-proof: #ffcf76;
+        --diagram-proof-surface: #413017;
+      }
+    }
+    .canvas { fill: var(--diagram-bg); }
+    .panel { fill: var(--diagram-surface); stroke: var(--diagram-border); }
+    .active { fill: var(--diagram-accent-surface); stroke: var(--diagram-accent); }
+    .proof { fill: var(--diagram-proof-surface); stroke: var(--diagram-proof); }
+    .rail { fill: none; stroke: var(--diagram-arrow-muted); }
+    .route { fill: none; stroke: var(--diagram-accent); }
+    .proof-line { fill: none; stroke: var(--diagram-proof); }
+    .edge { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .guide { stroke-dasharray: 3 5; }
+    .text { font: 19px system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 27px; font-weight: 700; fill: var(--diagram-title); }
+    .label { font-size: 21px; font-weight: 650; }
+    .mono { font-family: ui-monospace, monospace; }
+    .muted-text { fill: var(--diagram-text-muted); }
+    .accent-text { fill: var(--diagram-accent); }
+    .proof-text { fill: var(--diagram-proof); }
+    </style>
+  </defs>
+  <rect class="canvas" x="0" y="0" width="720" height="344" rx="16"/>
+  <text class="text title" x="30" y="44">Radix tree path compression</text>
+  <text class="text label" x="30" y="83">Character trie</text>
+  <path class="edge rail" d="M125 138H175"/>
+  <path class="edge rail" d="M217 138H275"/>
+  <path class="edge rail" d="M325 138H383"/>
+  <path class="edge rail" d="M459 138H490"/>
+  <path class="edge rail" d="M568 138H598"/>
+  <text class="text mono muted-text" x="150" y="122" text-anchor="middle">a</text>
+  <text class="text mono muted-text" x="246" y="122" text-anchor="middle">p</text>
+  <text class="text mono muted-text" x="354" y="122" text-anchor="middle">p</text>
+  <text class="text mono muted-text" x="474.5" y="122" text-anchor="middle">l</text>
+  <text class="text mono muted-text" x="583" y="122" text-anchor="middle">e</text>
+  <path class="edge rail guide" d="M30 178H690"/>
+  <text class="text label" x="30" y="205">Compressed path</text>
+  <path class="edge route" d="M125 260H383"/>
+  <path class="edge route" d="M459 260H598"/>
+  <text class="text mono label" x="254" y="244" text-anchor="middle"><tspan class="accent-text" font-weight="750">ap</tspan><tspan>p</tspan></text>
+  <text class="text mono label accent-text" x="528.5" y="244" text-anchor="middle">le</text>
+  <rect class="panel" x="33" y="118" width="92" height="40" rx="6"/>
+  <text class="text mono" x="79" y="145" text-anchor="middle">root</text>
+  <rect class="panel" x="175" y="118" width="42" height="40" rx="6"/>
+  <text class="text mono" x="196" y="145" text-anchor="middle">a</text>
+  <rect class="panel" x="275" y="118" width="50" height="40" rx="6"/>
+  <text class="text mono" x="300" y="145" text-anchor="middle">ap</text>
+  <rect class="active" x="383" y="118" width="76" height="40" rx="6"/>
+  <text class="text mono accent-text" x="421" y="145" text-anchor="middle">app</text>
+  <rect class="panel" x="490" y="118" width="78" height="40" rx="6"/>
+  <text class="text mono" x="529" y="145" text-anchor="middle">appl</text>
+  <rect class="active" x="598" y="118" width="92" height="40" rx="6"/>
+  <text class="text mono accent-text" x="644" y="145" text-anchor="middle">apple</text>
+  <rect class="panel" x="33" y="240" width="92" height="40" rx="6"/>
+  <text class="text mono" x="79" y="267" text-anchor="middle">root</text>
+  <rect class="active" x="383" y="240" width="76" height="40" rx="6"/>
+  <text class="text mono accent-text" x="421" y="267" text-anchor="middle">app</text>
+  <rect class="active" x="598" y="240" width="92" height="40" rx="6"/>
+  <text class="text mono accent-text" x="644" y="267" text-anchor="middle">apple</text>
+  <text class="text label accent-text" x="30" y="320">Prefix ap ends inside the app edge.</text>
+  <text class="text muted-text" x="690" y="320" text-anchor="end">Tinted nodes end a key.</text>
+</svg>

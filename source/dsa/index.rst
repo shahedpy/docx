@@ -20,6 +20,7 @@ Data Structures and Algorithms
    data_structures
    cpp_stl
    hidden_data_structures_in_everyday_software
+   advanced_data_structures
    core_algorithmic_topics
    recursion
    backtracking
@@ -56,6 +57,8 @@ Study Order
 7. Explore the comprehensive taxonomy of challenges across all nine computational
    domains in :doc:`core_algorithmic_topics` to test your understanding from
    foundational operations to complex dynamic programming and backtracking constraints.
+8. Study :doc:`advanced_data_structures` for approximate membership and counting,
+   ordered indexes, integrity proofs, and write-heavy storage.
 
 Practice Workflow
 -----------------

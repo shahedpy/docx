@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 309" role="img" aria-labelledby="title desc">
+  <title id="title">Bloom filter bit probes</title>
+  <desc id="desc">One bit array has ones at positions 1, 4, and 6. Probing those positions yields possibly present. Probing 1, 3, and 6 yields definitely absent because bit 3 is zero.</desc>
+  <defs>
+    <style>
+    svg {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-title: #13243b;
+      --diagram-text: #233958;
+      --diagram-text-muted: #465e79;
+      --diagram-border: #a9bdd3;
+      --diagram-arrow-muted: #627b98;
+      --diagram-accent: #075a9c;
+      --diagram-accent-surface: #e3f2ff;
+      --diagram-proof: #825311;
+      --diagram-proof-surface: #fff0cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0f1928;
+        --diagram-surface: #16243a;
+        --diagram-title: #f0f6ff;
+        --diagram-text: #e3edf9;
+        --diagram-text-muted: #b1c2d8;
+        --diagram-border: #536a87;
+        --diagram-arrow-muted: #899fb9;
+        --diagram-accent: #8ac9ff;
+        --diagram-accent-surface: #173853;
+        --diagram-proof: #ffcf76;
+        --diagram-proof-surface: #413017;
+      }
+    }
+    .canvas { fill: var(--diagram-bg); }
+    .panel { fill: var(--diagram-surface); stroke: var(--diagram-border); }
+    .active { fill: var(--diagram-accent-surface); stroke: var(--diagram-accent); }
+    .proof { fill: var(--diagram-proof-surface); stroke: var(--diagram-proof); }
+    .rail { fill: none; stroke: var(--diagram-arrow-muted); }
+    .route { fill: none; stroke: var(--diagram-accent); }
+    .proof-line { fill: none; stroke: var(--diagram-proof); }
+    .edge { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .guide { stroke-dasharray: 3 5; }
+    .text { font: 19px system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 27px; font-weight: 700; fill: var(--diagram-title); }
+    .label { font-size: 21px; font-weight: 650; }
+    .mono { font-family: ui-monospace, monospace; }
+    .muted-text { fill: var(--diagram-text-muted); }
+    .accent-text { fill: var(--diagram-accent); }
+    .proof-text { fill: var(--diagram-proof); }
+    </style>
+  </defs>
+  <rect class="canvas" x="0" y="0" width="720" height="309" rx="16"/>
+  <text class="text title" x="30" y="44">Bloom filter bit probes</text>
+  <text class="text label" x="30" y="85">Shared bit array</text>
+  <text class="text mono muted-text" x="69" y="116" text-anchor="middle">0</text>
+  <rect class="panel" x="30" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label" x="69" y="160" text-anchor="middle">0</text>
+  <text class="text mono muted-text" x="152" y="116" text-anchor="middle">1</text>
+  <rect class="active" x="113" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label accent-text" x="152" y="160" text-anchor="middle">1</text>
+  <text class="text mono muted-text" x="235" y="116" text-anchor="middle">2</text>
+  <rect class="panel" x="196" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label" x="235" y="160" text-anchor="middle">0</text>
+  <text class="text mono muted-text" x="318" y="116" text-anchor="middle">3</text>
+  <rect class="proof" x="279" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label proof-text" x="318" y="160" text-anchor="middle">0</text>
+  <text class="text mono muted-text" x="401" y="116" text-anchor="middle">4</text>
+  <rect class="active" x="362" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label accent-text" x="401" y="160" text-anchor="middle">1</text>
+  <text class="text mono muted-text" x="484" y="116" text-anchor="middle">5</text>
+  <rect class="panel" x="445" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label" x="484" y="160" text-anchor="middle">0</text>
+  <text class="text mono muted-text" x="567" y="116" text-anchor="middle">6</text>
+  <rect class="active" x="528" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label accent-text" x="567" y="160" text-anchor="middle">1</text>
+  <text class="text mono muted-text" x="650" y="116" text-anchor="middle">7</text>
+  <rect class="panel" x="611" y="127" width="78" height="52" rx="5"/>
+  <text class="text mono label" x="650" y="160" text-anchor="middle">0</text>
+  <path class="edge rail" d="M30 206H690"/>
+  <text class="text mono label" x="30" y="242">Probe 1, 4, 6</text>
+  <text class="text muted-text" x="270" y="242">All ones</text>
+  <text class="text label accent-text" x="468" y="242">Possibly present</text>
+  <text class="text mono label" x="30" y="280">Probe 1, 3, 6</text>
+  <text class="text proof-text" x="270" y="280">Bit 3 is zero</text>
+  <text class="text label proof-text" x="468" y="280">Definitely absent</text>
+</svg>

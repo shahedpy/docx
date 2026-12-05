@@ -518,9 +518,9 @@ every incoming request to penetrate straight through to the database.
 
 **Defenses:**
 
-- **Bloom Filters:** Place an in-memory Bloom filter in front of the cache. A Bloom filter
-  can definitively confirm if a key *does not exist* using bit arrays and hashing. Non-existent
-  requests are rejected immediately without querying cache or database.
+- **Bloom Filters:** Use a :ref:`Bloom filter <dsa-bloom-filter>` to skip backing
+  reads on a negative result when the filter covers all live keys. Verify
+  positive results through the normal lookup path.
 - **Cache Null / Sentinel Objects:** On a database miss, write an empty or sentinel value
   (e.g., ``{"status": "not_found"}``) to the cache with a short TTL (e.g., 30 to 60 seconds).
   Subsequent queries hit the cached sentinel.

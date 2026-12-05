@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" role="img" aria-labelledby="title desc">
+  <title id="title">Count-Min Sketch point query</title>
+  <desc id="desc">Each hash selects one counter for login in its own row. The selected counters contain 3, 5, and 4, so the estimate is their minimum, 3.</desc>
+  <defs>
+    <style>
+    svg {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-title: #13243b;
+      --diagram-text: #233958;
+      --diagram-text-muted: #465e79;
+      --diagram-border: #a9bdd3;
+      --diagram-arrow-muted: #627b98;
+      --diagram-accent: #075a9c;
+      --diagram-accent-surface: #e3f2ff;
+      --diagram-proof: #825311;
+      --diagram-proof-surface: #fff0cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0f1928;
+        --diagram-surface: #16243a;
+        --diagram-title: #f0f6ff;
+        --diagram-text: #e3edf9;
+        --diagram-text-muted: #b1c2d8;
+        --diagram-border: #536a87;
+        --diagram-arrow-muted: #899fb9;
+        --diagram-accent: #8ac9ff;
+        --diagram-accent-surface: #173853;
+        --diagram-proof: #ffcf76;
+        --diagram-proof-surface: #413017;
+      }
+    }
+    .canvas { fill: var(--diagram-bg); }
+    .panel { fill: var(--diagram-surface); stroke: var(--diagram-border); }
+    .active { fill: var(--diagram-accent-surface); stroke: var(--diagram-accent); }
+    .proof { fill: var(--diagram-proof-surface); stroke: var(--diagram-proof); }
+    .rail { fill: none; stroke: var(--diagram-arrow-muted); }
+    .route { fill: none; stroke: var(--diagram-accent); }
+    .proof-line { fill: none; stroke: var(--diagram-proof); }
+    .edge { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .guide { stroke-dasharray: 3 5; }
+    .text { font: 19px system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 27px; font-weight: 700; fill: var(--diagram-title); }
+    .label { font-size: 21px; font-weight: 650; }
+    .mono { font-family: ui-monospace, monospace; }
+    .muted-text { fill: var(--diagram-text-muted); }
+    .accent-text { fill: var(--diagram-accent); }
+    .proof-text { fill: var(--diagram-proof); }
+    </style>
+  </defs>
+  <rect class="canvas" x="0" y="0" width="720" height="366" rx="16"/>
+  <text class="text title" x="30" y="44">Count-Min Sketch point query</text>
+  <text class="text label mono" x="30" y="82">Query key: login</text>
+  <text class="text muted-text mono" x="210" y="121" text-anchor="middle">0</text>
+  <text class="text muted-text mono" x="297" y="121" text-anchor="middle">1</text>
+  <text class="text muted-text mono" x="384" y="121" text-anchor="middle">2</text>
+  <text class="text muted-text mono" x="471" y="121" text-anchor="middle">3</text>
+  <text class="text label" x="30" y="166">Hash 1</text>
+  <rect class="panel" x="170" y="134" width="80" height="46" rx="5"/>
+  <text class="text mono" x="210" y="166" text-anchor="middle">2</text>
+  <rect class="active" x="257" y="134" width="80" height="46" rx="5"/>
+  <text class="text mono label accent-text" x="297" y="166" text-anchor="middle">3</text>
+  <rect class="panel" x="344" y="134" width="80" height="46" rx="5"/>
+  <text class="text mono" x="384" y="166" text-anchor="middle">0</text>
+  <rect class="panel" x="431" y="134" width="80" height="46" rx="5"/>
+  <text class="text mono" x="471" y="166" text-anchor="middle">3</text>
+  <text class="text mono label accent-text" x="619" y="166" text-anchor="middle">3</text>
+  <text class="text label" x="30" y="217">Hash 2</text>
+  <rect class="panel" x="170" y="185" width="80" height="46" rx="5"/>
+  <text class="text mono" x="210" y="217" text-anchor="middle">1</text>
+  <rect class="panel" x="257" y="185" width="80" height="46" rx="5"/>
+  <text class="text mono" x="297" y="217" text-anchor="middle">0</text>
+  <rect class="active" x="344" y="185" width="80" height="46" rx="5"/>
+  <text class="text mono label accent-text" x="384" y="217" text-anchor="middle">5</text>
+  <rect class="panel" x="431" y="185" width="80" height="46" rx="5"/>
+  <text class="text mono" x="471" y="217" text-anchor="middle">2</text>
+  <text class="text mono label accent-text" x="619" y="217" text-anchor="middle">5</text>
+  <text class="text label" x="30" y="268">Hash 3</text>
+  <rect class="panel" x="170" y="236" width="80" height="46" rx="5"/>
+  <text class="text mono" x="210" y="268" text-anchor="middle">2</text>
+  <rect class="panel" x="257" y="236" width="80" height="46" rx="5"/>
+  <text class="text mono" x="297" y="268" text-anchor="middle">1</text>
+  <rect class="panel" x="344" y="236" width="80" height="46" rx="5"/>
+  <text class="text mono" x="384" y="268" text-anchor="middle">1</text>
+  <rect class="active" x="431" y="236" width="80" height="46" rx="5"/>
+  <text class="text mono label accent-text" x="471" y="268" text-anchor="middle">4</text>
+  <text class="text mono label accent-text" x="619" y="268" text-anchor="middle">4</text>
+  <text class="text muted-text" x="619" y="121" text-anchor="middle">Selected</text>
+  <path class="edge rail" d="M30 301H690"/>
+  <text class="text label" x="30" y="340">Estimate</text>
+  <text class="text mono label accent-text" x="170" y="340">min(3, 5, 4) = 3</text>
+</svg>

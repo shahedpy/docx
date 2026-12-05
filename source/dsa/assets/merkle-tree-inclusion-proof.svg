@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="title desc">
+  <title id="title">Merkle inclusion proof for B</title>
+  <desc id="desc">Hash record B, combine it with proof sibling H(A), then combine that result with proof sibling H(C,D) to reconstruct the root. H(C) and H(D) are not needed separately.</desc>
+  <defs>
+    <style>
+    svg {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-title: #13243b;
+      --diagram-text: #233958;
+      --diagram-text-muted: #465e79;
+      --diagram-border: #a9bdd3;
+      --diagram-arrow-muted: #627b98;
+      --diagram-accent: #075a9c;
+      --diagram-accent-surface: #e3f2ff;
+      --diagram-proof: #825311;
+      --diagram-proof-surface: #fff0cc;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --diagram-bg: #0f1928;
+        --diagram-surface: #16243a;
+        --diagram-title: #f0f6ff;
+        --diagram-text: #e3edf9;
+        --diagram-text-muted: #b1c2d8;
+        --diagram-border: #536a87;
+        --diagram-arrow-muted: #899fb9;
+        --diagram-accent: #8ac9ff;
+        --diagram-accent-surface: #173853;
+        --diagram-proof: #ffcf76;
+        --diagram-proof-surface: #413017;
+      }
+    }
+    .canvas { fill: var(--diagram-bg); }
+    .panel { fill: var(--diagram-surface); stroke: var(--diagram-border); }
+    .active { fill: var(--diagram-accent-surface); stroke: var(--diagram-accent); }
+    .proof { fill: var(--diagram-proof-surface); stroke: var(--diagram-proof); }
+    .rail { fill: none; stroke: var(--diagram-arrow-muted); }
+    .route { fill: none; stroke: var(--diagram-accent); }
+    .proof-line { fill: none; stroke: var(--diagram-proof); }
+    .edge { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .guide { stroke-dasharray: 3 5; }
+    .text { font: 19px system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 27px; font-weight: 700; fill: var(--diagram-title); }
+    .label { font-size: 21px; font-weight: 650; }
+    .mono { font-family: ui-monospace, monospace; }
+    .muted-text { fill: var(--diagram-text-muted); }
+    .accent-text { fill: var(--diagram-accent); }
+    .proof-text { fill: var(--diagram-proof); }
+    .trace {
+      stroke-width: 4;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      opacity: 0;
+      animation: trace-edge 3s ease-out infinite;
+    }
+    .phase-two { animation-delay: .55s; }
+    .phase-three { animation-delay: 1.1s; }
+    .phase-four { animation-delay: 1.65s; }
+    .phase-five { animation-delay: 2.2s; }
+    @keyframes trace-edge {
+      0% { opacity: 0; stroke-dashoffset: 1; }
+      5% { opacity: .9; }
+      18% { opacity: .9; stroke-dashoffset: 0; }
+      29%, 100% { opacity: 0; stroke-dashoffset: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trace { animation: none; display: none; }
+    }
+    </style>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="var(--diagram-arrow-muted)" d="M0 0l8 4-8 4z"/>
+    </marker>
+    <marker id="active-arrow" viewBox="0 0 8 8" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path fill="var(--diagram-accent)" d="M0 0l8 4-8 4z"/>
+    </marker>
+  </defs>
+  <rect class="canvas" x="0" y="0" width="720" height="352" rx="16"/>
+  <text class="text title" x="30" y="44">Merkle inclusion proof for B</text>
+  <path class="edge route" d="M282 240V219Q282 211 274 211H208Q200 211 200 203V192" marker-end="url(#active-arrow)"/>
+  <path class="edge proof-line" d="M118 240V219Q118 211 126 211H192Q200 211 200 203V192"/>
+  <path class="edge route" d="M200 147V132Q200 124 208 124H352Q360 124 360 116V102" marker-end="url(#active-arrow)"/>
+  <path class="edge proof-line" d="M520 147V132Q520 124 512 124H368Q360 124 360 116V102"/>
+  <path class="edge rail" d="M438 240V219Q438 211 446 211H512Q520 211 520 203V192"/>
+  <path class="edge rail" d="M602 240V219Q602 211 594 211H528Q520 211 520 203V192"/>
+  <path class="edge route trace " d="M282 240V219Q282 211 274 211H208Q200 211 200 203V192" pathLength="1"/>
+  <path class="edge route trace phase-two" d="M200 147V132Q200 124 208 124H352Q360 124 360 116V102" pathLength="1"/>
+  <rect class="active" x="285" y="60" width="150" height="42" rx="6"/>
+  <text class="text label accent-text" x="360" y="89" text-anchor="middle">Root digest</text>
+  <rect class="active" x="135" y="147" width="130" height="45" rx="6"/>
+  <text class="text label mono accent-text" x="200" y="176" text-anchor="middle">H(A,B)</text>
+  <rect class="proof" x="455" y="147" width="130" height="45" rx="6"/>
+  <text class="text label mono proof-text" x="520" y="176" text-anchor="middle">H(C,D)</text>
+  <rect class="proof" x="63" y="240" width="110" height="45" rx="6"/>
+  <text class="text label mono proof-text" x="118" y="269" text-anchor="middle">H(A)</text>
+  <rect class="active" x="227" y="240" width="110" height="45" rx="6"/>
+  <text class="text label mono accent-text" x="282" y="269" text-anchor="middle">H(B)</text>
+  <rect class="panel" x="383" y="240" width="110" height="45" rx="6"/>
+  <text class="text label mono" x="438" y="269" text-anchor="middle">H(C)</text>
+  <rect class="panel" x="547" y="240" width="110" height="45" rx="6"/>
+  <text class="text label mono" x="602" y="269" text-anchor="middle">H(D)</text>
+  <text class="text label accent-text" x="30" y="327">Hash record B</text>
+  <text class="text label proof-text" x="255" y="327">Proof supplies H(A) and H(C,D)</text>
+</svg>
