@@ -26,9 +26,11 @@ Recommended learning path
    :doc:`backtracking <dsa/backtracking>`, sorting, searching, graph traversal, reusable
    patterns, and a structured catalog of 500 computational challenges across nine domains in :doc:`Data Structures and Algorithms <dsa/index>`, :doc:`Core Algorithmic Topics <dsa/core_algorithmic_topics>`, and explore
    :doc:`Hidden Data Structures in Everyday Software <dsa/hidden_data_structures_in_everyday_software>`.
-4. **Software Engineering and Quality Assurance**: Learn development lifecycles
-   and customer-facing delivery in :doc:`Software Engineering
-   <software_engineering/index>` and the
+4. **Software Engineering and Quality Assurance**: Follow the
+   :ref:`Software Development Life Cycle <software-development-life-cycle>` and
+   :ref:`Software Testing Life Cycle <software-testing-life-cycle>` to see how
+   teams build and verify a release. Explore customer-facing delivery in
+   :doc:`Software Engineering <software_engineering/index>` and the
    :doc:`Forward Deployed Engineering Roadmap
    <software_engineering/forward_deployed_engineering>`, including a
    :ref:`customer delivery workflow <fde-delivery-workflow>` and
@@ -156,7 +158,8 @@ Browse by goal
    * :doc:`Track revisions and collaborate <git/index>`
      Git branches, commit workflows, merge resolution, and GitHub pull requests.
    * :doc:`Ensure software quality and delivery <software_testing/index>`
-     Quality, test design, unit/integration and API testing, release evidence,
+     Quality, the :ref:`testing life cycle <software-testing-life-cycle>`,
+     unit/integration and API testing, release evidence,
      :doc:`user acceptance testing <software_testing/user_acceptance_testing>`,
      and automation.
    * :ref:`Deliver a customer integration <fde-delivery-workflow>`
@@ -291,7 +294,10 @@ Reference and further reading
 - :doc:`Software Developer vs. Software Engineer <software_engineering/software_developer_vs_software_engineer>`:
   compare execution focus, architectural scope, problem-solving depth, non-functional requirements, and career dynamics.
 - :doc:`Software Development Life Cycle Models <software_engineering/sdlc_models>`:
-  Waterfall, V-model development-to-test pairings, incremental releases, and Agile methodologies.
+  Development phases, production feedback, Waterfall, the V-model, incremental releases, and Agile methodologies.
+- :ref:`Software Testing Life Cycle <software-testing-life-cycle>`:
+  requirement analysis, test planning, case development, environment setup,
+  execution, and closure.
 - :doc:`Forward Deployed Engineering Roadmap <software_engineering/forward_deployed_engineering>`:
   a learning map for production Python, backend APIs, identity, data integration,
   evaluated LLM applications, and operating customer deployments.

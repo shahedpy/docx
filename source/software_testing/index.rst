@@ -38,9 +38,9 @@ Recommended reading order
 2. **Learn testing terminology.** Continue with :doc:`testing_fundamentals`
    for test scenarios and cases, errors, faults, failures, and black-box and
    white-box approaches.
-3. **Manage the testing process.** Study :doc:`test_management` for planning,
-   risk-based design, case and defect lifecycles, environments, execution
-   metrics, effectiveness and test oracles.
+3. **Manage the testing process.** Start with the
+   :ref:`software-testing-life-cycle`, then use :doc:`test_management` for
+   risk-based design, defect tracking, environments, metrics, and test oracles.
 4. **Test small parts first.** Follow :doc:`unit_and_component_testing` for
    unit isolation, mocks, stubs, interface testing and test-driven
    development.

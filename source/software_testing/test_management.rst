@@ -9,6 +9,104 @@ framework that turn individual tests into evidence for release decisions.
 Start with :doc:`testing_fundamentals` for test cases, selection techniques
 and expected outcomes.
 
+.. _software-testing-process-model:
+.. _software-testing-life-cycle:
+
+Software Testing Life Cycle (STLC)
+----------------------------------
+
+The **Software Testing Life Cycle (STLC)** organizes the work of designing,
+running, and reporting tests. It runs alongside the
+:ref:`software-development-life-cycle`. Teams can review requirements early,
+prepare tests and environments while code is being built, and use the
+results to make release decisions. The activities can overlap or repeat
+within an iteration. Monitoring and control run throughout the cycle to
+adjust priorities when requirements, progress, or risks change.
+
+.. figure:: assets/software-testing-life-cycle.svg
+   :alt: Development supplies acceptance criteria for test planning and design details for test preparation. Test execution and closure supply coverage and remaining risks for the release review.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Testing starts with requirements and design. The results inform the release decision.
+
+Test Activities and Deliverables
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. **Requirement analysis.** Identify testable conditions and clarify
+   ambiguous expectations. For an Add to Cart feature, define valid
+   quantities, the stock limit, and how the total changes when a shopper
+   adds or removes an item. Record conditions against their requirements.
+2. **Test planning.** Choose coverage, owners, tools, and entry and exit
+   criteria. For the cart, automate repeatable price and quantity checks
+   and use manual exploration for unfamiliar interactions. A deployed
+   build and seeded products are entry criteria. Passing critical cart
+   checks and resolving blocking defects are exit criteria.
+3. **Test case development.** Turn each priority condition into a case with
+   known data and an expected result. With an empty cart and an in-stock
+   jacket priced at $80, sign in, search for the jacket, and select **Add
+   to Cart**. Expect one unit at $80 and an $80 subtotal before tax and
+   shipping. Link that case to the cart requirement.
+4. **Environment setup.** Prepare the test server, database fixtures, and
+   browser configuration. Seed the jacket and a test account, then run a
+   smoke check and confirm that the cart can be reset between runs. Record
+   the build and data versions so others can reproduce the results.
+5. **Test execution.** Run the cases and record actual results. If the
+   cart shows a wrong subtotal, file a defect with the expected amount,
+   observed amount, build, and inputs. After a fix, rerun the failing case
+   and related price and quantity checks.
+6. **Test cycle closure.** Compare the results with the exit criteria and
+   publish a :doc:`release test report <release_testing>` with coverage,
+   passed, failed, blocked, and unrun cases, open defects, and remaining
+   risks. Carry unresolved work and reusable tests into the next cycle.
+
+If testing started before scope and criteria were agreed, map the existing
+results to the critical requirements and record any gaps before using those
+results to make a release decision.
+
+Development and Testing Responsibilities
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: SDLC and STLC scope
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 18 41 41
+
+   * - Aspect
+     - SDLC
+     - STLC
+   * - Scope
+     - Define, build, deliver, and maintain the software.
+     - Plan and assess its behavior against requirements and product risks.
+   * - Participants
+     - Product owners, business analysts, engineers, QA, and operations.
+     - Testers coordinate coverage with developers, product specialists,
+       and other stakeholders.
+   * - Timing
+     - Starts with the business need and continues through operation.
+     - Starts during requirements work and repeats for changes and releases.
+   * - Outcome
+     - Working software and an operational plan for supporting it.
+     - Evidence of observed behavior, coverage, defects, and remaining risk.
+
+Fund Transfer Release Scenario
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A team agrees that 95% of eligible transfers should receive a final
+confirmation within 10 seconds of submitting a valid one-time password
+(OTP) under the agreed test workload. It also specifies that the code
+expires 60 seconds after issuance. Development designs the transfer API
+and OTP verification, then implements both and supplies a release candidate.
+
+Testing turns each requirement into observable checks in an isolated
+environment with synthetic accounts. It measures latency from OTP
+submission to final confirmation for eligible transfers under load. It
+also checks the expiration boundary with a controlled clock and verifies
+that incorrect and expired codes return a rejection with no debit or
+transfer recorded. The results and any unverified risks go to the release
+owner, who decides whether the candidate meets the agreed release criteria.
+
 Test Planning and Design
 -------------------------
 
@@ -584,52 +682,6 @@ an oracle problem.
                          rule.
    ====================  =============================================
 
-Software Testing Process Model
--------------------------------
-
-A testing process model organizes testing as connected activities with
-inputs, outputs, controls and feedback rather than as isolated test
-execution. The model connects planning with design, implementation,
-execution and completion. Monitoring and control operate throughout the
-process.
-
-**Four process activities:**
-
-1. **Test planning and control** — establishes objectives, scope, risks,
-   strategy, resources, schedule and completion criteria. Control compares
-   actual progress with the plan and initiates corrective action.
-
-2. **Test analysis and design** — analysis identifies what must be tested.
-   Design determines how to test it and what coverage evidence is required.
-   Derive conditions from requirements, architecture, risks and usage.
-
-3. **Implementation and execution** — organizes cases into procedures and
-   suites, prepares data and environments, builds automation, runs tests
-   and records evidence. Compare actual results with the oracle. Report
-   defects, retest fixes and run regression tests.
-
-4. **Evaluating exit criteria and reporting** — evaluates coverage,
-   unresolved defects, residual risk and completion criteria before
-   reporting readiness. Completion reports explain what was tested and what
-   remains uncertain. Lessons and reusable assets feed the next cycle.
-
-.. admonition:: Worked example — process model
-
-   A team starts executing available tests without approved scope, risk
-   priorities or exit criteria. Halfway through, management asks whether the
-   release is ready.
-
-   ==================  ================================================
-   Issue               Analysis
-   ==================  ================================================
-   Skipped work        Planning, risk analysis, traceability and
-                       completion criteria were not established.
-   Missing evidence    Coverage against critical requirements and
-                       residual risk cannot be judged.
-   Correction          Define risk-based scope and exit criteria, then
-                       map current results to them.
-   ==================  ================================================
-
 Three Major Test Levels
 ------------------------
 
@@ -665,3 +717,8 @@ Related Topics
   approaches.
 - :doc:`release_testing` — applying metrics to release decisions.
 - :doc:`test_automation` — implementing automated testing.
+
+References
+----------
+
+- `ISTQB test activities and tasks, section 1.4.1 <https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf#page=18>`__

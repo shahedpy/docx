@@ -2,8 +2,8 @@ Software Engineering
 ====================
 
 Guides to software development concepts, methodologies, and practices. Start
-with the development life cycle to compare how teams plan, build, test, and
-deliver software.
+with the :ref:`software-development-life-cycle` to see how teams plan, build,
+test, and deliver software, then compare how different models organize that work.
 
 .. toctree::
    :maxdepth: 1

@@ -19,6 +19,12 @@ Table of Contents
 
      Model requirements, service boundaries, and system scale.
 
+   - :doc:`Software Engineering <software_engineering/index>`
+
+     Follow the :ref:`development <software-development-life-cycle>` and
+     :ref:`testing <software-testing-life-cycle>` life cycles from requirements
+     to release evidence and production feedback.
+
    - :doc:`Backend Development <backend/index>`
 
      Build APIs and structure server-side applications.

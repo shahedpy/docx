@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 350" role="img" aria-labelledby="title desc">
+  <title id="title">Software Development Life Cycle</title>
+  <desc id="desc">Requirements produce acceptance criteria, design defines architecture, implementation produces reviewed code, testing gathers release evidence, deployment releases the software, and maintenance delivers fixes. Production feedback returns from maintenance to requirements.</desc>
+  <defs>
+    <style>
+      :root {
+        --diagram-bg: #F8FAFC;
+        --diagram-border: #BCCBDA;
+        --diagram-title: #0F172A;
+        --diagram-text: #334155;
+        --diagram-accent: #145DA0;
+        --diagram-step: #EAF3FF;
+        --diagram-feedback: #17674C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --diagram-bg: #101C2C;
+          --diagram-border: #526782;
+          --diagram-title: #F8FAFC;
+          --diagram-text: #DDE7F4;
+          --diagram-accent: #8DC9FF;
+          --diagram-step: #1B3551;
+          --diagram-feedback: #7FE2B7;
+        }
+      }
+      .feedback-flow {
+        stroke-dasharray: 7 17;
+        animation: feedback-travel 2.4s linear infinite;
+      }
+      @keyframes feedback-travel {
+        to { stroke-dashoffset: -48; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .feedback-flow { animation: none; display: none; }
+      }
+    </style>
+    <marker id="forward" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 6L1 11L3 6Z" fill="var(--diagram-accent, #145DA0)"/>
+    </marker>
+    <marker id="feedback" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1L11 6L1 11L3 6Z" fill="var(--diagram-feedback, #17674C)"/>
+    </marker>
+    <circle id="milestone" r="20" fill="var(--diagram-step, #EAF3FF)" stroke="var(--diagram-accent, #145DA0)" stroke-width="2"/>
+  </defs>
+
+  <rect x="1" y="1" width="598" height="348" rx="16" fill="var(--diagram-bg, #F8FAFC)" stroke="var(--diagram-border, #BCCBDA)" stroke-width="1.5"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="26" y="48" fill="var(--diagram-title, #0F172A)" font-size="30" font-weight="700">Software Development Life Cycle</text>
+
+    <g fill="none" stroke="var(--diagram-accent, #145DA0)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#forward)">
+      <path d="M133 100H279"/>
+      <path d="M321 100H467"/>
+      <path d="M509 100H572Q584 100 584 112V206Q584 218 572 218H509"/>
+      <path d="M467 218H321"/>
+      <path d="M279 218H133"/>
+    </g>
+    <g fill="none" stroke="var(--diagram-feedback, #17674C)" stroke-linecap="round">
+      <path d="M91 218H28Q16 218 16 206V112Q16 100 28 100H91" stroke-width="2.5" marker-end="url(#feedback)"/>
+      <path class="feedback-flow" d="M91 218H28Q16 218 16 206V112Q16 100 28 100H81" stroke-width="4.5"/>
+    </g>
+
+    <g text-anchor="middle" fill="var(--diagram-title, #0F172A)">
+      <g transform="translate(112 100)">
+        <use href="#milestone"/>
+        <text y="7" font-size="20" font-weight="700">1</text>
+        <text y="48" font-size="23" font-weight="700">Requirements</text>
+        <text y="72" font-size="19" fill="var(--diagram-text, #334155)">Acceptance criteria</text>
+      </g>
+      <g transform="translate(300 100)">
+        <use href="#milestone"/>
+        <text y="7" font-size="20" font-weight="700">2</text>
+        <text y="48" font-size="23" font-weight="700">Design</text>
+        <text y="72" font-size="19" fill="var(--diagram-text, #334155)">Architecture</text>
+      </g>
+      <g transform="translate(488 100)">
+        <use href="#milestone"/>
+        <text y="7" font-size="20" font-weight="700">3</text>
+        <text y="48" font-size="23" font-weight="700">Implementation</text>
+        <text y="72" font-size="19" fill="var(--diagram-text, #334155)">Reviewed code</text>
+      </g>
+      <g transform="translate(488 218)">
+        <use href="#milestone"/>
+        <text y="7" font-size="20" font-weight="700">4</text>
+        <text y="48" font-size="23" font-weight="700">Testing</text>
+        <text y="72" font-size="19" fill="var(--diagram-text, #334155)">Release evidence</text>
+      </g>
+      <g transform="translate(300 218)">
+        <use href="#milestone"/>
+        <text y="7" font-size="20" font-weight="700">5</text>
+        <text y="48" font-size="23" font-weight="700">Deployment</text>
+        <text y="72" font-size="19" fill="var(--diagram-text, #334155)">Production release</text>
+      </g>
+      <g transform="translate(112 218)">
+        <use href="#milestone"/>
+        <text y="7" font-size="20" font-weight="700">6</text>
+        <text y="48" font-size="23" font-weight="700">Maintenance</text>
+        <text y="72" font-size="19" fill="var(--diagram-text, #334155)">Fixes and updates</text>
+      </g>
+    </g>
+
+    <path d="M27 320H57" fill="none" stroke="var(--diagram-feedback, #17674C)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#feedback)"/>
+    <text x="72" y="327" font-size="20" fill="var(--diagram-text, #334155)">Production feedback informs the next change</text>
+  </g>
+</svg>

@@ -3,10 +3,10 @@
 Software Development Life Cycle (SDLC) Models
 =============================================
 
-An SDLC model describes how a team organizes requirements, design,
-implementation, testing, delivery, and maintenance. These activities occur
-in every model; what changes is their order, how often the team revisits them,
-and when users can inspect working software.
+The **Software Development Life Cycle (SDLC)** organizes the work of taking
+software from a business need through delivery and ongoing operation. An
+SDLC model defines how the team schedules and revisits that work, and when
+users can inspect working software.
 For recording verifiable software requirements, see the :doc:`Software
 Requirements Specification
 <../system_analysis_and_design/software_requirements_specification>`.
@@ -14,12 +14,70 @@ Requirements Specification
 This guide compares Waterfall, the V-model, incremental development, and
 Agile approaches, including Extreme Programming (XP) and Scrum.
 
+.. _software-development-life-cycle:
+
+Software Development Life Cycle Phases
+--------------------------------------
+
+The six phases below group the work by purpose. Some teams split out
+planning or operations. In iterative delivery, phases can overlap and
+repeat for each increment. For example, testers can review a requirement
+before implementation and verify it as soon as a working slice is available.
+
+.. figure:: assets/software-development-life-cycle.svg
+   :alt: Requirements, design, implementation, testing, deployment, and maintenance form a loop. Production feedback returns from maintenance to requirements.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A release produces customer and operational feedback that shapes the next change.
+
+.. list-table:: Development phases for an online shop
+   :class: wrapped-table
+   :header-rows: 1
+   :widths: 22 33 45
+
+   * - Phase
+     - Purpose
+     - E-commerce example
+   * - Requirements gathering and analysis
+     - Agree on features, quality targets, and acceptance criteria with stakeholders.
+     - Define product search, cart, and payment behavior. Set an illustrative
+       target for 95% of payments to receive a result within 3 seconds of
+       checkout submission under an agreed workload and provider setup.
+   * - Design
+     - Use high-level design to define system boundaries and low-level design
+       to specify behavior inside those boundaries.
+     - Map the storefront, backend API, database, and payment provider.
+       Specify login behavior, including password verification and session handling.
+   * - Implementation
+     - Build the feature and review the change, including tests and configuration.
+     - Implement storefront screens and backend endpoints for authentication,
+       product listings, cart updates, and checkout.
+   * - Testing
+     - Gather evidence against requirements and assess the remaining risks.
+     - Verify cart behavior, check payment integration and access controls in
+       a sandbox, and measure checkout latency under the agreed workload.
+   * - Deployment
+     - Roll out a release, confirm it works in production, and prepare for recovery.
+     - Deploy the shop to AWS, run a smoke check, and monitor checkout errors
+       and latency during rollout.
+   * - Maintenance
+     - Support the live service, resolve defects, and use production feedback
+       to prioritize the next work.
+     - Investigate failed checkouts, apply fixes, and take a discount coupon
+       feature through another iteration.
+
+Product owners and business analysts help define the intended outcomes.
+Engineers, testers, and operations staff contribute to design, delivery, and
+verification. See :ref:`software-testing-life-cycle` for the testing work
+and evidence that accompany development.
+
 Waterfall Model
 ---------------
 
-Waterfall organizes work into successive phases. A typical sequence is
-requirements, design, implementation, testing, deployment, and maintenance.
-Each phase produces work that the next phase uses. Teams may still revisit an
+Waterfall organizes lifecycle work into successive phases. Each phase
+produces work that the next phase uses. Teams may still revisit an
 earlier phase when they discover a problem, but late changes can be costly
 because downstream work depends on earlier decisions.
 
@@ -251,6 +309,7 @@ Related Topics
 References
 ----------
 
+- `IBM overview of software development life cycle phases <https://www.ibm.com/think/topics/sdlc>`__
 - `Manifesto for Agile Software Development <https://agilemanifesto.org/>`__
 - `Principles behind the Agile Manifesto <https://agilemanifesto.org/principles>`__
 - `The Scrum Guide <https://scrumguides.org/scrum-guide.html>`__
