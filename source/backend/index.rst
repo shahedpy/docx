@@ -55,8 +55,9 @@ problem, jump directly to the relevant guide.
    :doc:`API Engineering Roadmap <api>`, and refine contracts with
    :doc:`REST design patterns <rest_api_design_patterns>`.
 4. Understand :doc:`authentication and authorization <../authentication/index>`
-   and common :doc:`backend security vulnerabilities <web_security_threats>`. Build working
-   APIs with :doc:`Django <django/index>`, :doc:`FastAPI <fastapi/index>`, or
+   and common :doc:`backend security vulnerabilities <web_security_threats>`. Build a
+   browser-based login with :doc:`PHP <php/index>`, or build APIs with
+   :doc:`Django <django/index>`, :doc:`FastAPI <fastapi/index>`, or
    :doc:`Spring Boot <spring_boot/index>`.
 5. Add :doc:`third-party integrations <third_party_api_examples>` only when
    the application needs them. Use the :doc:`shipping checklist <shipping_checklist>`
@@ -82,6 +83,7 @@ Browse backend guides
    concurrency
    ../authentication/index
    web_security_threats
+   php/index
    django/index
    fastapi/index
    spring_boot/index

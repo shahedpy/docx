@@ -90,6 +90,7 @@ Recommended learning path
     workflows with :doc:`Authentication <authentication/index>`, and build production
     services using :doc:`Spring Boot <backend/spring_boot/index>`, :doc:`Django <backend/django/index>`,
     or :doc:`FastAPI <backend/fastapi/index>` in :doc:`Backend Development <backend/index>`.
+    Practice form handling, MySQL access, and sessions with :doc:`PHP <backend/php/index>`.
     Review :doc:`API architecture and HTTP semantics <backend/api_architecture>` for concise guidance on
     API basics, REST constraints, and HTTP method semantics, :doc:`API performance and asynchronous operations <backend/api_performance_and_async_workflows>`
     for tail latency, N+1 mitigation, large uploads, ``202 Accepted`` jobs, and production latency triage, and

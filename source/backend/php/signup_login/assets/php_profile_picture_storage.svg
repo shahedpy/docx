@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="title desc">
+  <title id="title">Profile picture processing and storage</title>
+  <desc id="desc">Signup receives an optional multipart image. PHP checks its type and size, decodes the image and writes a new PNG outside the public web root. MySQL stores the generated filename with the user record.</desc>
+  <style>
+    :root {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-title: #10223a;
+      --diagram-text: #283b55;
+      --diagram-border: #c0ccdc;
+      --blue: #2456c1;
+      --green: #067156;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --diagram-bg: #0d1117;
+        --diagram-surface: #161b22;
+        --diagram-title: #f0f6fc;
+        --diagram-text: #d3deeb;
+        --diagram-border: #47566b;
+        --blue: #82b3ff;
+        --green: #62e2b4;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 26px; font-weight: 700; fill: var(--diagram-title); }
+    .heading { font-size: 21px; font-weight: 700; fill: var(--diagram-title); }
+    .label { font-size: 17px; }
+    .panel { fill: var(--diagram-surface); stroke: var(--diagram-border); }
+    .flow { fill: none; stroke: var(--blue); stroke-width: 2; marker-end: url(#arrow); }
+    .packet { fill: var(--blue); }
+    @media (prefers-reduced-motion: reduce) {
+      .packet { display: none !important; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="638" height="338" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="43">Where the profile picture goes</text>
+  <rect class="panel" x="28" y="102" width="252" height="178" rx="12"/>
+  <rect class="panel" x="357" y="72" width="255" height="108" rx="12"/>
+  <rect class="panel" x="357" y="192" width="255" height="108" rx="12"/>
+  <path class="flow" d="M 280 191 H 312 Q 320 191 320 183 V 134 Q 320 126 328 126 H 357"/>
+  <path class="flow" d="M 280 191 H 312 Q 320 191 320 199 V 238 Q 320 246 328 246 H 357"/>
+  <circle class="packet" r="4" opacity="0">
+    <animateMotion path="M 280 191 H 312 Q 320 191 320 183 V 134 Q 320 126 328 126 H 357" dur="4s" keyPoints="0;1;1" keyTimes="0;0.37;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.34;0.37;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="packet" r="4" opacity="0">
+    <animateMotion path="M 280 191 H 312 Q 320 191 320 199 V 238 Q 320 246 328 246 H 357" dur="4s" keyPoints="0;0;1;1" keyTimes="0;0.48;0.85;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.48;0.51;0.82;0.85;1" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <rect x="51" y="122" width="48" height="36" rx="5" fill="none" stroke="var(--blue)" stroke-width="2"/>
+  <circle cx="86" cy="132" r="3" fill="var(--blue)"/>
+  <path d="M 53 150 L 66 137 L 81 152 L 89 144 L 98 153" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>
+  <text class="heading" x="51" y="189">Signup in PHP</text>
+  <text class="label" x="51" y="218">Check type and size</text>
+  <text class="label" x="51" y="245">Decode and write PNG</text>
+  <path d="M 375 99 H 391 L 399 107 V 130 H 375 Z M 391 99 V 107 H 399" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round"/>
+  <text class="heading" x="414" y="114">Private files</text>
+  <text class="label" x="375" y="151">Store PNG outside public/</text>
+  <path d="M 375 221 V 241 C 375 248 399 248 399 241 V 221 M 375 231 C 375 238 399 238 399 231" fill="none" stroke="var(--green)" stroke-width="2"/>
+  <ellipse cx="387" cy="221" rx="12" ry="5" fill="var(--diagram-surface)" stroke="var(--green)" stroke-width="2"/>
+  <text class="heading" x="414" y="236">MySQL row</text>
+  <text class="label" x="375" y="275">Save filename in users.pp</text>
+</svg>

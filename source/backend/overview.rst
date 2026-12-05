@@ -189,6 +189,9 @@ Server-Side Languages
 - Easy deployment and hosting
 - WordPress and CMS integration
 
+For a practical introduction, build an HTML form and session-based login
+with :doc:`PHP <php/index>`.
+
 PHP Frameworks
 ~~~~~~~~~~~~~~
 
