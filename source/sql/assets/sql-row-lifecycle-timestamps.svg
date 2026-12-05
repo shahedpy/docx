@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+  <title id="title">Timestamp values across three writes</title>
+  <desc id="desc">An insert sets both timestamps to t0. A first update sets updated_at to t1. A second update replaces t1 with t2. The created_at field remains t0.</desc>
+  <style>
+    :root { color-scheme: light dark; }
+    svg {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #cbd5e1; --blue: #1d4ed8; --green: #047857; --green-surface: #ecfdf5;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0b1120; --surface: #162136; --ink: #f1f5f9; --muted: #b8c6d9;
+        --border: #50637e; --blue: #93c5fd; --green: #6ee7b7; --green-surface: #102d2a;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--ink); }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .muted { fill: var(--muted); }
+    .green { fill: var(--green); }
+  </style>
+
+  <rect x="1" y="1" width="958" height="354" rx="20" fill="var(--bg)" stroke="var(--border)"/>
+  <text x="40" y="54" font-size="34" font-weight="750">Timestamp values across three writes</text>
+  <text x="40" y="84" font-size="19" class="muted">Defaults run on insert. A trigger stamps each update.</text>
+
+  <g text-anchor="middle">
+    <text x="332" y="131" font-size="22" font-weight="700">Insert</text>
+    <text x="570" y="131" font-size="22" font-weight="700">First update</text>
+    <text x="808" y="131" font-size="22" font-weight="700">Second update</text>
+  </g>
+  <path d="M332 155H808" stroke="var(--blue)" stroke-width="2"/>
+  <g fill="var(--bg)" stroke="var(--blue)" stroke-width="3">
+    <circle cx="332" cy="155" r="6"/>
+    <circle cx="570" cy="155" r="6"/>
+    <circle cx="808" cy="155" r="6"/>
+  </g>
+
+  <g>
+    <rect x="40" y="178" width="880" height="58" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+    <text x="60" y="214" font-size="22" font-weight="700" class="code">created_at</text>
+    <g text-anchor="middle" font-size="24" class="code muted">
+      <text x="332" y="215">t0</text>
+      <text x="570" y="215">t0</text>
+      <text x="808" y="215">t0</text>
+    </g>
+  </g>
+  <g>
+    <rect x="40" y="248" width="880" height="58" rx="10" fill="var(--green-surface)" stroke="var(--green)"/>
+    <text x="60" y="284" font-size="22" font-weight="700" class="code">updated_at</text>
+    <g text-anchor="middle" font-size="24" class="code green">
+      <text x="332" y="285">t0</text>
+      <text x="570" y="285">t1</text>
+      <text x="808" y="285">t2</text>
+    </g>
+  </g>
+</svg>
