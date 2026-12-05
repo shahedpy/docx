@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 408" role="img" aria-labelledby="title desc">
+  <title id="title">SQL table commands and their effects</title>
+  <desc id="desc">CREATE TABLE adds an empty table. Adding a nullable column with ALTER TABLE keeps the existing rows. DELETE with WHERE removes matching rows. TRUNCATE TABLE removes all rows while keeping the table, and DROP TABLE removes both.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc; --surface: #ffffff; --border: #cbd5e1; --ink: #0f172a;
+      --muted: #475569; --blue: #1d4ed8; --band: #e8f0fe;
+      --amber: #92400e; --alert: #fff4df;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0b1120; --surface: #162136; --border: #40516b; --ink: #f1f5f9;
+        --muted: #bac8dc; --blue: #a8c7ff; --band: #1c3153;
+        --amber: #fbd38d; --alert: #342614;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--ink); }
+    .code { font: 700 22px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .header { font-size: 18px; font-weight: 700; fill: var(--blue); }
+    .muted { fill: var(--muted); }
+    .alert { fill: var(--amber); }
+  </style>
+
+  <rect x="1" y="1" width="878" height="406" rx="20" fill="var(--bg)" stroke="var(--border)"/>
+  <text x="32" y="54" font-size="32" font-weight="750">SQL table commands and their effects</text>
+  <text x="32" y="87" font-size="20" class="muted">Compare the effect on the table definition and the stored rows.</text>
+
+  <rect x="32" y="111" width="816" height="265" rx="12" fill="var(--surface)"/>
+  <path d="M32 123a12 12 0 0 1 12 -12h792a12 12 0 0 1 12 12v33H32Z" fill="var(--band)"/>
+  <path d="M32 288H848V364a12 12 0 0 1 -12 12H44a12 12 0 0 1 -12 -12Z" fill="var(--alert)"/>
+  <path d="M317 111V376M555 111V376M32 156H848M32 200H848M32 244H848M32 288H848M32 332H848" fill="none" stroke="var(--border)"/>
+  <rect x="32" y="111" width="816" height="265" rx="12" fill="none" stroke="var(--border)"/>
+
+  <g class="header">
+    <text x="52" y="140">Command</text>
+    <text x="338" y="140">Table definition</text>
+    <text x="576" y="140">Stored rows</text>
+  </g>
+  <g class="code">
+    <text x="52" y="185">CREATE TABLE</text>
+    <text x="52" y="229">ALTER … ADD COLUMN</text>
+    <text x="52" y="273">DELETE … WHERE</text>
+    <text x="52" y="317" class="alert">TRUNCATE TABLE</text>
+    <text x="52" y="361" class="alert">DROP TABLE</text>
+  </g>
+  <g font-size="21">
+    <text x="338" y="185">Created</text>
+    <text x="338" y="229">Column added</text>
+    <text x="338" y="273">Kept</text>
+    <text x="338" y="317">Kept</text>
+    <text x="338" y="361" class="alert">Removed</text>
+    <text x="576" y="185">Starts empty</text>
+    <text x="576" y="229">Existing rows kept</text>
+    <text x="576" y="273">Matching rows removed</text>
+    <text x="576" y="317" class="alert">All rows removed</text>
+    <text x="576" y="361" class="alert">All rows removed</text>
+  </g>
+</svg>

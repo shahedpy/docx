@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 384" role="img" aria-labelledby="title desc">
+  <title id="title">Filtering rows and groups with WHERE and HAVING</title>
+  <desc id="desc">Five staff rows contain department, salary, and active status. WHERE keeps active rows, leaving two in Engineering (60k and NULL salaries) and one in Sales (50k salary). GROUP BY summarizes them by department. HAVING COUNT(*) at least two keeps only Engineering, with a headcount of two and average salary of 60k.</desc>
+  <style>
+    svg {
+      --bg: #f8fafc; --surface: #ffffff; --border: #cbd5e1; --ink: #0f172a;
+      --muted: #475569; --blue: #1d4ed8; --band: #e8f0fe;
+      --green: #047857; --match: #e5f5ed;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #0b1120; --surface: #162136; --border: #40516b; --ink: #f1f5f9;
+        --muted: #bac8dc; --blue: #a8c7ff; --band: #1c3153;
+        --green: #86e6be; --match: #173932;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--ink); }
+    .code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-weight: 700; }
+    .blue { fill: var(--blue); }
+    .muted { fill: var(--muted); }
+    .green { fill: var(--green); }
+    .flow-path { stroke-dasharray: 8 30; stroke-dashoffset: 8; animation: pass 2.8s linear infinite; }
+    .next { animation-delay: .55s; }
+    @keyframes pass {
+      0% { stroke-dashoffset: 8; }
+      20%, 100% { stroke-dashoffset: -30; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-path { animation: none; display: none; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="5" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="var(--blue)"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="878" height="382" rx="20" fill="var(--bg)" stroke="var(--border)"/>
+  <text x="32" y="52" font-size="32" font-weight="750">Row filters and group filters</text>
+  <text x="32" y="84" font-size="20" class="muted">Average salary by department for active staff.</text>
+
+  <g fill="none" stroke="var(--blue)" stroke-width="2.5">
+    <path d="M272 230H319" marker-end="url(#arrow)"/>
+    <path d="M561 230H608" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="var(--blue)" stroke-width="5">
+    <path class="flow-path" d="M273 230H311"/>
+    <path class="flow-path next" d="M562 230H600"/>
+  </g>
+
+  <rect x="32" y="109" width="240" height="242" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="319" y="109" width="242" height="242" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="608" y="109" width="240" height="242" rx="12" fill="var(--match)" stroke="var(--green)"/>
+
+  <text x="50" y="142" font-size="23" class="code blue">WHERE</text>
+  <text x="50" y="169" font-size="18" class="muted">Keep active staff</text>
+  <path d="M49 181H254" stroke="var(--border)"/>
+  <g font-size="16" font-weight="700" class="muted">
+    <text x="50" y="202">Dept.</text>
+    <text x="159" y="202">Salary</text>
+    <text x="216" y="202">Active</text>
+  </g>
+  <g font-size="17">
+    <text x="50" y="228">Engineering</text><text x="159" y="228">60k</text><text x="216" y="228" class="green">Yes</text>
+    <text x="50" y="254">Engineering</text><text x="159" y="254" class="code">NULL</text><text x="216" y="254" class="green">Yes</text>
+    <text x="50" y="280" class="muted">Engineering</text><text x="159" y="280" class="muted">40k</text><text x="216" y="280" class="muted">No</text>
+    <text x="50" y="306">Sales</text><text x="159" y="306">50k</text><text x="216" y="306" class="green">Yes</text>
+    <text x="50" y="332" class="muted">Sales</text><text x="159" y="332" class="muted">45k</text><text x="216" y="332" class="muted">No</text>
+  </g>
+
+  <text x="337" y="142" font-size="23" class="code blue">GROUP BY</text>
+  <text x="337" y="169" font-size="18" class="muted">Summarize by dept.</text>
+  <path d="M336 181H543M336 264H543" stroke="var(--border)"/>
+  <g font-size="20">
+    <text x="337" y="211" font-weight="720">Engineering</text>
+    <text x="337" y="240" class="muted">2 staff · 60k avg.</text>
+    <text x="337" y="294" font-weight="720">Sales</text>
+    <text x="337" y="323" class="muted">1 staff · 50k avg.</text>
+  </g>
+
+  <text x="626" y="142" font-size="23" class="code green">HAVING</text>
+  <text x="626" y="169" font-size="18" class="muted">Keep groups with ≥ 2 staff</text>
+  <path d="M625 181H830" stroke="var(--border)"/>
+  <text x="626" y="217" font-size="23" font-weight="750">Engineering</text>
+  <text x="626" y="251" font-size="23" class="code green">2</text>
+  <text x="676" y="251" font-size="18">headcount</text>
+  <text x="626" y="284" font-size="23" class="code green">60k</text>
+  <text x="676" y="284" font-size="18">average salary</text>
+</svg>
