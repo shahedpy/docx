@@ -32,6 +32,20 @@ every model uses the same port layout or default address.
 Change the administrator password before exposing the management interface to
 an untrusted network. Prefer management through a trusted LAN or VPN.
 
+Create a Local Administrator
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the RouterOS terminal, replace ``username`` with the desired account name
+and ``YOUR_STRONG_PASSWORD`` with a strong, unique password. The ``full``
+group grants full administrative access.
+
+.. code-block:: text
+
+   /user add name=username group=full password="YOUR_STRONG_PASSWORD"
+   /user print
+
+Confirm that the new account appears in the list with group ``full``.
+
 Console History and Screen
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
