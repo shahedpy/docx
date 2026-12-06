@@ -503,6 +503,78 @@ References:
 - `Submit an app to App Review
   <https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app>`__
 
+.. _flutter-in-app-updates:
+
+In-App Updates
+--------------
+
+An in-app update lets an installed Flutter app prompt the user when a newer
+store release is available. Follow the :ref:`flutter-app-release-checklist`
+for signing and versioning before testing the update flow.
+
+Android Update Flows
+~~~~~~~~~~~~~~~~~~~~
+
+The ``in_app_update`` package connects Flutter to Google's update API. Google
+Play determines eligibility, downloads the release, and installs it. See
+`Google Play In-App Updates
+<https://developer.android.com/guide/playcore/in-app-updates>`__ and the
+`in_app_update API reference
+<https://pub.dev/documentation/in_app_update/latest/in_app_update/InAppUpdate-class.html>`__.
+
+- **Flexible update.** Call ``checkForUpdate()`` and confirm that an update is
+  available and ``flexibleUpdateAllowed`` is true. Call ``startFlexibleUpdate()``
+  to open Google Play's consent prompt. The app stays usable during the download.
+  When Play reports ``InstallStatus.downloaded``, offer a restart and call
+  ``completeFlexibleUpdate()`` when the user accepts.
+- **Immediate update.** Confirm that an update is available and
+  ``immediateUpdateAllowed`` is true before calling ``performImmediateUpdate()``.
+  Once the user accepts, Play presents a full-screen update and restarts the app
+  after installation. This flow suits releases critical to the app's operation.
+
+Check Play's status when the app launches or returns to the foreground during
+an update so a completed download can still be installed after an interruption.
+See `Google Play's update lifecycle guide
+<https://developer.android.com/guide/playcore/in-app-updates/kotlin-java>`__.
+
+Skyhawk Mobile Implementation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Skyhawk checks for flexible updates after the splash screen and from
+**Check for update** in the user's profile. Both entry points share an
+app-wide service. The update UI sits above the navigator, so users can change
+screens while the download runs. Once the download finishes, users can choose
+**Install and restart** or defer it.
+
+Skyhawk uses ``in_app_update`` 5.0.0 to check availability and start downloads.
+A small Kotlin bridge calls Play's ``completeUpdate()`` and passes success or
+failure back to Dart. In 5.0.0, the plugin's Android handler leaves its own
+``completeFlexibleUpdate()`` call pending. The bridge also listens for Play
+status events so Skyhawk can pick up a download after the app reopens.
+
+On iOS, Skyhawk uses ``upgrader`` to prompt the user and open the App Store
+listing. The user installs the update through the App Store. See the
+`upgrader package documentation <https://pub.dev/packages/upgrader>`__.
+
+Verification with Internal App Sharing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Install a build that already includes the update flow through a Google Play
+   Internal App Sharing link.
+2. Upload a second build with the same application ID and a higher
+   ``versionCode``. On the same device and Play account, open the new sharing
+   link and leave the Play Store page without installing the newer build.
+3. Open the older build. Confirm that the prompt appears, that navigation still
+   works during the download, and that **Install and restart** relaunches the app
+   on the newer build. Also verify that a downloaded update is still available
+   after closing and reopening the app before installation.
+
+If Play offers no update, check that the Play account has downloaded the app,
+that both builds have the same application ID and signing key, and that the
+shared build's ``versionCode`` is higher. See
+`Google Play's in-app update testing guide
+<https://developer.android.com/guide/playcore/in-app-updates/test>`__.
+
 Cleaning & Repairing
 --------------------
 

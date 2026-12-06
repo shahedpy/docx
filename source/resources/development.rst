@@ -336,7 +336,7 @@ Flutter and mobile development
 * `How to Build an Android Document Scanner App with OCR | PDFTron SDK <https://www.pdftron.com/blog/android/build-a-document-scanner-with-ocr>`__
 * `http | Dart Package <https://pub.dev/packages/http>`__
 * `image_cropper | Flutter Package <https://pub.dev/packages/image_cropper/install>`__
-* `In-app updates | Android Developers <https://developer.android.com/guide/playcore/in-app-updates>`__
+* :ref:`In-app updates in Flutter <flutter-in-app-updates>`
 * `internet_connection_checker | Dart Package <https://pub.dev/packages/internet_connection_checker/install>`__
 * `JSON to Dart <https://javiercbk.github.io/json_to_dart>`__
 * `JSON to Dart Converter - Convert JSON Code Online <https://jsontodart.com/>`__
