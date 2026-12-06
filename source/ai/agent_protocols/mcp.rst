@@ -38,7 +38,7 @@ deprecated in the current release.
 See the `2026-07-28 release notes
 <https://blog.modelcontextprotocol.io/posts/2026-07-28/>`__ and the
 `MCP specification changelog
-<https://modelcontextprotocol.io/specification/draft/changelog>`__ for
+<https://modelcontextprotocol.io/specification/2026-07-28/changelog>`__ for
 version details.
 
 .. legacy-anchor:: what-mcp-standardizes
@@ -130,7 +130,12 @@ control. See :doc:`mcp_servers_and_security` for implementation safeguards.
 Related topics
 --------------
 
-* :doc:`mcp_servers_and_security` covers server configuration and security.
+* :doc:`mcp_wire_and_transports` covers messages, version discovery, and framing.
+* :doc:`mcp_primitives_and_interaction` covers tool and resource contracts,
+  notifications, and user input.
+* :doc:`mcp_sdk_workflows` builds and verifies a local server and client.
+* :doc:`mcp_servers_and_security` covers authorization and access control.
+* :doc:`mcp_production` covers deployment, migration, and troubleshooting.
 * :doc:`function_calling` explains model tool calls and how they relate to MCP.
 * :doc:`agent_interaction` covers AG-UI and Agent2Agent (A2A).
 * :doc:`../agents` explains agent loops and tool permissions.

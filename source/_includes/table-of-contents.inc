@@ -317,7 +317,9 @@ Reference and further reading
 - :doc:`Network Troubleshooting Tools and Command Reference <networking/network_troubleshooting_tools>`:
   layer-by-layer diagnostic toolkit: ping, traceroute, ss, telnet/nc, nmap, curl, dig, ssh, and 5-step escalation runbook.
 - :doc:`AI Agent Communication Protocols <ai/agent_protocols/index>`:
-  architectural standards for AG-UI, Function Calling, Model Context Protocol (MCP), MCP vs. Function Calling paradigms, and Agent2Agent (A2A) collaboration.
+  AG-UI, function calling, and Agent2Agent (A2A), with a practical
+  :doc:`MCP learning path <ai/agent_protocols/mcp>` from protocol fundamentals
+  to SDK workflows, authorization, and production operations.
 - :doc:`AI Search Visibility: GEO and AEO <ai/ai_search_visibility>`:
   practical source-quality and measurement guidance for generated answers, with platform-specific limits.
 - :doc:`Practical AI Workflows <ai/practical_ai_workflows>` and

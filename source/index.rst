@@ -43,6 +43,8 @@ For coding-agent architecture and repository controls, see
 :doc:`AI Coding Agent System Design <ai/coding_agent_system_design>` and
 :doc:`Coding Agent Workflows <ai/coding_agent_workflows>`. For stateful agent
 workflows, see :doc:`LangGraph <ai/langgraph/index>`.
+To connect an AI application to tool and data servers, follow the
+:doc:`Model Context Protocol guides <ai/agent_protocols/mcp>`.
 For customer discovery, technical integration, and production handover, see
 :ref:`the Forward Deployed Engineering workflow <fde-delivery-workflow>`.
 For uncertainty, sampling, and evidence-based decisions, see
