@@ -27,6 +27,8 @@ against human review, especially for high-impact answers. A public benchmark
 or a small hand-picked demo set is not a substitute for evaluation on the
 target corpus and query distribution.
 
+.. _rag-evaluation-metrics:
+
 Quantitative Evaluation Metrics and RAGAS
 -----------------------------------------
 
@@ -124,8 +126,42 @@ cases and grows continuously from production traces:
 5. **Version Alongside Code and Index Releases:** Run the golden set on CI/CD
    changes to chunking, embeddings, retrieval filters, or system prompts.
 
+.. _rag-evaluation-runs:
+
+Repeatable Evaluation Runs
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: assets/rag-evaluation-checkpoints.svg
+   :alt: Compare labeled evidence with retrieved candidates, then with packed context. Compare the answer's factual claims with the packed evidence.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   Record evidence at each boundary so a single failed answer can be traced to the stage that lost or misused it.
+
+1. Freeze the evaluation split and corpus snapshot. Store durable evidence
+   locators such as document version and section or span so a chunking change
+   can be evaluated against the same labels. Include answerable, unanswerable,
+   and permission-restricted cases.
+2. Run the baseline and candidate on the same cases. Capture ranked evidence
+   IDs before and after reranking, the IDs packed into context, and the answer
+   with citations. Record index, embedding, prompt, and model versions.
+3. Score retrieval, evidence retention, answer correctness, citation support,
+   and abstention by case. Compare both aggregate results and slices such as
+   exact identifiers, multilingual questions, and multi-document synthesis.
+4. Apply release thresholds against the baseline and review changed failures.
+   With small slices, report case counts alongside rates. Hold out production
+   failures added for future regression checks from the set used for tuning.
+
+If a case fails, rerun with curated evidence under the same generation settings.
+A recovery points to retrieval or context assembly. A continued failure points
+to the output contract, model behavior, or evidence labels. Confirm the result
+with the saved stage outputs before changing a component.
+
 Scaling, Latency, Security, and Privacy
 ---------------------------------------
+
+.. _rag-latency-cost:
 
 Latency and Cost Optimization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -179,6 +215,8 @@ Access Control, Prompt Injection, and PII Privacy
   inversion attacks can reconstruct raw phrasing from embeddings. Pair PII
   redaction with zero-data-retention model API agreements and redacted telemetry logs.
 
+.. _rag-monitoring:
+
 Monitoring and operations
 -------------------------
 
@@ -201,6 +239,8 @@ Set alert thresholds from measured baselines and service objectives. A fixed
 latency or similarity cutoff copied from another system may be inappropriate
 for this workload. Review sampled traces to identify failures that aggregate
 metrics hide, and feed confirmed cases into the evaluation set.
+
+.. _rag-debugging:
 
 Systematic Answer Debugging Protocol
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

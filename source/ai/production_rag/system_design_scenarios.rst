@@ -106,6 +106,8 @@ conflicting incident post-mortems, or evolving announcements:
    retrieved sources disagree, never average or blend conflicting numbers. State
    both claims explicitly along with their source titles and effective dates."*
 
+.. _rag-structured-data:
+
 Tables, Aggregations, and Quantitative Queries
 ----------------------------------------------
 

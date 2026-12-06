@@ -72,6 +72,8 @@ ingestion pipeline executes seven disciplined stages:
 7. **Structural Chunking & Quality Gate:** Splitting text along logical section boundaries,
    enforcing token limits to prevent silent model truncation, and rejecting symbol noise.
 
+.. _rag-document-parsing:
+
 Document Extraction: Naive Flattening vs. Structure Preservation
 ----------------------------------------------------------------
 
@@ -589,52 +591,32 @@ Validate every candidate chunk before generating embeddings:
    embedding model with a 512-token limit, the final 400 tokens are silently discarded.
    The tail of the chunk is never vectorized, creating an invisible blind spot.
 
+.. _rag-index-synchronization:
+
 Incremental Index Synchronization
 ---------------------------------
 
-Data cleaning is not a one-time migration script; it is an ongoing, event-driven
-pipeline. A production synchronization engine must prevent orphaned zombie chunks
-and support incremental updates.
+Track the latest source revision, the revision published to search, and any
+pending deletion for each document. A content hash can skip unchanged text
+processing, but permission changes and parser or embedding configuration
+changes still need to be applied.
 
-.. code-block:: python
-
-   import hashlib
-
-   def sync_document(doc_id: str, raw_content: bytes, vector_store) -> str:
-       """Synchronize document chunks incrementally, preventing orphaned records."""
-       current_hash = hashlib.sha256(raw_content).hexdigest()
-       stored_meta = vector_store.get_document_metadata(doc_id)
-
-       # Skip unchanged documents (converts hours of re-indexing into seconds)
-       if stored_meta and stored_meta.get("content_hash") == current_hash:
-           return "unchanged"
-
-       # ATOMIC UPDATE: Delete old chunks BEFORE writing new ones
-       # If a doc shrank from 10 chunks to 6, this purges chunks 7-10 (zombie orphans)
-       vector_store.delete_chunks(filter={"source_id": doc_id})
-
-       # Extract, clean, structure, and chunk new content
-       clean_chunks = process_document_pipeline(raw_content, doc_id)
-
-       # Upsert new chunks with fresh content hash
-       vector_store.upsert(
-           chunks=clean_chunks,
-           source_id=doc_id,
-           content_hash=current_hash
-       )
-       return "reindexed"
-
-Three Lifecycle Invariants:
-
-1. **Atomic Replacement (Update):** Always purge existing chunks for ``source_id``
-   before writing replacement chunks. This prevents old chunks from lingering as
-   invisible zombies when document revisions shrink in size.
-2. **Deletion Propagation (Delete):** When a source file is removed from cloud storage or
-   a wiki, propagate the deletion to the vector database immediately to prevent stale
-   answers and data compliance violations.
-3. **Reprocessing (Model Change):** If the embedding model or text normalization logic is
-   upgraded, re-encode and rebuild the entire corpus. Do not mix vectors from different
-   embedding models or normalizers within the same index space.
+1. **Stage the replacement.** Write all chunks under the new source revision
+   and verify completeness before exposing them to searches. Use deterministic
+   revision-scoped chunk IDs so retrying a failed write is idempotent.
+2. **Publish one complete revision.** Use a transactional replacement, a
+   versioned index alias, or a query path that enforces an active revision
+   manifest. Compare source revisions at publication so a slow job cannot
+   overwrite a newer revision or resurrect a deleted document. Purge the old
+   chunks after the switch.
+3. **Apply revocations and deletions.** Block the affected evidence at retrieval
+   time as soon as the change is known, then remove index entries and invalidate
+   cached evidence or answers. Keep a deletion marker until delayed jobs can
+   no longer republish the document.
+4. **Reconcile and measure.** Compare the index with the source inventory to
+   catch missed events. Track source-to-search lag, deletion lag, and failed
+   revisions. For an embedding model change, build and evaluate a separate
+   index and switch the query encoder and index together.
 
 Deterministic Retrieval Evaluation and Diagnostic Matrix
 ---------------------------------------------------------
@@ -717,7 +699,7 @@ underlying data cause before touching system prompts:
      - Activate multi-tier deduplication (exact hash, MinHash shingles, semantic cosine).
    * - *"Cites outdated policy"*
      - Superseded files remain indexed; old chunks were not purged.
-     - Enforce atomic updates (delete old chunks before upsert) and ``status="current"`` metadata filters.
+     - Publish complete revisions and restrict retrieval to the active version.
    * - *"Numbers and tables are wrong"*
      - Tables flattened into space-separated strings during extraction.
      - Use ``pdfplumber`` or convert wide tables to declarative row sentences.
