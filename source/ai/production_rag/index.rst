@@ -21,6 +21,8 @@ For a workload-driven comparison of retrieval and agent tooling, see
 
    RAG connects heterogeneous enterprise data sources to language models just-in-time, bypassing expensive model retraining.
 
+.. _rag-fundamentals:
+
 The Grounding Paradigm: Context Over Retraining
 -----------------------------------------------
 
@@ -52,13 +54,13 @@ Engineering teams frequently evaluate two strategies to bridge this gap:
      - Retrieval-Augmented Generation (RAG)
      - Model Fine-Tuning
    * - **Knowledge Freshness**
-     - Real-time; updating an index or database immediately reflects in new answers.
+     - Depends on source synchronization, index publication, and cache invalidation.
      - Static; requires re-running training jobs and re-deploying model weights.
    * - **Attribution & Audit**
-     - Strict source citations (document ID, page number, database primary key).
+     - Can attach source identifiers and verify that cited passages support the answer.
      - Black-box weights; cannot trace a specific token to a source record.
    * - **Hallucination Risk**
-     - Low when constrained to context; verifiable via citation checks.
+     - Depends on evidence quality, context selection, and claim verification.
      - Moderate to high; model generates unsupported claims from memory.
    * - **Data Privacy & Scope**
      - Enforces per-user access control and tenant isolation before context assembly.
@@ -101,34 +103,48 @@ canonical guide.
 
    The first four stages prepare the index; retrieval and generation run for each query; evaluation checks both evidence and answers.
 
-.. list-table:: RAG lifecycle stages and canonical guides
+.. list-table:: Production RAG reading map
    :header-rows: 1
-   :widths: 13 47 40
+   :widths: 24 76
 
-   * - Stage
-     - Focus areas
-     - Guide
-   * - **01 Ingest**
-     - Parse and clean sources; retain metadata and access scope; synchronize changes.
-     - :doc:`data_cleaning` and :doc:`ingestion`
-   * - **02 Chunk**
-     - Fixed-size, structure-aware, semantic, overlap, and parent-child approaches.
-     - :doc:`chunking_strategies`
-   * - **03 Embed**
-     - Model and dimension choice, compatible query and document vectors, batching, and re-embedding.
-     - :doc:`ingestion` and :doc:`../vector_database/index`
-   * - **04 Store**
-     - Dense and keyword indexes, approximate nearest-neighbor search, quantization, and metadata filters.
-     - :doc:`../vector_database/index` and :doc:`retrieval_and_generation`
-   * - **05 Retrieve**
-     - Query rewriting, hybrid search, candidate limits, Reciprocal Rank Fusion, and reranking.
-     - :doc:`retrieval_and_generation` and :doc:`advanced_retrieval`
-   * - **06 Generate**
-     - Augment and pack context; ground prompts; add citations; abstain when unsupported; cache repeated prompts.
-     - :doc:`retrieval_and_generation` and :doc:`llm_gateway`
-   * - **07 Evaluate**
-     - Golden datasets, Recall@k, faithfulness, answer relevance, and model-assisted judging.
-     - :doc:`operations`
+   * - Learning stage
+     - Topics
+   * - Foundations
+     - :ref:`RAG fundamentals <rag-fundamentals>`,
+       :ref:`Reference architecture <rag-reference-architecture>`
+   * - Ingestion and indexing
+     - :ref:`Ingestion and parsing <rag-document-parsing>`,
+       :doc:`Chunking strategies <chunking_strategies>`,
+       :ref:`Chunk size, overlap, and metadata <rag-chunk-overlap>`,
+       :ref:`Embeddings <rag-embedding-lifecycle>`,
+       :doc:`Approximate nearest-neighbor indexes <../vector_database/indexing_algorithms>`,
+       :doc:`Vector database selection <../vector_database/database_selection>`
+   * - Retrieval
+     - :ref:`Retrieval fundamentals <rag-retrieval-fundamentals>`,
+       :ref:`Hybrid search <rag-hybrid-search>`,
+       :ref:`Reranking <rag-reranking>`,
+       :ref:`Query transformation <rag-query-transformation>`,
+       :ref:`Filtering, routing, and access control <rag-retrieval-filters>`
+   * - Generation
+     - :ref:`Context assembly and prompting <rag-context-assembly>`,
+       :ref:`Grounded generation and citations <rag-citation-verification>`
+   * - Advanced patterns
+     - :ref:`Small-to-big and contextual retrieval <rag-small-to-big>`,
+       :ref:`GraphRAG <rag-graph-retrieval>`,
+       :doc:`Agentic RAG <../agentic_rag>`,
+       :ref:`Multimodal retrieval <rag-multimodal-architectures>` and
+       :ref:`structured data <rag-structured-data>`
+   * - Evaluation
+     - :ref:`Evaluation metrics <rag-evaluation-metrics>`,
+       :ref:`Evaluation pipeline <rag-evaluation-runs>`
+   * - Production
+     - :ref:`Latency and cost <rag-latency-cost>`,
+       :ref:`Freshness and data operations <rag-index-synchronization>`,
+       :ref:`Observability and monitoring <rag-monitoring>`,
+       :doc:`Security and guardrails <../ai_engineering_concepts/prompt_injection_security>`,
+       :ref:`Debugging playbook <rag-debugging>`
+
+.. _rag-reference-architecture:
 
 Complete RAG Architecture
 -------------------------

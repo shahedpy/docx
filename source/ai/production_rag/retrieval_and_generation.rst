@@ -11,6 +11,8 @@ RAG Retrieval, Context, and Generation
 
    The runtime query funnel combines metadata pruning, bi-encoder retrieval, and cross-encoder re-ranking before context augmentation.
 
+.. _rag-retrieval-fundamentals:
+
 First-Stage Retrieval Strategies
 --------------------------------
 
@@ -54,6 +56,8 @@ Calibrate thresholds empirically on a held-out evaluation set containing both
 answerable queries and out-of-domain queries by plotting precision-recall trade-offs.
 In addition to a static cutoff, consider **score-gap filtering** (dropping tail
 chunks whose reranker or similarity score plunges sharply relative to the top match).
+
+.. _rag-hybrid-search:
 
 Sparse Retrieval (BM25), Dense Retrieval, and Hybrid Search
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -109,6 +113,8 @@ the growing selected set, and :math:`\lambda \in [0, 1]` tunes the balance:
 :math:`\lambda = 0.5\text{–}0.7` surfaces distinct, non-redundant evidence across
 different sections or documents.
 
+.. _rag-reranking:
+
 Two-Stage Retrieval Architecture
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -132,6 +138,8 @@ using a two-stage funnel:
    token pairs in :math:`(\text{Query}, \text{Passage})`, it identifies subtle negations,
    syntactic dependencies, and semantic mismatches that vector dot products miss. The
    top 2 to 5 highest-scoring passages are selected for the augmented prompt.
+
+.. _rag-retrieval-filters:
 
 Metadata Pre-Filtering vs. Post-Filtering
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -300,6 +308,8 @@ executed concurrently via asynchronous coroutines to minimize end-to-end latency
            calculated_increase_usd=382.50
        )
 
+.. _rag-context-assembly:
+
 Context Assembly, Prompting, and Citations
 ------------------------------------------
 
@@ -463,6 +473,36 @@ or route the request for review, depending on the product. Do not turn a
 retrieval failure into an invitation for the model to guess. For streamed
 responses, treat partial text as provisional and validate the completed
 response before presenting any fields that require a complete result.
+
+.. _rag-citation-verification:
+
+Claim-Level Citation Verification
+---------------------------------
+
+.. figure:: assets/rag-citation-verification.svg
+   :alt: Check that the citation resolves to authorized evidence, then check that the cited evidence supports the claim. A failed check leads to repair or abstention.
+   :align: center
+   :width: 100%
+   :class: topic-infographic
+
+   A valid source ID and a supported claim are two separate checks.
+
+Return factual claims with their evidence IDs. Resolve each ID server-side
+against the evidence actually supplied to the generator, and recheck access
+before rendering a link. Then test whether the cited passage supports the
+specific claim, including qualifiers such as date, region, amount, or edition.
+For a claim that combines sources, check the passages together.
+
+For example, a passage that gives a 30-day refund window for annual plans
+does not support a claim that every plan has a 30-day window. The ID resolves,
+but the claim needs to be narrowed. If a bounded repair attempt cannot find
+support, omit the claim or explicitly state that the evidence is insufficient.
+
+Track citation support and citation coverage separately. Support measures the
+share of citations that justify their attached claims. Coverage measures the
+share of factual claims with sufficient cited evidence. Calibrate automated
+judges against human-reviewed examples, especially claims spanning multiple
+passages.
 
 Related Topics
 --------------

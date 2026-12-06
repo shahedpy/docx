@@ -77,6 +77,8 @@ returned context on representative questions. Compare retrieval and answer
 quality as well as index size, latency, and prompt cost; do not adopt a token
 count from an example as a production default.
 
+.. _rag-embedding-lifecycle:
+
 Embedding and index lifecycle
 -----------------------------
 

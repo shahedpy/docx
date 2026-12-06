@@ -112,6 +112,8 @@ Think of it like a photograph: capture one person, and you produce a crisp,
 recognizable portrait. Capture a dense crowd of forty people from distance, and
 not a single face is identifiable.
 
+.. _rag-chunk-overlap:
+
 Chunk Overlap Mechanics and Silent Boundary Loss
 ------------------------------------------------
 
@@ -598,6 +600,8 @@ from the question that prompted it.
 Legal contracts are organized by numbered clauses (e.g., ``"Section 4.1(a)"``).
 Ingestion parsers must recognize clause numbering schemes and preserve entire
 clauses and their immediate sub-clauses intact.
+
+.. _rag-small-to-big:
 
 Small-to-Big Retrieval: Decoupling Search from Synthesis
 --------------------------------------------------------

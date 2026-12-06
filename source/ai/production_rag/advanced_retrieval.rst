@@ -17,6 +17,8 @@ incorporate knowledge graphs, and index visual documents natively.
 
    Query transformation techniques reshape ambiguous, multi-part, or short queries before index search to boost retrieval recall.
 
+.. _rag-query-transformation:
+
 Query Transformation Techniques
 -------------------------------
 
@@ -176,6 +178,8 @@ GraphRAG and Multimodal RAG Architectures
    :class: topic-infographic
 
    Specialized architectures: GraphRAG structures entity relationships and global themes, while Multimodal RAG indexes diagrams, charts, and PDF pages directly.
+
+.. _rag-graph-retrieval:
 
 GraphRAG and Knowledge Graph Integration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
