@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 405" role="img" aria-labelledby="title desc">
+  <title id="title">Password verification and session creation</title>
+  <desc id="desc">The browser posts a username and password to PHP. PHP looks up the account and verifies the stored MySQL hash. If valid, PHP rotates the session ID, sets the cookie, and redirects. The browser requests the profile with the new session cookie.</desc>
+  <style>
+    :root {
+      --diagram-bg: #f8fafc;
+      --diagram-surface: #ffffff;
+      --diagram-title: #10223a;
+      --diagram-text: #283b55;
+      --diagram-border: #c0ccdc;
+      --blue: #2456c1;
+      --green: #067156;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --diagram-bg: #0d1117;
+        --diagram-surface: #161b22;
+        --diagram-title: #f0f6fc;
+        --diagram-text: #d3deeb;
+        --diagram-border: #47566b;
+        --blue: #82b3ff;
+        --green: #62e2b4;
+      }
+    }
+    text { font-family: system-ui, sans-serif; fill: var(--diagram-text); }
+    .title { font-size: 26px; font-weight: 700; fill: var(--diagram-title); }
+    .lane-name { font-size: 20px; font-weight: 700; fill: var(--diagram-title); text-anchor: middle; }
+    .event { font-size: 16px; font-weight: 600; text-anchor: middle; }
+    .lifeline { stroke: var(--diagram-border); stroke-width: 2; stroke-dasharray: 4 6; }
+    .message { fill: none; stroke: var(--blue); stroke-width: 2; marker-end: url(#blue-arrow); }
+    .success-message { stroke: var(--green); marker-end: url(#green-arrow); }
+    .packet-blue { fill: var(--blue); }
+    .packet-green { fill: var(--green); }
+    @media (prefers-reduced-motion: reduce) {
+      .packet { display: none !important; }
+    }
+  </style>
+  <defs>
+    <marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="var(--blue)"/>
+    </marker>
+    <marker id="green-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="var(--green)"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="638" height="403" rx="18" fill="var(--diagram-bg)" stroke="var(--diagram-border)"/>
+  <text class="title" x="28" y="43">Login and the session cookie</text>
+  <path class="lifeline" d="M 91 102 V 350 M 320 102 V 370 M 549 102 V 225"/>
+  <g>
+    <rect x="30" y="69" width="122" height="39" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect x="259" y="69" width="122" height="39" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <rect x="488" y="69" width="122" height="39" rx="9" fill="var(--diagram-surface)" stroke="var(--diagram-border)"/>
+    <text class="lane-name" x="91" y="96">Browser</text>
+    <text class="lane-name" x="320" y="96">PHP</text>
+    <text class="lane-name" x="549" y="96">MySQL</text>
+  </g>
+  <path class="message" d="M 91 143 H 320"/>
+  <path class="message" d="M 320 184 H 549"/>
+  <path class="message" d="M 549 225 H 320"/>
+  <path class="message success-message" d="M 320 309 H 91"/>
+  <path class="message success-message" d="M 91 350 H 320"/>
+  <circle class="packet packet-blue" r="4" opacity="0">
+    <animateMotion path="M 91 143 H 320" dur="6s" keyPoints="0;1;1" keyTimes="0;0.14;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.02;0.12;0.14;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="packet packet-blue" r="4" opacity="0">
+    <animateMotion path="M 320 184 H 549" dur="6s" keyPoints="0;0;1;1" keyTimes="0;0.15;0.29;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.15;0.17;0.27;0.29;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="packet packet-blue" r="4" opacity="0">
+    <animateMotion path="M 549 225 H 320" dur="6s" keyPoints="0;0;1;1" keyTimes="0;0.30;0.44;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.30;0.32;0.42;0.44;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="packet packet-green" r="4" opacity="0">
+    <animateMotion path="M 320 309 H 91" dur="6s" keyPoints="0;0;1;1" keyTimes="0;0.57;0.71;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.57;0.59;0.69;0.71;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="packet packet-green" r="4" opacity="0">
+    <animateMotion path="M 91 350 H 320" dur="6s" keyPoints="0;0;1;1" keyTimes="0;0.72;0.86;1" calcMode="linear" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.72;0.74;0.84;0.86;1" dur="6s" repeatCount="indefinite"/>
+  </circle>
+  <text class="event" x="205.5" y="134">Post credentials</text>
+  <text class="event" x="434.5" y="175">Look up username</text>
+  <text class="event" x="434.5" y="216">Return stored hash</text>
+  <rect x="192" y="242" width="256" height="38" rx="9" fill="var(--diagram-surface)" stroke="var(--green)"/>
+  <text class="event" x="320" y="267">Verify and rotate session ID</text>
+  <text class="event" x="205.5" y="300">Set cookie and redirect</text>
+  <text class="event" x="205.5" y="341">Request profile with cookie</text>
+  <circle cx="320" cy="371" r="4" fill="var(--green)"/>
+  <text class="event" x="390" y="377">Allow profile</text>
+</svg>

@@ -27,7 +27,8 @@ Table of Contents
 
    - :doc:`Backend Development <backend/index>`
 
-     Build APIs and structure server-side applications.
+     Build APIs, structure server-side applications, and create a
+     browser-based login with :doc:`PHP <backend/php/index>`.
 
    - :doc:`DevOps and Infrastructure <devops/index>`
 

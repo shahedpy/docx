@@ -80,6 +80,8 @@ application design.
 Common Authentication Methods
 -----------------------------
 
+.. _authentication-password:
+
 Password Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -126,6 +128,9 @@ Session authentication stores a session identifier in a cookie and keeps the
 session state on the server or in a signed cookie. It works well for browser
 applications when paired with secure cookie flags and CSRF protection for
 state-changing requests.
+
+Work through :ref:`php-signup-login` for a PHP and MySQL implementation of
+signup, password verification, and session-backed profiles.
 
 Token-Based Authentication
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
