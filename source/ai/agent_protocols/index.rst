@@ -40,6 +40,10 @@ execution.
    :maxdepth: 1
 
    mcp
+   mcp_wire_and_transports
+   mcp_primitives_and_interaction
+   mcp_sdk_workflows
    mcp_servers_and_security
+   mcp_production
    function_calling
    agent_interaction

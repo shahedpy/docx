@@ -81,29 +81,35 @@ Security safeguards
   malformed arguments, path traversal, private network addresses, oversized
   results, timeouts, and duplicate requests.
 
-Example request
----------------
+Remote OAuth Authorization
+--------------------------
 
-This JSON-RPC example shows the shape of a tool request. It does not show
-authentication or authorization; those depend on the transport and host.
+.. figure:: assets/mcp_remote_authorization.svg
+   :alt: The client discovers authorization metadata, obtains an access token with OAuth, and presents it to the server for scope and object checks.
+   :class: topic-infographic
+   :width: 100%
 
-.. code-block:: json
+   The server applies resource-level authorization after validating the token.
 
-   {
-     "jsonrpc": "2.0",
-     "id": 10,
-     "method": "tools/call",
-     "params": {
-       "name": "read_file",
-       "arguments": {
-         "path": "docs/overview.md"
-       }
-     }
-   }
+For a protected HTTP endpoint, the server returns a bearer challenge that
+points the client to protected resource metadata. The metadata identifies
+the authorization server. The client discovers its OAuth endpoints and
+uses the authorization-code flow with PKCE for interactive user access.
+Include the MCP resource identifier in the authorization and token requests,
+and send the access token in the Authorization header. Validate the issuer,
+audience, expiration, and scopes at the MCP server before checking the
+caller's access to the specific action and object.
 
-Before calling a filesystem tool, the server should validate the resolved
-path against its configured roots. Do not assume that every server enforces
-the same file, network, or approval policy.
+Use a pre-registered client or a Client ID Metadata Document when the
+authorization server supports that mechanism. Check compatibility in
+installations that still rely on dynamic client registration. Store refresh
+tokens securely and request the least scope required. If the MCP server
+calls an upstream service, it uses separate credentials intended for that
+service. Never forward an inbound MCP access token to an unrelated API.
+
+See the versioned `MCP authorization specification
+<https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization>`__
+for discovery, registration, and scope negotiation.
 
 Related topics
 --------------
